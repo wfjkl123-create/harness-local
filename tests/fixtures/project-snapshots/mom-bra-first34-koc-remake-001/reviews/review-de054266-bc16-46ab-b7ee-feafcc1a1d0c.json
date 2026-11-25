@@ -1,0 +1,12 @@
+{
+  "id": "review-de054266-bc16-46ab-b7ee-feafcc1a1d0c",
+  "artifactId": "segment-002-SF006-face-product-mask-reference-v2",
+  "decision": "approved",
+  "note": "system: source-aligned tight face/product mask control; visual review pending independent gate",
+  "correction": null,
+  "createdAt": "2026-09-09T12:18:42.605Z",
+  "actor": "system",
+  "autoLocked": true,
+  "submittedArtifactSha256": "067e47d885a0a422bfbf9f4a1f6b83a93336033e086c4dd694673a1c02a7d2b9",
+  "artifactSha256": "067e47d885a0a422bfbf9f4a1f6b83a93336033e086c4dd694673a1c02a7d2b9"
+}

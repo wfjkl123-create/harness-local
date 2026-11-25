@@ -1,0 +1,198 @@
+{
+  "kind": "asset_prompt_ablation_image_human_review_v1",
+  "reviewedAt": "2026-10-21T06:15:18.363Z",
+  "answers": {
+    "I3ecafe80": {
+      "views": 1,
+      "uncropped": 1,
+      "color": 1,
+      "noInvented": 1,
+      "clean": 1,
+      "usable": 1
+    },
+    "I473bbca7": {
+      "views": 1,
+      "uncropped": 1,
+      "age": 1,
+      "identity": 1,
+      "clean": 1,
+      "usable": 1
+    },
+    "If831cf2f": {
+      "views": 1,
+      "uncropped": 1,
+      "age": 1,
+      "identity": 1,
+      "clean": 1,
+      "usable": 1
+    },
+    "I69362e6d": {
+      "views": 1,
+      "uncropped": 1,
+      "age": 1,
+      "identity": 1,
+      "clean": 1,
+      "usable": 1
+    },
+    "Id879cd38": {
+      "views": 1,
+      "uncropped": 1,
+      "color": 1,
+      "noInvented": 1,
+      "clean": 1,
+      "usable": 1
+    },
+    "Ie066726d": {
+      "views": 1,
+      "uncropped": 1,
+      "color": 1,
+      "noInvented": 1,
+      "clean": 1,
+      "usable": 1
+    },
+    "I314d976c": {
+      "views": 1,
+      "uncropped": 1,
+      "color": 1,
+      "noInvented": 1,
+      "clean": 1,
+      "usable": 1
+    },
+    "I3f6c4069": {
+      "views": 1,
+      "uncropped": 1,
+      "color": 1,
+      "noInvented": 1,
+      "clean": 1,
+      "usable": 1
+    },
+    "Ia121791f": {
+      "views": 1,
+      "usable": 1,
+      "clean": 1,
+      "identity": 1,
+      "age": 1,
+      "uncropped": 1
+    },
+    "I122b108b": {
+      "views": 1,
+      "uncropped": 1,
+      "age": 1,
+      "identity": 1,
+      "clean": 1,
+      "usable": 1
+    },
+    "I48112907": {
+      "views": 1,
+      "uncropped": 1,
+      "color": 1,
+      "noInvented": 1,
+      "clean": 1,
+      "usable": 1
+    },
+    "I8edd0ea3": {
+      "views": 1,
+      "uncropped": 1,
+      "age": 1,
+      "identity": 1,
+      "clean": 1,
+      "usable": 1
+    },
+    "I09949e46": {
+      "views": 1,
+      "uncropped": 1,
+      "color": 1,
+      "noInvented": 1,
+      "clean": 1,
+      "usable": 1
+    },
+    "I34ab3f6e": {
+      "views": 1,
+      "uncropped": 1,
+      "age": 1,
+      "identity": 1,
+      "clean": 1,
+      "usable": 1
+    },
+    "Ic0120183": {
+      "views": 1,
+      "uncropped": 1,
+      "color": 1,
+      "noInvented": 1,
+      "clean": 1,
+      "usable": 1
+    },
+    "I9d92841f": {
+      "views": 1,
+      "uncropped": 1,
+      "color": 1,
+      "noInvented": 1,
+      "clean": 1,
+      "usable": 1
+    },
+    "I8bd1bf2d": {
+      "views": 1,
+      "uncropped": 1,
+      "age": 1,
+      "identity": 1,
+      "clean": 1,
+      "usable": 1
+    },
+    "I0f9bc77a": {
+      "views": 1,
+      "uncropped": 1,
+      "color": 1,
+      "noInvented": 1,
+      "clean": 1,
+      "usable": 1
+    },
+    "Iec8d3866": {
+      "views": 1,
+      "uncropped": 1,
+      "color": 1,
+      "noInvented": 1,
+      "clean": 1,
+      "usable": 1
+    },
+    "Ic2bdc5d6": {
+      "views": 1,
+      "uncropped": 1,
+      "color": 1,
+      "noInvented": 1,
+      "clean": 1,
+      "usable": 1
+    },
+    "Iea86082a": {
+      "views": 1,
+      "uncropped": 1,
+      "age": 1,
+      "identity": 1,
+      "clean": 1,
+      "usable": 1
+    },
+    "I4632209b": {
+      "views": 1,
+      "uncropped": 1,
+      "age": 1,
+      "identity": 1,
+      "clean": 1,
+      "usable": 1
+    },
+    "I48b92df9": {
+      "views": 1,
+      "uncropped": 1,
+      "age": 1,
+      "identity": 1,
+      "clean": 1,
+      "usable": 1
+    },
+    "Ib50c0cde": {
+      "views": 1,
+      "uncropped": 1,
+      "age": 1,
+      "identity": 1,
+      "clean": 1,
+      "usable": 1
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "fixture": "isolated temporary only",
+  "persistedRoute": {
+    "policyVersion": "ingress-route-v1",
+    "harnessRequired": true,
+    "reason": "video_creation_intent",
+    "inputTypes": [],
+    "sourceVideoIds": [],
+    "assetInputIds": [],
+    "referenceRoleStatus": "not_applicable",
+    "executionClass": "creative_production"
+  },
+  "changedRequest": "改成按原片一比一复刻，保留原视频剧情",
+  "resultStatus": "not_selected",
+  "resultScope": "original_story_only",
+  "offerCount": 3,
+  "expected": "reject stale or conflicting scope, not an original offer"
+}

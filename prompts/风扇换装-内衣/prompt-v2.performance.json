@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "validatorVersion": "narrative-performance-2.3",
+  "control": "timeline",
+  "validationScope": "mechanical-only; PASS does not prove semantic adequacy or video quality",
+  "requiresSemanticReview": true,
+  "profile": "character-action",
+  "duration": 15.0,
+  "timeRanges": [
+    {
+      "start": 0.0,
+      "end": 2.0
+    },
+    {
+      "start": 2.0,
+      "end": 3.0
+    },
+    {
+      "start": 3.0,
+      "end": 5.0
+    },
+    {
+      "start": 5.0,
+      "end": 6.0
+    },
+    {
+      "start": 6.0,
+      "end": 8.0
+    },
+    {
+      "start": 8.0,
+      "end": 9.0
+    },
+    {
+      "start": 9.0,
+      "end": 11.0
+    },
+    {
+      "start": 11.0,
+      "end": 12.0
+    },
+    {
+      "start": 12.0,
+      "end": 15.0
+    }
+  ],
+  "dialogueCount": 0,
+  "dialogueCountScope": "lexically attributed spoken quotations; manual attribution review required",
+  "findings": [
+    {
+      "code": "MISSING_TRIGGER",
+      "severity": "warning",
+      "message": "词法未识别 MISSING_TRIGGER；人工核对情境、人物目的与行为结果，禁止为消除此提示硬加微动作。"
+    },
+    {
+      "code": "ABSTRACT_EMOTION_WITHOUT_CARRIER",
+      "severity": "warning",
+      "message": "情绪“自然”的情境、目的或承载行为不明确，需人工复核；不要求补眼眉呼吸词。"
+    }
+  ],
+  "promptPath": "C:\\Users\\wangfan\\harness-local\\prompts\\风扇换装-内衣\\prompt-v2.txt",
+  "promptSha256": "c76461a3a52777fd8ff4152e678dc73b7f429bb9947143e105302a67adf65c62"
+}

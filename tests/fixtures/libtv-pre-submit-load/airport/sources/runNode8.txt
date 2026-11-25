@@ -1,0 +1,3 @@
+async function runNode8(params) {
+  return runGenerationNode(params, CONFIG6);
+}

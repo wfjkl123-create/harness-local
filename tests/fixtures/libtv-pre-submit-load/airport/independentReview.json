@@ -1,0 +1,192 @@
+{
+  "kind": "official_cli_initial_canvas_load_failure_independent_review_v1",
+  "recordedAt": "2026-11-05T07:03:26.756Z",
+  "verdict": "PASS_STRICTLY_BEFORE_TASK_CREATION_FOR_AUDITED_BINARY_BRANCH",
+  "run": {
+    "path": "runs/libtv-video-cfde7cd0-ebe5-4f86-85d6-0d3977d84563.json",
+    "sha256": "f74f848c5fe027d58acaf682525e0d8ef31e9a44aed0e0e06abdb857df408635",
+    "id": "libtv-video-cfde7cd0-ebe5-4f86-85d6-0d3977d84563",
+    "nodeKey": "v-K8ewanqqRt",
+    "fingerprintSha256": "e88b3718f1b11483b9571a73d44cc4e841ea27674e382f813ceecfe2f0dbcee4",
+    "status": "UNCERTAIN",
+    "taskId": null,
+    "paidApprovalId": "review-7f1a3f9e-ab62-4144-84c9-4ef57aa322b3",
+    "approvalConsumedByRunId": "libtv-video-cfde7cd0-ebe5-4f86-85d6-0d3977d84563",
+    "ownerStatus": "UNCERTAIN"
+  },
+  "diagnostic": {
+    "path": "runs/.libtv-diagnostics/libtv-video-cfde7cd0-ebe5-4f86-85d6-0d3977d84563/cli-failure-19.json",
+    "sha256": "d219936ff7b56b3a91f7ee84cad6260f6b793b6076afff695f5681c52c7a4996",
+    "stderrSha256": "daaee3bde80af56b61d5ed896975f53be90b667ea65f1e02f30c7a574c22d3cb",
+    "stderrBytes": 1062,
+    "stdoutBytes": 0,
+    "commandIndex": 18,
+    "exactLoadFailureSuffix": "拉取画布失败 [-1]: request fail\n"
+  },
+  "binary": {
+    "path": "/Users/wangfan/.libtv/libtv",
+    "sha256": "9ef5e5d1a9958922db93e4e4fc90b5e141ec47f56baf409334351eaec8463b67",
+    "mtimeMs": 1793326763882.8914,
+    "ctimeMs": 1793326772042.1409,
+    "predatesInvocation": true,
+    "historicalHashCapturedAtInvocation": false
+  },
+  "auditScriptSha256": "2de1005ebb88ab3237e4a14ffbd1aee86026c473c464b10ded162f0e0fb9a218",
+  "sourceBindings": {
+    "requestJson": {
+      "sha256": "28bc43416f1caf963452709787123ac07f1fcd633e1a1537e3d32c527e762c97",
+      "bytes": 3279,
+      "binaryByteOffset": 62919737,
+      "excerpt": "async function requestJson(method, urlInput, data, reqConfig) {\n  const started = Date.now();\n  const resolvedUrl = resolveLibtvRequestUrl(urlInput);\n  const logId = (0, import_node_crypto.randomUUID)();\n  const headers = buildLibtvRequestHeaders({ ...reqConfig?.headers, \"X-Log-ID\": logId });\n  const timeoutMs = reqConfig?.timeoutMs ?? LIBTV_REQUEST_TIMEOUT_MS;\n  let finalUrl = resolvedUrl;\n  if (method === \"GET\" && reqConfig && \"params\" in reqConfig && reqConfig.params) {\n    const u = new URL(resolvedUrl);\n    appendSearchParams(u, reqConfig.params);\n    finalUrl = u.toString();\n  }\n  const init = {\n    method,\n    headers: method === \"POST\" ? { ...headers, \"Content-Type\": \"application/json\" } : headers,\n    signal: AbortSignal.timeout(timeoutMs)\n  };\n  if (method === \"POST\" && data !== void 0) {\n    init.body = JSON.stringify(data);\n  }\n  libtvDebug(\"request\", `${method} ${finalUrl} logId=${logId} timeout=${timeoutMs}ms`);\n  libtvDebug(\"request\", \"body:\", init.body);\n  let res;\n  try {\n    res = await fetch(finalUrl, init);\n  } catch (error) {\n    const elapsed2 = Date.now() - started;\n    const timedOut = error instanceof Error && (error.name === \"TimeoutError\" || error.name === \"AbortError\");\n    if (timedOut) {\n      console.error(`API \\u8BF7\\u6C42\\u8D85\\u65F6\\uFF08${timeoutMs}ms\\uFF09: ${method} ${finalUrl} logId=${logId}`);\n      return failEnvelope(elapsed2, `request fail: timeout ${timeoutMs}ms`, logId);\n    }\n    console.error(`API \\u8BF7\\u6C42\\u5931\\u8D25: ${method} ${finalUrl} logId=${logId}`, error);\n    return failEnvelope(elapsed2, \"request fail\", logId);\n  }\n  const elapsed = Date.now() - started;\n  const timeStr = `${elapsed}ms`;\n  if (res.status !== 200) {\n    const msg = res.status === 401 ? \"request fail: 401\" : `request fail: ${res.status}`;\n    const body = {\n      ...failEnvelope(elapsed, msg, logId),\n      traceId: res.headers.get(\"tlogtraceid\") ?? void 0\n    };\n    console.error(\n      `API HTTP ${res.status}: ${method} ${finalUrl} traceId=${body.traceId ?? \"-\"} logId=${logId} ${timeStr}`\n    );\n    if (isLibtvUnauthorizedResponse(body)) {\n      unauthorizedHandler?.();\n    }\n    return body;\n  }\n  let json;\n  try {\n    json = await res.json();\n  } catch {\n    const body = failEnvelope(elapsed, \"request fail: no data\", logId);\n    console.error(`API \\u54CD\\u5E94\\u4E0D\\u662F\\u5408\\u6CD5 JSON: ${method} ${finalUrl} logId=${logId} ${timeStr}`);\n    return body;\n  }\n  if (typeof json !== \"object\" || json === null) {\n    const body = failEnvelope(elapsed, \"request fail: no data\", logId);\n    console.error(`API \\u54CD\\u5E94\\u4F53\\u4E3A\\u7A7A: ${method} ${finalUrl} logId=${logId} ${timeStr}`);\n    return body;\n  }\n  const traceId = res.headers.get(\"tlogtraceid\") ?? void 0;\n  const merged = { ...json, time: timeStr, traceId, logId };\n  const response = merged;\n  libtvDebug(\"response\", `code=${response.code} traceId=${traceId ?? \"-\"} logId=${logId} ${timeStr}`, json);\n  if (response.code !== 0) {\n    console.error(\n      `API \\u4E1A\\u52A1\\u5931\\u8D25 [${response.code}]: ${response.msg ?? \"\\u8BF7\\u6C42\\u5931\\u8D25\"} \\u2014 ${method} ${finalUrl} traceId=${traceId ?? \"-\"} logId=${logId} ${timeStr}`\n    );\n  }\n  if (isLibtvUnauthorizedResponse(response)) {\n    unauthorizedHandler?.();\n  }\n  return merged;\n}"
+    },
+    "getProjectDetail": {
+      "sha256": "40845e8959ecee595017b457471f2f0704930f0edc11e464e4fce95eb2fb8acf",
+      "bytes": 248,
+      "binaryByteOffset": 62930961,
+      "excerpt": "async function getProjectDetail(params) {\n  const uuid = params.projectUuid.trim();\n  if (!uuid) {\n    throw new Error(\"projectUuid \\u4E0D\\u80FD\\u4E3A\\u7A7A\");\n  }\n  return libtvRequest.get(CANVAS_PROJECT_DETAIL_PATH, {\n    params: { uuid }\n  });\n}"
+    },
+    "getCanvasDetail": {
+      "sha256": "394907f9615d578154524eee31f35c3920cc8553e56043ab8cbc139325acfce5",
+      "bytes": 1196,
+      "binaryByteOffset": 62942135,
+      "excerpt": "async function getCanvasDetail(params) {\n  const projectUuid = params.projectUuid.trim();\n  if (!projectUuid) {\n    throw new Error(\"projectUuid \\u4E0D\\u80FD\\u4E3A\\u7A7A\");\n  }\n  const res = await getProjectDetail({ projectUuid });\n  if (res.code !== 0) {\n    return {\n      ok: false,\n      code: res.code,\n      msg: res.msg,\n      traceId: res.traceId,\n      logId: res.logId,\n      time: res.time\n    };\n  }\n  const data = res.data;\n  const nodeList = asApiNodes(data?.nodeList);\n  const connectionList = asApiConnections(data?.connectionList);\n  const fromApi = detailApiToReactFlow(nodeList, connectionList);\n  const picked = pickInitialCanvasFromDetail({\n    fromApi,\n    nodeList,\n    projectDraft: data?.projectDraft\n  });\n  let canvasDataSource = \"none\";\n  if (fromApi.nodes.length > 0) {\n    canvasDataSource = \"api\";\n  } else if (picked.nodes.length > 0) {\n    canvasDataSource = \"draft\";\n  }\n  return {\n    ok: true,\n    code: 0,\n    projectUuid,\n    projectMeta: data?.projectMeta,\n    projectTemplateUuid: data?.projectTemplateUuid,\n    nodes: picked.nodes,\n    edges: picked.edges,\n    canvasDataSource,\n    syncVersion: picked.syncVersionToApply,\n    apiNodeList: nodeList\n  };\n}"
+    },
+    "failEnvelope": {
+      "sha256": "27305a01025c9b0a47a5a9be42821bc36a8f18c79dd7e512deb11fd92041036f",
+      "bytes": 156,
+      "binaryByteOffset": 62918943,
+      "excerpt": "function failEnvelope(elapsedMs, msg, logId) {\n  return {\n    code: -1,\n    msg,\n    time: `${elapsedMs}ms`,\n    ...logId !== void 0 ? { logId } : {}\n  };\n}"
+    },
+    "printApiError": {
+      "sha256": "eda556303f7b4baf0dc7c74ec7347e5f438e7f55435a2627151b2a4003b8db70",
+      "bytes": 303,
+      "binaryByteOffset": 62925846,
+      "excerpt": "function printApiError(res, prefix) {\n  const code = res.code ?? \"\\u672A\\u77E5\";\n  const msg = res.msg ?? \"\\u8BF7\\u6C42\\u5931\\u8D25\";\n  const head = prefix !== void 0 && prefix !== \"\" ? prefix : \"\\u63A5\\u53E3\\u9519\\u8BEF\";\n  console.error(`${head} [${code}]: ${msg}${formatApiErrorTraceSuffix(res)}`);\n}"
+    },
+    "formatApiErrorTraceSuffix": {
+      "sha256": "fa4e9e1a19fa017d264560b41957fcc4a793d9e1966f2fc8b918a58f468ec43b",
+      "bytes": 313,
+      "binaryByteOffset": 62925468,
+      "excerpt": "function formatApiErrorTraceSuffix(res) {\n  const parts = [];\n  if (res.traceId !== void 0 && res.traceId !== \"\") {\n    parts.push(`traceId=${res.traceId}`);\n  }\n  if (res.logId !== void 0 && res.logId !== \"\") {\n    parts.push(`logId=${res.logId}`);\n  }\n  return parts.length > 0 ? ` (${parts.join(\" \")})` : \"\";\n}"
+    },
+    "refetchCanvasAndRunNode": {
+      "sha256": "f9a1a6d7ce2ebfbfb5a702d0426cbe8b730ac094050e1b4628205fc62545de2f",
+      "bytes": 1697,
+      "binaryByteOffset": 63433610,
+      "excerpt": "async function refetchCanvasAndRunNode(projectUuid, rawQuery, groupRaw) {\n  const detail = await getCanvasDetail({ projectUuid });\n  if (!detail.ok) {\n    printRunNodeFailure({\n      ok: false,\n      step: \"load\",\n      code: detail.code,\n      msg: detail.msg,\n      traceId: detail.traceId,\n      time: detail.time\n    });\n    process.exitCode = 1;\n    return;\n  }\n  const allowRes = allowedNodeIdsForGroupOption(detail, groupRaw);\n  if (!allowRes.ok) {\n    console.error(allowRes.message);\n    process.exitCode = 1;\n    return;\n  }\n  const allowed = allowRes.allowedNodeIds;\n  const nodesForMatch = allowed !== void 0 ? detail.nodes.filter((n) => allowed.has(n.id)) : detail.nodes;\n  const matches = filterCanvasNodesByExactDisplayNameOrId(nodesForMatch, rawQuery);\n  let nodeKey;\n  if (matches.length === 1) {\n    nodeKey = matches[0].id;\n  } else if (matches.length > 1) {\n    console.error(\n      `--run \\u8981\\u6C42\\u8282\\u70B9\\u552F\\u4E00\\uFF1A\\u627E\\u5230 ${matches.length} \\u4E2A\\u5C55\\u793A\\u540D\\u6216 id \\u4E0E\\u300C${rawQuery.trim()}\\u300D\\u5B8C\\u5168\\u4E00\\u81F4\\u7684\\u8282\\u70B9\\uFF0C\\u8BF7\\u6539\\u540D\\u6216\\u6539\\u7528\\u8282\\u70B9 id\\u3002`\n    );\n    process.exitCode = 1;\n    return;\n  } else {\n    const byId = resolveCliNodeKeyFromCanvasDetail(detail, rawQuery, false, \"\\u8282\\u70B9\", allowed);\n    if (byId.ok) {\n      nodeKey = byId.nodeKey;\n    }\n  }\n  if (nodeKey === void 0) {\n    console.error(`\\u672A\\u627E\\u5230\\u53EF\\u8FD0\\u884C\\u7684\\u8282\\u70B9\\uFF08\\u5C55\\u793A\\u540D\\u6216 id \\u5B8C\\u5168\\u5339\\u914D\\uFF09: ${rawQuery.trim()}`);\n    process.exitCode = 1;\n    return;\n  }\n  await executeCanvasNodeRunFromDetail({\n    detail,\n    projectUuid,\n    nodeKey\n  });\n}"
+    },
+    "executeNodeDefaultSubcommand": {
+      "sha256": "f1159a2c0a888c8ccbdaa803c4422206ad4ca9c07520c1604148546d388a499e",
+      "bytes": 3085,
+      "binaryByteOffset": 63476212,
+      "excerpt": "async function executeNodeDefaultSubcommand(nameOrQuery, opts) {\n  const scopedOpts = { ...opts, group: effectiveNodeGroupScopeFromOpts(opts.group) };\n  const proj = resolveLibtvProjectUuid(scopedOpts.project);\n  if (!proj.ok) {\n    console.error(proj.message);\n    process.exitCode = 1;\n    return;\n  }\n  const projectUuid = proj.uuid;\n  const q = nameOrQuery.trim();\n  if (!q) {\n    console.error(\"\\u8282\\u70B9\\u5C55\\u793A\\u540D\\u6216\\u67E5\\u8BE2\\u5B57\\u7B26\\u4E32\\u4E0D\\u80FD\\u4E3A\\u7A7A\");\n    process.exitCode = 1;\n    return;\n  }\n  const parsed = await parseNodeEdgeAndStdinFlags(scopedOpts);\n  if (!parsed.ok) {\n    for (const msg of parsed.errors) {\n      console.error(msg);\n    }\n    process.exitCode = 1;\n    return;\n  }\n  const { hasAnyEdgeOp, hasPrompt, hasSet, hasUpdate, hasRun, hasStdinKeys, edgeFlags } = parsed.flags;\n  const nameFlagRaw = scopedOpts.name;\n  if (nameFlagRaw !== void 0 && nameFlagRaw.trim() === \"\") {\n    console.error(\"--name \\u4E0D\\u80FD\\u4E3A\\u7A7A\\uFF08\\u82E5\\u4E0D\\u9700\\u8981\\u6539\\u540D\\u8BF7\\u4E0D\\u8981\\u4F20\\u8BE5\\u9009\\u9879\\uFF09\");\n    process.exitCode = 1;\n    return;\n  }\n  const newDisplayName = nameFlagRaw !== void 0 ? nameFlagRaw.trim() : void 0;\n  const hasNameRename = newDisplayName !== void 0;\n  const moveRes = parseMoveToFlags(scopedOpts);\n  if (!moveRes.ok) {\n    console.error(moveRes.message);\n    process.exitCode = 1;\n    return;\n  }\n  const moveTo = moveRes.moveTo;\n  const hasMove = moveTo !== void 0;\n  const hasAttachmentFlags = Boolean(scopedOpts.attachment?.trim() || scopedOpts.link?.trim());\n  const noWriteFlags = !hasAnyEdgeOp && !hasPrompt && !hasSet && !hasUpdate && !hasNameRename && !hasAttachmentFlags && !hasMove;\n  if (noWriteFlags && !hasStdinKeys && hasRun) {\n    await refetchCanvasAndRunNode(projectUuid, q, scopedOpts.group);\n    return;\n  }\n  if (noWriteFlags && !hasStdinKeys) {\n    await searchNodesOnly(projectUuid, q, scopedOpts.group);\n    return;\n  }\n  const patchesRes = buildNodeDataPatches(parsed.flags);\n  if (!patchesRes.ok) {\n    for (const msg of patchesRes.errors) {\n      console.error(msg);\n    }\n    process.exitCode = 1;\n    return;\n  }\n  const { paramsPatch, dataFieldsPatch, hasDataFieldsPatch } = patchesRes.patches;\n  const attachApplied = await applyAttachmentFlagsToParamsPatch(scopedOpts, paramsPatch);\n  if (!attachApplied.ok) {\n    for (const msg of attachApplied.errors) {\n      console.error(msg);\n    }\n    process.exitCode = 1;\n    return;\n  }\n  const hasParamsPatch = patchesRes.patches.hasParamsPatch || attachApplied.changed;\n  if (!hasParamsPatch && !hasDataFieldsPatch && !hasAnyEdgeOp && !hasStdinKeys && !hasNameRename && !hasMove) {\n    await searchNodesOnly(projectUuid, q, scopedOpts.group);\n    return;\n  }\n  await executeNodeUpdateCommand({\n    projectUuid,\n    focalQuery: q,\n    group: scopedOpts.group,\n    newDisplayName,\n    paramsPatch,\n    dataFieldsPatch,\n    ...moveTo !== void 0 ? { moveTo } : {},\n    edgeFlags,\n    hasRun,\n    ...attachApplied.finalizeFocalData !== void 0 ? { finalizeFocalData: attachApplied.finalizeFocalData } : {}\n  });\n}"
+    },
+    "libtvRequest": {
+      "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/libtvRequest.independent.txt",
+      "sha256": "8870b4083cca0d6b0e8823600b86840bf8c4ea2935e43a88f02e38fd8d33cf5d",
+      "bytes": 209,
+      "binaryByteOffset": 62923053
+    },
+    "printRunNodeFailure": {
+      "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/printRunNodeFailure.independent.txt",
+      "sha256": "983897263284a1a23064f99fdb2bd17f8ddc9317d7d83458fe89905c9db9979d",
+      "bytes": 1115,
+      "binaryByteOffset": 62943376
+    },
+    "executeCanvasNodeRunFromDetail": {
+      "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/executeCanvasNodeRunFromDetail.txt",
+      "sha256": "d9d2023b3687cdf8f0802d03c3d0d9b86ad2115751f3e327cb676f1d9ba8dcef",
+      "bytes": 2587,
+      "binaryByteOffset": 63300897
+    },
+    "runGenerationNode": {
+      "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/runGenerationNode.txt",
+      "sha256": "4bbb1ddae65f6eb3b6e69d18444b6a2efd0e3485382eebebfa42b410ec2008f0",
+      "bytes": 18988,
+      "binaryByteOffset": 63095122
+    },
+    "generationCreatePath": {
+      "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/generationCreatePath.independent.txt",
+      "sha256": "a56688165407dcf5f7db1ffbeaf1d909882b8892f9045bf4968b59c4efde4e36",
+      "bytes": 59,
+      "binaryByteOffset": 62987568
+    },
+    "videoHandlerConfig": {
+      "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/videoHandlerConfig.independent.txt",
+      "sha256": "fa0f01b8fa8ae2c5d89dec0f790f8fbbbe42a387713ff1e633491e144ad7b0ba",
+      "bytes": 155,
+      "binaryByteOffset": 63138165
+    },
+    "canvasNodeRunHandlers": {
+      "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/canvasNodeRunHandlers.independent.txt",
+      "sha256": "118e80507b67e609315908f3484ee74f4f66f80dc014691cd4e129359dec9cf2",
+      "bytes": 197,
+      "binaryByteOffset": 63138432
+    },
+    "runNode8": {
+      "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/runNode8.independent.txt",
+      "sha256": "ee204d4b900948d8dca292ee57600570cf9abc7fe0984df2339faffa7b942bb9",
+      "bytes": 80,
+      "binaryByteOffset": 63138321
+    }
+  },
+  "offlineControls": [
+    {
+      "mode": "load_failure",
+      "simulatedRequests": [
+        {
+          "url": "https://api.liblib.tv/api/canvas/project/detail?uuid=72d93543931947a2971ff4f663c16f53",
+          "method": "GET"
+        }
+      ],
+      "errors": [
+        "API 请求失败: GET https://api.liblib.tv/api/canvas/project/detail?uuid=72d93543931947a2971ff4f663c16f53 logId=offline-control-log-id TypeError: fetch failed",
+        "拉取画布失败 [-1]: request fail"
+      ],
+      "downstreamExecuteCalls": 0,
+      "downstreamNodeResolutionCalls": 0,
+      "updateCommandCalls": 0,
+      "realNetworkCalls": 0,
+      "realGenerationRuns": 0,
+      "exitCode": 1
+    },
+    {
+      "mode": "load_success_positive_control",
+      "simulatedRequests": [
+        {
+          "url": "https://api.liblib.tv/api/canvas/project/detail?uuid=72d93543931947a2971ff4f663c16f53",
+          "method": "GET"
+        }
+      ],
+      "errors": [],
+      "downstreamExecuteCalls": 1,
+      "downstreamNodeResolutionCalls": 1,
+      "updateCommandCalls": 0,
+      "realNetworkCalls": 0,
+      "realGenerationRuns": 0,
+      "exitCode": 0
+    }
+  ],
+  "conclusion": "The exact failed GET enters requestJson catch -> failEnvelope(code=-1) -> getCanvasDetail(ok=false) -> refetchCanvasAndRunNode(step=load, exitCode=1, return). The downstream executeCanvasNodeRunFromDetail entry is never reached. Therefore this invocation of the audited binary cannot reach the video handler, compliance registration, or createGenerationTaskCli. The CLI caller awaits refetch and then returns; no paid retry or alternate submission branch is reached.",
+  "currentReconciliation": {
+    "evidenceAwarePathAvailableWithoutCodeChange": false,
+    "preSubmitValidation": "Existing verified-pre-submit-validation-failure accepts only exact registration/validate profiles and their required negative validate / positive submit proof. This run ID and load branch are not in that allowlist.",
+    "createdNodeNoTask": "CLI flag rejects the current v- node form; underlying service is a human-confirmation mechanism with opaque hashed evidence, not an independent semantic verifier for this failure. Do not bypass the CLI or relabel this system conclusion as human confirmation.",
+    "terminalFailure": "Requires a real taskId and bound terminal stdout; both absent here.",
+    "interruptedSubmission": "Requires SUBMITTING without a completed run command and a successful task readback; current run is UNCERTAIN with a completed failed invocation.",
+    "confirmedNoSideEffects": "Explicitly excluded; no proof is derived from merely choosing a confirmation flag."
+  },
+  "minimumRecovery": [
+    "Keep current UNCERTAIN run/owner and consumed one-attempt approval until a normal evidence-checked reconciler accepts this exact event.",
+    "Extend the verified pre-submit reconciliation mechanism with a separate load-failure proof variant, pinned to this exact runId, nodeKey, binary SHA, diagnostic SHA/stderr SHA and source hashes; require original run/owner/preparation/consumed approval identity and matching exact single failed argv.",
+    "Validate this negative load control and a successful-load positive control; preserve source/diagnostic binding and reject other run IDs, edited diagnostics, task IDs, outputs, different binaries and any create-stage/network-error wildcard.",
+    "Use the existing project-lock/transaction/history mechanism to mark only this run RECONCILED_NOT_SUBMITTED and release owner; preserve the consumed approval, automaticRetryAllowed=false and billingVerified=false.",
+    "Any later paid execution must separately satisfy current authorization and attempt-budget boundaries; this report does not create or restore an approval."
+  ],
+  "limits": [
+    "Historical executable SHA was not captured during the invocation; current identical binary predates it by mtime and ctime and matches the exact stack/source branch. This is strong provenance, not cryptographic historical attestation.",
+    "Offline controls execute exact extracted transport/get-detail/refetch/caller source with all external dependencies stubbed; the positive control proves downstream-entry detection, not generation success.",
+    "No live task history or billing ledger was queried. No claim is made about other manual invocations, zero account charges, or future network reliability.",
+    "No production state, source, tests, approval or remote data was changed during this audit. Only this audit script and its report are written."
+  ]
+}

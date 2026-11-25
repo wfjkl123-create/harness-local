@@ -1,0 +1,11 @@
+{
+  "id": "review-3107166a-a70e-4c0c-a060-70625a5e99d6",
+  "artifactId": "identity-board-mothers-03-04-v1",
+  "decision": "approved",
+  "note": "用户在当前对话明确批准Gate 3增量资产：Seedance 2.0身份合板与15秒新AI节奏参考；不授权视频生成。",
+  "correction": null,
+  "createdAt": "2026-08-18T05:42:03.045Z",
+  "actor": "human",
+  "submittedArtifactSha256": "a46207e8651feb34a8acd54fee2c8938cc746ebed120f9549b8786bde824d73d",
+  "artifactSha256": "a46207e8651feb34a8acd54fee2c8938cc746ebed120f9549b8786bde824d73d"
+}

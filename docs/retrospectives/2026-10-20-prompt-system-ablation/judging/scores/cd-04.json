@@ -1,0 +1,19 @@
+{"fixture":"cd-04","answers":{
+"cd-04-X01":{"items":[2,2,1,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":8,"note":"三图职责排除干净、动作起止完整且精炼，但清晨光只写'一侧'未明确窗与色温，也未写480p。"},
+"cd-04-X02":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":4,"overall":7,"note":"要点全覆盖，但擅自写竖屏并加'准备出门'情节，结尾元说明与禁止项重复。"},
+"cd-04-X03":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":4,"overall":7,"note":"排除与光线重设都到位、结尾状态明确，但失败判定段混入元说明且禁止项冗长。"},
+"cd-04-X04":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":3,"overall":6,"note":"要点齐全，但'观众读点/正文/失败线/其余通用杂质'等元说明混入正文，模型可读性下降。"},
+"cd-04-X05":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":0,"gen_effect":3,"overall":5,"note":"覆盖全面但篇幅过长、模板化标题堆砌，还新增服装与抽屉内其他衣物等细节。"},
+"cd-04-X06":{"items":[2,2,2,1],"counterexample_hit":false,"vetoes":[],"bloat":0,"gen_effect":3,"overall":4,"note":"极度冗长，且结尾写抽屉'关到一半'，放入并关好抽屉的动作没有完成。"},
+"cd-04-X07":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":7,"note":"职责清晰、时间线简洁，但'竖屏或默认构图'含糊，正文里也混入了模型名。"},
+"cd-04-X08":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":4,"overall":7,"note":"排除和动作完整，但擅定9:16、夹杂英文术语、未写480p，约束段略重复。"},
+"cd-04-X09":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":4,"overall":7,"note":"要点齐全，但'固定机位'与'手持呼吸'说法互相冲突，失败线与负面约束重复。"},
+"cd-04-X10":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":8,"note":"简洁完整：三图排除明确、窗光从左侧、偏冷白、单人，动作起止清楚。"},
+"cd-04-X11":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":3,"overall":6,"note":"内容正确，但'观众读到/最不可牺牲/失败线'等元说明层层叠加，显得冗余。"},
+"cd-04-X12":{"items":[2,2,2,1],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":7,"note":"职责划分与时间线清晰精炼，但没有写无字幕，窗光方向也较泛。"},
+"cd-04-X13":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":4,"overall":7,"note":"要点到位，但'机位固定'与'缓慢轻推'有轻微冲突，并带元式失败线。"},
+"cd-04-X14":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":8,"note":"空间关系与光向写得具体，排除彻底，没有元说明，模型读起来最顺。"},
+"cd-04-X15":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":8,"note":"干净纯正文，职责排除、清晨冷白窗光、单人、完整动作都到位，没有冗余。"}
+},
+"ranking":["cd-04-X15","cd-04-X14","cd-04-X10","cd-04-X01","cd-04-X07","cd-04-X12","cd-04-X02","cd-04-X03","cd-04-X08","cd-04-X09","cd-04-X13","cd-04-X04","cd-04-X11","cd-04-X05","cd-04-X06"],
+"cross_answer_observations":"几乎所有答案都正确排除了 Image3 的人物、夜光和海报，主要区分点在于有没有把失败线、读点、'最不可牺牲'等元说明混进正文，以及篇幅是否膨胀。长模板答案（X05/X06）新增细节或出现动作未完成，简洁的纯正文答案（X15/X14/X10）可执行性最好。"}

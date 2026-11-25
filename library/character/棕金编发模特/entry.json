@@ -1,0 +1,57 @@
+{
+  "kind": "character",
+  "kindLabel": "人物",
+  "name": "棕金编发模特",
+  "files": [
+    {
+      "file": "人物板-棕金编发-脸部特写.png",
+      "sha256": "44dc91b832ac072ba529dae55081bd8736411fd854995d706011e0ec7e31a9a0",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\西语画记号对比-复刻-20261122\\work\\board\\人物板-棕金编发-脸部特写.png",
+      "project": null,
+      "addedAt": "2026-11-23T06:57:50.990Z"
+    },
+    {
+      "file": "人物板-棕金编发-侧脸.png",
+      "sha256": "16fd4512d6f7111f492a77a6390897f56f1fed3bc1fdd36b5989624f2111b4ba",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\西语画记号对比-复刻-20261122\\work\\board\\人物板-棕金编发-侧脸.png",
+      "project": null,
+      "addedAt": "2026-11-23T06:57:51.013Z"
+    },
+    {
+      "file": "人物板-棕金编发-全身正面.png",
+      "sha256": "bf326de7abbbdde5ae0c317be24543fa0528e5abf0355d4870797173e5e19727",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\西语画记号对比-复刻-20261122\\work\\board\\人物板-棕金编发-全身正面.png",
+      "project": null,
+      "addedAt": "2026-11-23T06:57:51.037Z"
+    },
+    {
+      "file": "人物板-棕金编发-全身侧面.png",
+      "sha256": "1fb17c7c71a93958df894b01b5e2b9ba3d399e61b2502d730bb5215cd169fff2",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\西语画记号对比-复刻-20261122\\work\\board\\人物板-棕金编发-全身侧面.png",
+      "project": null,
+      "addedAt": "2026-11-23T06:57:51.053Z"
+    },
+    {
+      "file": "人物板-棕金编发-全身背面.png",
+      "sha256": "2a0c4f40ba0dbcd411a509f561bb5bf7a9d5b6db985c79b9a94117dfec2b8585",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\西语画记号对比-复刻-20261122\\work\\board\\人物板-棕金编发-全身背面.png",
+      "project": null,
+      "addedAt": "2026-11-23T06:57:51.068Z"
+    },
+    {
+      "file": "人物板-棕金编发-拼板.jpg",
+      "sha256": "9e25d4bfbcb836e0ed6144f4b137013e1ef85616c76c42c367a74b521ee99c94",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\西语画记号对比-复刻-20261122\\work\\board\\人物板-棕金编发-拼板.jpg",
+      "project": null,
+      "addedAt": "2026-11-23T06:57:51.071Z"
+    }
+  ],
+  "notes": [
+    {
+      "note": "人物板（脸部特写/侧脸/全身正面/全身侧面/全身背面+拼板），Seedream 5.5 由模特卡 image (18) 重新生成；服装是中性灰T恤黑裤，模特卡上的蓝蝴蝶内衣未带入。复刻#5 做，#6 复用。用户尚未过目",
+      "project": null,
+      "at": "2026-11-23T06:57:51.071Z"
+    }
+  ],
+  "tags": []
+}

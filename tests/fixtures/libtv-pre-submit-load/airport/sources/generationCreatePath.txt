@@ -1,0 +1,1 @@
+var GENERATION_CREATE_PATH = "/api/task/generation/create";

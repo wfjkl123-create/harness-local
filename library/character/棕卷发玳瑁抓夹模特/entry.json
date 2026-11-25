@@ -1,0 +1,22 @@
+{
+  "kind": "character",
+  "kindLabel": "人物",
+  "name": "棕卷发玳瑁抓夹模特",
+  "files": [
+    {
+      "file": "image (20).png",
+      "sha256": "0d6782ccd3f74e637ec77bd5783f4335ab5edecbb852b53f01622268f0f2381b",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\1117蝴蝶款-复刻-20261122\\inputs\\image (20).png",
+      "project": null,
+      "addedAt": "2026-11-23T07:09:44.699Z"
+    }
+  ],
+  "notes": [
+    {
+      "note": "模特卡，卡上穿蝴蝶款；用户给复刻#1/#4 的新人物",
+      "project": null,
+      "at": "2026-11-23T07:09:44.699Z"
+    }
+  ],
+  "tags": []
+}

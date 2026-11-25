@@ -1,0 +1,30 @@
+{
+  "model": "gpt-6-sol",
+  "args": [
+    "exec",
+    "--ignore-rules",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "-s",
+    "read-only",
+    "-C",
+    "-m",
+    "gpt-6-sol",
+    "--disable",
+    "hooks",
+    "--disable",
+    "skill_search",
+    "--enable",
+    "skip_host_skill_discovery",
+    "--disable",
+    "chronicle",
+    "--color",
+    "never",
+    "--json"
+  ],
+  "total": 87,
+  "summary": {
+    "valid": 87
+  },
+  "finishedAt": "2026-10-21T03:27:43.993Z"
+}

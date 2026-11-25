@@ -1,0 +1,24 @@
+{
+  "kind": "product",
+  "kindLabel": "产品",
+  "name": "未归类-产品三视图",
+  "files": [
+    {
+      "file": "产品三视图.png",
+      "sha256": "9486844d3e63496be81192fced769f0a3221e9d4efd3b9cf57aa4d61e655c373",
+      "source": "C:\\Users\\wangfan\\AppData\\Local\\Temp\\vmware-wangfan\\VMwareDnD\\b79e9d15\\产品三视图.png",
+      "project": null,
+      "addedAt": "2026-11-19T10:29:01.700Z"
+    }
+  ],
+  "notes": [
+    {
+      "note": "拖入临时区的产品三视图，未标明是哪款，用前先确认",
+      "project": null,
+      "at": "2026-11-19T10:29:01.700Z"
+    }
+  ],
+  "tags": [
+    "待确认"
+  ]
+}

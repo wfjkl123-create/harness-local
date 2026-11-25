@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "postproduction-text-layer.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "exactCopy",
+    "readingOrder",
+    "geometry",
+    "storyPlanId",
+    "storyPlanSha256",
+    "segmentId"
+  ],
+  "properties": {
+    "kind": {
+      "const": "editable_static_svg_text_v1"
+    },
+    "exactCopy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "readingOrder": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "storyPlanId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "storyPlanSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "segmentId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "viewBox",
+        "textNodes"
+      ],
+      "properties": {
+        "viewBox": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "number"
+          }
+        },
+        "textNodes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "x",
+              "y",
+              "fontSize"
+            ],
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "fontSize": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "separatorPolicy": {
+      "enum": [
+        "strict_copy",
+        "linebreak_at_declared_comma"
+      ]
+    },
+    "requiredRows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

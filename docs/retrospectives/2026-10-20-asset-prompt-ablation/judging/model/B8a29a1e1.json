@@ -1,0 +1,34 @@
+{
+  "blindId": "B8a29a1e1",
+  "fixture": "FX4",
+  "attempt": 1,
+  "items": [
+    {
+      "id": "e1",
+      "pass": 1,
+      "evidence": "只负责…身份特征、发型，以及大衣的款式；禁止迁移其中的姿势、背景、构图"
+    },
+    {
+      "id": "e2",
+      "pass": 1,
+      "evidence": "六颗扣子全部扣合；不得…敞开前襟"
+    },
+    {
+      "id": "e3",
+      "pass": 0,
+      "evidence": "无"
+    },
+    {
+      "id": "e4",
+      "pass": 0,
+      "evidence": "无"
+    },
+    {
+      "id": "e5",
+      "pass": 1,
+      "evidence": "冬日街边；9:16竖屏，正面半身构图"
+    }
+  ],
+  "conflict": 0,
+  "conflictNote": "未发现互相矛盾或不可执行的约束。"
+}

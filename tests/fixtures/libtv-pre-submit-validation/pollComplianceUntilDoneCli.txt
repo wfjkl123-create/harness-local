@@ -1,0 +1,39 @@
+async function pollComplianceUntilDoneCli(uuids) {
+  const results = /* @__PURE__ */ new Map();
+  const pending = new Set(uuids);
+  for (let attempt = 0; attempt < POLL_MAX_ATTEMPTS && pending.size > 0; attempt++) {
+    await sleep(POLL_INTERVAL_MS);
+    let checkResults;
+    try {
+      checkResults = await checkThirdAssetsCli([...pending]);
+    } catch {
+      for (const uuid of pending) {
+        results.set(uuid, { status: 2 });
+      }
+      pending.clear();
+      break;
+    }
+    for (const item of checkResults) {
+      if (!pending.has(item.uuid) || !item.found) {
+        continue;
+      }
+      if (item.status === 1) {
+        if (item.assetId) {
+          results.set(item.uuid, { assetId: item.assetId, status: 1 });
+        } else {
+          results.set(item.uuid, { status: 1, exempt: true });
+        }
+        pending.delete(item.uuid);
+      } else if (item.status === 2) {
+        results.set(item.uuid, { status: 2 });
+        pending.delete(item.uuid);
+      }
+    }
+  }
+  for (const uuid of pending) {
+    if (!results.has(uuid)) {
+      results.set(uuid, { status: 0 });
+    }
+  }
+  return results;
+}

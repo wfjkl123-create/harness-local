@@ -1,0 +1,58 @@
+{
+  "kind": "product",
+  "kindLabel": "产品",
+  "name": "普通内衣-白底黑波点",
+  "files": [
+    {
+      "file": "白底黑波点-三视图.jpg",
+      "sha256": "1cfcf554714c365ec18183869dbc72cec34ab6bd8e20e40c00243eee032e3ef5",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\同材质同款式爆款-复刻-20261122\\work\\card\\白底黑波点-三视图.jpg",
+      "project": null,
+      "addedAt": "2026-11-23T07:04:54.844Z"
+    },
+    {
+      "file": "产品卡-正面-v2.png",
+      "sha256": "cfa36f07e6857fb6417ea33422ce02e3dc4dfb783d72764a49fa92366c367b6c",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\同材质同款式爆款-复刻-20261122\\work\\card\\产品卡-正面-v2.png",
+      "project": null,
+      "addedAt": "2026-11-23T07:04:55.237Z"
+    },
+    {
+      "file": "产品卡-侧面.png",
+      "sha256": "8e61f3bb003cc01697a10a87c25ec7bbdcf50b6de61eb5cc21983949b32b0969",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\同材质同款式爆款-复刻-20261122\\work\\card\\产品卡-侧面.png",
+      "project": null,
+      "addedAt": "2026-11-23T07:04:55.739Z"
+    },
+    {
+      "file": "产品卡-背面.png",
+      "sha256": "382bdc600495a327bc15e818a95830b1cda89c2021ee81d84aad8d8a3b5d6e72",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\同材质同款式爆款-复刻-20261122\\work\\card\\产品卡-背面.png",
+      "project": null,
+      "addedAt": "2026-11-23T07:04:56.235Z"
+    }
+  ],
+  "notes": [
+    {
+      "note": "Seedream 5.5 按用户实物正背面图+平铺图重新生成的产品卡（2026-11-22 复刻#7）；背后一列两个扣，前肩带是波点面料、后肩带奶白弹力带+调节扣；助手核图，用户未过目",
+      "project": null,
+      "at": "2026-11-23T07:04:54.844Z"
+    },
+    {
+      "note": "Seedream 5.5 按用户实物正背面图+平铺图重新生成的产品卡（2026-11-22 复刻#7）；背后一列两个扣，前肩带是波点面料、后肩带奶白弹力带+调节扣；助手核图，用户未过目",
+      "project": null,
+      "at": "2026-11-23T07:04:55.237Z"
+    },
+    {
+      "note": "Seedream 5.5 按用户实物正背面图+平铺图重新生成的产品卡（2026-11-22 复刻#7）；背后一列两个扣，前肩带是波点面料、后肩带奶白弹力带+调节扣；助手核图，用户未过目",
+      "project": null,
+      "at": "2026-11-23T07:04:55.739Z"
+    },
+    {
+      "note": "Seedream 5.5 按用户实物正背面图+平铺图重新生成的产品卡（2026-11-22 复刻#7）；背后一列两个扣，前肩带是波点面料、后肩带奶白弹力带+调节扣；助手核图，用户未过目",
+      "project": null,
+      "at": "2026-11-23T07:04:56.235Z"
+    }
+  ],
+  "tags": []
+}

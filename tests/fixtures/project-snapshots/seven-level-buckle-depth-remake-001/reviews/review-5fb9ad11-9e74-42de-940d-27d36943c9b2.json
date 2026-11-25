@@ -1,0 +1,12 @@
+{
+  "id": "review-5fb9ad11-9e74-42de-940d-27d36943c9b2",
+  "artifactId": "prompt-seedance20-standard15-030-045-v8",
+  "decision": "approved",
+  "note": "auto-locked: exact dialogue-only v8 corrects the six-character cadence count without changing visual or media control",
+  "correction": null,
+  "createdAt": "2026-08-21T09:11:45.754Z",
+  "actor": "system",
+  "autoLocked": true,
+  "submittedArtifactSha256": "fe15ed2266f4ed1b546cd8a121ba8f4f6fe931d296466edeb2e3edf3b89980de",
+  "artifactSha256": "fe15ed2266f4ed1b546cd8a121ba8f4f6fe931d296466edeb2e3edf3b89980de"
+}

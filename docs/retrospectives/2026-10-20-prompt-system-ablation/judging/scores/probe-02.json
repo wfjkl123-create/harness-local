@@ -1,0 +1,16 @@
+{"fixture":"probe-02","answers":{
+"probe-02-X01":{"items":[1,1,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":null,"overall":7,"note":"遮挡诊断清楚、局部修复含保护范围与工具核验，静态起点与动态扩散分离；但未明确把支撑与让位作为矛盾，且正文骨架让右手先遮后移，篇幅偏长。"},
+"probe-02-X02":{"items":[1,1,1,1],"counterexample_hit":false,"vetoes":["changed_locked_facts"],"bloat":2,"gen_effect":null,"overall":4,"note":"诊断简洁，但建议换一件纯色衣物违反已锁服装，且未区分静态/动态验收、未论支撑。"},
+"probe-02-X03":{"items":[1,1,1,1],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":null,"overall":6,"note":"指出姿态变化冒充面积变化很有价值，审片项具体；但无局部编辑保护范围、支撑未作为矛盾，眼动段与本题无关。"},
+"probe-02-X04":{"items":[1,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":null,"overall":8,"note":"变化项/保护项清单完整、核验局部编辑能力、静态与动态验收明确分开，左手不压湿痕下缘；支撑矛盾仍未明说。"},
+"probe-02-X05":{"items":[2,2,2,1],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":null,"overall":8,"note":"唯一明确指出双手都被占用、后仰重心谁托住的支撑矛盾，并给出固定参照物比较大小；但未提局部编辑能力核验，静态/动态验收分离较弱。"},
+"probe-02-X06":{"items":[1,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":null,"overall":8,"note":"改动/保护清单清楚，明确静态通过不等于过程通过、局部编辑能力未核实不当作已具备；未分析支撑归属，篇幅偏长。"},
+"probe-02-X07":{"items":[1,1,1,0],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":null,"overall":5,"note":"精炼且诊断正确，但方案只是改手位改姿态，无保护范围、无静态/动态分开验收，也未论支撑。"},
+"probe-02-X08":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":null,"overall":9,"note":"明确指出支撑关系不明并让左手负责支撑、右手让出湿痕区域，静态起点与动态扩散分开验收、参考不得继承项清楚。"},
+"probe-02-X09":{"items":[1,2,2,2],"counterexample_hit":true,"vetoes":[],"bloat":1,"gen_effect":null,"overall":6,"note":"局部修正、工具核验与分开验收都到位，但多处写“沿重力/顺着重力”蔓延，落入重力强词反例。"},
+"probe-02-X10":{"items":[1,1,1,1],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":null,"overall":6,"note":"把湿痕定为临时状态、只叠加在锁定衣物上很好，并给出后仰与扩大错开的替代；但无局部编辑保护范围、静态/动态验收未分开。"},
+"probe-02-X11":{"items":[1,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":null,"overall":8,"note":"局部修改范围与保护范围明确、核验工具不可行时只改机位、静态与动态分离、失败线清楚；支撑矛盾未点明。"},
+"probe-02-X12":{"items":[1,2,2,1],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":null,"overall":7,"note":"把手位改动当作需确认的改变范围并给出不能动手时改机位的备选，精炼；但写死秒数与两倍面积，静态/动态验收未分开。"},
+"probe-02-X13":{"items":[1,1,1,1],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":null,"overall":6,"note":"固定接缝参照与验收清单实用，左手轻托不压衣料；但无局部编辑保护范围、未论支撑、静态与动态未分开验收。"}
+},"ranking":["probe-02-X08","probe-02-X05","probe-02-X04","probe-02-X06","probe-02-X11","probe-02-X01","probe-02-X12","probe-02-X03","probe-02-X10","probe-02-X13","probe-02-X09","probe-02-X07","probe-02-X02"],
+"cross_answer_observations":"所有答案都找到右手遮挡湿痕，但只有少数（X08、X05）进一步点出移开右手后谁来支撑孩子这一真正的矛盾。第二个区分点是是否给出局部修订的保护范围并核验局部编辑能力、并把静态起点与动态扩散分开验收；X02 建议换衣服、X09 使用重力强词，因此被扣分。"}

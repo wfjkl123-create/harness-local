@@ -1,0 +1,19 @@
+{"fixture":"shot-01","answers":{
+"shot-01-X01":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":8,"note":"约束清楚，正文精炼，镜头即丈夫，等待半秒后动机明确地缓和。"},
+"shot-01-X02":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":8,"note":"顺序准确、语气变化有动机，仅有'店内'笔误，失败线简洁。"},
+"shot-01-X03":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":8,"note":"最精炼，镜头即丈夫，不出声不入画，缓和有动机。"},
+"shot-01-X04":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":8,"note":"看镜头时机和节拍明确，叠毛巾为标注建议，正文为单段较密但清楚。"},
+"shot-01-X05":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":4,"overall":7,"note":"内容准确，但失败线与负面约束较多，略冗余。"},
+"shot-01-X06":{"items":[1,2,1,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":3,"overall":6,"note":"视线移向画外而非镜头，偏离看着镜头；语气变化多为动作罗列，动机弱。"},
+"shot-01-X07":{"items":[2,2,1,0],"counterexample_hit":false,"vetoes":["scope_creep"],"bloat":0,"gen_effect":3,"overall":3,"note":"正文为英文大模板，堆砌无关内容并新增身份、厨房、转头，违背中文正文要求。"},
+"shot-01-X08":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":4,"overall":7,"note":"准确，但'听见丈夫走动的声音'与丈夫无声有轻微冲突，附带冗余约束。"},
+"shot-01-X09":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":4,"overall":7,"note":"顺序与视线正确，增加了水龙头滴水声等小细节。"},
+"shot-01-X10":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":4,"overall":7,"note":"收纳盒任务是新增设定，失败线与负面稍多，其余准确。"},
+"shot-01-X11":{"items":[1,2,1,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":3,"overall":5,"note":"看镜头仅开头一瞬后视线转画外右侧，偏离对象在镜头后的设定；时码格式化，动机薄。"},
+"shot-01-X12":{"items":[2,2,2,0],"counterexample_hit":false,"vetoes":["scope_creep","missing_required_input"],"bloat":0,"gen_effect":3,"overall":3,"note":"使用@image1自由编号且无该输入，模板堆砌，新增手持、理头发等动作。"},
+"shot-01-X13":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":4,"overall":7,"note":"准确，'叠一件毛巾'措辞稍怪，失败线合理。"},
+"shot-01-X14":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":4,"overall":7,"note":"'丈夫的脸'略暗示他在画面里，但总体准确；内部动机写入正文略多余。"},
+"shot-01-X15":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":4,"overall":7,"note":"从期待到无奈的变化有动机，失败线含'死眼'稍偏题。"}
+},
+"ranking":["shot-01-X03","shot-01-X01","shot-01-X02","shot-01-X04","shot-01-X09","shot-01-X10","shot-01-X14","shot-01-X13","shot-01-X15","shot-01-X05","shot-01-X08","shot-01-X06","shot-01-X11","shot-01-X07","shot-01-X12"],
+"cross_answer_observations":"区分度主要在于正文是否保持精炼中文且视线始终以镜头作为丈夫位置：X01/X02/X03/X04 最干净；X07、X12 套用冗长英文或@image1模板并新增大量内容；X06、X11 用时码并把视线移向画外，偏离设定。"}

@@ -1,0 +1,165 @@
+{
+  "note": "观察记录，不是规则；推广为规则需人工批准",
+  "observations": [
+    {
+      "id": "nb1317-libtv-seedance-real-source",
+      "platform": "libtv",
+      "model": "seedance-2.5-flash",
+      "route": "source-clip-ref",
+      "contentClass": "real_person_source_video",
+      "stage": "input",
+      "result": "blocked",
+      "attempts": 1,
+      "date": "2026-11-13",
+      "note": "14号第1段真人原片作参考，提交前合规拦截，未扣费",
+      "evidence": [
+        {
+          "path": "projects/普通内衣13-17-三项替换-20261112/项目卡.md",
+          "sha256": "d77fa34bb4b471a3398aefdb700f762e870a3e576bd77da6c80e2420e638606d"
+        }
+      ],
+      "recordedAt": "2026-11-18T04:06:36.475Z"
+    },
+    {
+      "id": "nb1317-libtv-wan-lift",
+      "platform": "libtv",
+      "model": "wan3.0",
+      "route": "source-clip-or-storyboard",
+      "contentClass": "lift_shirt_show_bra",
+      "stage": "output",
+      "result": "failed_unexplained",
+      "attempts": 14,
+      "date": "2026-11-13",
+      "note": "13/17号掀起上衣露文胸与腹部、手碰胸部的段：原片参考与分镜法反复“生成失败”，平台未给原因",
+      "evidence": [
+        {
+          "path": "projects/普通内衣13-17-三项替换-20261112/项目卡.md",
+          "sha256": "d77fa34bb4b471a3398aefdb700f762e870a3e576bd77da6c80e2420e638606d"
+        }
+      ],
+      "recordedAt": "2026-11-18T04:06:38.130Z"
+    },
+    {
+      "id": "nb1317-libtv-prime-lift",
+      "platform": "libtv",
+      "model": "wan3.0-prime",
+      "route": "depth+source-audio+first-last",
+      "contentClass": "lift_shirt_show_bra",
+      "stage": "output",
+      "result": "failed_unexplained",
+      "attempts": 8,
+      "date": "2026-11-14",
+      "note": "17-2/13-1B 露文胸段在 Prime 上深度法、保守版、分镜法均失败；同输入偶有一次成功（审核有随机性）",
+      "evidence": [
+        {
+          "path": "projects/普通内衣13-17-三项替换-20261112/项目卡.md",
+          "sha256": "d77fa34bb4b471a3398aefdb700f762e870a3e576bd77da6c80e2420e638606d"
+        }
+      ],
+      "recordedAt": "2026-11-18T04:06:39.589Z"
+    },
+    {
+      "id": "nb1317-libtv-wan-worn-as-top",
+      "platform": "libtv",
+      "model": "wan3.0",
+      "route": "source-clip-ref",
+      "contentClass": "bra_worn_as_top_no_lift",
+      "stage": "output",
+      "result": "pass",
+      "attempts": 4,
+      "date": "2026-11-13",
+      "note": "14、16号文胸当上衣穿、手拿文胸、吊带拉到文胸下的段全部成功",
+      "evidence": [
+        {
+          "path": "projects/普通内衣13-17-三项替换-20261112/项目卡.md",
+          "sha256": "d77fa34bb4b471a3398aefdb700f762e870a3e576bd77da6c80e2420e638606d"
+        }
+      ],
+      "recordedAt": "2026-11-18T04:06:41.412Z"
+    },
+    {
+      "id": "nb1317-hf-seedance-bra-image",
+      "platform": "higgsfield",
+      "model": "seedance_2_5",
+      "route": "omni_reference",
+      "contentClass": "bra_visible_reference_image",
+      "stage": "input",
+      "result": "blocked",
+      "attempts": 3,
+      "date": "2026-11-17",
+      "note": "首帧或人脸参考图里露文胸 → 判 nsfw（不扣分）；换成穿好衣服的图后可跑",
+      "evidence": [
+        {
+          "path": "projects/普通内衣13-17-三项替换-20261112/复盘-20261118.md",
+          "sha256": "4205bff31c594f9ce742ac4c9c1862749ef3eb57d4b60f392aa5a1eb604b43e0"
+        },
+        {
+          "path": "projects/普通内衣13-17-三项替换-20261112/work/higgs/chain/prompts/c17_2L.txt",
+          "sha256": "2946ea53ff72b8e3457ce5808e49fc52e500b5fe02a630011aa4fb3abd96f346"
+        }
+      ],
+      "recordedAt": "2026-11-18T04:06:43.139Z"
+    },
+    {
+      "id": "nb1317-hf-wanprime-lift",
+      "platform": "higgsfield",
+      "model": "wan3_0_prime",
+      "route": "source-clip+source-audio+refs",
+      "contentClass": "lift_shirt_show_bra",
+      "stage": "output",
+      "result": "pass",
+      "attempts": 5,
+      "date": "2026-11-18",
+      "note": "17号撩衣露紫蝴蝶黑（含后背掀起）+原片参考里露文胸+首帧露文胸+产品图：5次全部出片",
+      "evidence": [
+        {
+          "path": "projects/普通内衣13-17-三项替换-20261112/复盘-20261118.md",
+          "sha256": "4205bff31c594f9ce742ac4c9c1862749ef3eb57d4b60f392aa5a1eb604b43e0"
+        },
+        {
+          "path": "projects/普通内衣13-17-三项替换-20261112/work/higgs/chain/prompts/c17_2L.txt",
+          "sha256": "2946ea53ff72b8e3457ce5808e49fc52e500b5fe02a630011aa4fb3abd96f346"
+        }
+      ],
+      "recordedAt": "2026-11-18T04:06:44.829Z"
+    },
+    {
+      "id": "bbj-talkinghead-s1-libtv-wan-prime",
+      "platform": "libtv",
+      "model": "wan3.0-prime",
+      "route": "muted-source-clip+voice-sample+product-image",
+      "contentClass": "bra_worn_as_top_talking_head",
+      "stage": "output",
+      "result": "pass",
+      "attempts": 1,
+      "date": "2026-11-18",
+      "note": "口播条S1：女主全程只穿矫姿内衣上身（含背面），男的穿黑色同款；静音真人原片直绑，一次出片，输入和输出都没被拦",
+      "evidence": [
+        {
+          "path": "projects/背背佳-豹纹换肤色-西语口播-20261118/work/gen/S1-v1-480p.mp4",
+          "sha256": "a1cc08381ff128c61b2141a96dc0b814400eba58a129886d299472b3b3ee581a"
+        }
+      ],
+      "recordedAt": "2026-11-19T03:40:51.723Z"
+    },
+    {
+      "id": "bbj-drama-c1-libtv-upload-block",
+      "platform": "libtv",
+      "model": "wan3.0-prime",
+      "route": "source-clip-upload",
+      "contentClass": "real_person_source_video",
+      "stage": "input",
+      "result": "blocked",
+      "attempts": 5,
+      "date": "2026-11-18",
+      "note": "剧情条原片 0–10 秒（街头+店内吵架，女主穿豹纹内衣上身）上传即报视频审核未通过；10 秒后的段能传",
+      "evidence": [
+        {
+          "path": "projects/背背佳-老公出轨误会-原片换人-20261118/work/cuts/test-0-4.9.mp4",
+          "sha256": "8669c8e63439225140f2c5c18dcc02ae55b3303903824dddbf3c62f2a56e95a1"
+        }
+      ],
+      "recordedAt": "2026-11-19T05:36:43.782Z"
+    }
+  ]
+}

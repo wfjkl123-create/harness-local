@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "recipe.schema.json",
+  "title": "Production Recipe Card",
+  "description": "可复用的制作配方。intake-video 按「品类×路线×钩子」检索；配方只提供待确认的默认值，不是用户事实、不是门审批、不授权付费提交。",
+  "type": "object",
+  "required": ["schemaVersion", "id", "title", "status", "match", "defaults", "interviewDefaults", "diffQuestions", "knownPitfalls", "provenance"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,95}$" },
+    "title": { "type": "string", "minLength": 1 },
+    "status": {
+      "enum": ["backfilled_unverified", "gate5_verified"],
+      "description": "backfilled_unverified：从历史项目回填，尚无 Gate 5 人审通过证据；gate5_verified：由 recipe promote 从有 Gate 5 人审通过的项目沉淀。"
+    },
+    "match": {
+      "type": "object",
+      "required": ["routes", "categories", "hooks"],
+      "properties": {
+        "routes": { "type": "array", "minItems": 1, "items": { "enum": ["koc_remake", "depth_remake", "storyboard_remake", "source_modification", "original_talking_head", "original_creative"] } },
+        "categories": { "type": "array", "items": { "type": "string" } },
+        "hooks": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "defaults": {
+      "type": "object",
+      "description": "制作参数默认值。resolution 只能是 480p；更高分辨率必须来自当前节点的用户明确要求，不得写进配方。",
+      "properties": {
+        "resolution": { "const": "480p" },
+        "generateAudio": { "type": "boolean" },
+        "aspectRatio": { "type": "string" },
+        "durationSec": { "type": "number" },
+        "referenceIntent": { "type": "string" },
+        "controlMode": { "type": "string" },
+        "segmentation": { "type": "string" },
+        "assetScope": { "type": "array", "items": { "type": "string" } },
+        "audioExecutionPlan": { "type": "string" }
+      }
+    },
+    "interviewDefaults": {
+      "type": "object",
+      "description": "键为 director-interview 的问题 id（如 audience_and_use），值为可供用户一键确认的建议答案。",
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "diffQuestions": {
+      "type": "array",
+      "description": "套用本配方时每次都必须问的差异项；satisfiedBy 是可在需求原文中证明已回答的正则。",
+      "items": {
+        "type": "object",
+        "required": ["id", "prompt"],
+        "properties": {
+          "id": { "type": "string" },
+          "prompt": { "type": "string" },
+          "satisfiedBy": { "type": "string" }
+        }
+      }
+    },
+    "knownPitfalls": { "type": "array", "items": { "type": "string" } },
+    "provenance": {
+      "type": "object",
+      "required": ["projects"],
+      "properties": {
+        "projects": { "type": "array", "items": { "type": "string" } },
+        "gate5ReviewIds": { "type": "array", "items": { "type": "string" } },
+        "promotedAt": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

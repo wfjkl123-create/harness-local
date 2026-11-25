@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "source-face-crop.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "referenceVideoId",
+    "referenceVideoSha256",
+    "storyPlanId",
+    "storyPlanSha256",
+    "segmentId",
+    "characterId",
+    "sourceFrameIndex",
+    "decodedRgbSha256",
+    "cropBounds"
+  ],
+  "properties": {
+    "kind": {
+      "const": "exact_source_face_crop_v1"
+    },
+    "referenceVideoId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "storyPlanId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "segmentId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "characterId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "referenceVideoSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "storyPlanSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "decodedRgbSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "sourceFrameIndex": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "cropBounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "x": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

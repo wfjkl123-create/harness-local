@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "underwear-depth-remake",
+  "title": "内衣类深度视频复刻（保留原片时序，替换目标产品）",
+  "status": "backfilled_unverified",
+  "match": {
+    "routes": ["depth_remake"],
+    "categories": ["bra", "shapewear", "briefs", "underwear"],
+    "hooks": ["contrast_before_after", "problem_question", "talking_head"]
+  },
+  "defaults": {
+    "resolution": "480p",
+    "generateAudio": true,
+    "aspectRatio": "9:16",
+    "referenceIntent": "source_modification",
+    "controlMode": "depth_video",
+    "segmentation": "按源时码 Shot 边界切分；镜头分界处硬切",
+    "assetScope": ["presenter_identity_image", "target_product_reference"],
+    "audioExecutionPlan": "reference_guided"
+  },
+  "interviewDefaults": {
+    "source_authority_control": "原片为事实权威：保留源时码、镜头动作、分界与机位；替换目标产品与主讲人身份；采用深度视频控制空间与动作，不沿用原片人物身份与 RGB。",
+    "audience_and_use": "抖音千川信息流投放，面向关注内衣舒适/塑形的女性用户；用于商品页转化。",
+    "production_constraints": "沿用原片对应时长与 9:16 竖屏；输出 480p；开启生成声音。"
+  },
+  "diffQuestions": [
+    { "id": "target_product", "prompt": "目标产品是哪一款（颜色/款式/商品图路径）？", "satisfiedBy": "(?:产品图|商品图|款式|颜色|肤色|黑色|白色)" },
+    { "id": "old_product_speech", "prompt": "原片里旧商品话术从哪一秒开始需要静音或替换？", "satisfiedBy": "(?:话术|台词).{0,12}(?:替换|静音|删除|保留)" }
+  ],
+  "knownPitfalls": [
+    "普通去色或灰度化冒充单目深度，空间与接触控制失效。",
+    "目标产品在规定时码之前提前出镜。",
+    "旧商品话术在替换段之后泄漏到音轨。"
+  ],
+  "provenance": {
+    "projects": ["douyin-compass-nude-bra-depth-remake-001"],
+    "gate5ReviewIds": [],
+    "notes": "从该项目的路由与 quality rubric（源时码忠实度、产品结构、深度运镜、音频零泄漏）回填；尚无 Gate 5 人审通过证据。"
+  }
+}

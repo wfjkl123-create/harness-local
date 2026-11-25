@@ -1,0 +1,20 @@
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, November 10, 2026 10:04:22 PM
+   Source : Z:\-harness\projects\SayRest---20261110\
+     Dest : C:\Users\wangfan\harness-local\projects\SayRest---20261110\
+
+    Files : *.*
+	    
+Exc Files : .DS_Store
+	    ._*
+	    
+  Options : *.* /NDL /S /E /DCOPY:DA /COPY:DAT /NP /XO /R:5 /W:3 
+
+------------------------------------------------------------------------------
+
+2026/11/10 22:04:22 ERROR 267 (0x0000010B) Accessing Source Directory Z:\-harness\projects\SayRest---20261110\
+The directory name is invalid.

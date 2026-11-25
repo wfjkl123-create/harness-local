@@ -1,0 +1,40 @@
+{
+  "id": "original-story-options-v1",
+  "scope": "original_story_only",
+  "authority": "advisory",
+  "selectedModules": [],
+  "defaultEnabled": false,
+  "blocksProgress": false,
+  "guide": "knowledge/original-story/README.md",
+  "question": "这次原创剧情是否采用可选增强？可不采用，也可单选或组合：人物真实感、生活化场景、段间衔接。",
+  "options": [
+    {
+      "id": "character_realism",
+      "label": "人物真实感与身份资产",
+      "reference": "knowledge/original-story/character-realism.md",
+      "template": "templates/original-story/character-asset-card.json",
+      "selected": false
+    },
+    {
+      "id": "scene_realism",
+      "label": "生活化场景与空间资产",
+      "reference": "knowledge/original-story/scene-realism.md",
+      "template": "templates/original-story/scene-asset-card.json",
+      "selected": false
+    },
+    {
+      "id": "segment_continuity",
+      "label": "表演因果与段间衔接",
+      "reference": "knowledge/original-story/segment-continuity.md",
+      "template": "templates/original-story/continuity-card.json",
+      "selected": false
+    }
+  ],
+  "note": "无需另开审批；在已有立项交流中给出选择，未选择按现有流程继续。此选项不适用于复刻或源片修改。",
+  "status": "not_selected",
+  "userDecision": null,
+  "resources": [],
+  "projectStateModified": false,
+  "grantsGenerationApproval": false,
+  "executionNote": "选中资源由操作者按既有剧本、资产规划和审核入口使用；本命令只读并返回建议，不注册、锁定或自动消费模板。"
+}

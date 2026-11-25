@@ -1,0 +1,38 @@
+【参考素材｜本次实际上传】
+编号只承担所列职责，不交换。
+@图1=identity-designer-maker-v1｜控:face、hair、body_type、maker_presence｜禁:pose、background、text、trial_sample
+@图2=identity-lead-mother-v2｜控:face、hair、yellow_top、body_type、mature_presence｜禁:pose、background、composition
+@图3=identity-board-mothers-03-04-v1｜控:green_eyeglasses_mother_identity、white_mother_identity、hair、garment_color、body_type｜禁:board_pose、distance、gray_background
+@图4=scene-garment-factory-v1｜控:factory_aisle、sewing_station_layers、cool_white_work_light｜禁:people、signage、trial_sample
+@图5=scene-wood-workshop-v1｜控:wood_workbench、half_mannequin、patterns、measuring_tape、tools｜禁:people、text
+@图6=scene-home-doorway-bedroom-v1｜控:bedroom_doorway、green_cabinet、warm_white_indoor_light｜禁:people、text、trial_sample
+@视频1=depth-segment-003-v4｜控:relative_depth、occlusion、crowd_scale、subject_scale、camera_height、camera_motion、hard_cut_timing、visual_action_phase、blocking、expression_phase｜禁:identity、face、clothing、trial_sample、scene_texture、text、source_dialogue、sound
+
+【执行提示词正文】
+【成片】
+15秒、16:9、480p、写实真人中文节奏吟唱短片，满画幅，不生成上下黑边。除本文件的台词、情绪、发声节奏、声音和无字约束外，不额外书写或校正视觉内容。动作、表情、走位、镜头和切镜时机只由@视频1决定；其他文字不控制或覆盖它们。
+
+【本次素材职责】
+@图1只控制中年男性制作角色的脸、发型、身形和沉稳制作人员气质；不控制姿势、背景、文字或试样结构。
+@图2只控制黄衣主讲妈妈的脸、发型、黄色上衣、自然丰满体态和成熟气质；不控制姿势、背景或构图。
+@图3只控制左侧绿衣眼镜妈妈与右侧白衣妈妈各自的脸、发型、衣色和体态；不控制板内姿势、间距或灰色背景。
+@图4只控制制衣厂的缝纫机通道、工位层次和冷白工作光；不控制人物、标识或试样。
+@图5只控制木质工作台、半身假模、纸样、软尺和工具的位置关系；不控制人物或文字。
+@图6只控制卧室门口、绿柜和暖白室内光；不控制人物、文字或道具。
+@视频1是本段唯一的视觉时钟，只控制00:00–15:00的相对深度、遮挡、人物数量级、主体大小、机位高度、摄影机运动、切镜相位、动作相位、走位和表情相位；忽略其中的灰度与上下黑边；不控制身份、脸、服装、试样结构、场景纹理、文字或声音。
+
+【台词与声音】
+不上传任何音频；不生成、不混入背景音乐、节拍音乐或配乐。只生成下列台词和极低、与画面自然相符的环境底声。所有人使用清晰、真实的普通话；只念引号内原字，不添字、不改字、不重复、不吞字、不插入衬词。除指定说话人外，所有可见人物不发声。
+
+[00.00–01.33] 无台词，无人声。
+
+[01.33–03.40] 同一位成熟男声画外： “一路走到今天！” 六字介于说话和吟唱之间，按“一路｜走到｜今天”三拍清楚落字；声线沉稳、有坚持感，“今”字轻微重读，“天”字利落下落；只完成“一路走到今天！”这一整句，不拖腔，不添加任何韵脚或附加词。
+
+[03.40–10.43] 无台词，无人声。
+
+[10.43–14.93] 黄衣主讲妈妈： “大胸姐妹需要谁？” 成熟、真诚、带一点把问题抛给同伴的期待感；按“大胸姐妹｜需要谁”两段吟唱，“谁”字自然上扬成问句，句末立刻收住。
+
+[14.93–15.00] 无台词，无人声。
+
+【收束】
+台词、声线、情绪和节奏以本文件为唯一权威；视觉动作以深度视频为唯一权威。本段出现的道具只能是无品牌普通试样，不得被命名、标注、变形或演成“七档显小扣”。没有字幕、标题、价格、UI、品牌名、logo、水印、背景音乐、额外人声或额外文字。

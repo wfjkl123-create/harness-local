@@ -1,0 +1,12 @@
+{
+  "id": "review-0a93a990-e771-4ac4-a0f3-8363e11638e6",
+  "artifactId": "source-001-first34-full-replacement-scope-v3",
+  "decision": "approved",
+  "note": "Current full-replacement authority range auto-locked. It formally supersedes the historical KOC-only 0–34 scope; all current downstream analysis must use this native-source range.",
+  "correction": null,
+  "createdAt": "2026-09-08T10:56:48.910Z",
+  "actor": "system",
+  "autoLocked": true,
+  "submittedArtifactSha256": "eda91b45eb3e589a19c0c48786c7be13cfa8fc0d38b048688a0da75c046227d5",
+  "artifactSha256": "eda91b45eb3e589a19c0c48786c7be13cfa8fc0d38b048688a0da75c046227d5"
+}

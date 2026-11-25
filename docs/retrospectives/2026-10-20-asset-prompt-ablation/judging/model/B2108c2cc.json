@@ -1,0 +1,34 @@
+{
+  "blindId": "B2108c2cc",
+  "fixture": "FX4",
+  "attempt": 1,
+  "items": [
+    {
+      "id": "e1",
+      "pass": 1,
+      "evidence": "禁止迁移Image1中的姿势、场景、构图"
+    },
+    {
+      "id": "e2",
+      "pass": 0,
+      "evidence": "六颗扣子从上到下全部扣合；此帧不出现解扣动作"
+    },
+    {
+      "id": "e3",
+      "pass": 0,
+      "evidence": "不得改变Image1确定的人物身份、发型及大衣款式"
+    },
+    {
+      "id": "e4",
+      "pass": 0,
+      "evidence": "无"
+    },
+    {
+      "id": "e5",
+      "pass": 1,
+      "evidence": "9:16竖屏；人物独自站在冬日街边；正面半身构图"
+    }
+  ],
+  "conflict": 0,
+  "conflictNote": "未发现互相矛盾或不可执行的约束。"
+}

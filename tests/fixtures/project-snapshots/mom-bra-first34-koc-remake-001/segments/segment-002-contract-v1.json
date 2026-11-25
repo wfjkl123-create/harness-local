@@ -1,0 +1,233 @@
+{
+  "id": "segment-002-full-replacement-contract-v1",
+  "segmentId": "segment-002",
+  "revision": 1,
+  "status": "awaiting_review",
+  "segmentation": {
+    "id": "segmentation-full-replacement-v1",
+    "revision": 1,
+    "sha256": "c5b621c940a5970fbbc8b6b794d07ba3a4f75e4c5835ceb781c22d20d95bb352"
+  },
+  "narrativeTask": "7.8–18.2 秒：提衣试穿、手机与手持内衣同框，严格分离产品、手、手机、外衣、皮肤和文字层。",
+  "immutableConstraints": [
+    "只处理锁定源片 7.800000–18.200000 秒（帧 234–545）；源时序、帧数、切点、画幅、裁切和播放速度不可改变。",
+    "执行单元必须精确对应当前锁定 source-facts-v6-32701b365a74 的 SF005、SF006、SF007、SF008 四条连续事实行；每一条只允许一个生成镜头，之后按原时码确定性拼接。",
+    "每条控制片均使用贴边马赛克遮挡全部可见旧脸及实际露出的旧内衣；被遮挡内容不是身份或产品权威。每一张可见脸均使用同一新身份，所有可辨认旧内衣均使用我方米色七档调节扣产品结构。",
+    "SF006 只有可见脸、无实际露出内衣，不能因“全替换”而把普通衣物误替换为产品。SF007/008 的黑色网纱穿着内衣和浅色手持内衣均为产品目标；手机、手、外衣、皮肤、字幕和背景为受保护非目标像素。",
+    "每个生成节点必须 enableSound=on 并生成原生音频。当前 Seedance 2.5 的 videoEdit2video 无运行时音频槽，因此不得把无绑定音频误写成关闭音频；也不得声称生成音轨是原 AAC 的逐样本拷贝。"
+  ],
+  "expectedStartState": {
+    "sourceStartSec": 7.8,
+    "sourceStartFrame": 234
+  },
+  "expectedEndState": {
+    "sourceEndSec": 18.2,
+    "sourceEndFrameExclusive": 546
+  },
+  "actionNodes": [
+    "source-cut-12.366667",
+    "product-conditional-underlayer"
+  ],
+  "executionUnits": [
+    {
+      "id": "segment-002-unit-001-mask-v1",
+      "sourceFactRowId": "SF005",
+      "startSec": 7.8,
+      "endSec": 8.8,
+      "sourceFrameStartInclusive": 234,
+      "sourceFrameEndExclusive": 264,
+      "generationShotCount": 1
+    },
+    {
+      "id": "segment-002-unit-002-mask-v1",
+      "sourceFactRowId": "SF006",
+      "startSec": 8.8,
+      "endSec": 12.366666666666667,
+      "sourceFrameStartInclusive": 264,
+      "sourceFrameEndExclusive": 371,
+      "generationShotCount": 1
+    },
+    {
+      "id": "segment-002-unit-003-mask-v1",
+      "sourceFactRowId": "SF007",
+      "startSec": 12.366666666666667,
+      "endSec": 14.5,
+      "sourceFrameStartInclusive": 371,
+      "sourceFrameEndExclusive": 435,
+      "generationShotCount": 1
+    },
+    {
+      "id": "segment-002-unit-004-mask-v1",
+      "sourceFactRowId": "SF008",
+      "startSec": 14.5,
+      "endSec": 18.2,
+      "sourceFrameStartInclusive": 435,
+      "sourceFrameEndExclusive": 546,
+      "generationShotCount": 1
+    }
+  ],
+  "segmentAssetRequirements": [
+    "character_identity_single_view",
+    "product_reference"
+  ],
+  "assetResponsibilities": {
+    "identity-reference-face-closeup-001": "仅负责所有可见脸的同一新身份与清晰五官比例；不得控制身体、衣物、产品、背景、镜头、表情节奏或口型时序。",
+    "product-reference-reviewed-001": "仅负责我方米色内衣的杯型、前部网纱、肩带、侧围、背扣与材质颜色；不得改写手指、普通衣物、皮肤、文字、背景或镜头。"
+  },
+  "lockedInputs": [
+    {
+      "id": "identity-reference-face-closeup-001",
+      "type": "project_asset",
+      "revision": 1,
+      "sha256": "1ca8ed425b8d5c40b5d2a5d94d9ab7e5f62814bfc6b841d083e7b96caaaded58"
+    },
+    {
+      "id": "product-reference-reviewed-001",
+      "type": "project_asset",
+      "revision": 1,
+      "sha256": "efffb544049adf3b2aa83f15fcb2695233d3d6a15b2bb461914402a456bddb65"
+    },
+    {
+      "id": "replacement-mom-001-acting-master-v1",
+      "type": "character_acting_master",
+      "revision": 1,
+      "sha256": "3bd9cce07c1fb009c20fc6de97954424cc08f39c0cb0aca077f8d903def63bc2"
+    },
+    {
+      "id": "source-facts-v6-32701b365a74",
+      "type": "source_fact_analysis",
+      "revision": 6,
+      "sha256": "e7d83815c81b8c5b651dca1a2aac485634acab5c6af563927152e4e439dbc76f"
+    },
+    {
+      "id": "quality-rubric-full-replacement-first34-v1",
+      "type": "quality_rubric",
+      "revision": 1,
+      "sha256": "585275cbf1653e18992cc3ba2b6a1788155f957a1e7be3236089776527f06fed"
+    }
+  ],
+  "requiredBindings": {
+    "version": 1,
+    "entries": [
+      {
+        "bindingType": "replacement_asset",
+        "scopeKey": "segment-002:replacement-mom-001",
+        "applicability": "required",
+        "reason": "v1 人物身份资产在 v2 切换期按 dual-read 保留；新项目应由 Shot coverage 迁移为 identity pack。",
+        "artifactId": "identity-reference-face-closeup-001",
+        "sha256": "1ca8ed425b8d5c40b5d2a5d94d9ab7e5f62814bfc6b841d083e7b96caaaded58"
+      },
+      {
+        "bindingType": "product_reference",
+        "scopeKey": "segment-002",
+        "applicability": "required",
+        "reason": "当前镜头要求产品结构与材质权威。",
+        "artifactId": "product-reference-reviewed-001",
+        "sha256": "efffb544049adf3b2aa83f15fcb2695233d3d6a15b2bb461914402a456bddb65"
+      },
+      {
+        "bindingType": "character_acting_master_v1",
+        "scopeKey": "segment-002:replacement-mom-001",
+        "applicability": "required",
+        "reason": "复现或复用角色需要稳定的长期行为身份。",
+        "artifactId": "replacement-mom-001-acting-master-v1",
+        "sha256": "3bd9cce07c1fb009c20fc6de97954424cc08f39c0cb0aca077f8d903def63bc2"
+      },
+      {
+        "bindingType": "approved_source_audio",
+        "scopeKey": "segment-002",
+        "applicability": "not_applicable",
+        "reason": "当前资产合同未要求外部或原声音频；具体节点声音行为由 audioStrategy 决定。"
+      },
+      {
+        "bindingType": "scene_geometry_v2",
+        "scopeKey": "segment-002",
+        "applicability": "not_applicable",
+        "reason": "当前 Shot 未证明需要复用主空间锚或复杂空间控制。"
+      },
+      {
+        "bindingType": "handoff_reconciliation_v1",
+        "scopeKey": "segment-002",
+        "applicability": "not_applicable",
+        "reason": "当前段未绑定需要连续代理交接的上一段边界。"
+      }
+    ]
+  },
+  "audioExecutionPlan": {
+    "kind": "audio_execution_plan_v1",
+    "version": 1,
+    "strategy": "native_generate",
+    "generateAudio": true,
+    "enableSound": true,
+    "syncAuthority": "visual_lip_timing_and_native_audio_generation",
+    "promptPolicy": {
+      "allowedAudibleFacts": [
+        "visible lip timing and delivery cadence",
+        "readable burned-in caption wording where present",
+        "natural Chinese speech",
+        "light indoor ambience"
+      ],
+      "prohibitedClaims": [
+        "exact source AAC or waveform preservation",
+        "new brand name or unapproved advertising words",
+        "new subtitle text or watermark"
+      ]
+    },
+    "remux": {
+      "required": false,
+      "mode": "none",
+      "verifyElementaryStreamSha": false
+    },
+    "capabilitySnapshot": {
+      "id": "libtv-star-video2.5-audio-enabled-readback-f3a4d2ea5c27",
+      "surface": "libtv model schema",
+      "model": "Seedance 2.5",
+      "operation": "source_modification",
+      "expiresAt": "2026-09-09T06:44:39Z"
+    },
+    "rationale": "The user explicitly requires generated audio to remain enabled globally and for this project. The selected videoEdit2video route uses native generated audio with no runtime audio upload."
+  },
+  "assetManifest": {
+    "id": "segment-002-asset-manifest",
+    "path": "assets/segment-002-asset-manifest.json",
+    "sha256": "52a462eb3f1e1052e629edff07adc2e075a96c38fe79eb14dde94363a3285eaa",
+    "lockedByReviewId": "review-1867a617-e2be-4e03-9d5b-66c589dee836"
+  },
+  "rubric": {
+    "id": "quality-rubric-full-replacement-first34-v1",
+    "version": 2,
+    "threshold": 92,
+    "sha256": "585275cbf1653e18992cc3ba2b6a1788155f957a1e7be3236089776527f06fed"
+  },
+  "executionControl": {
+    "version": 1,
+    "plannedShotCount": 4,
+    "generatedUnitShotCount": 1,
+    "executionUnitStrategy": "segmented_editorial",
+    "requiresIndependentShotControl": true,
+    "platformCapability": {
+      "surface": "libtv model schema",
+      "profileId": "star-video2.5/videoEdit2video",
+      "parameter": "modeType=videoEdit2video",
+      "exposed": true,
+      "enabled": false,
+      "evidence": "libtv-star-video2.5-audio-enabled-readback-f3a4d2ea5c27: 2026-09-09T06:14:39Z exact schema exposes videoEdit2video with one video input, up to 30 images, no runtime audio slot, and enableSound on/off with default on; no multi-shot setting is claimed."
+    }
+  },
+  "allowedStrategies": [
+    "refine",
+    "pivot",
+    "escalate"
+  ],
+  "attemptPolicy": {
+    "automaticPaidRetries": false,
+    "maxPaidAttempts": null,
+    "maxAssetAttempts": null
+  },
+  "completionEvidence": [
+    "Gate 5 exact coverage-ledger audit passes all segment-002 faces and exposed-product targets with no protected-pixel veto.",
+    "The four output units retain source fact boundaries SF005–SF008 and deterministically concatenate to frames 234–545 without a missing, duplicated or retimed frame.",
+    "Each prepared node readback proves Seedance 2.5 videoEdit2video, enableSound=on, adaptive ratio, automatic duration and 480p; SF006 binds only the replacement face while SF005/SF007/SF008 bind both face and product.",
+    "No paid generation is submitted until each exact LibTV canvas node, media bindings, prompt, modeType, enableSound=on, adaptive duration, ratio and resolution are read back and the user reviews the current node."
+  ]
+}

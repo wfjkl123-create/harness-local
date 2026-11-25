@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "status": "gate3_locked_pending_dual_source_verification",
+  "purpose": "Seedance 2.5 30-second source candidate for original-video interval 30.000–60.000 seconds; this is not an upload or paid-generation record.",
+  "selectionRationale": "Nine images retain only speaking identities, three required spaces, and the formal product. A deterministic 30-second depth concat and a 30-second music concat avoid two-reference handoff ambiguity.",
+  "images": [
+    {"assetId":"identity-designer-maker-v1","path":"assets/final/gate3-candidate-v1/identities/identity-designer-maker-v1.png","sha256":"cf38c41a99a9752deef5aae7f8fc51fbad9a267f00892b12af7dd427a8dc46cd","status":"locked"},
+    {"assetId":"identity-lead-mother-v2","path":"assets/final/gate3-candidate-v2/identities/identity-lead-mother-v2.png","sha256":"443fdc1bf344d76ec4159798a6c0e3051acf03a9dc297f7a323ee636b7ec1746","status":"locked"},
+    {"assetId":"identity-board-mothers-01-02-v1","path":"assets/final/segment-001-seedance20-v1/identities/identity-board-mothers-01-02-v1.png","sha256":"b6aaf160b8e9ddc47458d11681170ec527c2a5f816b84007bd14f11edcdea572","status":"locked"},
+    {"assetId":"identity-board-mothers-03-04-v1","path":"assets/final/segment-001-seedance20-v1/identities/identity-board-mothers-03-04-v1.png","sha256":"a46207e8651feb34a8acd54fee2c8938cc746ebed120f9549b8786bde824d73d","status":"locked"},
+    {"assetId":"identity-board-mothers-05-06-v1","path":"assets/final/segment-001-seedance20-v1/identities/identity-board-mothers-05-06-v1.png","sha256":"4a37670bea3fa4097741556b2cdf2ebc73e9befd2a2897fbd3e610098f543b8d","status":"locked"},
+    {"assetId":"scene-garment-factory-v1","path":"assets/final/gate3-candidate-v1/scenes/scene-garment-factory-v1.png","sha256":"7bc96137fe7c6b4d0e90a83bc17d937ee3c2ef602bb186d2ed639b7581928be6","status":"locked"},
+    {"assetId":"scene-wood-workshop-v1","path":"assets/final/gate3-candidate-v1/scenes/scene-wood-workshop-v1.png","sha256":"afcfd83bda66372a7ee804d1aa6a64cf10f92b499f6ea8c0f8f0a654a6c3fc83","status":"locked"},
+    {"assetId":"scene-home-doorway-bedroom-v1","path":"assets/final/gate3-candidate-v1/scenes/scene-home-doorway-bedroom-v1.png","sha256":"e440b12f54a42b3940e261aef8ba82cb81cfd779dbda4e0718ad5ae983aee050","status":"locked"},
+    {"assetId":"product-structure-clean-black-v1","path":"assets/final/gate3-candidate-v1/product/product-structure-clean-black-v1.png","sha256":"03dac8d0eecfbfe709f31072097500dee3800e6acc8584068320cac3c507eaed","status":"locked"}
+  ],
+  "video": {
+    "assetId": "depth-reference-030-060-v1",
+    "path": "workbench/segment-005-30至60-depth-reference-v1.mp4",
+    "sha256": "6ca9b8dd32866c8402b18dfb8adeb3344376fa561053ccbd6c1e2cbd56177b65",
+    "durationSec": 30,
+    "derivedFrom": ["depth-segment-003-v4", "depth-segment-004-v4"],
+    "status": "locked",
+    "lockedByReviewId": "review-93ff1a84-3f3a-4f8c-864a-77fb2b01ba05",
+    "visualAuditId": "visual-audit-depth-reference-030-060-v1"
+  },
+  "audio": {
+    "assetId": "music-aug19-30-60-v1",
+    "path": "assets/final/segment-005-seedance25-v3/audio/aug19-music-30-60-v1.wav",
+    "sha256": "beb04c5e4322e4de968aec6770b96e6d8e8c5b76d22fdfc95992bb33167b2d03",
+    "durationSec": 30,
+    "derivedFrom": ["assets/audio/music-15s/wav/aug19-music-02.wav", "assets/audio/music-15s/wav/aug19-music-03.wav"],
+    "allowedControls": ["background_music", "beat_clock"],
+    "forbiddenControls": ["lyrics", "dialogue", "speaker_identity", "final_voice", "visual_control"],
+    "status": "locked",
+    "lockedByReviewId": "review-8be3a82e-f794-4669-941b-fe29433ae642"
+  }
+}

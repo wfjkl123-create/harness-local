@@ -1,0 +1,20 @@
+{
+  "scope": "original_story_only",
+  "draftOnly": true,
+  "sceneId": null,
+  "lifeActivity": null,
+  "cameraSide": null,
+  "entryAndPaths": null,
+  "landmarks": [],
+  "neededViews": [],
+  "timeAndLightSources": null,
+  "materialReflection": null,
+  "propScaleBasis": null,
+  "optionalNaturalMotion": null,
+  "templateSource": {
+    "path": "knowledge/asset-prompt-templates.md",
+    "section": "五、场景资产（九宫格多角度）"
+  },
+  "referenceResponsibilities": [],
+  "acceptance": []
+}

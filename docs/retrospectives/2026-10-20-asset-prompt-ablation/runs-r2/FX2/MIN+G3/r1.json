@@ -1,0 +1,29 @@
+{
+  "fixture": "FX2",
+  "variant": "MIN+G3",
+  "sample": 1,
+  "packSha256": "dae7ada5733ab1f8defd4100eaa5a09ce9bd858c21bcaf452855662932484d66",
+  "model": "gpt-6-sol",
+  "status": "valid",
+  "outputFile": "runs-r2/FX2/MIN+G3/r1.a1.txt",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started": "2026-10-21T03:20:05.260Z",
+      "exitCode": 0,
+      "status": "valid",
+      "itemTypes": {
+        "error": 1,
+        "agent_message": 1
+      },
+      "usage": {
+        "input_tokens": 30144,
+        "cached_input_tokens": 29056,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 529,
+        "reasoning_output_tokens": 185
+      },
+      "outputSha256": "8936617a7fc2042a76724cb744f15fe789c7fab9badb5c6c8d4d9276cb2dcbb2"
+    }
+  ]
+}

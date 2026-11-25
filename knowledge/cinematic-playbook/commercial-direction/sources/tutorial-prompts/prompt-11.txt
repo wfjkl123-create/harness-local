@@ -1,0 +1,64 @@
+Cinematic 12-second sequence in TWO SECTIONS, hard cut between them. SECTION "5 - with coach" (0-6s): one single continuous shot in the players' tunnel, no cuts inside it, tense dramatic atmosphere. HARD CUT. SECTION "6 -
+cutting bandage" (6-12s): two shots in the dressing room, written after it. SECTION "5 - with coach" — SHOT 1 (0-6s). TIMELINE: 0-2s the coach speaks; 2-4s the hero removes the hand and speaks his whole line standing still;
+4-6s the hero turns and walks away while the camera lands on the coach. Location @loc_pitch_corridor, the narrow tiled players' tunnel under the stand. @diagram_coach — POSITION ASSET ONLY. Use this asset solely to
+read where each man is placed, his pose and his facing direction inside @loc_pitch_corridor. Every visual quality of the shot — style, light, colour grade, faces, wardrobe, environment — comes exclusively from
+@loc_pitch_corridor and the character sheets; the shot is a fully photoreal live-action frame. WHO IS WHO ON THE ASSET: the YELLOW figure = the coach @char_coach → standing on the LEFT of the pair, further down the
+corridor, facing the hero; the BLUE figure = the hero goalkeeper @char_goalkeeper_training2 → standing on the RIGHT of the pair, facing the coach; both framed by the bright exit behind them. FRAMING: both men are seen FROM THE
+HIPS UP — the bottom edge of the frame cuts them at the hips; their legs and feet are NOT in frame (the asset shows full figures only to mark position — crop them at the hips). RENDER RULE: place the real, photoreal
+@char_coach and @char_goalkeeper_training2 into the real location @loc_pitch_corridor at the positions this asset defines, and take nothing else from it. LOCKS: all style, light and texture come exclusively from
+@loc_pitch_corridor and the character sheets; @diagram_coach defines positions only; the yellow and blue on the asset identify who is who on that asset only — wardrobe and grading come from the character and
+location assets; both men stay in their asset-locked positions until the hero's scripted exit walk. ATTACHMENT ORDER: @loc_pitch_corridor and the character sheets first, @diagram_coach last. LIGHT: NO artificial
+light at all, every strip light in the tunnel is switched OFF, dark fixtures, no glow; the only light is natural daylight from the pitch exit at the far end, and only a little of it reaches the two men, a faint cool wash
+grazing the edges of their bodies and faces, so they stand ALMOST IN SILHOUETTE against the bright exit, dark shapes with just enough edge light to read their gestures and the outline of their expressions; the tiled walls dark
+with faint glints; very low overall brightness, deep rich shadows, the bright exit the only strong light in the frame. Modern cinema film stock look, cool cyan-blue shadows against the warm daylight at the exit, deep blacks,
+restrained highlights, clean and crisp, no halation, no bloom, no lens flare. Wide-angle 20mm rectilinear lens, NOT fisheye. CAMERA PLACEMENT: the camera starts from the location asset position, at the near end of the
+corridor looking toward the exit, but placed RIGHT NEXT TO the RIGHT wall, almost touching the tiles, at chest height, and tracks FORWARD along the right wall for the whole shot, the tiled wall sliding past large and close on
+the right edge of the frame in strong perspective; the two men stand further down the corridor in the MIDDLE of its width — in the centre of the floor, equally far from both walls, a clear 1.5 metres of empty floor and visible
+daylight between the coach's back and the right wall and the same on the other side; the coach faces the camera side, the hero faces him standing close in front of him. NOBODY TOUCHES A WALL: the coach is not against the
+tiles, not leaning, no shoulder or back on the wall, he stands free in open space; the camera approaches them along the right wall and sees them against the bright exit beyond, with the tiled right wall passing well to the
+right of them. THROUGH THE EXIT, far away in the daylight on the pitch, a handful of footballers in the team's TURQUOISE kit are training — running, passing — tiny and soft in the distance, just a hint of life beyond the
+tunnel.
+
+The shot OPENS on a MEDIUM SHOT from this wall-hugging position, side-on to the corridor: the coach @char_coach stands in the centre of the corridor, well away from both walls, empty floor and a clear gap between his back and
+the right wall visible, and the hero goalkeeper @char_goalkeeper_training2 stands facing him opposite. THE HERO'S HANDS (mandatory): his LEFT hand is WEARING one goalkeeper glove, and that gloved left hand HOLDS the second
+glove — the other glove of the pair dangling from the gloved fist; his RIGHT hand is BARE — no glove on it, bare skin and fingers clearly visible. One glove on the left hand, the other glove held in it, the right hand naked.
+The coach has one hand resting on the hero's shoulder and gesticulates with the other hand as he speaks, hesitant, uneasy, searching for words, in a LOW DEEP BASS voice, in Portuguese, trailing off: "A direção quer
+substituir-te..." The camera glides forward hugging the right wall at a moderate, noticeably brisker pace, the tiles sliding past close on the right, in a steady push-in toward the two men. The hero listens, then with his BARE
+RIGHT hand takes the coach's hand off his shoulder and pushes it away, and, STANDING STILL, feet planted, facing the coach, not moving from his spot, the spare glove still held in his gloved left hand, says calmly and firmly,
+standing his ground, steady voice, not shouting, not aggressive, quiet conviction, in Portuguese, putting a clear stressed emphasis on the final word MIM, meaning me: "Nós dois sabemos que a equipa precisa de MIM." STRICT
+ORDER OF EVENTS: he speaks the ENTIRE line standing still, face to face with the coach, and does not take a single step while speaking; he finishes the line, holds the coach's eyes for a short beat in silence, and only THEN
+turns and WALKS away, at a normal walking pace, not running, down the corridor toward the bright exit and the pitch, out of the frame. He never speaks while walking; the line is completely finished before his first step. The
+camera continues its steady push-in at the same pace and arrives at a CLOSE-UP of the coach: he stays where he is, lost, his hand still half raised, staring after the hero, thoughtful and troubled, the look of a man who senses
+he is making a mistake, breathing slowly, weighing it. Hold on his face to the end. Neither man ever looks into the camera.
+
+HARD CUT. SECTION "6 - cutting bandage" (6-12s). Photorealistic, real time, no slow motion; clean optics — NO halation, NO bloom, NO lens flare, NO light shafts or beams, NO glowing or white eyes.
+ASSETS: @char_goalkeeper_changingroom — face, complete goalkeeper kit AND the grey knit knee sleeve on the RIGHT knee worn OVER the green sock, exactly as on the sheet; 100% match. @loc_dressingroom — the room only: wooden
+stalls with hanging jerseys, black leather bench, LED strips under the shelves, ceiling panels, carpet, grade; not a keyframe. No video asset.
+LOOK: handheld with living micro-drift, shallow focus, fine grain. Light SOFT and EVEN: warm LED wash from his stall shelf on shoulders, arms and knee; soft diffused ceiling light on the face so both eyes read as normal dark
+brown eyes — matte, no glow, no bright reflection filling an eye, no hot spot; panels dim, never blown out. Grade of @loc_dressingroom: teal shadows, warm honey wood, natural skin, deep blacks with detail.
+SETUP: PEDRINHO sits on the black leather bench in his stall, the spare jersey behind his left shoulder, UPRIGHT with a STRAIGHT BACK — never hunched; only the head inclines to the knee. Right leg extended, heel on the carpet;
+left foot flat. Gloves OFF on the bench by his left hip, bare hands. Knee sleeve on the RIGHT knee only, over the sock. SCISSORS: plain matte stainless bandage scissors, 14 cm blades with blunt rounded tips, two black finger
+rings; right hand — thumb in the small ring, index and middle fingers in the large ring, blades pointing DOWN along the OUTER side of the thigh; left thumb and forefinger pinch the top cuff and lift it 2 cm off the skin, the
+lower blade in the gap between knit and skin. THE CUT is ONE continuous run down the outer side — the hand travels without stopping, the rings closing three or four times, snip-snip-snip, from the top cuff past the knee to the
+bottom cuff in under a second; the sleeve splits open its whole length and falls open; the sock is NOT cut; skin never touched, no blood. No one else in the room, no dialogue, no text.
+SHOT 2 (6-9s). 35mm. LOW ANGLE from below the knee: camera on his RIGHT side at shin height, ~60 cm from the knee, tilted UP — the sleeved right knee LARGE and sharp in the lower-right foreground, the scissors and both hands
+just above it with blades and rings readable, his upright torso rising behind, face at the upper right inclined to the work, ceiling panels above, bench and stall wood at the left edge; focus on knee and scissors. Operator creeps ~8 cm closer. From frame one the scissors are in position under the pinched cuff.
+6-7s a deep nasal inhale, shoulders rising, breath HELD — no exhale in this shot. 7-8s the ONE cutting run on the held breath; the sleeve gapes open, skin showing. Then the scissors hand rests on the thigh and the left
+hand peels the split sleeve off the leg and drops it on the carpet by the boot. Eyes on the cut line, then away. Hard cut.
+END STATE: sleeve on the carpet; right knee bare, sock intact; scissors in the right hand on the thigh; back straight, face lowered; chest still full, no exhale.
+SHOT 3 (9-12s). 50mm, handheld, one even walk. SIDE VIEW from his LEFT at HIS SHOULDER HEIGHT: he sits upright facing frame-RIGHT; the stalls with their hanging jerseys run away behind him on the LEFT of the frame, the room
+falls into soft depth on the RIGHT. The camera starts 1.8 m to his left, chest-up framing, and walks toward him ALONG the bench line, staying on his side, one even pace, no stop, ending 0.7 m away in a close head-and-shoulders
+side view, the stall dividers and jerseys sliding past soft in the left foreground. 9s head inclined down toward the knee, hands below frame, back straight. 9-10s ONLY the head lifts and turns over his LEFT shoulder
+to the lens — the torso stays upright and side-on, hands on his thighs below frame — one blink at the start of the turn; by 10s his eyes are DEAD CENTRE on the lens, level, both eyes locked on the camera, not past it. FACE:
+slightly tense and set — a fighter about to step into the ring — jaw firm, brow level and hard, lips slightly PRESSED, mouth closed. 10-11s one LONG, SLOW, DEEP, CONFIDENT breath IN through the NOSE — more than a second of
+drawing air in, chest expanding steadily, shoulders rising, nostrils pulling, lungs filling to the top — and with it the CHIN LIFTS a few degrees, head carried high, quiet greatness, not thrown back. 11-12s the breath HELD:
+chest fully expanded, shoulders up, nothing let out — NO exhale before the end; nothing on him moves; eyes steady, unblinking, reading the lens as another man's eyes. No smile, no snarl, no head toss. Frame holds.
+ACTING (the work is in the eyes and the breath): the decision is already made — nothing on him is broken. The lens is the one man who wrote him off — the coach who replaced him, the doctor who said six weeks, the striker who
+stopped looking at the goal. He cuts like cutting the rope that ties him to the bench; then he lets that man come closer, lifts his head, finds both his eyes, breathes in deep and holds it, and simply lets him see he is ready
+and that he is the bigger man — checking whether the other man knows it yet. Gaze always engaged, never glassy.
+END STATE: eyes straight into the lens, head over the left shoulder and still, chin slightly lifted, chest full on a held inhale, torso upright and side-on, hands unseen; camera at 0.7 m on his left at shoulder height, jersey
+wall soft at the left edge.
+AUDIO — section 5: dialogue in Portuguese only, the coach's voice deep and bass; echo of the corridor, the hero's unhurried footsteps fading toward the exit, distant pitch sounds. Section 6: quiet dry dressing room — low HVAC
+hum, faint fluorescent buzz, the bench creaking once at 6s; a deep inhale at 6-7s then held; 7-8s three or four quick steel snips with a soft knit crunch, close-mic; 8s the sleeve dropping on carpet; at the head
+turn one LONG audible nasal inhale (10-11s), then the silence of a held breath — no exhale. No music, no dialogue.
+No music, no text, no logos, no watermark.

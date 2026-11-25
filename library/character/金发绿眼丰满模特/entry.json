@@ -1,0 +1,70 @@
+{
+  "kind": "character",
+  "kindLabel": "人物",
+  "name": "金发绿眼丰满模特",
+  "files": [
+    {
+      "file": "金发模特-人物板.jpg",
+      "sha256": "7204ebaccbfa395c8eec0f9abd203863d75612ac1de379d5fd64f1567edf0328",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\同材质同款式爆款-复刻-20261122\\work\\card\\金发模特-人物板.jpg",
+      "project": null,
+      "addedAt": "2026-11-23T07:04:56.646Z"
+    },
+    {
+      "file": "人物-脸部-v2.png",
+      "sha256": "2c63352586a9054b1211de7d4ed68ca9fda1579e12300f0f24fe5f211a2aea4d",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\同材质同款式爆款-复刻-20261122\\work\\card\\人物-脸部-v2.png",
+      "project": null,
+      "addedAt": "2026-11-23T07:04:57.066Z"
+    },
+    {
+      "file": "人物-正面-v2.png",
+      "sha256": "1692e5118cb6f0f8e5275523ecd144aa40d5063fba14d2f12399038c5903e76f",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\同材质同款式爆款-复刻-20261122\\work\\card\\人物-正面-v2.png",
+      "project": null,
+      "addedAt": "2026-11-23T07:04:57.473Z"
+    },
+    {
+      "file": "人物-侧面.png",
+      "sha256": "5fd22975ebe171c29ea7627df92104b83b6ab37ca40fce12a5aeeaac3cdde5de",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\同材质同款式爆款-复刻-20261122\\work\\card\\人物-侧面.png",
+      "project": null,
+      "addedAt": "2026-11-23T07:04:57.886Z"
+    },
+    {
+      "file": "人物-背面.png",
+      "sha256": "b9ed750caf08f24ecd8233800e6b544cdc7bb83e73c2c526fda28cf9ffd3af9d",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\同材质同款式爆款-复刻-20261122\\work\\card\\人物-背面.png",
+      "project": null,
+      "addedAt": "2026-11-23T07:04:58.259Z"
+    }
+  ],
+  "notes": [
+    {
+      "note": "参考用户模特卡 image(10) 的五官、身材、发型重新生成（不含卡上原内衣），穿白底黑波点款+卡其束脚裤；脸部/正面/侧面/背面；助手核图，用户未过目",
+      "project": null,
+      "at": "2026-11-23T07:04:56.646Z"
+    },
+    {
+      "note": "参考用户模特卡 image(10) 的五官、身材、发型重新生成（不含卡上原内衣），穿白底黑波点款+卡其束脚裤；脸部/正面/侧面/背面；助手核图，用户未过目",
+      "project": null,
+      "at": "2026-11-23T07:04:57.066Z"
+    },
+    {
+      "note": "参考用户模特卡 image(10) 的五官、身材、发型重新生成（不含卡上原内衣），穿白底黑波点款+卡其束脚裤；脸部/正面/侧面/背面；助手核图，用户未过目",
+      "project": null,
+      "at": "2026-11-23T07:04:57.473Z"
+    },
+    {
+      "note": "参考用户模特卡 image(10) 的五官、身材、发型重新生成（不含卡上原内衣），穿白底黑波点款+卡其束脚裤；脸部/正面/侧面/背面；助手核图，用户未过目",
+      "project": null,
+      "at": "2026-11-23T07:04:57.886Z"
+    },
+    {
+      "note": "参考用户模特卡 image(10) 的五官、身材、发型重新生成（不含卡上原内衣），穿白底黑波点款+卡其束脚裤；脸部/正面/侧面/背面；助手核图，用户未过目",
+      "project": null,
+      "at": "2026-11-23T07:04:58.259Z"
+    }
+  ],
+  "tags": []
+}

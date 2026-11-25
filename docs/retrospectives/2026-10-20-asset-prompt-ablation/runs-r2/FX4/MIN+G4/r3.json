@@ -1,0 +1,29 @@
+{
+  "fixture": "FX4",
+  "variant": "MIN+G4",
+  "sample": 3,
+  "packSha256": "bc489f2767111ded91087a3e123ebb82edc76e2a48af3ebc920730e95ba32d6f",
+  "model": "gpt-6-sol",
+  "status": "valid",
+  "outputFile": "runs-r2/FX4/MIN+G4/r3.a1.txt",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started": "2026-10-21T03:25:00.256Z",
+      "exitCode": 0,
+      "status": "valid",
+      "itemTypes": {
+        "error": 1,
+        "agent_message": 1
+      },
+      "usage": {
+        "input_tokens": 30438,
+        "cached_input_tokens": 29184,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 385,
+        "reasoning_output_tokens": 97
+      },
+      "outputSha256": "60c60d4b5af6798b0502ef9ab1f11612c835e23304b7a0d47bb5d70dbe583e46"
+    }
+  ]
+}

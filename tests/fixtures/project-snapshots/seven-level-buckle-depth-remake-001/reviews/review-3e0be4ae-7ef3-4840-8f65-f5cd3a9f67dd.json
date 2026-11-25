@@ -1,0 +1,11 @@
+{
+  "id": "review-3e0be4ae-7ef3-4840-8f65-f5cd3a9f67dd",
+  "artifactId": "depth-segment-003-v4",
+  "decision": "approved",
+  "note": "用户在当前对话选择A，批准Gate 3 v3的33项最终资产；不授权视频生成、上传、付费、自动重试、发布或投放",
+  "correction": null,
+  "createdAt": "2026-08-18T01:14:49.290Z",
+  "actor": "human",
+  "submittedArtifactSha256": "80ab28bdb9150860ae66c52a99910c85cd31365d956575d91af36cef341dc830",
+  "artifactSha256": "80ab28bdb9150860ae66c52a99910c85cd31365d956575d91af36cef341dc830"
+}

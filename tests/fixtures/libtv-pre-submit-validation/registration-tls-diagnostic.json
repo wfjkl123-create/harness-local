@@ -1,0 +1,18 @@
+{
+  "kind": "libtv_cli_failure_diagnostics_v1",
+  "command": "node",
+  "exitCode": 1,
+  "stdout": "",
+  "stderr": "API Request Error: TypeError: fetch failed\n    at node:internal/deps/undici/undici:15141:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async requestJson (/snapshot/temp/libtv-pkg-runtime.js:5235:11)\n    at async createThirdAssetCli (/snapshot/temp/libtv-pkg-runtime.js:7370:15)\n    at async Promise.all (index 1)\n    at async runSeedanceComplianceCheckCli (/snapshot/temp/libtv-pkg-runtime.js:7434:25)\n    at async runGenerationNode (/snapshot/temp/libtv-pkg-runtime.js:9281:24)\n    at async executeCanvasNodeRunFromDetail (/snapshot/temp/libtv-pkg-runtime.js:14375:20)\n    at async executeNodeRunAfterFlush (/snapshot/temp/libtv-pkg-runtime.js:17324:3)\n    at async executeLibtvNodeLegacyMain (/snapshot/temp/libtv-pkg-runtime.js:17819:5) {\n  [cause]: Error: Client network socket disconnected before secure TLS connection was established\n      at TLSSocket.onConnectEnd (node:internal/tls/wrap:1839:19)\n      at TLSSocket.emit (node:events:531:35)\n      at endReadableNT (node:internal/streams/readable:1698:12)\n      at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {\n    code: 'ECONNRESET',\n    path: undefined,\n    host: 'api.liblib.tv',\n    port: 443,\n    localAddress: null\n  }\n}\nAPI Request Error: TypeError: fetch failed\n    at node:internal/deps/undici/undici:15141:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async requestJson (/snapshot/temp/libtv-pkg-runtime.js:5235:11)\n    at async createThirdAssetCli (/snapshot/temp/libtv-pkg-runtime.js:7370:15)\n    at async Promise.all (index 2)\n    at async runSeedanceComplianceCheckCli (/snapshot/temp/libtv-pkg-runtime.js:7434:25)\n    at async runGenerationNode (/snapshot/temp/libtv-pkg-runtime.js:9281:24)\n    at async executeCanvasNodeRunFromDetail (/snapshot/temp/libtv-pkg-runtime.js:14375:20)\n    at async executeNodeRunAfterFlush (/snapshot/temp/libtv-pkg-runtime.js:17324:3)\n    at async executeLibtvNodeLegacyMain (/snapshot/temp/libtv-pkg-runtime.js:17819:5) {\n  [cause]: Error: Client network socket disconnected before secure TLS connection was established\n      at TLSSocket.onConnectEnd (node:internal/tls/wrap:1839:19)\n      at TLSSocket.emit (node:events:531:35)\n      at endReadableNT (node:internal/streams/readable:1698:12)\n      at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {\n    code: 'ECONNRESET',\n    path: undefined,\n    host: 'api.liblib.tv',\n    port: 443,\n    localAddress: null\n  }\n}\n校验失败:\n  - 您有图片/视频/音频未通过Seedance2.0的合规检测，请前往素材库完成合规资产录入后再使用\n",
+  "failureClassification": {
+    "category": "ASSET_REGISTRATION_NETWORK_FAILURE",
+    "contentRejectionConfirmed": false,
+    "taskCreationConfirmed": false
+  },
+  "stdoutBytes": 0,
+  "stderrBytes": 2665,
+  "capturedAt": "2026-10-22T08:47:52.182Z",
+  "redaction": "known secrets plus full credential-bearing lines; max8192characters per stream",
+  "runId": "libtv-video-3ea6d627-eaa0-4240-890e-792d9596283a",
+  "fingerprintSha256": "f20d9ee305772b033515bfb6c00300b84f804239728059d2cb8202d9fccc51f9"
+}

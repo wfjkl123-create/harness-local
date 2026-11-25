@@ -1,0 +1,29 @@
+{
+  "method": "same inputs against pre-change intake module, shared current dependencies; full return value equality",
+  "result": [
+    {
+      "case": "faithful_remake",
+      "unchanged": true
+    },
+    {
+      "case": "source_modification",
+      "unchanged": true
+    },
+    {
+      "case": "unresolved",
+      "unchanged": true
+    },
+    {
+      "case": "missing_source",
+      "unchanged": true
+    },
+    {
+      "case": "research",
+      "unchanged": true
+    },
+    {
+      "case": "opt_out",
+      "unchanged": true
+    }
+  ]
+}

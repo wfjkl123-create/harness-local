@@ -1,0 +1,5 @@
+{
+  "fixture": "same old-original/new-remake conflict, with valid original fingerprint evidence",
+  "actual": "current intake and route fingerprints conflict or are missing; resolve direction through the existing intake workflow before selecting original-story options",
+  "passed": true
+}

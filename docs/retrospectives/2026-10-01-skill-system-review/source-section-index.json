@@ -1,0 +1,754 @@
+[
+  {
+    "file": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/sources/motiondojo-v1-SKILL.md",
+    "sha256": "769e5672ba95ba544f495222925f19cfb34e66494b0b5fdcb56bdccbb5c19c20",
+    "lines": 419,
+    "sections": [
+      {
+        "line": 6,
+        "heading": "# Motiondojo v1 — Genjutsu Motion Transfer"
+      },
+      {
+        "line": 16,
+        "heading": "## THE THREE FORMS"
+      },
+      {
+        "line": 28,
+        "heading": "## THE MOUTH LOCK (HARD — IN THE INTRO PARAGRAPH)"
+      },
+      {
+        "line": 40,
+        "heading": "## WORKFLOW"
+      },
+      {
+        "line": 67,
+        "heading": "## THE ORDER"
+      },
+      {
+        "line": 92,
+        "heading": "## INTRO PARAGRAPH"
+      },
+      {
+        "line": 118,
+        "heading": "## STYLE PREFIX"
+      },
+      {
+        "line": 132,
+        "heading": "## NO ON-SCREEN TEXT"
+      },
+      {
+        "line": 138,
+        "heading": "## CRITICAL BLOCKS"
+      },
+      {
+        "line": 194,
+        "heading": "## REFERENCE LINES"
+      },
+      {
+        "line": 208,
+        "heading": "## GEOMETRY MAP"
+      },
+      {
+        "line": 216,
+        "heading": "## FIRST FRAME"
+      },
+      {
+        "line": 222,
+        "heading": "## LENS LOCK"
+      },
+      {
+        "line": 233,
+        "heading": "## CAMERA"
+      },
+      {
+        "line": 260,
+        "heading": "## LIGHT AND COLOUR"
+      },
+      {
+        "line": 268,
+        "heading": "## ATMOSPHERE"
+      },
+      {
+        "line": 274,
+        "heading": "## ACTION TIMING"
+      },
+      {
+        "line": 284,
+        "heading": "## PHYSICS"
+      },
+      {
+        "line": 292,
+        "heading": "## ACTING"
+      },
+      {
+        "line": 298,
+        "heading": "## AUDIO"
+      },
+      {
+        "line": 311,
+        "heading": "## LOCKS"
+      },
+      {
+        "line": 321,
+        "heading": "## REFERENCE BUILD — FORM 3, TWO PERFORMERS, MOUTHS CLOSED"
+      },
+      {
+        "line": 377,
+        "heading": "## HOUSE RULES"
+      },
+      {
+        "line": 387,
+        "heading": "## PRE-DELIVERY PASS"
+      },
+      {
+        "line": 403,
+        "heading": "## REPAIR PASS"
+      }
+    ]
+  },
+  {
+    "file": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/sources/scenecraft-v1-SKILL.md",
+    "sha256": "78b43c660883a80d07c77f921049e15312cd53fd9b1e901bee7aa0316e8ef57b",
+    "lines": 334,
+    "sections": [
+      {
+        "line": 6,
+        "heading": "# Scenecraft v1 — Scene Plate Director"
+      },
+      {
+        "line": 14,
+        "heading": "## THE PLATE MENU"
+      },
+      {
+        "line": 27,
+        "heading": "## MODEL ROUTING"
+      },
+      {
+        "line": 45,
+        "heading": "## THE WORKFLOW"
+      },
+      {
+        "line": 71,
+        "heading": "## COMPOSITION — THE SILENT PLANNING PASS"
+      },
+      {
+        "line": 75,
+        "heading": "### The six buckets"
+      },
+      {
+        "line": 84,
+        "heading": "### The frame grid"
+      },
+      {
+        "line": 99,
+        "heading": "### The resolution filter"
+      },
+      {
+        "line": 111,
+        "heading": "## THE FIVE-PARAGRAPH PROSE STRUCTURE"
+      },
+      {
+        "line": 126,
+        "heading": "### Writing rules inside the prose"
+      },
+      {
+        "line": 140,
+        "heading": "## THE OVERLAY LINE (VERBATIM, PARAGRAPH 2)"
+      },
+      {
+        "line": 148,
+        "heading": "## LIGHT"
+      },
+      {
+        "line": 162,
+        "heading": "## ATMOSPHERE — FULL FRAME, NEVER FOG"
+      },
+      {
+        "line": 174,
+        "heading": "## REGISTERS"
+      },
+      {
+        "line": 188,
+        "heading": "### Night"
+      },
+      {
+        "line": 200,
+        "heading": "## CAPTURE AND FINISH (PARAGRAPH 5)"
+      },
+      {
+        "line": 206,
+        "heading": "### The finish — people in frame"
+      },
+      {
+        "line": 212,
+        "heading": "### The finish — no people in frame"
+      },
+      {
+        "line": 222,
+        "heading": "## PLATE A — ENVIRONMENT (EXAMPLE)"
+      },
+      {
+        "line": 238,
+        "heading": "## PLATE B — PEOPLE IN SCENE"
+      },
+      {
+        "line": 256,
+        "heading": "### Plate B example"
+      },
+      {
+        "line": 274,
+        "heading": "## PLATE C — COVERAGE SET"
+      },
+      {
+        "line": 287,
+        "heading": "## PLATE D — PLATE EDIT"
+      },
+      {
+        "line": 305,
+        "heading": "## PRE-DELIVERY PASS"
+      },
+      {
+        "line": 320,
+        "heading": "## REPAIR PASS"
+      }
+    ]
+  },
+  {
+    "file": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/sources/castkit-v1-SKILL.md",
+    "sha256": "1f3baec1f908f7a8e015160f4f70bc89b52dffedd72f9ee6f8ce80cc08fc14e9",
+    "lines": 503,
+    "sections": [
+      {
+        "line": 6,
+        "heading": "# Castkit v1 — Character & Outfit Builder"
+      },
+      {
+        "line": 10,
+        "heading": "## The five stations"
+      },
+      {
+        "line": 24,
+        "heading": "## STEP ZERO — THE RENDER FORK"
+      },
+      {
+        "line": 38,
+        "heading": "### The animated style lock"
+      },
+      {
+        "line": 52,
+        "heading": "## CORE PRINCIPLES"
+      },
+      {
+        "line": 54,
+        "heading": "### Two axes — keep them separate"
+      },
+      {
+        "line": 62,
+        "heading": "### The flattering ceiling (every face, both styles)"
+      },
+      {
+        "line": 68,
+        "heading": "### Prompt economy"
+      },
+      {
+        "line": 81,
+        "heading": "## THE FLAT GRAY FIELD (LOCKED DEFAULT)"
+      },
+      {
+        "line": 91,
+        "heading": "### PHOTOREAL FLAT CLOSE — verbatim on every photoreal plate"
+      },
+      {
+        "line": 105,
+        "heading": "### ANIMATED FLAT CLOSE — verbatim on every animated plate, style lock first"
+      },
+      {
+        "line": 127,
+        "heading": "## READING REFERENCES"
+      },
+      {
+        "line": 146,
+        "heading": "## THE PRE-PROMPT CHECK"
+      },
+      {
+        "line": 168,
+        "heading": "# STATION 0 — FACE LOCK"
+      },
+      {
+        "line": 170,
+        "heading": "## Stage 1 — The text spec"
+      },
+      {
+        "line": 186,
+        "heading": "## Stage 2 — The tool fork"
+      },
+      {
+        "line": 199,
+        "heading": "## Step 0.1 — Soul Cinema test (optional, photoreal only)"
+      },
+      {
+        "line": 209,
+        "heading": "## Step 0.2 — The canonical lock"
+      },
+      {
+        "line": 235,
+        "heading": "# STATION 1 — ADDITIONS"
+      },
+      {
+        "line": 274,
+        "heading": "# STATION 2 — OUTFIT BUILD (SINGLE IMAGE)"
+      },
+      {
+        "line": 276,
+        "heading": "## Step 1 — The outfit proposal (text only)"
+      },
+      {
+        "line": 280,
+        "heading": "## Step 2 — Build it directly on the character"
+      },
+      {
+        "line": 302,
+        "heading": "## Repair only — the invisible mannequin plate"
+      },
+      {
+        "line": 322,
+        "heading": "# STATION 3 — OUTFIT REPLACEMENT"
+      },
+      {
+        "line": 336,
+        "heading": "# STATION 4 — CHARACTER SHEETS"
+      },
+      {
+        "line": 344,
+        "heading": "## 3-panel layout"
+      },
+      {
+        "line": 350,
+        "heading": "## Orientation lock — dead-on always"
+      },
+      {
+        "line": 366,
+        "heading": "## The headless cut — chosen by the neckline"
+      },
+      {
+        "line": 384,
+        "heading": "### Variant A — ghost mannequin"
+      },
+      {
+        "line": 392,
+        "heading": "### Variant B — clean neck cut"
+      },
+      {
+        "line": 402,
+        "heading": "## 3-panel prompt"
+      },
+      {
+        "line": 424,
+        "heading": "## Extra panels — the 6-panel (explicit request only)"
+      },
+      {
+        "line": 434,
+        "heading": "## Rules for every sheet"
+      },
+      {
+        "line": 446,
+        "heading": "## UNIVERSAL RULES"
+      },
+      {
+        "line": 459,
+        "heading": "## DELIVERY"
+      },
+      {
+        "line": 465,
+        "heading": "## PRE-DELIVERY PASS"
+      },
+      {
+        "line": 480,
+        "heading": "## REPAIR PASS"
+      }
+    ]
+  },
+  {
+    "file": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/sources/shotcaller-v1-SKILL.md",
+    "sha256": "890ed4de49d2c169380de78363f7080b95a688719820bc2da7c7979bb1af4eec",
+    "lines": 661,
+    "sections": [
+      {
+        "line": 6,
+        "heading": "# Shotcaller v1 — Seedance Cinema Director"
+      },
+      {
+        "line": 16,
+        "heading": "## STEP ZERO — TARGET VERSION"
+      },
+      {
+        "line": 33,
+        "heading": "## DELIVERY"
+      },
+      {
+        "line": 65,
+        "heading": "## WRITE THE VISIBLE"
+      },
+      {
+        "line": 81,
+        "heading": "## THE SPINE (LOCKED ORDER)"
+      },
+      {
+        "line": 106,
+        "heading": "## 1 — HEADER"
+      },
+      {
+        "line": 116,
+        "heading": "## 2 — STYLE PREFIX"
+      },
+      {
+        "line": 132,
+        "heading": "## 3 — NO ON-SCREEN TEXT"
+      },
+      {
+        "line": 140,
+        "heading": "## 4 — CRITICAL BLOCKS"
+      },
+      {
+        "line": 158,
+        "heading": "## 5 — ASSETS"
+      },
+      {
+        "line": 178,
+        "heading": "## 6 — GEOMETRY MAP"
+      },
+      {
+        "line": 188,
+        "heading": "## 7 — FIRST FRAME"
+      },
+      {
+        "line": 196,
+        "heading": "## 8 — OPTICS"
+      },
+      {
+        "line": 220,
+        "heading": "## 9 — CAMERA"
+      },
+      {
+        "line": 237,
+        "heading": "## 10 — LIGHT & COLOUR"
+      },
+      {
+        "line": 249,
+        "heading": "## 11 — ATMOSPHERE"
+      },
+      {
+        "line": 259,
+        "heading": "## 12 — ACTION TIMING"
+      },
+      {
+        "line": 270,
+        "heading": "## 13 — PHYSICS"
+      },
+      {
+        "line": 280,
+        "heading": "## 14 — ACTING"
+      },
+      {
+        "line": 288,
+        "heading": "## 15 — AUDIO"
+      },
+      {
+        "line": 310,
+        "heading": "## 16 — LOCKS"
+      },
+      {
+        "line": 328,
+        "heading": "# THE DIALOGUE SYSTEM"
+      },
+      {
+        "line": 334,
+        "heading": "## Step 1 — Script intake"
+      },
+      {
+        "line": 358,
+        "heading": "## Step 2 — THE SCRIPT (first critical block)"
+      },
+      {
+        "line": 374,
+        "heading": "## Step 3 — ONE MOUTH SPEAKS AT A TIME (two or more in frame)"
+      },
+      {
+        "line": 382,
+        "heading": "## Step 4 — Action Timing binds each line to a body"
+      },
+      {
+        "line": 386,
+        "heading": "## Step 5 — AUDIO is the performance"
+      },
+      {
+        "line": 403,
+        "heading": "### The delivery spec — vocabulary"
+      },
+      {
+        "line": 424,
+        "heading": "### Microphone proximity (when speakers hold mics)"
+      },
+      {
+        "line": 430,
+        "heading": "### Dialogue length discipline"
+      },
+      {
+        "line": 437,
+        "heading": "## Reference build — dialogue inside a product shot"
+      },
+      {
+        "line": 512,
+        "heading": "# VIDEO EXTENSION"
+      },
+      {
+        "line": 516,
+        "heading": "## The continuity paragraph (right after the header, always)"
+      },
+      {
+        "line": 524,
+        "heading": "## What changes in the spine for an extension"
+      },
+      {
+        "line": 536,
+        "heading": "## Extension types"
+      },
+      {
+        "line": 547,
+        "heading": "## Extension rules"
+      },
+      {
+        "line": 555,
+        "heading": "# THE LIPSYNC PROTOCOL"
+      },
+      {
+        "line": 581,
+        "heading": "# STROBE"
+      },
+      {
+        "line": 597,
+        "heading": "## HOUSE RULES"
+      },
+      {
+        "line": 611,
+        "heading": "## PRE-DELIVERY PASS"
+      },
+      {
+        "line": 635,
+        "heading": "## REPAIR PASS"
+      }
+    ]
+  },
+  {
+    "file": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/sources/story-bible-builder/SKILL.md",
+    "sha256": "c3f44e2d8e890da070fb1b41bd498cd9bfb71d3550048f1c74d4bea5e00f8145",
+    "lines": 200,
+    "sections": [
+      {
+        "line": 6,
+        "heading": "# Story Bible Builder"
+      },
+      {
+        "line": 16,
+        "heading": "## WHAT THIS SKILL IS FOR"
+      },
+      {
+        "line": 24,
+        "heading": "## TWO WAYS THE BIBLE GETS USED"
+      },
+      {
+        "line": 28,
+        "heading": "### Mode 1 — Standalone canon reference"
+      },
+      {
+        "line": 34,
+        "heading": "### Mode 2 — Context source for a video prompt director skill"
+      },
+      {
+        "line": 51,
+        "heading": "## THE STRUCTURE OF THE OUTPUT"
+      },
+      {
+        "line": 72,
+        "heading": "## THE BUILD FLOW"
+      },
+      {
+        "line": 74,
+        "heading": "### Step 0 — Scope check (fast)"
+      },
+      {
+        "line": 85,
+        "heading": "### Step 1 — The spine (premise, thesis, world timeline, aesthetic)"
+      },
+      {
+        "line": 95,
+        "heading": "### Step 2 — Factions, locations, world rules (sections 5–7)"
+      },
+      {
+        "line": 105,
+        "heading": "### Step 3 — The characters (section 8, the biggest section)"
+      },
+      {
+        "line": 122,
+        "heading": "### Step 4 — Relationships and ensemble dynamics (section 9)"
+      },
+      {
+        "line": 130,
+        "heading": "### Step 5 — Structural engines (section 10)"
+      },
+      {
+        "line": 136,
+        "heading": "### Step 6 — Production rules (section 11)"
+      },
+      {
+        "line": 148,
+        "heading": "### Step 7 — Assembly and \"when this skill is active\" (section 12)"
+      },
+      {
+        "line": 172,
+        "heading": "## HOUSE PRINCIPLES (HOLD THROUGH EVERY INTERVIEW)"
+      },
+      {
+        "line": 188,
+        "heading": "## REFERENCE FILES"
+      },
+      {
+        "line": 198,
+        "heading": "## WHEN THE USER ONLY WANTS PART OF THIS"
+      }
+    ]
+  },
+  {
+    "file": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/sources/story-bible-builder/character-interview.md",
+    "sha256": "84bae39ff58e9a0e1ad5422faabd340ecf428cb14e12b3dd138ccf625a46a327",
+    "lines": 137,
+    "sections": [
+      {
+        "line": 1,
+        "heading": "# Character Interview"
+      },
+      {
+        "line": 9,
+        "heading": "## 1. Function"
+      },
+      {
+        "line": 21,
+        "heading": "## 2. Visual lock"
+      },
+      {
+        "line": 38,
+        "heading": "## 3. Backstory"
+      },
+      {
+        "line": 48,
+        "heading": "## 4. Present-tense psychology"
+      },
+      {
+        "line": 58,
+        "heading": "## 5. Speech"
+      },
+      {
+        "line": 76,
+        "heading": "## 6. Movement"
+      },
+      {
+        "line": 91,
+        "heading": "## 7. Stillness"
+      },
+      {
+        "line": 103,
+        "heading": "## 8. Musical voice (music scope only)"
+      },
+      {
+        "line": 120,
+        "heading": "## 9. Sub-beats (optional)"
+      },
+      {
+        "line": 131,
+        "heading": "## Iterate"
+      }
+    ]
+  },
+  {
+    "file": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/sources/story-bible-builder/character-section-format.md",
+    "sha256": "7478dc7d14fdcc204101c98f5eb5c9320f9cb4ee142916c636194ae9fe674c90",
+    "lines": 55,
+    "sections": [
+      {
+        "line": 1,
+        "heading": "# Character Section Format"
+      },
+      {
+        "line": 7,
+        "heading": "## Structure per character"
+      },
+      {
+        "line": 10,
+        "heading": "### [NAME] — *[Role tag]*"
+      },
+      {
+        "line": 33,
+        "heading": "## Rules"
+      },
+      {
+        "line": 53,
+        "heading": "## Reference the demo bible"
+      }
+    ]
+  },
+  {
+    "file": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/sources/story-bible-builder/example-bible-excerpts.md",
+    "sha256": "80aeaaaefd7dace7749fe99b4dd42ed3ef8b2e82403df0614e0b0f9fcfd6d43f",
+    "lines": 115,
+    "sections": [
+      {
+        "line": 1,
+        "heading": "# Example Bible Excerpts"
+      },
+      {
+        "line": 9,
+        "heading": "## Example — One-line premise"
+      },
+      {
+        "line": 17,
+        "heading": "## Example — Thesis"
+      },
+      {
+        "line": 25,
+        "heading": "## Example — Aesthetic era differentiation"
+      },
+      {
+        "line": 37,
+        "heading": "## Example — Faction"
+      },
+      {
+        "line": 45,
+        "heading": "## Example — Location"
+      },
+      {
+        "line": 53,
+        "heading": "## Example — Character section"
+      },
+      {
+        "line": 56,
+        "heading": "### MAREN — *The Eldest*"
+      },
+      {
+        "line": 79,
+        "heading": "## Example — Ensemble dynamics"
+      },
+      {
+        "line": 89,
+        "heading": "## Example — Structural engine"
+      },
+      {
+        "line": 99,
+        "heading": "## Example — Production rule"
+      },
+      {
+        "line": 111,
+        "heading": "## The universal signal"
+      }
+    ]
+  }
+]

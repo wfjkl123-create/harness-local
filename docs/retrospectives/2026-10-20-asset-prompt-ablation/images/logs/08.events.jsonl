@@ -1,0 +1,6 @@
+{"type":"thread.started","thread_id":"01a15c9b-8b67-7e63-989a-eb54c4badac1"}
+{"type":"item.completed","item":{"id":"item_0","type":"error","message":"Under-development features enabled: chronicle. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/wangfan/.codex/config.toml."}}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"我会按原文调用一次 image_gen。"}}
+{"type":"item.completed","item":{"id":"item_2","type":"agent_message","text":"done"}}
+{"type":"turn.completed","usage":{"input_tokens":66346,"cached_input_tokens":62464,"cache_write_input_tokens":0,"output_tokens":756,"reasoning_output_tokens":100}}

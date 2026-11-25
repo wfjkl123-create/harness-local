@@ -1,0 +1,10 @@
+var CANVAS_NODE_RUN_HANDLERS = {
+  text: runNode6,
+  image: runNode3,
+  video: runNode8,
+  audio: runNode,
+  script: runNode4,
+  storyboard: runNode5,
+  group: runNode2,
+  "video-clip": runNode7
+};

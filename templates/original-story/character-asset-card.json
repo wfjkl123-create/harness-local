@@ -1,0 +1,27 @@
+{
+  "scope": "original_story_only",
+  "draftOnly": true,
+  "characterId": null,
+  "identityReference": null,
+  "age": null,
+  "individualAppearance": null,
+  "hair": null,
+  "bodyProportions": null,
+  "wardrobe": null,
+  "requiredShotCoverage": [],
+  "chosenLayout": null,
+  "lighting": "broad diffuse light; neutral white balance",
+  "skinGoal": "age-appropriate natural texture and restrained highlights",
+  "referenceResponsibilities": [],
+  "templateSource": {
+    "path": "knowledge/asset-prompt-templates.md",
+    "section": "模板 B：双头像 + 服装正背面（视频生成优化版）"
+  },
+  "styleLibraryTemplates": [
+    "character-design-sheet",
+    "realistic-photography"
+  ],
+  "skillsApplied": [],
+  "actualVideoInputs": [],
+  "acceptance": []
+}

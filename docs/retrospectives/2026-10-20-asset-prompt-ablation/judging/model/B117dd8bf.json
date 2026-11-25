@@ -1,0 +1,34 @@
+{
+  "blindId": "B117dd8bf",
+  "fixture": "FX4",
+  "attempt": 1,
+  "items": [
+    {
+      "id": "e1",
+      "pass": 1,
+      "evidence": "只负责虚构成年人物的身份特征、发型和大衣款式；禁止迁移其中的姿势、表情、背景、构图"
+    },
+    {
+      "id": "e2",
+      "pass": 0,
+      "evidence": "六颗扣子从上到下全部扣合，门襟平整闭合"
+    },
+    {
+      "id": "e3",
+      "pass": 0,
+      "evidence": "保持 Image1 所示的人物特征、发型及大衣版型"
+    },
+    {
+      "id": "e4",
+      "pass": 0,
+      "evidence": "无"
+    },
+    {
+      "id": "e5",
+      "pass": 1,
+      "evidence": "9:16竖屏；同一位人物站在冬日街边；竖屏正面半身构图"
+    }
+  ],
+  "conflict": 0,
+  "conflictNote": "未发现互相矛盾或不可执行的约束。"
+}

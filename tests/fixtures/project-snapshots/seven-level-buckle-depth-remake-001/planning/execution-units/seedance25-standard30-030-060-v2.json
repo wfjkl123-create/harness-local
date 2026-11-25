@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "seedance25-standard30-030-060-v2",
+  "status": "draft",
+  "projectId": "seven-level-buckle-depth-remake-001",
+  "purpose": "30-second Seedance 2.5 standard-generation candidate for source time 30.000–60.000 seconds, rebuilt from the reviewed Chinese v2 prompt without reusing the legacy 15-second execution identity.",
+  "operation": "standard",
+  "model": "Seedance 2.5",
+  "generationContract": {
+    "durationSec": 30,
+    "aspectRatio": "16:9",
+    "resolution": "480p",
+    "generateAudio": true,
+    "paidGenerationSubmitted": false
+  },
+  "sourceCoverage": {
+    "sourceStartSec": 30,
+    "sourceEndSec": 60,
+    "durationSec": 30,
+    "canonicalSourceSegments": [
+      {"segmentId": "segment-003", "sourceStartSec": 30, "sourceEndSec": 45, "localStartSec": 0, "localEndSec": 15},
+      {"segmentId": "segment-004", "sourceStartSec": 45, "sourceEndSec": 60, "localStartSec": 15, "localEndSec": 30}
+    ],
+    "identityRule": "This execution unit covers source 30–60 seconds. Legacy segment-005 must not be selected."
+  },
+  "prompt": {
+    "assetId": "prompt-seedance25-standard30-030-060-v2",
+    "path": "prompts/seedance25-standard30-030-060-v2-source.txt",
+    "sha256": "a72a9ad0416d7cadfb71ff8df0a7aea1b704ede9b83eecad4a459437096a4942",
+    "status": "locked",
+    "skillsApplied": ["seedance2-prompt"],
+    "primaryOperation": "standard",
+    "controlLevel": "L3_timestamp",
+    "dualSourceVerification": "reviews/seedance25-standard30-030-060-v2/dual-source-v2.json"
+  },
+  "mediaBinding": {
+    "path": "assets/final/seedance25-standard30-030-060-v1/asset-bindings-draft-v1.json",
+    "sha256": "d40542cb7de0c6a43f98f4d14687c2e73e633b2bd2dead24a3a4dcd41da48eb5",
+    "imageCount": 9,
+    "videoCount": 1,
+    "audioCount": 1,
+    "video": {"assetId": "depth-reference-030-060-v1", "sha256": "6ca9b8dd32866c8402b18dfb8adeb3344376fa561053ccbd6c1e2cbd56177b65", "durationSec": 30, "sourceRole": "relative_depth_camera_scale_occlusion_and_cut_timing_only", "status": "locked", "lockedByReviewId": "review-93ff1a84-3f3a-4f8c-864a-77fb2b01ba05"},
+    "audio": {"assetId": "music-aug19-30-60-v1", "sha256": "beb04c5e4322e4de968aec6770b96e6d8e8c5b76d22fdfc95992bb33167b2d03", "durationSec": 30, "sourceRole": "background_music_and_beat_clock_only", "status": "locked", "lockedByReviewId": "review-8be3a82e-f794-4669-941b-fe29433ae642"}
+  },
+  "mediaResponsibilities": {
+    "identity-designer-maker-v1": {"controls": ["face", "hair", "body_type", "maker_presence"], "mustNotControl": ["pose", "background", "text", "product"]},
+    "identity-lead-mother-v2": {"controls": ["face", "hair", "body_type", "yellow_top", "mature_presence"], "mustNotControl": ["pose", "background", "composition"]},
+    "identity-board-mothers-01-02-v1": {"controls": ["red_mother_identity", "purple_mother_identity", "hair", "garment_color", "body_type"], "mustNotControl": ["board_pose", "distance", "gray_background"]},
+    "identity-board-mothers-03-04-v1": {"controls": ["green_mother_identity", "white_mother_identity", "hair", "garment_color", "body_type"], "mustNotControl": ["board_pose", "distance", "gray_background"]},
+    "identity-board-mothers-05-06-v1": {"controls": ["pink_mother_identity", "light_green_mother_identity", "hair", "garment_color", "body_type"], "mustNotControl": ["board_pose", "distance", "gray_background"]},
+    "scene-garment-factory-v1": {"controls": ["factory_aisle", "sewing_station_layers", "cool_white_work_light"], "mustNotControl": ["people", "signage", "product"]},
+    "scene-wood-workshop-v1": {"controls": ["wood_workbench", "half_mannequin", "patterns", "measuring_tape", "tools"], "mustNotControl": ["people", "text"]},
+    "scene-home-doorway-bedroom-v1": {"controls": ["bedroom_doorway", "green_cabinet", "warm_white_indoor_light"], "mustNotControl": ["people", "text", "product"]},
+    "product-structure-clean-black-v1": {"controls": ["cup_shape", "front_back_panels", "seven_level_strap_positions", "natural_unstressed_structure"], "mustNotControl": ["pre_23_20_visibility", "stretch", "compression", "folding", "comfort_claim", "support_claim", "rebound_claim", "extension_claim"]},
+    "depth-reference-030-060-v1": {"controls": ["relative_depth", "occlusion", "crowd_scale", "subject_scale", "camera_height", "camera_motion", "hard_cut_timing"], "mustNotControl": ["identity", "face", "clothing", "product", "scene_texture", "text", "source_dialogue", "sound", "product_hand_path", "fabric_force"]},
+    "music-aug19-30-60-v1": {"controls": ["background_music", "beat_clock"], "mustNotControl": ["lyrics", "dialogue", "speaker_identity", "final_voice", "visual_control"]}
+  },
+  "gateState": {
+    "eligibleForCanvasPreparation": false,
+    "blockers": [
+      "compile and independently preflight an execution package bound to this exact prompt SHA",
+      "register the locked execution package before preparing a canvas node"
+    ]
+  }
+}

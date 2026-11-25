@@ -1,0 +1,97 @@
+{
+  "kind": "product",
+  "kindLabel": "产品",
+  "name": "背背佳矫姿内衣",
+  "files": [
+    {
+      "file": "背背佳肤色-三视图-v1.png",
+      "sha256": "dc7339f32a22a9036ab1cfb37e3118080ccd8c19584f7f270c13e348671ed177",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\背背佳-老公出轨误会-原片换人-20261118\\assets\\product\\背背佳肤色-三视图-v1.png",
+      "project": null,
+      "addedAt": "2026-11-19T10:28:45.707Z"
+    },
+    {
+      "file": "黑色-三视图-改色v2.png",
+      "sha256": "9c0ff9c3f1bfd6987b546c2e7689749e983c82f0a23819e77971d252a258053b",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\矫姿内衣-后半段统一替换-20261111\\assets\\product\\黑色-三视图-改色v2.png",
+      "project": null,
+      "addedAt": "2026-11-19T10:28:45.720Z"
+    },
+    {
+      "file": "肤色-三视图-v1.webp",
+      "sha256": "4b4b54be3c6c67164951f13cc68702dd028c6d6cfcfc990d09b43287953ef05c",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\矫姿内衣-后半段统一替换-20261111\\assets\\product\\肤色-三视图-v1.webp",
+      "project": null,
+      "addedAt": "2026-11-19T10:28:45.727Z"
+    },
+    {
+      "file": "product-3view.png",
+      "sha256": "7bfd891c14b5f8d21266bc30e79b5b2cc2cc6c426d10729653e2e2dbc266171c",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\矫姿内衣-试衣间驼背剧情-西语改版-20261111\\assets\\project\\product\\product-3view.png",
+      "project": null,
+      "addedAt": "2026-11-19T10:28:45.742Z"
+    },
+    {
+      "file": "PROD-fastened-user-v1.png",
+      "sha256": "d8f7497738600dcdd0d8202beff70131ac5b1c91e9db2b9f6df0f3c111c2371c",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\背背佳-商场闺蜜背刺-英语-20261117\\assets\\project\\product\\PROD-fastened-user-v1.png",
+      "project": null,
+      "addedAt": "2026-11-19T10:28:45.751Z"
+    },
+    {
+      "file": "PROD-unfastened-user-v1.png",
+      "sha256": "0571fdfbccce25e4eefbb3aa4525783675f1f85d7aad87f136ce479986ab4eab",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\背背佳-商场闺蜜背刺-英语-20261117\\assets\\project\\product\\PROD-unfastened-user-v1.png",
+      "project": null,
+      "addedAt": "2026-11-19T10:28:45.759Z"
+    },
+    {
+      "file": "产品参考-没扣时-扣上后-v1.jpg",
+      "sha256": "8347d3148796c3b5776e74b657fea29ef88177fbdc8f8382c8af7e4db32109de",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\背背佳-商场闺蜜背刺-英语-20261117\\assets\\project\\product\\产品参考-没扣时-扣上后-v1.jpg",
+      "project": null,
+      "addedAt": "2026-11-19T10:28:45.766Z"
+    },
+    {
+      "file": "用户产品说明-截图-4.png",
+      "sha256": "16fb6d8c4a9d1fbcd7df41853322087ab5a6ac07e22c9eab493325a68ca905d9",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\背背佳-商场闺蜜背刺-英语-20261117\\assets\\project\\product\\用户产品说明-截图-4.png",
+      "project": null,
+      "addedAt": "2026-11-19T10:28:45.773Z"
+    },
+    {
+      "file": "服装店-产品-没扣时-扣上后-拼图.jpg",
+      "sha256": "7bfa9b2c3dce259c9d3883f7e0a12aab1fee4c8d5b888ec79217b47bf6478c68",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\背背佳-服装店婆婆撑腰-英语-20261117\\assets\\project\\fix-v3\\product\\服装店-产品-没扣时-扣上后-拼图.jpg",
+      "project": null,
+      "addedAt": "2026-11-19T10:28:45.778Z"
+    },
+    {
+      "file": "背背佳肤色-未扣上-用户图.png",
+      "sha256": "588ce4783331b1b1e2729778cde1a35606ed770b3b01395b5b5d64aae50724c4",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\背背佳-豹纹换肤色-西语口播-20261118\\assets\\product\\背背佳肤色-未扣上-用户图.png",
+      "project": null,
+      "addedAt": "2026-11-19T10:28:45.782Z"
+    },
+    {
+      "file": "背背佳肤色-未扣上-用户图-x3.png",
+      "sha256": "f1a8bcb33915911e0b43b9a88869344881af42bfcbe1fb9589ecccd10c0eb20a",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\背背佳-豹纹换肤色-西语口播-20261118\\assets\\product\\背背佳肤色-未扣上-用户图-x3.png",
+      "project": null,
+      "addedAt": "2026-11-19T10:28:45.790Z"
+    }
+  ],
+  "notes": [
+    {
+      "note": "背背佳（矫姿内衣，肤色/黑色前扣款）三视图、扣上/未扣上状态与用户说明图；未扣上时胸下是平整面料，扣上才有3×3扣板",
+      "project": null,
+      "at": "2026-11-19T10:28:45.790Z"
+    }
+  ],
+  "tags": [
+    "背背佳",
+    "矫姿",
+    "前扣",
+    "TikTok"
+  ]
+}

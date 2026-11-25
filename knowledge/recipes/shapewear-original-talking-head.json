@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "shapewear-original-talking-head",
+  "title": "塑身/内衣原创口播（手持第一视角，人设反差钩子）",
+  "status": "backfilled_unverified",
+  "match": {
+    "routes": ["original_talking_head"],
+    "categories": ["shapewear", "briefs", "bra", "underwear"],
+    "hooks": ["age_reveal", "pov_first_person", "talking_head"]
+  },
+  "defaults": {
+    "resolution": "480p",
+    "generateAudio": true,
+    "aspectRatio": "9:16",
+    "durationSec": 24,
+    "referenceIntent": "inspiration",
+    "controlMode": "storyboard",
+    "segmentation": "story_beat：在核心判断说完后切为两段，第二段继承第一段结束状态",
+    "assetScope": ["character_board", "scene_multiview"],
+    "audioExecutionPlan": "native_generate"
+  },
+  "interviewDefaults": {
+    "inspiration_boundary": "只借鉴手持手机口播形式与户外步道氛围；不继承原片人物、商品、字幕、水印、地点和具体构图。",
+    "audience_and_use": "抖音千川信息流投放，面向关注身形与穿着状态的女性用户；用于商品页转化。",
+    "production_constraints": "24 秒、9:16 竖屏；输出 480p；开启生成声音。",
+    "story_and_product": "冲突：观众对年龄与身形的预设被反转；产品作为人物长期习惯自然出现；禁止身材羞辱、减重/医疗/保证式塑形承诺和竞品贬损。"
+  },
+  "diffQuestions": [
+    { "id": "persona", "prompt": "主讲人设是谁（年龄、气质、反差点）？", "satisfiedBy": "\\d{2}\\s*岁|(?:奶奶|阿姨|宝妈|职场|学生)" },
+    { "id": "product_name", "prompt": "带出的具体产品名称与一个核心卖点是什么？", "satisfiedBy": "(?:产品|卖点)[：:]" }
+  ],
+  "knownPitfalls": [
+    "高龄人设被磨皮成中年，年龄揭示失效。",
+    "口播只有动作清单，没有提问→揭示→习惯分享的情绪因果。",
+    "千川内衣类审核：避免暴露、功效夸大与医疗化表述。"
+  ],
+  "provenance": {
+    "projects": ["90s-elegant-shapewear-talkinghead-001"],
+    "gate5ReviewIds": [],
+    "notes": "从该项目 creative-brief-input 回填；原项目输出规格为 1080×1920，本配方按项目 480p 总规则改为 480p。尚无 Gate 5 人审通过证据。"
+  }
+}

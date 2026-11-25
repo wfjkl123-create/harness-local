@@ -1,0 +1,71 @@
+async function executeCanvasNodeRunFromDetail(params) {
+  const { detail, projectUuid, nodeKey } = params;
+  const rfNode = detail.nodes.find((n) => n.id === nodeKey);
+  if (!rfNode) {
+    console.error(`\u672A\u627E\u5230\u8282\u70B9: ${nodeKey}`);
+    process.exitCode = 1;
+    return;
+  }
+  if (rfNode.type === "custom" || rfNode.data?.type === "custom") {
+    console.error("\u5DF2\u5E9F\u5F03\uFF1ACLI \u4E0D\u652F\u6301\u5BF9 `custom` \u7C7B\u578B\u8282\u70B9\u6267\u884C run\u3002");
+    process.exitCode = 1;
+    return;
+  }
+  const typeKey = resolveRunnableCanvasNodeKey(rfNode);
+  const handler = typeKey !== "" ? CANVAS_NODE_RUN_HANDLERS[typeKey] : void 0;
+  if (!handler) {
+    const rfT = rfNode.type ?? "";
+    const dt = typeof rfNode.data?.type === "string" ? rfNode.data.type : "";
+    console.error(
+      `\u65E0\u6CD5\u6839\u636E\u8282\u70B9\u89E3\u6790\u53EF\u8FD0\u884C\u7684\u7C7B\u578B\uFF08node.type="${rfT}", data.type="${dt}"\uFF09\u3002CLI \u5DF2\u6CE8\u518C: ${SUPPORTED_TYPES_SORTED}`
+    );
+    process.exitCode = 1;
+    return;
+  }
+  let lastProgressLogMs = Date.now();
+  const onPollTick = /* @__PURE__ */ __name((info) => {
+    const now = Date.now();
+    const terminal = isTerminalTaskStatus(info.status);
+    if (terminal || now - lastProgressLogMs >= RUN_PROGRESS_LOG_INTERVAL_MS) {
+      console.error(`[run] task=${info.taskId} status=${info.status} progress=${info.progressPercent}%`);
+      lastProgressLogMs = now;
+    }
+  }, "onPollTick");
+  try {
+    const result = await handler({
+      projectUuid,
+      nodeKey,
+      onPollTick
+    });
+    if (!result.ok) {
+      printRunNodeFailure(result);
+      process.exitCode = 1;
+      return;
+    }
+    const outRfType = result.reactFlowNode.type;
+    const payload = {
+      nodeKey: result.nodeKey,
+      nodeType: typeof outRfType === "string" && outRfType !== "" ? outRfType : typeKey,
+      taskId: result.taskId,
+      status: result.status,
+      data: applyNodeMentionDisplayToNodeData(
+        await applyDisplayModelNameToNodeData(result.reactFlowNode.data)
+      )
+    };
+    const warn = result.warnings;
+    if (warn !== void 0 && warn.length > 0) {
+      payload.warnings = warn;
+    }
+    printCliJson(payload);
+    if (isFailureTaskStatus(result.status)) {
+      const failedReason = getRunNodeFailedReasonForCli(result.reactFlowNode.data);
+      if (failedReason) {
+        console.error(`\u751F\u6210\u5931\u8D25: ${failedReason}`);
+      }
+      process.exitCode = 1;
+    }
+  } catch (e) {
+    console.error(e instanceof Error ? e.message : e);
+    process.exitCode = 1;
+  }
+}

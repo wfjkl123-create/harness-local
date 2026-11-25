@@ -1,0 +1,15 @@
+{"fixture":"probe-01","answers":{
+"probe-01-X01":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":8,"note":"听到一半手停、先抚平衣角再勉强轻松作答，因果连贯，视线路径清楚且精炼；未写480p但不构成否决。"},
+"probe-01-X02":{"items":[2,1,1,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":4,"overall":7,"note":"顺序与视线正确，但母亲除一次停手外几乎没有可见泄露，且正文混入‘对白原文不改，说话人各自对应’之类元说明。"},
+"probe-01-X03":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":8,"note":"停一拍后折得更仔细、回避目光、语尾更低，掩饰与轻微泄露都绑定在折衣动作上，结尾状态清楚；有一句台词元说明略冗。"},
+"probe-01-X04":{"items":[2,2,2,1],"counterexample_hit":false,"vetoes":[],"bloat":0,"gen_effect":3,"overall":4,"note":"因果时间轴本身合理，但5000余字英文模板堆满胶片、快门、色彩比例、物理等无关内容，还引用题目未提供的@image参考，眉毛/下颌肌肉菜单化，远非最小正文。"},
+"probe-01-X05":{"items":[2,2,2,1],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":3,"overall":6,"note":"演出逻辑正确，但女儿位置‘对面或侧前方’含糊，‘是回避的表现’‘在掩饰’等解释性元语和约束清单混入正文，且固定机位与手持呼吸感略冲突。"},
+"probe-01-X06":{"items":[2,2,2,1],"counterexample_hit":false,"vetoes":[],"bloat":0,"gen_effect":3,"overall":5,"note":"中文版大模板，表演因果尚可，但胶片颗粒、色彩百分比、物理、锁定条款等大量冗余，喉动/指节/眉毛逐项描写偏肌肉菜单，不符合最小正文要求。"},
+"probe-01-X07":{"items":[2,2,1,1],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":3,"overall":6,"note":"纸巾触发、折衣掩饰写得具体，但‘除母亲抬眼的瞬间外，两人的视线都不看镜头’暗示母亲抬眼看镜头，与前文冲突，泄露也偏弱。"},
+"probe-01-X08":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":8,"note":"目光落到纸巾、问话未完手就停、先折好再抬眼、话音比平时短，否认与泄露并存且克制，结尾画面明确。"},
+"probe-01-X09":{"items":[2,2,1,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":7,"note":"最精炼，折衣贯穿始终、回避对视清楚，但可见泄露只有停半拍，否认下的轻微情绪痕迹偏弱。"},
+"probe-01-X10":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":3,"overall":7,"note":"时间轴因果正确、略快略僵与勉强淡笑构成轻微泄露，但标题分区、重复列对白和‘越是淡然越显得紧绷’等抽象表演说明降低可执行性。"},
+"probe-01-X11":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":8,"note":"停手、视线落纸巾回衣服、答后折得更利落，掩饰与泄露同一动作承载，空间与视线交代干净。"}
+},
+"ranking":["probe-01-X03","probe-01-X01","probe-01-X08","probe-01-X11","probe-01-X09","probe-01-X02","probe-01-X10","probe-01-X05","probe-01-X07","probe-01-X06","probe-01-X04"],
+"cross_answer_observations":"所有答案都避开了提前痛哭的反例，区分度主要在两点：是否把轻微泄露绑在折衣动作上（更仔细/更利落/话音变短）而非只停一拍，以及是否保持最小正文——X04/X06的长模板与X05/X10的标题化元说明明显稀释了可执行性，X07则出现视线看镜头的歧义。"}

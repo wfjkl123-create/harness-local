@@ -1,0 +1,29 @@
+{
+  "kind": "asset_prompt_ablation_preregistration_v1",
+  "round": 2,
+  "registeredAt": "2026-10-21",
+  "registeredBefore": "any round-2 run was executed",
+  "approval": "用户 2026-10-21 回复“批准第二轮用加一测试，两个失败模式也补进去”",
+  "fixtures": ["FX1", "FX2", "FX4"],
+  "excludedFixtures": { "FX3": "第一轮判为无区分度" },
+  "variants": "MIN；MIN+G1…G7（每次只加回一组；G7 仅 FX1）；MIN+G8；FULL；FULL+G8（G8 仅 FX1=PC1、FX4=PC2）",
+  "reuse": "MIN 与 FULL 执行包与第一轮 SHA 相同，复用第一轮的运行与裁判结果，不重跑",
+  "judge": "与第一轮相同的裁判模型、提示与 schema，不做调整，以保证可比",
+  "dependencyIndicators": {
+    "rule": "同第一轮：与被加回组字面一一对应的验收项，只作为依赖性指标",
+    "map": {
+      "FX1": { "e2": ["G7"], "e4": ["G3"], "e5": ["G5"], "e1": ["G8"] },
+      "FX2": { "e1": ["G3"], "e4": ["G5"] },
+      "FX4": { "e1": ["G2"], "e5": ["G3"], "e4": ["G8"] }
+    }
+  },
+  "decisionRules": {
+    "soloContribution": "MIN+Gx 相比 MIN：在 ≥2 道题上，至少一个非依赖关键项的通过样本数多 ≥2 → “单独有贡献”",
+    "localContribution": "只在 1 道题上满足上述条件 → “局部贡献”",
+    "noSoloContribution": "所有题上 MIN+Gx 与 MIN 每个非依赖关键项的差 ≤1 → “未观察到单独贡献”",
+    "otherwise": "不确定",
+    "G8Uptake": "G8 的目标项（FX1 e1、FX4 e4）是依赖性指标：FULL+G8 比 FULL 多 ≥2 → “写入后被采纳”。这只说明写作者会照写，能否防住失败要到图片阶段才知道。",
+    "G6Label": "G6 的结论继续标 weak_isolation",
+    "noPValues": "n=3，只报告方向性信号"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "scope": "original_story_optional_only",
+  "focused": {
+    "passed": 12,
+    "total": 12
+  },
+  "workflowRegression": {
+    "passed": 269,
+    "total": 269
+  },
+  "e2e": {
+    "passed": 46,
+    "total": 46
+  },
+  "verify": {
+    "passed": 2313,
+    "total": 2313
+  },
+  "failedRunRetained": "verify-final.log",
+  "failedRun": {
+    "passed": 2312,
+    "total": 2313,
+    "test": "MCP server initializes and advertises only bounded tools"
+  },
+  "isolatedDesktopTest": {
+    "passed": 1,
+    "total": 1
+  },
+  "failureCause": "unconfirmed; fixed 200ms observation window under load suspected; no unrelated test modification",
+  "nonOriginalBaselineCasesUnchanged": 6,
+  "paidGeneration": false,
+  "productionStateModified": false,
+  "independentReview": "independent-review.md",
+  "generationQualityValidated": false
+}

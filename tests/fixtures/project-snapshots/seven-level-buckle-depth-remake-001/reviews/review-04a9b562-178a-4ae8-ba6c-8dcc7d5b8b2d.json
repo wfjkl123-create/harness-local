@@ -1,0 +1,11 @@
+{
+  "id": "review-04a9b562-178a-4ae8-ba6c-8dcc7d5b8b2d",
+  "artifactId": "scene-wood-workshop-v1",
+  "decision": "approved",
+  "note": "用户在当前对话选择A，批准Gate 3 v3的33项最终资产；不授权视频生成、上传、付费、自动重试、发布或投放",
+  "correction": null,
+  "createdAt": "2026-08-18T01:14:49.276Z",
+  "actor": "human",
+  "submittedArtifactSha256": "afcfd83bda66372a7ee804d1aa6a64cf10f92b499f6ea8c0f8f0a654a6c3fc83",
+  "artifactSha256": "afcfd83bda66372a7ee804d1aa6a64cf10f92b499f6ea8c0f8f0a654a6c3fc83"
+}

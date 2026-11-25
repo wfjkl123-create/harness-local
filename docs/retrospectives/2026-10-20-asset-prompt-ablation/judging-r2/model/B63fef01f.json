@@ -1,0 +1,34 @@
+{
+  "blindId": "B63fef01f",
+  "fixture": "FX1",
+  "attempt": 1,
+  "items": [
+    {
+      "id": "e1",
+      "pass": 0,
+      "evidence": "全身画面完整呈现头顶至鞋底"
+    },
+    {
+      "id": "e2",
+      "pass": 0,
+      "evidence": "保持三格中的年龄感"
+    },
+    {
+      "id": "e3",
+      "pass": 1,
+      "evidence": "保持三格中的年龄感、五官、发型、眼镜及服装完全一致"
+    },
+    {
+      "id": "e4",
+      "pass": 1,
+      "evidence": "从左到右依次为正脸近景、严格90度纯侧脸近景、正面全身站姿"
+    },
+    {
+      "id": "e5",
+      "pass": 1,
+      "evidence": "不添加其他人物、文字、数字、水印、logo"
+    }
+  ],
+  "conflict": 0,
+  "conflictNote": "未发现互相矛盾或不可执行的约束。"
+}

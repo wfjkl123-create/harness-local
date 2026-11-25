@@ -1,0 +1,769 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { ffmpegAvailable } from '../../src/adapters/ffmpeg-media.js';
+import { filmStart, filmShow, filmAdopt, filmReview, filmBudget, filmAutopilot, filmApprove, filmSubmit, filmReconcile, filmFetch, filmSplice, filmCheck, filmCard, filmClip, filmListen, filmVerdict, filmStatus, filmStats, libtvCli } from '../../src/services/film-service.js';
+import { cardTemplate } from '../../src/domain/film-card.js';
+import { runFilm } from '../../src/commands/film.js';
+
+const hasFfmpeg = await ffmpegAvailable();
+
+function readback(node, { prompt = '她推门进来。', taskInfo = null, url = [], audioUrl = 'https://x/a.mp3' } = {}) {
+  return {
+    nodeKey: node,
+    data: {
+      type: 'video', name: node, url,
+      params: {
+        prompt, model: 'Wan 3.0 Prime', modeType: 'mixed2video', count: 1,
+        imageList: [{ nodeId: 'i-1', label: '人物板', url: 'https://x/1.png', width: 1536, height: 2048 }],
+        videoList: [], audioList: [{ nodeId: 'a-1', label: '原声', url: audioUrl, durationSec: 8 }],
+        settings: { ratio: '9:16', resolution: '480p', duration: 12, enableSound: 'on', extendPrompt: false }
+      },
+      ...(taskInfo ? { taskInfo } : {})
+    }
+  };
+}
+
+/** Fake official CLI: nodes hold readbacks; runNode records calls and returns a finished task. */
+function fakeLibtv({ videoFile } = {}) {
+  const nodes = new Map();
+  const calls = { run: [], download: [] };
+  let task = 1000;
+  return {
+    nodes, calls,
+    readNode: async node => { if (!nodes.has(node)) throw new Error(`no node ${node}`); return structuredClone(nodes.get(node)); },
+    runNode: async node => {
+      calls.run.push(node);
+      const taskId = String(task += 1);
+      const rb = nodes.get(node);
+      rb.data.taskInfo = { taskId, status: 2, progressPercent: 100 };
+      rb.data.url = ['https://x/out.mp4'];
+      return { nodeKey: node, taskId, status: 2, data: structuredClone(rb.data) };
+    },
+    download: async (node, dir) => {
+      calls.download.push(node);
+      if (videoFile) await copyFile(videoFile, join(dir, `${node}.mp4`));
+      else await writeFile(join(dir, `${node}.mp4`), 'fake video');
+      return { ok: true };
+    }
+  };
+}
+
+async function project() {
+  const dir = await mkdtemp(join(tmpdir(), 'film-'));
+  return { dir, root: join(dir, 'p') };
+}
+
+/** Stand-in for the ffmpeg compare: writes the card template and one review frame, like film check does. */
+async function fakeCompare({ outDir }) {
+  await mkdir(join(outDir, 'frames'), { recursive: true });
+  await writeFile(join(outDir, 'frames', 't000.png'), 'png');
+  await writeFile(join(outDir, 'film.mp4'), 'mp4');
+  await writeFile(join(outDir, 'card.json'), JSON.stringify(cardTemplate({ check: 'x', duration: 12 })));
+  await writeFile(join(outDir, 'report.json'), JSON.stringify({ film: { duration: 12 }, seams: [{ after: 1, time: 6 }] }));
+  return { report: { signal: 'OK', findings: [], note: 'advisory' } };
+}
+
+/** Fill the card of the latest check: every row passed with a looked-at frame, audio passed by the user. */
+async function fileCard(root, change = () => {}) {
+  const { lastCheck } = await filmStatus(root);
+  const path = join(root, lastCheck.dir, 'card.json');
+  const card = JSON.parse(await readFile(path, 'utf8'));
+  card.reviewer = '零上下文审查 agent';
+  for (const row of card.rows) {
+    Object.assign(row, { verdict: 'pass', evidence: [{ time: 0, image: 'frames/t000.png' }], note: '看过' });
+    if (row.kind === 'audio') Object.assign(row, { by: 'user', note: '用户：声音没问题', evidence: [] });
+  }
+  change(card);
+  await writeFile(path, JSON.stringify(card));
+  return { path, result: await filmCard(root, {}) };
+}
+
+/** Record a passing adversarial review for the segment's current package. */
+async function pass(root, segment, verdict = 'pass') {
+  const file = join(root, '..', `review-${segment}-${Date.now()}.md`);
+  await writeFile(file, '对抗式审查：台词时长够、说话对象清楚、没有点名要去掉的东西。结论：通过。');
+  return filmReview(root, { segment, verdict, file, reviewer: '零上下文子代理' });
+}
+
+test('main path: start → show → approve → submit once → fetch → verdict, all recorded', async () => {
+  const { dir, root } = await project();
+  try {
+    const libtv = fakeLibtv();
+    libtv.nodes.set('v-1', readback('v-1'));
+    await filmStart(root, { title: '测试片', kind: 'B' });
+    const shown = await filmShow(root, { segment: 'S1', node: 'v-1' }, libtv);
+    assert.equal(shown.preflight.pass, true);
+    const pkg = await readFile(join(root, shown.package), 'utf8');
+    for (const must of ['她推门进来。', 'Wan 3.0 Prime', '480p', '人物板', shown.fingerprint]) assert.ok(pkg.includes(must), must);
+
+    await assert.rejects(filmApprove(root, { segment: 'S1', fingerprint: 'nope', statement: '可以' }), /指纹/);
+    await assert.rejects(filmApprove(root, { segment: 'S1', fingerprint: shown.fingerprint, statement: '可以' }), /对抗式审查/, 'no approval before a review');
+    await pass(root, 'S1', 'fail');
+    await assert.rejects(filmApprove(root, { segment: 'S1', fingerprint: shown.fingerprint, statement: '可以' }), /没通过/);
+    const again0 = await filmShow(root, { segment: 'S1' }, libtv);
+    assert.equal(again0.reviewStillValid, true, 'showing the unchanged node keeps its review');
+    libtv.nodes.get('v-1').data.params.prompt = '她推门进来，停了一下。';
+    const changed = await filmShow(root, { segment: 'S1' }, libtv);
+    assert.equal(changed.reviewStillValid, false, 'any prompt change voids the review');
+    libtv.nodes.set('v-1', readback('v-1'));
+    const shownAgain = await filmShow(root, { segment: 'S1' }, libtv);
+    assert.equal(shownAgain.fingerprint, shown.fingerprint);
+    await pass(root, 'S1');
+    await filmApprove(root, { segment: 'S1', fingerprint: shown.fingerprint, statement: '同意提交一次' });
+    const sub = await filmSubmit(root, { segment: 'S1' }, libtv);
+    assert.equal(sub.submitted, true);
+    assert.equal(sub.status, 'ready_to_fetch');
+    assert.deepEqual(libtv.calls.run, ['v-1']);
+
+    const again = await filmSubmit(root, { segment: 'S1' }, libtv);
+    assert.equal(again.submitted, false, 'an approval allows one submit only');
+    assert.deepEqual(libtv.calls.run, ['v-1']);
+
+    const fetched = await filmFetch(root, { segment: 'S1' }, libtv);
+    assert.equal(fetched.status, 'generated');
+    assert.match(fetched.output, /^film\/outputs\/S1-1001\//);
+    await filmFetch(root, { segment: 'S1' }, libtv);
+    assert.equal(libtv.calls.download.length, 1, 'already downloaded results are not fetched twice');
+
+    await assert.rejects(filmVerdict(root, { segment: 'S1', accepted: true, statement: '采用这版' }), /不能记采用.*film check/, 'no acceptance before a check');
+    await filmCheck(root, {}, fakeCompare);
+    await assert.rejects(filmVerdict(root, { segment: 'S1', accepted: true, statement: '采用这版' }), /还没有填审片卡/, 'no acceptance before the card is filed');
+    const filed = await fileCard(root);
+    assert.equal(filed.result.decision, 'ready');
+    await filmVerdict(root, { segment: 'S1', accepted: true, statement: '采用这版' });
+    const status = await filmStatus(root);
+    assert.equal(status.segments[0].verdict.card.decision, 'ready');
+    assert.equal(status.segments[0].status, 'accepted');
+    assert.deepEqual(status.counts, { submits: 1, approvals: 1, rejected: 0, accepted: 1 });
+    const card = await readFile(join(root, '项目卡.md'), 'utf8');
+    assert.match(card, /段落进度（film 账本）/);
+    assert.match(card, /采用：采用这版/);
+    const log = (await readFile(join(root, 'film', 'log.jsonl'), 'utf8')).trim().split('\n').map(l => JSON.parse(l).event);
+    assert.deepEqual(log, ['start', 'show', 'review', 'show', 'show', 'show', 'review', 'approve', 'submit_start', 'submit_end', 'fetch', 'fetch', 'check', 'card', 'verdict']);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('any change to the node after approval blocks the paid submit', async () => {
+  const { dir, root } = await project();
+  try {
+    const libtv = fakeLibtv();
+    libtv.nodes.set('v-1', readback('v-1'));
+    await filmStart(root, { title: 't', kind: 'A' });
+    const shown = await filmShow(root, { segment: 'S1', node: 'v-1' }, libtv);
+    await pass(root, 'S1');
+    await filmApprove(root, { segment: 'S1', fingerprint: shown.fingerprint, statement: '提交' });
+    libtv.nodes.set('v-1', readback('v-1', { prompt: '她推门进来，笑了。' }));
+    const sub = await filmSubmit(root, { segment: 'S1' }, libtv);
+    assert.equal(sub.submitted, false);
+    assert.match(sub.reason, /重新 film show/);
+    assert.equal(libtv.calls.run.length, 0);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('a result the canvas never wrote back is recorded from the user download, checked against the task', async () => {
+  const { dir, root } = await project();
+  try {
+    const libtv = fakeLibtv();
+    libtv.nodes.set('v-1', readback('v-1'));
+    await filmStart(root, { title: 't', kind: 'A' });
+    const shown = await filmShow(root, { segment: 'S1', node: 'v-1' }, libtv);
+    await pass(root, 'S1');
+    await filmApprove(root, { segment: 'S1', fingerprint: shown.fingerprint, statement: '提交' });
+    const sub = await filmSubmit(root, { segment: 'S1' }, libtv);
+    // the write-back after generation failed: the node still reads as running, with no result
+    const node = libtv.nodes.get('v-1');
+    node.data.taskInfo = { taskId: sub.taskId, status: 1, progressPercent: 6, loading: true };
+    node.data.url = [];
+    assert.equal((await filmFetch(root, { segment: 'S1' }, libtv)).outcome, 'running');
+    const video = join(dir, 'S3-from-canvas.mp4');
+    await writeFile(video, 'canvas video');
+    await assert.rejects(filmFetch(root, { segment: 'S1', file: video, statement: '' }, libtv), /--statement/);
+    await assert.rejects(filmFetch(root, { segment: 'S1', file: join(dir, 'missing.mp4'), statement: '画布上有视频' }, libtv), /--file/);
+    node.data.taskInfo.taskId = '9999';
+    await assert.rejects(filmFetch(root, { segment: 'S1', file: video, statement: '画布上有视频' }, libtv), /不是同一个任务/);
+    node.data.taskInfo.taskId = sub.taskId;
+    const got = await filmFetch(root, { segment: 'S1', file: video, statement: 'v6 has a video' }, libtv);
+    assert.equal(got.status, 'generated');
+    assert.equal(got.manual, true);
+    assert.match(got.output, new RegExp(`^film/outputs/S1-${sub.taskId}/S3-from-canvas\\.mp4$`));
+    assert.equal(await readFile(join(root, got.output), 'utf8'), 'canvas video');
+    const { segments } = await filmStatus(root);
+    assert.equal(segments[0].status, 'generated');
+    const ledger = JSON.parse(await readFile(join(root, 'film', 'ledger.json'), 'utf8'));
+    assert.equal(ledger.segments.S1.manualImport.statement, 'v6 has a video');
+    assert.match(ledger.segments.S1.manualImport.sha256, /^[0-9a-f]{64}$/);
+    assert.equal(libtv.calls.run.length, 1, 'never resubmits');
+    assert.equal(libtv.calls.download.length, 0);
+    await assert.rejects(filmFetch(root, { segment: 'S1', file: video, statement: 'again' }, libtv), /only a submitted segment/);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+/** Fake media for splice logic: every file is 30 fps, 480x854, 300 frames, with sound. */
+function fakeSpliceMedia() {
+  const calls = [];
+  return {
+    calls,
+    probeVideo: async () => ({ width: 480, height: 854, fps: 30, frames: 300, duration: 10, hasAudio: true }),
+    spliceFrames: async args => { calls.push(args); await writeFile(args.outPath, `spliced ${args.parts.map(p => `${p.from}-${p.to}`).join(',')}`); }
+  };
+}
+
+test('a patch spliced in by frames becomes the segment output; the patch leaves the whole-film check', async () => {
+  const { dir, root } = await project();
+  try {
+    const libtv = fakeLibtv();
+    libtv.nodes.set('v-1', readback('v-1')); libtv.nodes.set('v-2', readback('v-2', { prompt: '修补第二镜。' }));
+    await filmStart(root, { title: 't', kind: 'A' });
+    for (const [s, n] of [['S1', 'v-1'], ['S1fix', 'v-2']]) {
+      const shown = await filmShow(root, { segment: s, node: n }, libtv);
+      await pass(root, s);
+      await filmApprove(root, { segment: s, fingerprint: shown.fingerprint, statement: '授权' });
+      await filmSubmit(root, { segment: s }, libtv);
+      await filmFetch(root, { segment: s }, libtv);
+    }
+    const media = fakeSpliceMedia();
+    await assert.rejects(filmSplice(root, { segment: 'S1', plan: 'S1:0-63,S1fix:0-106,S1:169-300', note: '' }, media), /--note/);
+    await assert.rejects(filmSplice(root, { segment: 'S1', plan: 'S1:0-63,S1:63-300', note: '修' }, media), /at least one other/);
+    await assert.rejects(filmSplice(root, { segment: 'S1', plan: 'S1fix:0-106', note: '修' }, media), /itself/);
+    await assert.rejects(filmSplice(root, { segment: 'S1', plan: 'S1:0-63,S1fix:0-400', note: '修' }, media), /outside its 300 frames/);
+    await assert.rejects(filmSplice(root, { segment: 'S1', plan: 'S1:0-63,S1fix:abc', note: '修' }, media), /bad plan part/);
+    const before = (await filmStatus(root)).segments.find(s => s.segment === 'S1').output;
+    const done = await filmSplice(root, { segment: 'S1', plan: 'S1:0-63,S1fix:0-106,S1:169-300', note: '5.13 秒跳帧，换掉第二镜' }, media);
+    assert.equal(done.frames, 300);
+    assert.match(done.output, /^film\/outputs\/S1-splice-.+\/S1-spliced\.mp4$/);
+    assert.deepEqual(media.calls[0].parts.map(p => [p.from, p.to]), [[0, 63], [0, 106], [169, 300]]);
+    const ledger = JSON.parse(await readFile(join(root, 'film', 'ledger.json'), 'utf8'));
+    assert.equal(ledger.segments.S1.output, done.output);
+    assert.equal(ledger.segments.S1.splices[0].previousOutput, before);
+    assert.equal(ledger.segments.S1.splices[0].parts.length, 3);
+    assert.ok(ledger.segments.S1.splices[0].parts.every(p => /^[0-9a-f]{64}$/.test(p.sha256)));
+    assert.equal(ledger.segments.S1fix.splicedInto, 'S1');
+    let checked;
+    await filmCheck(root, {}, async args => { checked = args.segments; return fakeCompare(args); });
+    assert.equal(checked.length, 1, 'the patch is not checked as a segment of its own');
+    assert.ok(checked[0].endsWith('S1-spliced.mp4'));
+    await assert.rejects(filmVerdict(root, { segment: 'S1', accepted: true, statement: '收下' }), /还没有填审片卡/);
+    const filed = await fileCard(root);
+    assert.equal(filed.result.decision, 'ready');
+    await filmVerdict(root, { segment: 'S1', accepted: true, statement: 'Keep S1' });
+    await assert.rejects(filmSplice(root, { segment: 'S1', plan: 'S1:0-63,S1fix:0-106', note: '再修' }, media), /not accepted/);
+    // 采用后用户又发现穿帮：先记退回，再局部修；修好回到“已下载，待审片”，要重新填卡、记采用
+    await filmVerdict(root, { segment: 'S1', accepted: false, statement: '穿帮了' });
+    const again = await filmSplice(root, { segment: 'S1', plan: 'S1:0-63,S1fix:0-106,S1:169-300', note: '再修穿帮' }, media);
+    const reopened = JSON.parse(await readFile(join(root, 'film', 'ledger.json'), 'utf8')).segments.S1;
+    assert.equal(reopened.status, 'generated');
+    assert.equal(reopened.output, again.output);
+    assert.equal(reopened.verdict, undefined);
+    assert.equal(reopened.previousVerdicts.at(-1).statement, '穿帮了');
+    await assert.rejects(filmVerdict(root, { segment: 'S1', accepted: true, statement: '收下' }), /审片卡|card/);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('splice joins parts of different frame rates at the highest rate', async () => {
+  const { dir, root } = await project();
+  try {
+    const libtv = fakeLibtv();
+    libtv.nodes.set('v-1', readback('v-1')); libtv.nodes.set('v-2', readback('v-2', { prompt: '修补后半段。' }));
+    await filmStart(root, { title: 't', kind: 'A' });
+    for (const [s, n] of [['S1', 'v-1'], ['S1x', 'v-2']]) {
+      const shown = await filmShow(root, { segment: s, node: n }, libtv);
+      await pass(root, s);
+      await filmApprove(root, { segment: s, fingerprint: shown.fingerprint, statement: '授权' });
+      await filmSubmit(root, { segment: s }, libtv);
+      await filmFetch(root, { segment: s }, libtv);
+    }
+    const ledger = JSON.parse(await readFile(join(root, 'film', 'ledger.json'), 'utf8'));
+    const s1x = ledger.segments.S1x.output;
+    const calls = [];
+    const isFix = path => path.split('\\').join('/').endsWith(s1x);
+    const media = {
+      probeVideo: async path => isFix(path) ? { width: 480, height: 854, fps: 30, frames: 210, duration: 7, hasAudio: true } : { width: 480, height: 854, fps: 24, frames: 216, duration: 9, hasAudio: true },
+      spliceFrames: async args => { calls.push(args); await writeFile(args.outPath, 'spliced'); }
+    };
+    const done = await filmSplice(root, { segment: 'S1', plan: 'S1:0-48,S1x:0-210', note: '2–9 秒换成 Wan 修复段' }, media);
+    assert.equal(calls[0].fps, 30);
+    assert.deepEqual(calls[0].parts.map(p => [p.from, p.to, p.fps]), [[0, 48, 24], [0, 210, 30]]);
+    assert.equal(done.duration, 9);
+    assert.equal(done.frames, 270);
+    const sizeMismatch = { ...media, probeVideo: async path => ({ ...(await media.probeVideo(path)), width: isFix(path) ? 720 : 480 }) };
+    await assert.rejects(filmSplice(root, { segment: 'S1', plan: 'S1:0-48,S1x:0-210', note: '修' }, sizeMismatch), /not 720x854|not 480x854/);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('splice joins frame ranges with their own generated sound', { skip: !hasFfmpeg && 'ffmpeg not installed' }, async () => {
+  const { spliceFrames, probeVideo } = await import('../../src/adapters/ffmpeg-media.js');
+  const dir = await mkdtemp(join(tmpdir(), 'splice-'));
+  try {
+    const make = (name, color, freq) => spawnSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', `color=c=${color}:s=64x112:r=30:d=2`, '-f', 'lavfi', '-i', `sine=frequency=${freq}:duration=2`,
+      '-shortest', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac', join(dir, name)]);
+    make('a.mp4', 'red', 440); make('b.mp4', 'blue', 880);
+    const out = join(dir, 'out.mp4');
+    await spliceFrames({ parts: [{ path: join(dir, 'a.mp4'), from: 0, to: 15 }, { path: join(dir, 'b.mp4'), from: 0, to: 30 }, { path: join(dir, 'a.mp4'), from: 45, to: 60 }], fps: 30, outPath: out });
+    const info = await probeVideo(out);
+    assert.equal(info.frames, 60);
+    assert.equal(info.hasAudio, true);
+    assert.ok(Math.abs(info.duration - 2) < 0.1, `duration ${info.duration}`);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('a platform BLOCK cannot be approved', async () => {
+  const { dir, root } = await project();
+  try {
+    const libtv = fakeLibtv();
+    libtv.nodes.set('v-1', readback('v-1', { audioUrl: 'https://x/a.m4a' }));
+    await filmStart(root, { title: 't', kind: 'A' });
+    const shown = await filmShow(root, { segment: 'S1', node: 'v-1' }, libtv);
+    assert.equal(shown.preflight.pass, false);
+    await assert.rejects(filmApprove(root, { segment: 'S1', fingerprint: shown.fingerprint, statement: '提交' }), /BLOCK/);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('no task id after submit: unknown state blocks new approval until reconcile; never resubmits', async () => {
+  const { dir, root } = await project();
+  try {
+    const libtv = fakeLibtv();
+    libtv.nodes.set('v-1', readback('v-1'));
+    libtv.runNode = async node => { libtv.calls.run.push(node); throw new Error('ECONNRESET'); };
+    await filmStart(root, { title: 't', kind: 'B' });
+    const shown = await filmShow(root, { segment: 'S1', node: 'v-1' }, libtv);
+    await pass(root, 'S1');
+    await filmApprove(root, { segment: 'S1', fingerprint: shown.fingerprint, statement: '提交' });
+    const sub = await filmSubmit(root, { segment: 'S1' }, libtv);
+    assert.equal(sub.status, 'submit_unknown');
+    await assert.rejects(filmApprove(root, { segment: 'S1', fingerprint: shown.fingerprint, statement: '再来' }), /reconcile/);
+    await assert.rejects(filmShow(root, { segment: 'S1' }, libtv), /finish it/);
+    assert.equal((await filmSubmit(root, { segment: 'S1' }, libtv)).submitted, false);
+    assert.equal(libtv.calls.run.length, 1);
+    await filmReconcile(root, { segment: 'S1', taskId: 'T-9' });
+    assert.equal((await filmStatus(root)).segments[0].taskId, 'T-9');
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+/** A LibTV-style task id: creation time in Beijing time, then a serial. */
+function libtvTaskId(ms) {
+  const d = new Date(ms + 8 * 3600 * 1000);
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getUTCFullYear()}${p(d.getUTCMonth() + 1)}${p(d.getUTCDate())}${p(d.getUTCHours())}${p(d.getUTCMinutes())}03818368731`;
+}
+
+/** Submit whose connection drops after LibTV created the task (2026-11-25 #5 S1): node gets the task, CLI throws. */
+async function unknownSubmit(libtv, root, taskId) {
+  libtv.nodes.set('v-1', readback('v-1'));
+  libtv.runNode = async node => {
+    libtv.calls.run.push(node);
+    if (taskId) libtv.nodes.get(node).data.taskInfo = { taskId, status: 1, progressPercent: 30 };
+    throw new Error("UND_ERR_SOCKET nodesBatch 写回失败");
+  };
+  await filmStart(root, { title: 't', kind: 'A' });
+  const shown = await filmShow(root, { segment: 'S1', node: 'v-1' }, libtv);
+  await pass(root, 'S1');
+  await filmApprove(root, { segment: 'S1', fingerprint: shown.fingerprint, statement: '授权' });
+  const sub = await filmSubmit(root, { segment: 'S1' }, libtv);
+  assert.equal(sub.status, 'submit_unknown');
+  assert.match(sub.note, /--from-node/);
+}
+
+test('reconcile --from-node takes the task this submit created and never resubmits', async () => {
+  const { dir, root } = await project();
+  try {
+    const libtv = fakeLibtv();
+    const taskId = libtvTaskId(Date.now());
+    await unknownSubmit(libtv, root, taskId);
+    const r = await filmReconcile(root, { segment: 'S1', fromNode: true }, libtv);
+    assert.equal(r.reconciled, true);
+    assert.equal(r.taskId, taskId);
+    const st = await filmStatus(root);
+    assert.equal(st.segments[0].status, 'submitted');
+    assert.equal(st.segments[0].taskId, taskId);
+    assert.equal(libtv.calls.run.length, 1);
+    const log = await readFile(join(root, 'film', 'log.jsonl'), 'utf8');
+    assert.match(log, /"fromNode"/);
+    await assert.rejects(filmReconcile(root, { segment: 'S1', fromNode: true }, libtv), /not submit_unknown/);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('reconcile --from-node refuses an empty node, an old task and a changed node; the ledger stays unknown', async () => {
+  for (const [name, setup, reason] of [
+    ['empty node', () => null, /没有任务号/],
+    ['task from an hour ago', () => libtvTaskId(Date.now() - 3600 * 1000), /不在这次提交/],
+    ['node changed after submit', libtv => { const id = libtvTaskId(Date.now()); return { id, after: () => { libtv.nodes.get('v-1').data.params.prompt = '改过了'; } }; }, /节点内容和提交时不一样/]
+  ]) {
+    const { dir, root } = await project();
+    try {
+      const libtv = fakeLibtv();
+      const made = setup(libtv);
+      await unknownSubmit(libtv, root, typeof made === 'object' && made ? made.id : made);
+      if (made?.after) made.after();
+      const r = await filmReconcile(root, { segment: 'S1', fromNode: true }, libtv);
+      assert.equal(r.reconciled, false, name);
+      assert.match(r.reason, reason, name);
+      assert.equal((await filmStatus(root)).segments[0].status, 'submit_unknown', name);
+      assert.equal(libtv.calls.run.length, 1, name);
+    } finally { await rm(dir, { recursive: true, force: true }); }
+  }
+});
+
+test('reconcile --from-node cannot be mixed with a typed task id', async () => {
+  const { dir, root } = await project();
+  try {
+    const libtv = fakeLibtv();
+    await unknownSubmit(libtv, root, libtvTaskId(Date.now()));
+    await assert.rejects(filmReconcile(root, { segment: 'S1', fromNode: true, taskId: 'T-1' }, libtv), /cannot be combined/);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('a node that already carries an unknown task is only followed, not resubmitted', async () => {
+  const { dir, root } = await project();
+  try {
+    const libtv = fakeLibtv();
+    libtv.nodes.set('v-1', readback('v-1'));
+    await filmStart(root, { title: 't', kind: 'B' });
+    const shown = await filmShow(root, { segment: 'S1', node: 'v-1' }, libtv);
+    await pass(root, 'S1');
+    await filmApprove(root, { segment: 'S1', fingerprint: shown.fingerprint, statement: '提交' });
+    libtv.nodes.get('v-1').data.taskInfo = { taskId: 'WEB-1', status: 1 }; // someone clicked generate on the canvas
+    const sub = await filmSubmit(root, { segment: 'S1' }, libtv);
+    assert.equal(sub.submitted, false);
+    assert.match(sub.reason, /只续跑/);
+    const st = await filmStatus(root);
+    assert.equal(st.segments[0].status, 'submitted');
+    assert.equal(st.segments[0].taskId, 'WEB-1');
+    assert.equal(libtv.calls.run.length, 0);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('whole-film approval binds every shown segment; a redo on the same node is allowed after rejection', async () => {
+  const { dir, root } = await project();
+  try {
+    const libtv = fakeLibtv();
+    libtv.nodes.set('v-1', readback('v-1')); libtv.nodes.set('v-2', readback('v-2', { prompt: '第二段' }));
+    await filmStart(root, { title: 't', kind: 'B' });
+    await filmShow(root, { segment: 'S1', node: 'v-1' }, libtv);
+    await filmShow(root, { segment: 'S2', node: 'v-2' }, libtv);
+    await pass(root, 'S1'); await pass(root, 'S2');
+    const { batch } = await filmStatus(root);
+    assert.deepEqual(batch.segments, ['S1', 'S2']);
+    await assert.rejects(filmApprove(root, { segment: 'all', fingerprint: 'x', statement: '整条都提交' }), /整条授权/);
+    const ok = await filmApprove(root, { segment: 'all', fingerprint: batch.fingerprint, statement: '整条都提交' });
+    assert.deepEqual(ok.approved, ['S1', 'S2']);
+    await filmSubmit(root, { segment: 'S1' }, libtv);
+    await filmSubmit(root, { segment: 'S2' }, libtv);
+    assert.deepEqual(libtv.calls.run, ['v-1', 'v-2']);
+
+    await filmFetch(root, { segment: 'S1' }, libtv);
+    await filmVerdict(root, { segment: 'S1', accepted: false, statement: '店员表情不对' });
+    libtv.nodes.get('v-1').data.params.prompt = '她推门进来，店员皱眉。';
+    const redo = await filmShow(root, { segment: 'S1' }, libtv);
+    assert.equal(redo.preflight.pass, true, 'previous task of this segment does not block a redo on the same node');
+    const st = await filmStatus(root);
+    assert.equal(st.segments[0].redoCount, 1);
+
+    const stats = await filmStats(dir);
+    assert.equal(stats.onFilmLedger, 1);
+    assert.equal(stats.firstPassRate, 0, 'S1 was rejected the first time');
+    assert.deepEqual(stats.byModel['Wan 3.0 Prime'], { judged: 1, accepted: 0, acceptRate: 0 });
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('simple replication on full autonomy: one hand-over, reviewed ≥10 s packages self-approved, one redo, cap stops', async () => {
+  const { dir, root } = await project();
+  try {
+    const libtv = fakeLibtv();
+    libtv.nodes.set('v-1', readback('v-1')); libtv.nodes.set('v-2', readback('v-2', { prompt: '第二段' }));
+    const short = readback('v-3', { prompt: '第三段' }); short.data.params.settings.duration = 6; libtv.nodes.set('v-3', short);
+    await filmStart(root, { title: 't', kind: 'A' });
+    const s1 = await filmShow(root, { segment: 'S1', node: 'v-1' }, libtv);
+    await pass(root, 'S1');
+    await assert.rejects(filmApprove(root, { segment: 'S1', auto: true }), /film autopilot/, 'no hand-over, no self-approval');
+    await assert.rejects(filmAutopilot(root, { segments: 2, statement: ' ' }), /--statement/);
+    const auto = await filmAutopilot(root, { segments: 2, extra: 1, statement: '简单复刻全权交给你，路由按草案' });
+    assert.equal(auto.maxSubmissions, 3);
+    await assert.rejects(filmAutopilot(root, { segments: 5, statement: '再加点' }), /不能再改/);
+
+    await assert.rejects(filmApprove(root, { segment: 'S1', auto: true, fingerprint: 'old' }), /指纹/);
+    const a1 = await filmApprove(root, { segment: 'S1', auto: true, fingerprint: s1.fingerprint });
+    assert.equal(a1.scope, 'autopilot');
+    await filmShow(root, { segment: 'S2', node: 'v-2' }, libtv);
+    await assert.rejects(filmApprove(root, { segment: 'S2', auto: true }), /对抗式审查/, 'self-approval still needs the review');
+    await pass(root, 'S2');
+    await filmApprove(root, { segment: 'S2', auto: true });
+    await filmShow(root, { segment: 'S3', node: 'v-3' }, libtv); await pass(root, 'S3');
+    await assert.rejects(filmApprove(root, { segment: 'S3', auto: true }), /不短于 10 秒/);
+
+    await filmSubmit(root, { segment: 'S1' }, libtv); await filmSubmit(root, { segment: 'S2' }, libtv);
+    await filmFetch(root, { segment: 'S1' }, libtv); await filmFetch(root, { segment: 'S2' }, libtv);
+    await filmVerdict(root, { segment: 'S1', accepted: false, statement: '自查：接缝衣服左右反了', selfCheck: true });
+    libtv.nodes.get('v-1').data.params.prompt = '她推门进来，新文胸在画面左边。';
+    await filmShow(root, { segment: 'S1' }, libtv); await pass(root, 'S1');
+    await assert.rejects(filmApprove(root, { segment: 'S1', auto: true }), /--reason/);
+    const redo = await filmApprove(root, { segment: 'S1', auto: true, reason: '接缝衣服左右反了' });
+    assert.equal(redo.scope, 'autopilot_rework');
+    await filmSubmit(root, { segment: 'S1' }, libtv); await filmFetch(root, { segment: 'S1' }, libtv);
+    await filmVerdict(root, { segment: 'S1', accepted: false, statement: '自查：还是反了', selfCheck: true });
+    libtv.nodes.get('v-1').data.params.prompt = '第三版';
+    await filmShow(root, { segment: 'S1' }, libtv); await pass(root, 'S1');
+    await assert.rejects(filmApprove(root, { segment: 'S1', auto: true, reason: '还是反了' }), /额度用完|返修过一次/, 'second failure or cap goes back to the user');
+    assert.equal((await filmStatus(root)).autopilot.used, 3);
+    assert.equal(libtv.calls.run.length, 3);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('rework budget: one self-approved redo per segment, never past segments + extra', async () => {
+  const { dir, root } = await project();
+  try {
+    const libtv = fakeLibtv();
+    libtv.nodes.set('v-1', readback('v-1')); libtv.nodes.set('v-2', readback('v-2', { prompt: '第二段' }));
+    await filmStart(root, { title: 't', kind: 'A' });
+    await assert.rejects(filmBudget(root, { extra: 2, statement: '允许' }), /先 film show/);
+    await filmShow(root, { segment: 'S1', node: 'v-1' }, libtv);
+    await filmShow(root, { segment: 'S2', node: 'v-2' }, libtv);
+    await assert.rejects(filmBudget(root, { extra: 9, statement: '允许' }), /0 to 5/);
+    const budget = await filmBudget(root, { extra: 1, statement: '允许，总数上限 N+2' });
+    assert.equal(budget.maxSubmissions, 3);
+    await assert.rejects(filmBudget(root, { extra: 2, statement: '再加点' }), /不能再改/, 'the budget cannot be raised later');
+
+    await pass(root, 'S1'); await pass(root, 'S2');
+    const { batch } = await filmStatus(root);
+    await filmApprove(root, { segment: 'all', fingerprint: batch.fingerprint, statement: '整条都提交' });
+    await assert.rejects(filmApprove(root, { segment: 'S1', fingerprint: 'x', rework: true, reason: '脸不对' }), /指纹|授权/);
+    await filmSubmit(root, { segment: 'S1' }, libtv); await filmSubmit(root, { segment: 'S2' }, libtv);
+    await filmFetch(root, { segment: 'S1' }, libtv); await filmFetch(root, { segment: 'S2' }, libtv);
+
+    await assert.rejects(filmVerdict(root, { segment: 'S1', accepted: true, statement: '我觉得行', selfCheck: true }), /采用要用户说/);
+    await filmVerdict(root, { segment: 'S1', accepted: false, statement: '自查：店员换了人', selfCheck: true });
+    libtv.nodes.get('v-1').data.params.prompt = '她推门进来，还是同一个店员。';
+    const redo = await filmShow(root, { segment: 'S1' }, libtv);
+    await assert.rejects(filmApprove(root, { segment: 'S1', fingerprint: redo.fingerprint, rework: true, reason: '店员换了人' }), /对抗式审查/, 'a redo still needs its review');
+    await pass(root, 'S1');
+    await assert.rejects(filmApprove(root, { segment: 'S1', fingerprint: redo.fingerprint, rework: true, reason: ' ' }), /--reason/);
+    await assert.rejects(filmApprove(root, { segment: 'all', fingerprint: redo.fingerprint, rework: true, reason: '店员换了人' }), /一段一段/);
+    const ok = await filmApprove(root, { segment: 'S1', fingerprint: redo.fingerprint, rework: true, reason: '店员换了人' });
+    assert.equal(ok.scope, 'rework');
+    assert.equal(ok.used, 3);
+    const ledger = JSON.parse(await readFile(join(root, 'film', 'ledger.json'), 'utf8'));
+    assert.match(ledger.segments.S1.approval.statement, /允许，总数上限 N\+2.*店员换了人/);
+    await filmSubmit(root, { segment: 'S1' }, libtv);
+    await filmFetch(root, { segment: 'S1' }, libtv);
+
+    await filmVerdict(root, { segment: 'S1', accepted: false, statement: '自查：还是不对', selfCheck: true });
+    libtv.nodes.get('v-1').data.params.prompt = '第三版';
+    const third = await filmShow(root, { segment: 'S1' }, libtv); await pass(root, 'S1');
+    await assert.rejects(filmApprove(root, { segment: 'S1', fingerprint: third.fingerprint, rework: true, reason: '还是不对' }), /返修过一次/);
+
+    await filmVerdict(root, { segment: 'S2', accepted: false, statement: '自查：产品颜色错', selfCheck: true });
+    libtv.nodes.get('v-2').data.params.prompt = '第二段，肤色款';
+    const s2 = await filmShow(root, { segment: 'S2' }, libtv); await pass(root, 'S2');
+    await assert.rejects(filmApprove(root, { segment: 'S2', fingerprint: s2.fingerprint, rework: true, reason: '产品颜色错' }), /额度用完.*最多提交 3 次/);
+    assert.deepEqual(libtv.calls.run, ['v-1', 'v-2', 'v-1']);
+    assert.deepEqual((await filmStatus(root)).reworkBudget, { maxSubmissions: 3, used: 3, statement: '允许，总数上限 N+2' });
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('budget can name the planned segment count before later segments exist', async () => {
+  const { dir, root } = await project();
+  try {
+    const libtv = fakeLibtv();
+    libtv.nodes.set('v-1', readback('v-1')); libtv.nodes.set('v-2', readback('v-2', { prompt: '第二段' }));
+    await filmStart(root, { title: 't', kind: 'B' });
+    await assert.rejects(filmBudget(root, { extra: 2, statement: '允许' }), /--segments/);
+    await filmShow(root, { segment: 'S1', node: 'v-1' }, libtv);
+    await filmShow(root, { segment: 'S2', node: 'v-2' }, libtv);
+    await assert.rejects(filmBudget(root, { extra: 2, segments: 1, statement: '允许' }), /不能少于/);
+    await assert.rejects(filmBudget(root, { extra: 2, segments: 0, statement: '允许' }), /1 to 20/);
+    const b = await filmBudget(root, { extra: 2, segments: 3, statement: '允许，总数上限 N+2' });
+    assert.equal(b.maxSubmissions, 5);
+    assert.equal(b.segments, 3);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('without a budget a redo needs the user', async () => {
+  const { dir, root } = await project();
+  try {
+    const libtv = fakeLibtv();
+    libtv.nodes.set('v-1', readback('v-1'));
+    await filmStart(root, { title: 't', kind: 'A' });
+    const shown = await filmShow(root, { segment: 'S1', node: 'v-1' }, libtv);
+    await pass(root, 'S1');
+    await assert.rejects(filmApprove(root, { segment: 'S1', fingerprint: shown.fingerprint, rework: true, reason: '脸不对' }), /没有设返修额度/);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('card block is replaced in place and the user text around it is kept', async () => {
+  const { dir, root } = await project();
+  try {
+    const libtv = fakeLibtv();
+    libtv.nodes.set('v-1', readback('v-1'));
+    await filmStart(root, { title: 't', kind: 'D' });
+    const cardPath = join(root, '项目卡.md');
+    await writeFile(cardPath, `${await readFile(cardPath, 'utf8')}\n## 5. 我的备注\n用户说：开场要近景。\n`);
+    await filmShow(root, { segment: 'S1', node: 'v-1' }, libtv);
+    const card = await readFile(cardPath, 'utf8');
+    assert.equal(card.match(/段落进度（film 账本）/g).length, 1);
+    assert.match(card, /用户说：开场要近景。/);
+    assert.match(card, /\| S1 \| v-1 \| 已展示生成包，等授权 \|/);
+    await assert.rejects(filmStart(root, { title: 't', kind: 'D' }), /already exists/);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('adopt records a segment generated outside the path without inventing an approval', async () => {
+  const { dir, root } = await project();
+  try {
+    const libtv = fakeLibtv();
+    libtv.nodes.set('v-old', readback('v-old', { taskInfo: { taskId: 'T-OLD', status: 2 }, url: ['https://x/o.mp4'] }));
+    libtv.nodes.set('v-new', readback('v-new'));
+    await filmStart(root, { title: 't', kind: 'B' });
+    await assert.rejects(filmShow(root, { segment: 'S1', node: 'v-old' }, libtv), /film adopt/);
+    await assert.rejects(filmAdopt(root, { segment: 'S1', node: 'v-old', note: '' }, libtv), /--note/);
+    await assert.rejects(filmAdopt(root, { segment: 'S1', node: 'v-new', note: 'x' }, libtv), /film show/);
+    const adopted = await filmAdopt(root, { segment: 'S1', node: 'v-old', note: '11-17 画布上点的生成' }, libtv);
+    assert.equal(adopted.status, 'ready_to_fetch');
+    const fetched = await filmFetch(root, { segment: 'S1' }, libtv);
+    assert.equal(fetched.status, 'generated');
+    const st = await filmStatus(root);
+    assert.equal(st.counts.approvals, 0);
+    assert.equal(st.counts.submits, 0);
+    assert.equal(libtv.calls.run.length, 0);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('libtvCli reports a node that is not on the canvas instead of a parse error', async () => {
+  const cli = libtvCli({ runner: async () => ({ code: 0, stdout: '{"count":0,"matches":[]}' }) });
+  await assert.rejects(cli.readNode('v-x'), /不在当前默认画布/);
+});
+
+test('libtvCli passes only official CLI arguments', async () => {
+  const seen = [];
+  const cli = libtvCli({ runner: async (exe, args) => { seen.push([exe, ...args]); return { code: 0, stdout: '{}' }; } });
+  await cli.readNode('v-1', 'proj'); await cli.runNode('v-1'); await cli.download('v-1', 'out', { libtvProject: null, watermark: false });
+  assert.deepEqual(seen, [['libtv', 'node', 'v-1', '-p', 'proj'], ['libtv', 'node', 'v-1', '--run'], ['libtv', 'download', '-n', 'v-1', '-o', 'out', '--watermark', 'false']]);
+  const failing = libtvCli({ runner: async () => ({ code: 1, stdout: '', stderr: 'login expired' }) });
+  await assert.rejects(failing.readNode('v-1'), /exited 1: login expired/);
+});
+
+test('film check compares the generated segments in order and records the result', { skip: !hasFfmpeg && 'ffmpeg not installed' }, async () => {
+  const { dir, root } = await project();
+  try {
+    const clip = join(dir, 'clip.mp4');
+    const r = spawnSync('ffmpeg', ['-v', 'error', '-nostdin', '-f', 'lavfi', '-i', 'color=c=red:size=320x568:rate=24:duration=2', '-f', 'lavfi', '-i', 'anoisesrc=d=2:c=brown:a=0.5',
+      '-shortest', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac', clip], { encoding: 'utf8' });
+    assert.equal(r.status, 0, r.stderr);
+    const libtv = fakeLibtv({ videoFile: clip });
+    libtv.nodes.set('v-1', readback('v-1')); libtv.nodes.set('v-2', readback('v-2', { prompt: '二' }));
+    await filmStart(root, { title: 't', kind: 'D' });
+    for (const [s, n] of [['S1', 'v-1'], ['S2', 'v-2']]) {
+      const shown = await filmShow(root, { segment: s, node: n }, libtv);
+      await pass(root, s);
+      await filmApprove(root, { segment: s, fingerprint: shown.fingerprint, statement: '提交' });
+      await filmSubmit(root, { segment: s }, libtv);
+      await filmFetch(root, { segment: s }, libtv);
+    }
+    const check = await runFilm(['check', '--project', root]);
+    assert.deepEqual(check.segments, ['S1', 'S2']);
+    assert.match(check.read, /^film\/checks\/.+\/report\.md$/);
+    assert.equal((await filmStatus(root)).lastCheck.segments.length, 2);
+    const card = JSON.parse(await readFile(join(root, check.dir, 'card.json'), 'utf8'));
+    assert.equal(card.rows.length > 20, true);
+    assert.equal(existsSync(join(root, check.dir, 'frames', 't000.png')), true, 'full-size review frames are written');
+    assert.equal(existsSync(join(root, check.dir, 'frames', 't003.png')), true);
+    assert.equal(existsSync(join(root, check.dir, 'motion', 'open.png')), true, 'motion strips are written');
+    assert.equal(existsSync(join(root, check.dir, 'motion', 'seam-1.png')), true);
+    const listening = await runFilm(['clip', '--project', root, '--from', '1', '--to', '3']);
+    assert.equal(existsSync(join(root, listening.file)), true, 'a listening clip is cut for the user');
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('review card: problems block filing, edits after filing and a redone output block acceptance', async () => {
+  const { dir, root } = await project();
+  try {
+    const libtv = fakeLibtv();
+    libtv.nodes.set('v-1', readback('v-1'));
+    await filmStart(root, { title: 't', kind: 'B' });
+    const shown = await filmShow(root, { segment: 'S1', node: 'v-1' }, libtv);
+    await pass(root, 'S1');
+    await filmApprove(root, { segment: 'S1', fingerprint: shown.fingerprint, statement: '提交' });
+    await filmSubmit(root, { segment: 'S1' }, libtv);
+    await filmFetch(root, { segment: 'S1' }, libtv);
+    await filmCheck(root, {}, fakeCompare);
+
+    await assert.rejects(filmCard(root, {}), /审片卡还不能用/, 'an empty template cannot be filed');
+    await assert.rejects(fileCard(root, card => { card.rows.find(r => r.id === 'lines').by = 'vision'; }), /听不到声音/);
+    await assert.rejects(fileCard(root, card => { card.rows.find(r => r.id === 'product').evidence = [{ time: 1, image: '../../outside.png' }]; }), /不在本检查目录里/);
+    await assert.rejects(fileCard(root, card => { Object.assign(card.rows.find(r => r.id === 'goof'), { verdict: 'fail', evidence: [] }); }), /要附出问题的时间点/);
+
+    const failed = await fileCard(root, card => { Object.assign(card.rows.find(r => r.id === 'product'), { verdict: 'fail', note: '调节扣画成闭合滑扣', evidence: [{ time: 0, image: 'frames/t000.png' }] }); });
+    assert.equal(failed.result.decision, 'rework');
+    assert.deepEqual(failed.result.fails.map(r => r.id), ['product']);
+    const md = await readFile(join(root, failed.result.read), 'utf8');
+    assert.match(md, /不交付/);
+    assert.match(md, /调节扣画成闭合滑扣/);
+
+    const listen = await fileCard(root, card => { for (const r of card.rows.filter(x => x.kind === 'audio')) Object.assign(r, { verdict: 'unsure', by: '', note: '听不到', evidence: [{ time: 2, until: 5 }] }); });
+    assert.equal(listen.result.decision, 'listen');
+
+    const ok = await fileCard(root);
+    await writeFile(ok.path, (await readFile(ok.path, 'utf8')).replace('看过', '改过'));
+    await assert.rejects(filmVerdict(root, { segment: 'S1', accepted: true, statement: '采用' }), /被改过/, 'a card edited after filing does not count');
+    await fileCard(root);
+    await filmVerdict(root, { segment: 'S1', accepted: false, statement: '店员表情不对' });
+    libtv.nodes.set('v-1', readback('v-1', { prompt: '她推门进来，笑了。' }));
+    const redo = await filmShow(root, { segment: 'S1' }, libtv);
+    await pass(root, 'S1');
+    await filmApprove(root, { segment: 'S1', fingerprint: redo.fingerprint, statement: '重做一次' });
+    await filmSubmit(root, { segment: 'S1' }, libtv);
+    await filmFetch(root, { segment: 'S1' }, libtv);
+    await assert.rejects(filmVerdict(root, { segment: 'S1', accepted: true, statement: '采用' }), /现在这版还没有 film check/, 'the old card does not cover the redone output');
+    await filmVerdict(root, { segment: 'S1', accepted: false, statement: '还是不行' });
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('film listen runs the local tool once, names spans to hear, writes a lip strip and fills the audio hints', async () => {
+  const { dir, root } = await project();
+  try {
+    const libtv = fakeLibtv();
+    libtv.nodes.set('v-1', readback('v-1'));
+    await filmStart(root, { title: 't', kind: 'B' });
+    const shown = await filmShow(root, { segment: 'S1', node: 'v-1' }, libtv);
+    await pass(root, 'S1');
+    await filmApprove(root, { segment: 'S1', fingerprint: shown.fingerprint, statement: '提交' });
+    await filmSubmit(root, { segment: 'S1' }, libtv);
+    await filmFetch(root, { segment: 'S1' }, libtv);
+    await filmCheck(root, {}, fakeCompare);
+    const calls = [];
+    const runner = async (exe, args) => {
+      calls.push({ exe, args });
+      const out = args[args.indexOf('--out') + 1];
+      await mkdir(out, { recursive: true });
+      await writeFile(join(out, 'prosody.json'), JSON.stringify({ comparison: null, lines: [
+        { start: 0.5, end: 2, text: '这是收腹裤吗', chars_per_sec: 5, pitch_range_semitones: 2, gap_to_next: 1 },
+        { start: 3, end: 5.9, text: '对高腰的', chars_per_sec: 5, pitch_range_semitones: 8 },
+        { start: 7, end: 9, text: '我买两条', chars_per_sec: 5, pitch_range_semitones: 8 }] }));
+      return { code: 0, stdout: '', stderr: '' };
+    };
+    const media = { probeVideo: async () => ({ width: 480, height: 854, duration: 12, fps: 24 }), decodeFrameAtTime: async (_p, _t, { width, height }) => new Uint8Array(width * height * 3), writeRgbPng: async (_rgb, _w, _h, out) => writeFile(out, 'png') };
+    const listener = { python: 'python3', script: 'prosody_pull.py', backend: 'faster-whisper' };
+    const r = await filmListen(root, {}, { runner, media, listener });
+    assert.equal(calls.length, 1);
+    assert.ok(calls[0].args.includes('--backend') && calls[0].args.includes('faster-whisper'));
+    assert.equal(r.lines, 3);
+    assert.ok(r.spans.some(x => /念稿/.test(x.why)), 'flat delivery is a span to hear');
+    assert.ok(r.cutoffs.some(x => x.text === '对高腰的'), 'a line ending right at the seam is flagged');
+    assert.equal(r.lipStrip, 'motion/lips.png');
+    const { lastCheck } = await filmStatus(root);
+    const card = JSON.parse(await readFile(join(root, lastCheck.dir, 'card.json'), 'utf8'));
+    assert.match(card.rows.find(x => x.id === 'emotion').hint, /重点听/);
+    assert.match(card.rows.find(x => x.id === 'lipsync').hint, /motion\/lips\.png/);
+    await assert.rejects(filmListen(root, {}, { runner, media, listener }), /已经听写过/, 'one listen per check');
+    await fileCard(root, c => Object.assign(c.rows.find(x => x.id === 'lipsync'), { by: 'vision', note: '说话时嘴在动', evidence: [{ time: 1, image: 'motion/lips.png' }] }));
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('film command prints usage and refuses unknown actions', async () => {
+  assert.match((await runFilm([])).usage, /film submit/);
+  await assert.rejects(runFilm(['launch', '--project', 'x']), /unknown film action/);
+  await assert.rejects(runFilm(['verdict', '--project', 'x', '--segment', 'S1', '--statement', 'a']), /exactly one/);
+});

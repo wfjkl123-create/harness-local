@@ -1,0 +1,4 @@
+interface:
+  display_name: "视频审片与返工"
+  short_description: "直审生成稿、定位根因、最低成本修复，并整理返工简报、完整提示词与资产清单"
+  default_prompt: "使用 $libtv-review-and-rewrite 审查这版生成稿，直接说明问题、原因和修复办法。"

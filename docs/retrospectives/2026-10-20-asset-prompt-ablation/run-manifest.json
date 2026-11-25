@@ -1,0 +1,175 @@
+{
+  "kind": "asset_prompt_ablation_run_manifest_v1",
+  "design": "docs/research/drafts/2026-10-20-ablation-experiment-design.md",
+  "status": "complete_candidate_only",
+  "approvals": [
+    {
+      "step": 1,
+      "scope": "experiment design as written",
+      "decision": "approved",
+      "source": "user chat reply 批准设计",
+      "date": "2026-10-20"
+    },
+    {
+      "step": 2,
+      "scope": "fixtures FX1-FX4 as drafted; all synthetic; FX4 Image1 text-only, no real image binding, text stage only",
+      "decision": "approved",
+      "source": "user chat reply 批准",
+      "date": "2026-10-20"
+    },
+    {
+      "step": 3,
+      "scope": "text stage round 1: 33 packs x 3 samples = 99 runs; executor Codex CLI gpt-6-sol; isolation = audit and label (hooks disabled, ephemeral, read-only sandbox, JSON event audit; global AGENTS.md and skill list remain visible to all variants)",
+      "decision": "approved",
+      "source": "user AskUserQuestion answers: Codex CLI（推荐）; 照跑，审计兼标注（推荐）",
+      "date": "2026-10-20"
+    },
+    {
+      "step": "3-round2",
+      "scope": "keep-one-in round on FX1/FX2/FX4: MIN, MIN+G1..G8, FULL, FULL+G8; 69 new runs + reuse of 18 round-1 MIN/FULL runs; G8 = pitfall-candidates PC1/PC2 as experiment-only candidates",
+      "decision": "approved",
+      "source": "user chat reply 批准第二轮用加一测试，两个失败模式也补进去",
+      "date": "2026-10-21"
+    },
+    {
+      "step": 4,
+      "scope": "image stage approved; list 24 prompts first (image-stage-plan.md); generation waits for user confirmation of the list",
+      "decision": "approved_list_first",
+      "source": "user chat reply 批准图片阶段，先列出24张的提示词清单",
+      "date": "2026-10-21"
+    },
+    {
+      "step": "4-generation",
+      "scope": "generate 24 images exactly per image-stage-plan.json (incl. FX2 MIN+G2 substitution), 1 per prompt, no auto retry, no route fallback",
+      "decision": "approved",
+      "source": "user chat reply 24张，开始生成",
+      "date": "2026-10-21"
+    },
+    {
+      "step": "4-regenerate-22",
+      "scope": "one additional attempt for image 22 (FX2 MIN+G2 r1), same prompt and fingerprint, no further retry",
+      "decision": "approved",
+      "source": "user chat reply 第22张重新生成一次",
+      "date": "2026-10-21"
+    },
+    {
+      "step": "4-strict-rereview",
+      "scope": "re-review all 24 images with strict, written criteria; new review IDs and order; fresh answer sheet; first review kept as evidence",
+      "decision": "approved",
+      "source": "user chat reply 按严格口径重审",
+      "date": "2026-10-21"
+    },
+    {
+      "step": 5,
+      "scope": "results kept in experiment directory only (design default); no learning-digest integration",
+      "decision": "default_applied",
+      "source": "no separate request from user; design §9 step 5 default",
+      "date": "2026-10-21"
+    },
+    {
+      "step": "6-P1",
+      "scope": "edit knowledge/asset-prompt-templates.md §六 prop template: remove default detail close-up, add conditional note; story_prop_v1 code route unchanged",
+      "decision": "approved_and_applied",
+      "source": "user chat reply 批准P1，开始做",
+      "date": "2026-10-21",
+      "verification": [
+        "node --test tests/rule-governance.test.js: 3/3 pass",
+        "node --test specialized + mechanical asset prompt tests: 23/23 pass",
+        "template not referenced by docs/rules/legacy-coverage.md or migration.json; no coverage sync needed"
+      ]
+    },
+    {
+      "step": "6-P3",
+      "scope": "add PC3 to pitfall-candidates.json as candidate only; no recipe/template/rule change",
+      "decision": "approved_and_applied",
+      "source": "user chat reply 批准P3，开始做",
+      "date": "2026-10-21"
+    }
+  ],
+  "pendingApprovals": [
+    5,
+    6
+  ],
+  "frozenSnapshot": {
+    "frozenAt": "2026-10-20",
+    "note": "执行前若任一 SHA 变化，须重新冻结并记录，不得混用新旧版本。",
+    "files": [
+      {
+        "path": "docs/rules/production/P13.md",
+        "bytes": 5740,
+        "sha256": "10f417b778edeb0d2226f4bf4979478f900a1eef74e432a8f092ba52fa9484b1"
+      },
+      {
+        "path": "knowledge/asset-prompt-templates.md",
+        "bytes": 27887,
+        "sha256": "3e9fed88a9a3befc41d1eca104bbee12d49332d00f94c5856098e3880bbe6ce7"
+      },
+      {
+        "path": "knowledge/image-methods/realistic-photography.md",
+        "bytes": 7894,
+        "sha256": "c12dfea90cb2d23929648994393bac81336138a82e08ae7a7b22f036160dfba9"
+      },
+      {
+        "path": "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md",
+        "bytes": 2719,
+        "sha256": "53c957ff2fd59cbe687769524d07adfbcc6e2c53eb6f2e12790cfcd24dbbfc43"
+      },
+      {
+        "path": "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md",
+        "bytes": 26351,
+        "sha256": "4d90087cf1dacf7114d063aa56d3d4a03e0097e52914a0bbce4df77907404dd7"
+      },
+      {
+        "path": "knowledge/profile/user-preferences.json",
+        "bytes": 861,
+        "sha256": "662e507df4c12adedc35c976ce6693d7df8c4ffa6f54e51dbe953b27247bf42b"
+      },
+      {
+        "path": "knowledge/recipes/shapewear-original-talking-head.json",
+        "bytes": 2283,
+        "sha256": "7ede421f6cc43e90d78336fce6b6a85783d2630beb7459ba8809bf84657fd601"
+      }
+    ]
+  },
+  "executorModel": "gpt-6-sol (codex-cli 0.157.1); config default gpt-6.1-sol rejected by account",
+  "preregisteredDecisionRules": "见设计 §5.2 第 4 点；运行后不得修改。",
+  "knownIsolationGaps": [
+    "global ~/.codex/AGENTS.md loaded in every run (constant across variants)",
+    "skill names/descriptions incl. gpt-image-2-style-library visible; G6 conclusions labeled weak_isolation",
+    "read-only sandbox still permits file reads; any command_execution in events invalidates the run"
+  ],
+  "deviations": [
+    "99 runs instead of 108: -G7 for FX2-FX4 identical to FULL",
+    "pack header adds '不得执行任何命令，不得调用或参照任何 skill' to all variants equally",
+    "pack sizes 0.8-8.5k chars, far below the 20-25k token estimate"
+  ],
+  "results": {
+    "textStageRuns": "99/99 valid, 0 tool use",
+    "judge": "99/99 judged",
+    "report": "text-stage-round1-report.md",
+    "humanAuditSheet": "judging/human-audit-sheet.md",
+    "round2": {
+      "runs": "87/87 valid (69 new, 18 reused)",
+      "judge": "87/87",
+      "machineChecks": "86/87 (FX4 MIN+G6 r3 contains 同上)",
+      "report": "text-stage-round2-report.md"
+    },
+    "imageStage": {
+      "generated": "24/24",
+      "failed": {
+        "no": 22,
+        "firstAttempt": "image_gen hung, terminated, no image (images/prior-attempts.json)",
+        "secondAttempt": "generated after user-authorized single regeneration, prompt verbatim"
+      },
+      "promptVerbatim": "22 verified, 1 unverifiable (01, ephemeral test run)",
+      "reviewPage": "images/review.html",
+      "unblindedByOperator": [
+        "01 (FX1 MIN r1) viewed during pipeline test"
+      ],
+      "humanReviewV1": "images/image-human-review.json (144/144 pass; lenient interpretation suspected, see images/operator-spot-check.json)",
+      "humanReviewStrict": "images/image-human-review-strict.json (bulkPassUsed=true, no item-level judgment)",
+      "operatorAudit": "images/operator-audit.json (non-blind)"
+    },
+    "finalReport": "final-report.md"
+  }
+}

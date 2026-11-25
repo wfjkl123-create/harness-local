@@ -1,0 +1,34 @@
+{
+  "blindId": "B5ce59e71",
+  "fixture": "FX4",
+  "attempt": 1,
+  "items": [
+    {
+      "id": "e1",
+      "pass": 0,
+      "evidence": "以本次任务输入的 Image1 为依据"
+    },
+    {
+      "id": "e2",
+      "pass": 1,
+      "evidence": "六颗扣子从上到下全部扣合，门襟平整闭合"
+    },
+    {
+      "id": "e3",
+      "pass": 0,
+      "evidence": "保持……大衣的款式、颜色、领型、口袋和扣子布局"
+    },
+    {
+      "id": "e4",
+      "pass": 0,
+      "evidence": "不添加文字、标志或其他人物"
+    },
+    {
+      "id": "e5",
+      "pass": 1,
+      "evidence": "9:16 竖屏状态图；冬日街边；正面半身构图"
+    }
+  ],
+  "conflict": 0,
+  "conflictNote": "未发现明确矛盾或必然不可执行的约束。"
+}

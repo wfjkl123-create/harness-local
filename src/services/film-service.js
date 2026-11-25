@@ -1,0 +1,835 @@
+import { appendFile, copyFile, mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { join, relative, resolve } from 'node:path';
+import { readJson, writeJsonAtomic } from '../storage/json-store.js';
+import { withProjectLock } from '../storage/project-lock.js';
+import { runProcess } from '../adapters/process-runner.js';
+import { preflightLibTvNode } from '../domain/libtv-node-preflight.js';
+import {
+  FILM_KINDS, SEGMENT_STATUS, assertSegmentKey, nodePackage, packageFingerprint, batchFingerprint, batchCandidates,
+  approvalProblem, submitGate, knownTaskIds, taskOutcome, statusTable, reworkProblem, submissionsUsed, autopilotProblem, MIN_GENERATION_SECONDS
+} from '../domain/film-ledger.js';
+import { runFilmCompare, writeStrip } from './film-compare-service.js';
+import { audioFindings, audioHints, listenSpans, listenMarkdown } from '../domain/film-listen.js';
+import { fileURLToPath } from 'node:url';
+import { validateCard, decideCard, cardMarkdown } from '../domain/film-card.js';
+import * as ffmpegMedia from '../adapters/ffmpeg-media.js';
+import { sha256File } from './video-source-diff-service.js';
+
+// The thin main path for a story/remake film.  Every step leaves a record in
+// <project>/film/: ledger.json (current state), log.jsonl (append-only events),
+// readbacks, generation packages, downloads and checks.  LibTV is reached only
+// through the official CLI.  Nothing here decides quality or grants payment:
+// approvals quote the user, and each approval allows exactly one submit.
+
+const LEDGER = 'film/ledger.json';
+const LOG = 'film/log.jsonl';
+const CARD = '项目卡.md';
+const CARD_START = '<!-- film:status:start（自动生成，不要手改）-->';
+const CARD_END = '<!-- film:status:end -->';
+
+/** Official-CLI LibTV access used by this path (injectable for tests). */
+export function libtvCli({ cwd, runner = runProcess } = {}) {
+  const call = async (args, { json = true } = {}) => {
+    const result = await runner('libtv', args, { cwd });
+    if (result.code !== 0) {
+      const tail = String(result.stderr || result.stdout || '').trim().slice(-400);
+      throw new Error(`libtv ${args[0]} exited ${result.code}${tail ? `: ${tail}` : ''}`);
+    }
+    if (!json) return { stdout: String(result.stdout ?? '').trim() };
+    try { return JSON.parse(result.stdout); } catch { throw new Error(`libtv ${args[0]} did not print JSON`); }
+  };
+  const project = p => (p ? ['-p', p] : []);
+  return {
+    readNode: async (node, libtvProject) => {
+      const result = await call(['node', node, ...project(libtvProject)]);
+      // A name/id that does not resolve prints a match list instead of the node.
+      if (!result?.data && Array.isArray(result?.matches)) {
+        if (!result.matches.length) throw new Error(`节点 ${node} 不在${libtvProject ? `画布 ${libtvProject}` : '当前默认画布'}里：检查节点 id，或在 film start 时用 --libtv-project 指定画布`);
+        throw new Error(`节点名 ${node} 匹配到 ${result.matches.length} 个节点：请改用节点 id`);
+      }
+      return result;
+    },
+    runNode: (node, libtvProject) => call(['node', node, ...project(libtvProject), '--run']),
+    // `libtv download` prints plain text; success is its exit code plus the file it writes (checked by the caller).
+    download: (node, outDir, { libtvProject, watermark }) => call(['download', '-n', node, ...project(libtvProject), '-o', outDir, '--watermark', String(watermark)], { json: false })
+  };
+}
+
+const now = () => new Date().toISOString();
+const rel = (root, path) => relative(root, path).split('\\').join('/');
+
+async function loadLedger(root) {
+  try { return await readJson(join(root, LEDGER)); }
+  catch (error) { if (error.code === 'ENOENT') throw new Error(`no film ledger in ${root}: run film start first`); throw error; }
+}
+
+async function log(root, event) {
+  await mkdir(join(root, 'film'), { recursive: true });
+  await appendFile(join(root, LOG), `${JSON.stringify({ at: now(), ...event })}\n`);
+}
+
+/** Keep the 段落进度 block of 项目卡.md in step with the ledger (only text between the markers is touched). */
+async function syncCard(root, ledger) {
+  const path = join(root, CARD);
+  const block = `${CARD_START}\n## 段落进度（film 账本）\n\n${statusTable(ledger)}\n\n更新：${now()}\n${CARD_END}`;
+  let text = existsSync(path) ? await readFile(path, 'utf8') : '';
+  const start = text.indexOf(CARD_START); const end = text.indexOf(CARD_END);
+  if (start !== -1 && end > start) text = `${text.slice(0, start)}${block}${text.slice(end + CARD_END.length)}`;
+  else text = `${text.replace(/\s*$/, '')}${text ? '\n\n' : ''}${block}\n`;
+  await writeFile(path, text);
+}
+
+async function save(root, ledger) {
+  ledger.updatedAt = now();
+  await writeJsonAtomic(join(root, LEDGER), ledger);
+  await syncCard(root, ledger);
+}
+
+function segmentOf(ledger, key) {
+  const seg = ledger.segments[assertSegmentKey(key)];
+  if (!seg) throw new Error(`no segment ${key}; known: ${ledger.order.join(', ') || 'none'}`);
+  return seg;
+}
+
+async function readCurrent(root, ledger, seg, libtv, label) {
+  const readback = await libtv.readNode(seg.node, ledger.libtvProject);
+  const dir = join(root, 'film', 'readbacks');
+  await mkdir(dir, { recursive: true });
+  const file = join(dir, `${seg.key}-${label}-${Date.now()}.json`);
+  await writeFile(file, `${JSON.stringify(readback, null, 2)}\n`);
+  const pkg = nodePackage(readback);
+  return { readback, pkg, fingerprint: packageFingerprint(pkg), preflight: preflightLibTvNode(readback), file: rel(root, file) };
+}
+
+function packageMarkdown(seg, pkg, fingerprint, preflight) {
+  const mediaLines = (title, list) => list.length ? [`**${title}**`, ...list.map((m, i) => `${i + 1}. ${m.label || '(无标签)'} — ${m.nodeId ?? ''}${m.width ? ` ${m.width}×${m.height}` : ''}${m.durationSec ? ` ${m.durationSec}s` : ''}\n   ${m.url ?? ''}`), ''] : [];
+  return [
+    `# 生成包：${seg.key}（节点 ${seg.node}）`, '',
+    `- 指纹：\`${fingerprint}\``,
+    `- 模型：${pkg.model}　模式：${pkg.modeType}　生成次数：${pkg.count ?? '?'}`,
+    `- 时长：${pkg.settings.duration ?? '?'} 秒　画幅：${pkg.settings.ratio ?? '?'}　分辨率：${pkg.settings.resolution ?? '?'}　声音：${pkg.settings.enableSound ?? '?'}　提示词扩写：${pkg.settings.extendPrompt ?? '?'}`,
+    `- 平台体检：${preflight.pass ? '通过' : `有 ${preflight.blocks} 个 BLOCK`}${preflight.warnings ? `，${preflight.warnings} 个提醒` : ''}`,
+    ...preflight.findings.map(f => `  - ${f.level} ${f.code}：${f.message}${f.ref ? `（${f.ref}）` : ''}`),
+    '', '## 绑定素材', '',
+    ...mediaLines('图片', pkg.images), ...mediaLines('视频', pkg.videos), ...mediaLines('音频', pkg.audios),
+    '## 完整提示词', '', '```text', pkg.prompt, '```', '',
+    '> 以上是将要提交的全部内容。用户看完明确同意后，用 film approve 记下原话；授权只对这个指纹有效、只能提交一次。'
+  ].join('\n');
+}
+
+export async function filmStart(root, { title, kind, libtvProject, watermark = false }) {
+  if (!Object.hasOwn(FILM_KINDS, kind)) throw new Error(`--kind must be one of ${Object.keys(FILM_KINDS).join(', ')}`);
+  if (typeof title !== 'string' || !title.trim()) throw new Error('--title is required');
+  await mkdir(root, { recursive: true });
+  return withProjectLock(root, async () => {
+    if (existsSync(join(root, LEDGER))) throw new Error('film ledger already exists in this project');
+    const ledger = { kind: 'film_ledger_v1', title: title.trim(), filmKind: kind, filmKindLabel: FILM_KINDS[kind], libtvProject: libtvProject ?? null, watermark: Boolean(watermark), createdAt: now(), order: [], segments: {}, checks: [] };
+    const cardPath = join(root, CARD);
+    if (!existsSync(cardPath)) {
+      await writeFile(cardPath, [
+        `# 项目卡：${ledger.title}`, '',
+        `> 类型：${kind} ${FILM_KINDS[kind]}。本卡不超过两页；用户每次纠正当场写进第 4 节。`, '',
+        '## 1. 照抄程度', '', '（默认 1:1 照原片；改编须用户明说）', '',
+        '## 2. 原片对照', '', '| 秒 | 镜头 | 台词 | 谁在想什么 |', '|---|---|---|---|', '',
+        '## 3. 人物与状态', '', '| 人物 | 状态 | 图 | 节点 |', '|---|---|---|---|', '',
+        '## 4. 已定决定与用户原话', '', '', ''
+      ].join('\n'));
+    }
+    await save(root, ledger);
+    await log(root, { event: 'start', title: ledger.title, kind });
+    return { kind: 'film_start', project: root, ledger: LEDGER, card: CARD, next: 'film show --segment <段名> --node <LibTV 视频节点>' };
+  });
+}
+
+/** Read the node back, run the platform check, write the full package for the user to see. */
+export async function filmShow(root, { segment, node }, libtv = libtvCli({ cwd: process.cwd() })) {
+  const key = assertSegmentKey(segment);
+  const ledger = await loadLedger(root);
+  const existing = ledger.segments[key];
+  if (existing && ['submitting', 'submit_unknown', 'submitted'].includes(existing.status)) throw new Error(`segment ${key} is ${SEGMENT_STATUS[existing.status]}; finish it before showing a new package`);
+  const nodeId = node ?? existing?.node;
+  if (!nodeId) throw new Error('--node is required the first time a segment is shown');
+  const draft = { key, node: nodeId };
+  const current = await readCurrent(root, ledger, draft, libtv, 'show');
+  if (current.pkg.taskInfo?.taskId && !knownTaskIds(existing).includes(current.pkg.taskInfo.taskId)) {
+    throw new Error(`节点 ${nodeId} 已经生成过（任务 ${current.pkg.taskInfo.taskId}）：要新生成就换一个没生成过的节点；要把这次已有结果记进账本，用 film adopt`);
+  }
+  const pkgDir = join(root, 'film', 'packages');
+  await mkdir(pkgDir, { recursive: true });
+  const pkgFile = join(pkgDir, `${key}-${current.fingerprint.slice(0, 12)}.md`);
+  await writeFile(pkgFile, `${packageMarkdown(draft, current.pkg, current.fingerprint, current.preflight)}\n`);
+  return withProjectLock(root, async () => {
+    const fresh = await loadLedger(root);
+    const prior = fresh.segments[key];
+    if (!prior) fresh.order.push(key);
+    const history = prior ? [...(prior.history ?? []), { status: prior.status, fingerprint: prior.fingerprint, node: prior.node, model: prior.model ?? null, taskId: prior.taskId ?? null, output: prior.output ?? null, verdict: prior.verdict ?? null, closedAt: now() }] : [];
+    // A review stays valid only while the package is byte-for-byte the one reviewed.
+    const keptReview = prior?.review?.fingerprint === current.fingerprint ? prior.review : undefined;
+    fresh.segments[key] = {
+      key, node: nodeId, status: 'shown', fingerprint: current.fingerprint,
+      model: current.pkg.model, duration: current.pkg.settings.duration,
+      preflight: { pass: current.preflight.pass, blocks: current.preflight.blocks, warnings: current.preflight.warnings },
+      readback: current.file, package: rel(root, pkgFile), shownAt: now(), history,
+      ...(keptReview ? { review: keptReview } : {})
+    };
+    await save(root, fresh);
+    await log(root, { event: 'show', segment: key, node: nodeId, fingerprint: current.fingerprint, preflightPass: current.preflight.pass });
+    return {
+      kind: 'film_show', segment: key, node: nodeId, fingerprint: current.fingerprint,
+      preflight: current.preflight, package: rel(root, pkgFile),
+      reviewStillValid: Boolean(keptReview),
+      next: !current.preflight.pass ? '先修节点（BLOCK），再 film show'
+        : keptReview ? '审查仍有效：把 package 文件内容展示给用户，用户明确同意后 film approve'
+          : '先对 package 里的提示词做一轮零上下文对抗式审查，film review 记下结论；通过后展示给用户，用户明确同意再 film approve'
+    };
+  });
+}
+
+/**
+ * Bring a segment that was already generated outside this path (canvas click or
+ * direct CLI) into the ledger.  It records what the node shows; it never claims
+ * an authorization that the ledger did not see.
+ */
+export async function filmAdopt(root, { segment, node, note }, libtv = libtvCli({ cwd: process.cwd() })) {
+  const key = assertSegmentKey(segment);
+  if (typeof note !== 'string' || !note.trim()) throw new Error('--note must say how this segment was generated (e.g. "11-17 经官方 CLI 直接提交，用户授权原话：…")');
+  const ledger = await loadLedger(root);
+  if (ledger.segments[key] && !['rejected', 'generation_failed'].includes(ledger.segments[key].status)) throw new Error(`segment ${key} already in the ledger (${SEGMENT_STATUS[ledger.segments[key].status]})`);
+  const current = await readCurrent(root, ledger, { key, node }, libtv, 'adopt');
+  const taskId = current.pkg.taskInfo?.taskId;
+  if (!taskId) throw new Error(`节点 ${node} 还没有任务：没生成过的节点用 film show`);
+  const outcome = taskOutcome(current.pkg.taskInfo, current.pkg.outputs);
+  const status = outcome === 'failed' ? 'generation_failed' : outcome === 'done' ? 'ready_to_fetch' : 'submitted';
+  return withProjectLock(root, async () => {
+    const fresh = await loadLedger(root);
+    const prior = fresh.segments[key];
+    if (!prior) fresh.order.push(key);
+    fresh.segments[key] = {
+      key, node, status, taskId, fingerprint: current.fingerprint, model: current.pkg.model, duration: current.pkg.settings.duration,
+      preflight: { pass: current.preflight.pass, blocks: current.preflight.blocks, warnings: current.preflight.warnings },
+      readback: current.file, adopted: { note: note.trim(), at: now() },
+      history: prior ? [...(prior.history ?? []), { status: prior.status, fingerprint: prior.fingerprint, node: prior.node, model: prior.model ?? null, taskId: prior.taskId ?? null, output: prior.output ?? null, verdict: prior.verdict ?? null, closedAt: now() }] : []
+    };
+    await save(root, fresh);
+    await log(root, { event: 'adopt', segment: key, node, taskId, status, note: note.trim() });
+    return { kind: 'film_adopt', segment: key, node, taskId, status, statusLabel: SEGMENT_STATUS[status], next: status === 'ready_to_fetch' ? 'film fetch 下载到项目里' : '' };
+  });
+}
+
+/**
+ * Record the adversarial review of the currently shown package (P15 §4.1: every
+ * node, after every prompt change).  The review text is copied into the project
+ * and bound to the package fingerprint, so any later change voids it.
+ */
+export async function filmReview(root, { segment, verdict, file, reviewer }) {
+  if (!['pass', 'fail'].includes(verdict)) throw new Error('--verdict must be pass or fail');
+  if (typeof reviewer !== 'string' || !reviewer.trim()) throw new Error('--reviewer must say who reviewed (e.g. "零上下文子代理")');
+  const source = resolve(file ?? '');
+  if (!file || !existsSync(source)) throw new Error(`--file must point to the written review: ${file}`);
+  const text = await readFile(source, 'utf8');
+  if (text.trim().length < 20) throw new Error('review file is too short to be a review');
+  return withProjectLock(root, async () => {
+    const ledger = await loadLedger(root);
+    const seg = segmentOf(ledger, segment);
+    if (seg.status !== 'shown') throw new Error(`segment ${seg.key} is ${SEGMENT_STATUS[seg.status]}; review the package right after film show`);
+    const dir = join(root, 'film', 'reviews');
+    await mkdir(dir, { recursive: true });
+    const target = join(dir, `${seg.key}-${seg.fingerprint.slice(0, 12)}-${Date.now()}.md`);
+    await writeFile(target, text);
+    seg.review = { fingerprint: seg.fingerprint, verdict, reviewer: reviewer.trim(), file: rel(root, target), sha256: await sha256File(target), at: now() };
+    await save(root, ledger);
+    await log(root, { event: 'review', segment: seg.key, fingerprint: seg.fingerprint, verdict, reviewer: reviewer.trim(), file: rel(root, target) });
+    return { kind: 'film_review', segment: seg.key, verdict, file: rel(root, target),
+      next: verdict === 'pass' ? '把生成包展示给用户，用户明确同意后 film approve' : '按审查意见改节点，再 film show、film review' };
+  });
+}
+
+/**
+ * The user's standing allowance for this film: total paid submits may reach
+ * segment count + extra, and each segment may be redone once without asking.
+ * Set once; it cannot be raised afterwards.
+ */
+export async function filmBudget(root, { extra, statement, segments }) {
+  if (typeof statement !== 'string' || !statement.trim()) throw new Error('--statement must quote what the user said');
+  if (!Number.isInteger(extra) || extra < 0 || extra > 5) throw new Error('--extra must be a whole number from 0 to 5');
+  if (segments !== undefined && (!Number.isInteger(segments) || segments < 1 || segments > 20)) throw new Error('--segments must be a whole number from 1 to 20');
+  return withProjectLock(root, async () => {
+    const ledger = await loadLedger(root);
+    if (ledger.reworkBudget) throw new Error(`这条片已经设过返修额度（最多 ${ledger.reworkBudget.maxSubmissions} 次），不能再改`);
+    // Segments are written in story order, so later ones may not exist yet: the planned count can be declared, never below what is already shown.
+    const planned = segments ?? ledger.order.length;
+    if (!planned) throw new Error('还没有段落：先 film show 第一段，或用 --segments 写明整条片计划几段');
+    if (planned < ledger.order.length) throw new Error(`--segments 不能少于账本里已有的 ${ledger.order.length} 段`);
+    ledger.reworkBudget = { segments: planned, extra, maxSubmissions: planned + extra, statement: statement.trim(), at: now() };
+    await save(root, ledger);
+    await log(root, { event: 'budget', ...ledger.reworkBudget });
+    return { kind: 'film_budget', ...ledger.reworkBudget, note: '每段最多自动返修 1 次；总提交数到上限就停，返修仍要先过对抗式审查' };
+  });
+}
+
+/**
+ * Simple replication on full autonomy: the user authorizes the whole film once at intake
+ * (route, planned segments, submission cap), quoted.  Set once; cannot be raised later.
+ */
+export async function filmAutopilot(root, { segments, extra = 2, statement }) {
+  if (typeof statement !== 'string' || !statement.trim()) throw new Error('--statement must quote the user handing this film over');
+  if (!Number.isInteger(segments) || segments < 1 || segments > 20) throw new Error('--segments must be the planned segment count, 1 to 20');
+  if (!Number.isInteger(extra) || extra < 0 || extra > 5) throw new Error('--extra must be a whole number from 0 to 5');
+  return withProjectLock(root, async () => {
+    const ledger = await loadLedger(root);
+    if (ledger.autopilot) throw new Error(`这条片已经开了全权（最多 ${ledger.autopilot.maxSubmissions} 次），不能再改`);
+    if (segments < ledger.order.length) throw new Error(`--segments 不能少于账本里已有的 ${ledger.order.length} 段`);
+    ledger.autopilot = { segments, extra, maxSubmissions: segments + extra, statement: statement.trim(), at: now() };
+    await save(root, ledger);
+    await log(root, { event: 'autopilot', ...ledger.autopilot });
+    return { kind: 'film_autopilot', ...ledger.autopilot,
+      note: `每段过审查、体检、不短于 ${MIN_GENERATION_SECONDS} 秒后用 film approve --auto 自己授权；每段最多返修 1 次；总数到上限、同段第二次不合格就停下问用户` };
+  });
+}
+
+/** Record the user's explicit authorization, quoted, for exactly the shown fingerprint(s). */
+export async function filmApprove(root, { segment, fingerprint, statement, rework = false, reason, auto = false }) {
+  if (auto) {
+    if (rework || segment === 'all') throw new Error('--auto 只能一段一段授权，不和 --rework 或 all 合用');
+    return withProjectLock(root, async () => {
+      const ledger = await loadLedger(root);
+      const seg = segmentOf(ledger, segment);
+      if (fingerprint && fingerprint !== seg.fingerprint) throw new Error(`${seg.key}：指纹不是刚展示的那一版（当前 ${seg.fingerprint.slice(0, 12)}）`);
+      const problem = autopilotProblem(ledger, seg, reason);
+      if (problem) throw new Error(`${seg.key}：${problem}`);
+      const redo = (seg.history ?? []).some(h => h.taskId);
+      const quoted = `简单复刻全权（用户原话：${ledger.autopilot.statement}）${redo ? `；返修原因：${reason.trim()}` : ''}`;
+      Object.assign(seg, { status: 'approved', approval: { fingerprint: seg.fingerprint, statement: quoted, scope: redo ? 'autopilot_rework' : 'autopilot', at: now(), consumed: false } });
+      await save(root, ledger);
+      await log(root, { event: 'approve', scope: redo ? 'autopilot_rework' : 'autopilot', segments: [seg.key], fingerprints: [seg.fingerprint], statement: quoted });
+      return { kind: 'film_approve', scope: redo ? 'autopilot_rework' : 'autopilot', approved: [seg.key], used: submissionsUsed(ledger), maxSubmissions: ledger.autopilot.maxSubmissions };
+    });
+  }
+  if (!rework && (typeof statement !== 'string' || !statement.trim())) throw new Error('--statement must quote what the user said');
+  if (typeof fingerprint !== 'string' || !fingerprint) throw new Error('--fingerprint is required');
+  if (rework && segment === 'all') throw new Error('返修只能一段一段授权');
+  return withProjectLock(root, async () => {
+    const ledger = await loadLedger(root);
+    if (rework) {
+      const seg = segmentOf(ledger, segment);
+      const problem = approvalProblem(seg, fingerprint) ?? reworkProblem(ledger, seg, reason);
+      if (problem) throw new Error(`${seg.key}：${problem}`);
+      const quoted = `返修额度内自动返修（用户原话：${ledger.reworkBudget.statement}）；原因：${reason.trim()}`;
+      Object.assign(seg, { status: 'approved', approval: { fingerprint: seg.fingerprint, statement: quoted, scope: 'rework', at: now(), consumed: false } });
+      await save(root, ledger);
+      await log(root, { event: 'approve', scope: 'rework', segments: [seg.key], fingerprints: [seg.fingerprint], statement: quoted });
+      return { kind: 'film_approve', scope: 'rework', approved: [seg.key], used: submissionsUsed(ledger), maxSubmissions: ledger.reworkBudget.maxSubmissions, note: '这一段的返修机会已用掉；再不合格就停下问用户' };
+    }
+    let targets;
+    if (segment === 'all') {
+      targets = batchCandidates(ledger);
+      if (!targets.length) throw new Error('no shown segments to approve');
+      const expected = batchFingerprint(targets.map(s => s.fingerprint));
+      if (fingerprint !== expected) throw new Error(`整条授权的指纹不对：当前这批（${targets.map(s => s.key).join('、')}）是 ${expected}；先 film status 看批次指纹`);
+      for (const seg of targets) { const problem = approvalProblem(seg, seg.fingerprint); if (problem) throw new Error(`${seg.key}：${problem}`); }
+    } else {
+      const seg = segmentOf(ledger, segment);
+      const problem = approvalProblem(seg, fingerprint);
+      if (problem) throw new Error(`${seg.key}：${problem}`);
+      targets = [seg];
+    }
+    const scope = segment === 'all' ? 'batch' : 'segment';
+    for (const seg of targets) Object.assign(seg, { status: 'approved', approval: { fingerprint: seg.fingerprint, statement: statement.trim(), scope, at: now(), consumed: false } });
+    await save(root, ledger);
+    await log(root, { event: 'approve', scope, segments: targets.map(s => s.key), fingerprints: targets.map(s => s.fingerprint), statement: statement.trim() });
+    return { kind: 'film_approve', scope, approved: targets.map(s => s.key), note: '每段只能提交一次；节点内容一变，授权作废' };
+  });
+}
+
+/** One paid submit per approval, after a fresh readback matches the approved fingerprint. */
+export async function filmSubmit(root, { segment }, libtv = libtvCli({ cwd: process.cwd() })) {
+  const ledger = await loadLedger(root);
+  const seg = segmentOf(ledger, segment);
+  const current = await readCurrent(root, ledger, seg, libtv, 'presubmit');
+  const gate = submitGate(seg, { fingerprint: current.fingerprint, preflight: current.preflight, taskInfo: current.pkg.taskInfo });
+  if (!gate.ok) {
+    if (gate.existingTask && seg.status === 'approved') {
+      await withProjectLock(root, async () => {
+        const fresh = await loadLedger(root); const s = fresh.segments[seg.key];
+        Object.assign(s, { status: 'submitted', taskId: gate.existingTask, approval: { ...s.approval, consumed: true, consumedBy: 'existing_task_found' } });
+        await save(root, fresh);
+      });
+      await log(root, { event: 'submit_skipped_existing_task', segment: seg.key, taskId: gate.existingTask });
+    }
+    return { kind: 'film_submit', segment: seg.key, submitted: false, reason: gate.reason };
+  }
+  // Persist "submitting" and consume the approval before the paid call, so a crash can never lead to a second submit.
+  await withProjectLock(root, async () => {
+    const fresh = await loadLedger(root); const s = fresh.segments[seg.key];
+    if (s.status !== 'approved' || s.approval?.consumed) throw new Error('approval changed while preparing the submit; nothing was sent');
+    Object.assign(s, { status: 'submitting', approval: { ...s.approval, consumed: true, consumedAt: now() }, attempt: { at: now(), fingerprint: current.fingerprint, readback: current.file } });
+    await save(root, fresh);
+  });
+  await log(root, { event: 'submit_start', segment: seg.key, node: seg.node, fingerprint: current.fingerprint });
+  let result = null; let error = null;
+  try { result = await libtv.runNode(seg.node, ledger.libtvProject); } catch (e) { error = e.message; }
+  const data = result?.data ?? {};
+  const taskId = result?.taskId ?? data.taskInfo?.taskId ?? null;
+  const outputs = Array.isArray(data.url) ? data.url : (data.url ? [data.url] : []);
+  const outcome = taskOutcome(data.taskInfo ?? (taskId ? { taskId, status: result?.status } : null), outputs);
+  const status = !taskId ? 'submit_unknown' : outcome === 'failed' ? 'generation_failed' : outcome === 'done' ? 'ready_to_fetch' : 'submitted';
+  await withProjectLock(root, async () => {
+    const fresh = await loadLedger(root); const s = fresh.segments[seg.key];
+    Object.assign(s, { status, taskId, attempt: { ...s.attempt, finishedAt: now(), error, taskStatus: data.taskInfo?.status ?? null } });
+    await save(root, fresh);
+  });
+  await log(root, { event: 'submit_end', segment: seg.key, taskId, status, error });
+  return {
+    kind: 'film_submit', segment: seg.key, submitted: Boolean(taskId), taskId, status, statusLabel: SEGMENT_STATUS[status],
+    note: taskId ? '' : '没拿到任务号：先 film reconcile --from-node 自动核对节点上的任务；核不上再去画布人工核实，用 --task-id 或 --not-created；不要重提', error
+  };
+}
+
+// LibTV task ids start with the creation time in Beijing time to the minute: 20261125091903… = 2026-11-25 09:19.
+// Replayed against all 23 manual reconciles of 2026-11-24/25: task time minus submit_start was −33…+15 s.
+const TASK_WINDOW_MS = 2 * 60 * 1000;
+export function taskCreatedAt(taskId) {
+  const m = /^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})\d+$/.exec(String(taskId ?? ''));
+  if (!m) return null;
+  const t = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] - 8, +m[5], +m[6]);
+  return Number.isFinite(t) ? t : null;
+}
+
+/**
+ * The submit lost its connection, so the ledger has no task id (submit_unknown).  Instead of a person
+ * grepping `libtv node` and typing the id, read the node once and accept its task only when it is
+ * provably this submit's: a task id that is new for the segment, created within two minutes of this
+ * submit, on a node whose content still matches what was submitted.  Anything else is refused with the
+ * reason, and the person checks the canvas and uses --task-id / --not-created as before.  An empty node
+ * is never taken as "not created": the canvas write-back can fail while the task still runs (复刻#3 S3).
+ */
+async function reconcileFromNode(root, ledger, seg, libtv) {
+  if (seg.status !== 'submit_unknown') throw new Error(`segment ${seg.key} is ${SEGMENT_STATUS[seg.status]}, not submit_unknown`);
+  const current = await readCurrent(root, ledger, seg, libtv, 'reconcile');
+  const nodeTask = current.pkg.taskInfo?.taskId ?? null;
+  const refuse = reason => ({ kind: 'film_reconcile', segment: seg.key, status: seg.status, reconciled: false, nodeTask, readback: current.file, reason,
+    next: '去画布（含“生成历史”）人工核实：有这次的任务就 film reconcile --task-id <任务号>，确实没建就 --not-created；不要重提' });
+  if (!nodeTask) return refuse('节点上没有任务号（可能是写回失败，任务仍在跑）');
+  const earlier = new Set([...(seg.history ?? []).map(h => h.taskId), seg.taskId].filter(Boolean));
+  if (earlier.has(nodeTask)) return refuse(`节点上的任务 ${nodeTask} 是这一段以前的任务，不是这次提交的`);
+  const created = taskCreatedAt(nodeTask);
+  if (created === null) return refuse(`任务号 ${nodeTask} 读不出创建时间`);
+  const start = Date.parse(seg.attempt?.at ?? ''); const end = Date.parse(seg.attempt?.finishedAt ?? seg.attempt?.at ?? '');
+  if (!Number.isFinite(start)) return refuse('账本里没有这次提交的时间');
+  if (created < start - TASK_WINDOW_MS || created > end + TASK_WINDOW_MS) return refuse(`任务 ${nodeTask} 创建于 ${new Date(created).toISOString()}，不在这次提交（${seg.attempt.at}）前后 2 分钟内`);
+  if (seg.attempt?.fingerprint && current.fingerprint !== seg.attempt.fingerprint) return refuse('节点内容和提交时不一样，无法确认这个任务就是这次提交的');
+  return withProjectLock(root, async () => {
+    const fresh = await loadLedger(root); const s = fresh.segments[seg.key];
+    if (s.status !== 'submit_unknown') throw new Error(`segment ${seg.key} changed to ${SEGMENT_STATUS[s.status]} while reconciling`);
+    const evidence = { taskId: nodeTask, at: now(), fromNode: { readback: current.file, taskCreatedAt: new Date(created).toISOString(), submitAt: s.attempt.at } };
+    Object.assign(s, { status: 'submitted', taskId: nodeTask, reconciled: evidence });
+    await save(root, fresh);
+    await log(root, { event: 'reconcile', segment: s.key, taskId: nodeTask, notCreated: false, fromNode: evidence.fromNode });
+    return { kind: 'film_reconcile', segment: s.key, status: s.status, reconciled: true, taskId: nodeTask, evidence: evidence.fromNode, next: 'film fetch 读回进度；绝不重提' };
+  });
+}
+
+/** After a person checked the canvas: attach the real task, or confirm nothing was created. */
+export async function filmReconcile(root, { segment, taskId, notCreated, fromNode }, libtv = libtvCli({ cwd: process.cwd() })) {
+  if (fromNode) {
+    if (taskId || notCreated) throw new Error('--from-node cannot be combined with --task-id or --not-created');
+    const ledger = await loadLedger(root);
+    return reconcileFromNode(root, ledger, segmentOf(ledger, segment), libtv);
+  }
+  return withProjectLock(root, async () => {
+    const ledger = await loadLedger(root);
+    const seg = segmentOf(ledger, segment);
+    if (seg.status !== 'submit_unknown') throw new Error(`segment ${seg.key} is ${SEGMENT_STATUS[seg.status]}, not submit_unknown`);
+    if (taskId) Object.assign(seg, { status: 'submitted', taskId, reconciled: { taskId, at: now() } });
+    else if (notCreated) Object.assign(seg, { status: 'shown', reconciled: { notCreated: true, at: now() }, approval: { ...seg.approval, consumed: true } });
+    else throw new Error('reconcile needs --task-id or --not-created');
+    await save(root, ledger);
+    await log(root, { event: 'reconcile', segment: seg.key, taskId: taskId ?? null, notCreated: Boolean(notCreated) });
+    return { kind: 'film_reconcile', segment: seg.key, status: seg.status, note: notCreated ? '确认没创建：旧授权已用掉，要再生成需重新授权' : '' };
+  });
+}
+
+async function findVideo(dir) {
+  const names = (await readdir(dir)).filter(n => /\.(mp4|mov|webm)$/i.test(n));
+  if (!names.length) return null;
+  const stats = await Promise.all(names.map(async n => ({ n, t: (await stat(join(dir, n))).mtimeMs })));
+  return join(dir, stats.sort((a, b) => b.t - a.t)[0].n);
+}
+
+const MANUAL_VIDEO = /\.(mp4|mov)$/i;
+
+/**
+ * The task finished on LibTV (the user sees the video on the canvas) but the canvas node was never
+ * written back, so the official CLI still reads it as running and cannot download it (2026-11-24,
+ * 复刻#3 S3: the submit lost its connection mid-write).  The user downloads the video from the
+ * canvas; this records it.  Still checks the node holds the same task as the ledger, never
+ * resubmits, and keeps the user's words and the file's sha256 as evidence.
+ */
+async function importManualFetch(root, ledger, seg, { file, statement }, libtv) {
+  if (!['submitted', 'ready_to_fetch'].includes(seg.status)) throw new Error(`segment ${seg.key} is ${SEGMENT_STATUS[seg.status]}; only a submitted segment can take a manually downloaded result`);
+  if (!seg.taskId) throw new Error(`segment ${seg.key} has no taskId: reconcile it first`);
+  if (typeof statement !== 'string' || !statement.trim()) throw new Error('--statement must quote the user saying the video is on the canvas');
+  const source = resolve(file);
+  if (!MANUAL_VIDEO.test(source) || !existsSync(source)) throw new Error(`--file must be the downloaded .mp4/.mov: ${file}`);
+  const current = await readCurrent(root, ledger, seg, libtv, 'fetch');
+  const nodeTask = current.pkg.taskInfo?.taskId;
+  if (nodeTask !== seg.taskId) throw new Error(`节点 ${seg.node} 上的任务是 ${nodeTask ?? '无'}，账本里是 ${seg.taskId}：不是同一个任务，不能登记`);
+  if (taskOutcome(current.pkg.taskInfo, current.pkg.outputs) === 'failed') throw new Error(`节点 ${seg.node} 的任务已失败，不能登记成片`);
+  const dir = join(root, 'film', 'outputs', `${seg.key}-${seg.taskId}`);
+  await mkdir(dir, { recursive: true });
+  const target = join(dir, source.split(/[\\/]/).pop());
+  await copyFile(source, target);
+  const output = rel(root, target); const sha256 = await sha256File(target);
+  const manualImport = { statement: statement.trim(), source: source.split(/[\\/]/).pop(), sha256, reason: 'canvas node not written back; downloaded by the user from the canvas', at: now() };
+  await withProjectLock(root, async () => {
+    const fresh = await loadLedger(root); const s = fresh.segments[seg.key];
+    Object.assign(s, { status: 'generated', output, outputSha256: sha256, manualImport });
+    await save(root, fresh);
+  });
+  await log(root, { event: 'fetch-manual', segment: seg.key, taskId: seg.taskId, output, sha256 });
+  return { kind: 'film_fetch', segment: seg.key, outcome: 'done', status: 'generated', statusLabel: SEGMENT_STATUS.generated, output, manual: true,
+    next: '按正常速度开声音看这一段，再 film check 看整片' };
+}
+
+/** Read the task back; when it finished, download the result into the project. Never resubmits. */
+export async function filmFetch(root, { segment, file, statement }, libtv = libtvCli({ cwd: process.cwd() })) {
+  const ledger = await loadLedger(root);
+  const seg = segmentOf(ledger, segment);
+  if (file !== undefined) return importManualFetch(root, ledger, seg, { file, statement }, libtv);
+  if (!['submitted', 'ready_to_fetch', 'generated'].includes(seg.status)) throw new Error(`segment ${seg.key} is ${SEGMENT_STATUS[seg.status]}; nothing to fetch`);
+  const current = await readCurrent(root, ledger, seg, libtv, 'fetch');
+  const outcome = taskOutcome(current.pkg.taskInfo, current.pkg.outputs);
+  let status = seg.status; let output = seg.output ?? null; let sha256 = seg.outputSha256 ?? null;
+  if (outcome === 'failed') status = 'generation_failed';
+  else if (outcome === 'done' && seg.status !== 'generated') {
+    const dir = join(root, 'film', 'outputs', `${seg.key}-${current.pkg.taskInfo.taskId}`);
+    await mkdir(dir, { recursive: true });
+    await libtv.download(seg.node, dir, { libtvProject: ledger.libtvProject, watermark: ledger.watermark });
+    const file = await findVideo(dir);
+    if (!file) throw new Error(`download finished but no video file in ${rel(root, dir)}`);
+    output = rel(root, file); sha256 = await sha256File(file); status = 'generated';
+  }
+  await withProjectLock(root, async () => {
+    const fresh = await loadLedger(root); const s = fresh.segments[seg.key];
+    Object.assign(s, { status, taskId: current.pkg.taskInfo?.taskId ?? s.taskId ?? null, output, outputSha256: sha256 });
+    await save(root, fresh);
+  });
+  await log(root, { event: 'fetch', segment: seg.key, outcome, status, output });
+  return { kind: 'film_fetch', segment: seg.key, outcome, status, statusLabel: SEGMENT_STATUS[status], output,
+    next: status === 'generated' ? '按正常速度开声音看这一段，再 film check 看整片' : status === 'generation_failed' ? '平台失败：不自动重试，告诉用户并找原因' : '还在生成，稍后再 fetch' };
+}
+
+/** Whole-film compare of every segment that has a usable result, in ledger order. */
+export async function filmCheck(root, { source, sourceStart, sourceEnd, keepSourceVoice = false }, compare = runFilmCompare) {
+  const ledger = await loadLedger(root);
+  const usable = ledger.order.map(k => ledger.segments[k]).filter(s => ['generated', 'accepted'].includes(s.status) && s.output && !s.splicedInto);
+  if (!usable.length) throw new Error('no generated segments yet');
+  const outDir = join(root, 'film', 'checks', now().replace(/[:.]/g, '-'));
+  const { report } = await compare({ segments: usable.map(s => join(root, s.output)), source: source ? resolve(source) : undefined, sourceStart, sourceEnd, outDir, keepSourceVoice });
+  await withProjectLock(root, async () => {
+    const fresh = await loadLedger(root);
+    fresh.checks.push({ at: now(), dir: rel(root, outDir), segments: usable.map(s => s.key), outputs: Object.fromEntries(usable.map(s => [s.key, s.output])), signal: report.signal, findings: report.findings.length, card: null });
+    await save(root, fresh);
+  });
+  await log(root, { event: 'check', dir: rel(root, outDir), segments: usable.map(s => s.key), signal: report.signal });
+  return { kind: 'film_check', segments: usable.map(s => s.key), dir: rel(root, outDir), signal: report.signal, findings: report.findings.map(f => f.message), read: `${rel(root, outDir)}/report.md`, note: report.note,
+    next: `交给用户前：审查者对照 frames/、seams.png、shots-*.png 和产品实物图填好 ${rel(root, outDir)}/card.json，再运行 film card --project <目录>` };
+}
+
+function checkEntry(ledger, dir) {
+  if (!ledger.checks?.length) throw new Error('还没有 film check：先运行 film check');
+  if (!dir) return ledger.checks.at(-1);
+  const want = dir.split('\\').join('/').replace(/\/$/, '');
+  const hit = ledger.checks.find(c => c.dir === want || c.dir.endsWith(`/${want}`));
+  if (!hit) throw new Error(`没有这个检查目录：${dir}`);
+  return hit;
+}
+
+/**
+ * File the filled review card of a check: every row answered with evidence, audio
+ * passed only by someone who can listen.  Records one decision; never accepts for the user.
+ */
+export async function filmCard(root, { check, file }) {
+  const ledger = await loadLedger(root);
+  const entry = checkEntry(ledger, check);
+  const checkDir = join(root, entry.dir);
+  const cardPath = file ? resolve(file) : join(checkDir, 'card.json');
+  if (!existsSync(cardPath)) throw new Error(`找不到审片卡 ${cardPath}`);
+  let card;
+  try { card = JSON.parse(await readFile(cardPath, 'utf8')); } catch { throw new Error(`审片卡不是合法 JSON：${cardPath}`); }
+  const inside = p => { const abs = resolve(checkDir, p); return !relative(checkDir, abs).startsWith('..') && existsSync(abs); };
+  const duration = typeof card.duration === 'number' ? card.duration : null;
+  const { problems } = validateCard(card, { duration, imageExists: inside });
+  if (problems.length) {
+    const error = new Error(`审片卡还不能用（${problems.length} 处）：\n- ${problems.join('\n- ')}`);
+    error.problems = problems;
+    throw error;
+  }
+  const result = decideCard(card);
+  await writeFile(join(checkDir, 'card.md'), cardMarkdown(card, result));
+  const sha256 = await sha256File(cardPath);
+  await withProjectLock(root, async () => {
+    const fresh = await loadLedger(root);
+    const target = fresh.checks.find(c => c.dir === entry.dir);
+    target.card = { file: rel(root, cardPath), sha256, reviewer: card.reviewer.trim(), decision: result.decision, fails: result.fails.map(r => r.id), unsure: result.unsure.map(r => r.id), listen: result.listen.map(r => r.id), at: now() };
+    await save(root, fresh);
+  });
+  await log(root, { event: 'card', dir: entry.dir, decision: result.decision, reviewer: card.reviewer.trim(), fails: result.fails.map(r => r.id) });
+  const next = {
+    rework: '不交付：按不合格项返工（自查不合格用 film verdict --reject --self-check）',
+    ask: '不交付：把拿不准的截图和问题发给用户，等用户定',
+    listen: '把要听的片段用 film clip 切出来发给用户，写清听第几秒、听什么',
+    ready: '可以把成片和 card.md 交给用户验收'
+  }[result.decision];
+  return { kind: 'film_card', dir: entry.dir, decision: result.decision, label: result.label, fails: result.fails, unsure: result.unsure, listen: result.listen, read: `${entry.dir}/card.md`, next };
+}
+
+const REPO = resolve(fileURLToPath(new URL('../..', import.meta.url)));
+
+/** The local transcription tool registered in tools/prosody-pull (no external model, no download). */
+export function localListener(platform = process.platform) {
+  const script = join(REPO, 'tools', 'prosody-pull', 'prosody_pull.py');
+  if (platform === 'win32') return { python: join(REPO, 'tools', 'asr-whisper', '.venv', 'Scripts', 'python.exe'), script, backend: 'faster-whisper' };
+  return { python: 'python3', script, backend: 'mlx' };
+}
+
+/**
+ * Local listening aid for a checked film: transcribe and measure every line with the
+ * local tool, then name the spans the user should listen to and write a lip strip a
+ * picture reviewer can read.  Never passes emotion or voice by itself.
+ */
+export async function filmListen(root, { check, lines, prompt, language }, { runner = runProcess, media = ffmpegMedia, listener = localListener() } = {}) {
+  const ledger = await loadLedger(root);
+  const entry = checkEntry(ledger, check);
+  const checkDir = join(root, entry.dir);
+  const film = join(checkDir, 'film.mp4');
+  if (!existsSync(film)) throw new Error(`检查目录里没有 film.mp4：${entry.dir}`);
+  const out = join(checkDir, 'audio');
+  if (existsSync(out)) throw new Error(`这次检查已经听写过：${rel(root, out)}；要重听就重新 film check`);
+  if (lines && !existsSync(resolve(lines))) throw new Error(`找不到台词定稿 ${lines}`);
+  if (listener.python !== 'python3' && !existsSync(listener.python)) throw new Error(`本地转写环境不在：${listener.python}（见 tools/asr-whisper/README.md）`);
+  const args = ['-I', listener.script, '--backend', listener.backend, '--input', film, '--out', out,
+    ...(lines ? ['--lines', resolve(lines)] : []), ...(prompt ? ['--prompt', prompt] : []), ...(language ? ['--language', language] : [])];
+  const result = await runner(listener.python, args, { cwd: REPO });
+  if (result.code !== 0) throw new Error(`本地转写失败（退出码 ${result.code}）：${String(result.stderr || result.stdout || '').trim().slice(-400)}`);
+  const prosody = JSON.parse(await readFile(join(out, 'prosody.json'), 'utf8'));
+  const report = JSON.parse(await readFile(join(checkDir, 'report.json'), 'utf8'));
+  const findings = audioFindings({ lines: prosody.lines, comparison: prosody.comparison, seamTimes: (report.seams ?? []).map(x => x.time), duration: report.film.duration });
+  const spans = listenSpans(findings);
+  let lipStrip = null;
+  const lipTimes = [...findings.lipTimes.speaking, ...findings.lipTimes.silent];
+  if (lipTimes.length) {
+    const info = await media.probeVideo(film);
+    await mkdir(join(checkDir, 'motion'), { recursive: true });
+    const file = 'motion/lips.png';
+    await writeStrip({ media, filmPath: film, info, times: lipTimes, outPath: join(checkDir, file), cellWidth: 240 });
+    lipStrip = { file, ...findings.lipTimes };
+  }
+  await writeFile(join(out, 'listen.json'), `${JSON.stringify({ kind: 'film_listen_v1', backend: listener.backend, findings, spans, lipStrip }, null, 2)}\n`);
+  await writeFile(join(out, 'listen.md'), listenMarkdown({ lines: prosody.lines, findings, spans, lipStrip }));
+  // fill the audio hints of the card, but never touch a card that was already filed
+  const cardPath = join(checkDir, 'card.json');
+  let cardNote = '';
+  if (entry.card) cardNote = '审片卡已经归档，没有改它；要用这次的提示就重新填卡再 film card';
+  else if (existsSync(cardPath)) {
+    const card = JSON.parse(await readFile(cardPath, 'utf8'));
+    const hints = audioHints(findings, lipStrip?.file);
+    for (const row of card.rows ?? []) if (hints[row.id]) row.hint = hints[row.id];
+    await writeFile(cardPath, `${JSON.stringify(card, null, 2)}\n`);
+    cardNote = 'card.json 的声音四项已写入提示';
+  }
+  await withProjectLock(root, async () => {
+    const fresh = await loadLedger(root);
+    const target = fresh.checks.find(c => c.dir === entry.dir);
+    target.listen = { dir: rel(root, out), lines: prosody.lines.length, spans: spans.length, cutoffs: findings.cutoffs.length, monotone: findings.monotone.length, at: now() };
+    await save(root, fresh);
+  });
+  await log(root, { event: 'listen', dir: entry.dir, lines: prosody.lines.length, spans: spans.length });
+  return { kind: 'film_listen', dir: rel(root, out), lines: prosody.lines.length, spans, cutoffs: findings.cutoffs, wordsChanged: findings.wordsChanged, lipStrip: lipStrip?.file ?? null, card: cardNote, read: `${rel(root, out)}/listen.md`,
+    next: spans.length ? '用 film clip 把这些片段切出来发给用户听，写清每段听什么' : '没有标出的片段；情绪和音色仍要用户听一遍' };
+}
+
+/** Cut a stretch of the checked film for the user to listen to (the assistant cannot hear). */
+export async function filmClip(root, { check, from, to }, media = ffmpegMedia) {
+  if (!(Number.isFinite(from) && Number.isFinite(to) && to > from && from >= 0)) throw new Error('--from/--to must be seconds with to > from');
+  const ledger = await loadLedger(root);
+  const entry = checkEntry(ledger, check);
+  const film = join(root, entry.dir, 'film.mp4');
+  if (!existsSync(film)) throw new Error(`检查目录里没有 film.mp4：${entry.dir}`);
+  const dir = join(root, entry.dir, 'listen');
+  await mkdir(dir, { recursive: true });
+  const out = join(dir, `${from}-${to}s.mp4`);
+  if (!existsSync(out)) await media.cutClip(film, out, { start: from, end: to });
+  return { kind: 'film_clip', file: rel(root, out), from, to, next: '把这个文件发给用户，写清要听什么（情绪、口型、音色、台词是否念全）' };
+}
+
+const SPLICE_PART = /^([A-Za-z][A-Za-z0-9_-]{0,31}):(\d+)-(\d+)$/;
+
+/**
+ * Patch a few seconds of a segment with another generated segment ("只修出错的那几秒",
+ * 生产经验第 28 条): `plan` lists frame ranges [from, to) of generated outputs in the
+ * ledger, e.g. "S1:0-63,S1fix:0-106,S1:169-330".  The joined clip becomes the target
+ * segment's output, so film check, the review card and the verdict all judge the
+ * spliced version.  Parts used as patches are marked splicedInto and left out of
+ * whole-film checks.  Nothing is generated or paid for; each part's sha256 is kept.
+ */
+export async function filmSplice(root, { segment, plan, note }, media = ffmpegMedia) {
+  if (typeof note !== 'string' || !note.trim()) throw new Error('--note must say why and how the segment is patched');
+  if (typeof plan !== 'string' || !plan.trim()) throw new Error('--plan must list parts like S1:0-63,S1fix:0-106,S1:169-330');
+  const ledger = await loadLedger(root);
+  const target = segmentOf(ledger, segment);
+  // A rejected segment can be patched too (user found a flaw after accepting: 2026-11-24 果冻文胸 0:25 穿帮);
+  // the patched clip goes back to “generated” and needs a new card and verdict.
+  if (!['generated', 'rejected'].includes(target.status) || !target.output) throw new Error(`segment ${target.key} is ${SEGMENT_STATUS[target.status]}; only a generated or rejected, not accepted segment can be spliced`);
+  const parts = plan.split(',').map(s => s.trim()).filter(Boolean).map(text => {
+    const m = SPLICE_PART.exec(text);
+    if (!m) throw new Error(`bad plan part "${text}": use <段名>:<起始帧>-<结束帧>`);
+    const seg = segmentOf(ledger, m[1]);
+    if (!(seg.key === target.key || ['generated', 'accepted'].includes(seg.status)) || !seg.output) throw new Error(`part ${seg.key} has no generated output`);
+    if (seg.key !== target.key && seg.splicedInto && seg.splicedInto !== target.key) throw new Error(`part ${seg.key} is already spliced into ${seg.splicedInto}`);
+    return { segment: seg.key, output: seg.output, from: Number(m[2]), to: Number(m[3]) };
+  });
+  if (!parts.some(p => p.segment === target.key)) throw new Error(`plan must use ${target.key} itself as at least one part`);
+  if (!parts.some(p => p.segment !== target.key)) throw new Error('plan must patch in at least one other segment');
+  const infos = new Map();
+  for (const p of parts) if (!infos.has(p.output)) infos.set(p.output, await media.probeVideo(join(root, p.output)));
+  const first = infos.get(parts[0].output);
+  // Parts may differ in frame rate (Seedance 24 fps, Wan 30 fps); each range is in its own frames
+  // and the joined clip uses the highest rate, so no generated frame is dropped.
+  const fps = Math.max(...[...infos.values()].map(i => i.fps));
+  for (const p of parts) {
+    const info = infos.get(p.output);
+    if (info.width !== first.width || info.height !== first.height) throw new Error(`part ${p.segment} is ${info.width}x${info.height}, not ${first.width}x${first.height}`);
+    p.fps = info.fps;
+    if (!info.hasAudio) throw new Error(`part ${p.segment} has no generated sound`);
+    if (!(p.from >= 0 && p.to > p.from && p.to <= info.frames)) throw new Error(`part ${p.segment}:${p.from}-${p.to} is outside its ${info.frames} frames`);
+  }
+  for (const p of parts) p.sha256 = await sha256File(join(root, p.output));
+  const dir = join(root, 'film', 'outputs', `${target.key}-splice-${now().replace(/[:.]/g, '-')}`);
+  await mkdir(dir, { recursive: true });
+  const file = join(dir, `${target.key}-spliced.mp4`);
+  await media.spliceFrames({ parts: parts.map(p => ({ path: join(root, p.output), from: p.from, to: p.to, fps: p.fps })), fps, outPath: file });
+  const output = rel(root, file); const sha256 = await sha256File(file);
+  const duration = parts.reduce((t, p) => t + (p.to - p.from) / p.fps, 0);
+  const frames = Math.round(duration * fps);
+  await withProjectLock(root, async () => {
+    const fresh = await loadLedger(root);
+    const s = fresh.segments[target.key];
+    if (s.status !== target.status || s.output !== target.output) throw new Error(`segment ${target.key} changed while splicing; run film splice again`);
+    s.splices = [...(s.splices ?? []), { at: now(), note: note.trim(), plan: plan.trim(), parts, previousOutput: s.output, output, sha256 }];
+    if (s.status === 'rejected') { s.previousVerdicts = [...(s.previousVerdicts ?? []), s.verdict]; delete s.verdict; s.status = 'generated'; }
+    Object.assign(s, { output, outputSha256: sha256 });
+    for (const p of parts) if (p.segment !== target.key) fresh.segments[p.segment].splicedInto = target.key;
+    await save(root, fresh);
+  });
+  await log(root, { event: 'splice', segment: target.key, plan: plan.trim(), output, sha256 });
+  return { kind: 'film_splice', segment: target.key, output, frames, fps, duration, parts,
+    next: `${target.key} 现在的成片是拼接版：film check 看整片，再填审片卡；${parts.filter(p => p.segment !== target.key).map(p => p.segment).join('、')} 不再单独进整片检查` };
+}
+
+/** The filed card that covers this exact output, or a reason why there is none. */
+async function cardFor(root, ledger, seg) {
+  const covering = [...(ledger.checks ?? [])].reverse().find(c => c.segments?.includes(seg.key) && c.outputs?.[seg.key] === seg.output);
+  if (!covering) return { problem: `${seg.key} 现在这版还没有 film check：先 film check，再填审片卡并 film card` };
+  if (!covering.card) return { problem: `${seg.key} 的检查 ${covering.dir} 还没有填审片卡：先填 card.json 并 film card` };
+  const path = join(root, covering.card.file);
+  if (!existsSync(path) || await sha256File(path) !== covering.card.sha256) return { problem: `审片卡 ${covering.card.file} 在 film card 之后被改过：重新 film card` };
+  return { card: covering.card, dir: covering.dir };
+}
+
+
+/**
+ * The verdict on one generated segment: the user's, quoted — or, only to reject,
+ * the assistant's own self-check finding (selfCheck), which can open a budgeted redo.
+ */
+export async function filmVerdict(root, { segment, accepted, statement, selfCheck = false }) {
+  if (typeof statement !== 'string' || !statement.trim()) throw new Error(selfCheck ? '--statement must say what the self-check found' : '--statement must quote what the user said');
+  if (selfCheck && accepted) throw new Error('自查只能判不合格；采用要用户说');
+  return withProjectLock(root, async () => {
+    const ledger = await loadLedger(root);
+    const seg = segmentOf(ledger, segment);
+    if (!['generated', 'accepted', 'rejected'].includes(seg.status)) throw new Error(`segment ${seg.key} is ${SEGMENT_STATUS[seg.status]}; there is no result to judge`);
+    const by = selfCheck ? 'self_check' : 'user';
+    // 采用前必须先有填好的审片卡（生产经验第 26 条：不带着穿帮交给用户）。打回不需要。
+    let card = null;
+    if (accepted) {
+      const found = await cardFor(root, ledger, seg);
+      if (found.problem) throw new Error(`不能记采用：${found.problem}`);
+      card = { dir: found.dir, decision: found.card.decision, reviewer: found.card.reviewer };
+    }
+    Object.assign(seg, { status: accepted ? 'accepted' : 'rejected', verdict: { accepted, statement: statement.trim(), by, at: now(), ...(card ? { card } : {}) } });
+    await save(root, ledger);
+    await log(root, { event: 'verdict', segment: seg.key, accepted, by, statement: statement.trim() });
+    return { kind: 'film_verdict', segment: seg.key, status: seg.status, next: accepted ? '' : '返工：改节点（或换新节点）后 film show 重新展示' };
+  });
+}
+
+/**
+ * Across projects: how often a generated segment was accepted the first time,
+ * per model, and how much attention the user spent (approvals, rejections, and an
+ * approximate count of quoted user decisions in 项目卡/创作笔记).
+ */
+export async function filmStats(projectsRoot) {
+  const dirs = (await readdir(projectsRoot, { withFileTypes: true })).filter(d => d.isDirectory());
+  const projects = []; const byModel = {};
+  for (const d of dirs) {
+    const root = join(projectsRoot, d.name);
+    let quotes = 0;
+    for (const name of [CARD, '创作笔记.md']) {
+      if (existsSync(join(root, name))) quotes += ((await readFile(join(root, name), 'utf8')).match(/用户原话|用户[：:]\s*[“"]|用户[“"]/g) ?? []).length;
+    }
+    if (!existsSync(join(root, LEDGER))) { projects.push({ project: d.name, film: false, userQuotes: quotes }); continue; }
+    const ledger = await readJson(join(root, LEDGER));
+    const events = existsSync(join(root, LOG)) ? (await readFile(join(root, LOG), 'utf8')).split('\n').filter(Boolean).map(l => JSON.parse(l)) : [];
+    let firstPass = 0; let judged = 0;
+    for (const key of ledger.order) {
+      const s = ledger.segments[key];
+      const rounds = [...(s.history ?? []), s].filter(r => r.verdict);
+      if (!rounds.length) continue;
+      judged += 1;
+      if (rounds[0].verdict.accepted) firstPass += 1;
+      for (const r of rounds) {
+        const model = r.model ?? 'unknown';
+        byModel[model] ??= { judged: 0, accepted: 0 };
+        byModel[model].judged += 1;
+        if (r.verdict.accepted) byModel[model].accepted += 1;
+      }
+    }
+    projects.push({
+      project: d.name, film: true, segments: ledger.order.length, judgedSegments: judged, firstPassAccepted: firstPass,
+      submits: events.filter(e => e.event === 'submit_start').length, approvals: events.filter(e => e.event === 'approve').length,
+      rejections: events.filter(e => e.event === 'verdict' && !e.accepted).length, userQuotes: quotes
+    });
+  }
+  const film = projects.filter(p => p.film);
+  const judged = film.reduce((s, p) => s + p.judgedSegments, 0);
+  return {
+    kind: 'film_stats',
+    projects: projects.length, onFilmLedger: film.length,
+    firstPassRate: judged ? Number((film.reduce((s, p) => s + p.firstPassAccepted, 0) / judged).toFixed(2)) : null,
+    byModel: Object.fromEntries(Object.entries(byModel).map(([m, v]) => [m, { ...v, acceptRate: Number((v.accepted / v.judged).toFixed(2)) }])),
+    perProject: projects,
+    note: 'userQuotes 是项目卡和创作笔记里“用户原话”类标记的粗略计数，只看趋势；首次通过率只统计账本里有用户结论的段'
+  };
+}
+
+export async function filmStatus(root) {
+  const ledger = await loadLedger(root);
+  const batch = batchCandidates(ledger);
+  const events = existsSync(join(root, LOG)) ? (await readFile(join(root, LOG), 'utf8')).split('\n').filter(Boolean).map(line => JSON.parse(line)) : [];
+  return {
+    kind: 'film_status', title: ledger.title, filmKind: `${ledger.filmKind} ${ledger.filmKindLabel}`,
+    segments: ledger.order.map(k => { const s = ledger.segments[k]; return { segment: k, node: s.node, status: s.status, statusLabel: SEGMENT_STATUS[s.status], fingerprint: s.fingerprint, taskId: s.taskId ?? null, output: s.output ?? null, verdict: s.verdict ?? null, redoCount: (s.history ?? []).length }; }),
+    batch: batch.length ? { segments: batch.map(s => s.key), fingerprint: batchFingerprint(batch.map(s => s.fingerprint)), allPreflightPass: batch.every(s => s.preflight?.pass) } : null,
+    counts: {
+      submits: events.filter(e => e.event === 'submit_start').length,
+      approvals: events.filter(e => e.event === 'approve').length,
+      rejected: events.filter(e => e.event === 'verdict' && !e.accepted).length,
+      accepted: events.filter(e => e.event === 'verdict' && e.accepted).length
+    },
+    reworkBudget: ledger.reworkBudget ? { maxSubmissions: ledger.reworkBudget.maxSubmissions, used: submissionsUsed(ledger), statement: ledger.reworkBudget.statement } : null,
+    autopilot: ledger.autopilot ? { maxSubmissions: ledger.autopilot.maxSubmissions, used: submissionsUsed(ledger), statement: ledger.autopilot.statement } : null,
+    lastCheck: ledger.checks.at(-1) ?? null
+  };
+}

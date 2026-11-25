@@ -1,0 +1,98 @@
+# Agent Operating Rules
+
+Before changing or operating the harness, read these sources in order:
+
+1. `docs/superpowers/specs/2026-07-12-ai-video-production-harness-design.md` — approved design and system boundary.
+2. `docs/superpowers/specs/2026-07-14-chatgpt-image2-asset-adapter-design.md` — approved Image 2 migration and current asset-generation precedence.
+3. `docs/superpowers/plans/2026-07-12-ai-video-production-harness-implementation.md` — approved implementation plan, as migrated by the Image 2 specification.
+4. `docs/superpowers/plans/2026-07-14-chatgpt-image2-asset-adapter-implementation.md` — approved Image 2 implementation plan; it supersedes conflicting image-routing steps in the original plan.
+5. `docs/operator-runbook.md` — operator workflow and verification commands.
+6. The active project's `project-state.json` — current facts, artifact states, review gates, and resumable position.
+
+The approved design and plan are authoritative. Keep the active project's `project-state.json` as the operational source of truth.
+
+## Invariants
+
+- Never print or persist secrets in logs, chat, committed files, run records, environment dumps, command output, or error messages.
+- Never use an artifact as downstream input unless its state is `locked`.
+- Never delete failed outputs; preserve them as evidence for diagnosis, review, and resumability.
+- Keep runtime and tests pure Node.js (Node >= 22, ESM) with zero npm external dependencies; do not add Python helpers.
+- Secure image publication and LibTV snapshot execution support Darwin and Linux only; unsupported platforms must fail closed before external tool effects.
+- Generate asset images by default through Codex's built-in ChatGPT Image 2 tool.
+- Use LibTV only when a human explicitly selects it as the fallback engine.
+- Never access LibTV through HTTP calls, browser automation, or invented integrations. All LibTV operations must use the official `libtv` CLI.
+
+## Verification
+
+- Run `npm test` for the full test suite.
+- Run `npm run test:e2e` after changing orchestration, gates, adapters, or recovery behavior.
+- Run `npm run verify` before declaring the repository ready.
+- Follow `docs/operator-runbook.md` for the exact operator sequence; do not invent undocumented live commands.
+
+## Command routing
+
+- Register project-local files with `register-artifact`; never edit `project-state.json` to bypass a gate.
+- Persist canonical segmentation only from a checksum-bound rich proposal with `segments --project ... --artifact ... --output ... --input ...`, then submit and approve it. Arithmetic `segments --duration ... --beats ...` is stdout-only `nonCanonical` guidance and cannot be submitted or approved.
+- Review the compiled requirements manifest before `generate-assets --live`, and approve every generated media artifact before recompiling the final input manifest.
+- Always run `generate-video --dry-run` first, then persist approval with `approve-paid-generation`. `generate-video --live` atomically consumes that exact fingerprint-bound approval once.
+- If a RunningHub run has a persisted taskId but did not finish locally, use `generate-video --resume <run-id>`; never submit a replacement task.
+- A `SUBMITTING` run with no taskId is an uncertainty gate: never retry automatically. Use `reconcile-video-submit` only after a human verifies the RunningHub console, either attaching the actual taskId or confirming no task was submitted before creating a new approval.
+- Prepare handoff evidence only from a human-approved video, and record observed evidence before compiling the next segment.
+- Replication artifacts use `record-machine-review` before `submit-review`; machine evidence may only permit the human queue and can never lock, approve paid generation, or trigger generation/retry. Critical replaced storyboards and replication videos require both Claude and Codex passes for the same revision/SHA.
+
+## 常用命令
+
+纯 Node.js（>= 22），ESM（ES 模块），零外部依赖，测试用内置 `node --test`。
+
+```bash
+npm test                # 全量测试
+npm run test:e2e        # 端到端测试（改动编排、门禁、adapter、恢复逻辑后必跑）
+npm run test:governance # 治理相关测试（质量审核、doctor、next、段落契约）
+npm run verify          # 语法检查 + 全量测试（宣布仓库就绪前必跑）
+
+# 跑单个测试文件
+node --test tests/services/segment-service.test.js
+
+# CLI 入口（所有子命令见 src/cli.js 的 command map）
+node src/cli.js <command> --project "$PWD/projects/pilot-001" ...
+```
+
+## 架构
+
+严格分层，`src/cli.js` 只做命令路由，每层职责单一：
+
+```text
+src/cli.js -> src/commands/（参数解析、组装输出）
+           -> src/services/（业务编排，一个工作流一个 service）
+           -> src/domain/（纯状态机与校验：artifact、project-state、quality-review、rules）
+           -> src/storage/（持久化原语）
+           -> src/adapters/（外部系统：libtv CLI、RunningHub HTTP、进程执行）
+```
+
+- `schemas/` 存所有产物的 JSON Schema；`templates/project/` 是 `init` 命令的项目模板。
+- `tests/` 目录结构与 `src/` 镜像；`tests/fixtures/` 有可复用的项目夹具。
+
+### 核心机制（跨文件才能看懂的部分）
+
+**产物状态机**（`src/domain/artifact.js`）：所有可审核产物走 `draft -> awaiting_review -> locked`（或 `rejected -> rework` 循环）。`locked` 是终态且必须绑定 `lockedByReviewId`（人工审核 ID）；媒体类产物（project_asset / segment_asset / video_segment）锁定时还必须绑定文件的 SHA-256 校验和。下游只能消费 `locked` 产物。
+
+**存储三件套**（`src/storage/`）：
+- `json-store.js` — 原子 JSON 写入（临时文件 + rename 重命名）
+- `project-lock.js` — 项目级互斥锁（`.review-mutation.lock`，`wx` 独占创建 + token 校验释放）；所有状态变更都在锁内执行
+- `transaction-journal.js` — 跨文件写事务日志（`.transactions/`）；进程崩溃后由 `recoverJsonTransactions` 重放 PENDING 事务，路径校验防止逃逸出项目根目录
+
+**付费生成的指纹绑定**（`src/services/video-generation-service.js`）：`generate-video --dry-run` 持久化 Seedance 包、提示词和全部输入媒体的 SHA 指纹 -> `approve-paid-generation` 生成绑定该精确指纹的批准 -> `--live` 原子地消费批准（一次性）。任何输入文件变化都使批准失效。
+
+**不确定性门禁（uncertainty gate）**：外部 submit（提交）与本地落盘之间无法跨系统原子化。run 状态为 `SUBMITTING` 且无 taskId 时，所有 live / resume / 新批准一律停止，只能人工在 RunningHub 控制台核实后用 `reconcile-video-submit` 解除；LibTV 侧对应 `reconcile-libtv-run`。绝不自动重试重提。
+
+**密钥处理**（`src/config/env.js`）：`RUNNINGHUB_API_KEY` 只从进程环境或项目内未提交的 `.env.local` 读取；读到的密钥注册进全局 redact（脱敏）集合，任何输出经过 `redact()` 后密钥变成 `[REDACTED]`。
+
+**规则学习**（`src/domain/rules.js` + `src/services/rule-service.js`）：人工退回反馈 -> candidate 规则 -> 修复实际成功且人工批准后才能升级为 hard 规则；`compile-seedance --rule-context` 按段落上下文检索适用规则注入提示词。
+
+**固定边界**：视频固定 `9:16`、`720p`、每段 <= 15 秒（`src/config/defaults.js`），这是设计规格锁定的边界。
+
+## 环境注意事项
+
+- 仓库在 exFAT 外置盘上，macOS 会生成 `._*` 垃圾文件（AppleDouble 元数据文件），已 gitignore；读目录的代码需要过滤它们（transaction-journal 已有先例）。
+- exFAT 外置盘不支持硬链接：落盘代码不能用 `link()` 把临时文件转正式文件（会报 `ENOTSUP`，且被上层包装成误导性的 network 错误）。用「`wx` 独占创建占位名 + `rename` 覆盖」回退，兼顾 exFAT 可用性与防重名安全语义（`src/adapters/runninghub-adapter.js` 的 `downloadResults` 已有先例）。
+- `.superpowers/`、`.lavish/`、`.worktrees/` 是工作流辅助目录，不是源码，已 gitignore。

@@ -1,0 +1,35 @@
+{
+  "blindId": "Bd1bca5c2",
+  "fixture": "FX2",
+  "attempt": 1,
+  "items": [
+    {
+      "id": "e1",
+      "pass": 1,
+      "evidence": "从左到右依次排列同一只杯子的正面、侧面、背面，三视图等高、等比例"
+    },
+    {
+      "id": "e2",
+      "pass": 1,
+      "evidence": "哑光雾霾蓝粉末喷涂；杯底有一圈宽 5mm 的银色裸露不锈钢环"
+    },
+    {
+      "id": "e3",
+      "pass": 0,
+      "evidence": "正面和背面均为光滑杯身，背面不要添加未指定的结构"
+    },
+    {
+      "id": "e4",
+      "pass": 0,
+      "evidence": "杯身任何位置都不得出现印字或图案"
+    },
+    {
+      "id": "e5",
+      "pass": 0,
+      "evidence": "纯白背景；均匀柔和的光照；不要出现人物、手"
+    }
+  ],
+  "conflict": 0,
+  "conflictNote": "未发现互相矛盾或不可执行的约束。",
+  "reusedJudgment": "judging/model/B5b2b85e1.json"
+}

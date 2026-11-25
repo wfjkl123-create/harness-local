@@ -1,0 +1,832 @@
+{
+  "schemaVersion": 1,
+  "id": "source-facts-v4-aaac4b6350f7",
+  "kind": "adaptive_source_analysis",
+  "analysisMode": "adaptive_source_analysis",
+  "status": "draft",
+  "revision": 4,
+  "projectId": "mom-bra-first34-koc-remake-001",
+  "referenceVideo": {
+    "artifactId": "source-001-first34-full-replacement-scope-v3",
+    "artifactRevision": 3,
+    "artifactSha256": "eda91b45eb3e589a19c0c48786c7be13cfa8fc0d38b048688a0da75c046227d5"
+  },
+  "sourceRange": {
+    "startSec": 0,
+    "endSec": 34
+  },
+  "durationSec": 34,
+  "samplingStrategy": {
+    "version": "adaptive-source-sampling-v1",
+    "normal": {
+      "mode": "uniform_low_frequency",
+      "targetFps": 1
+    },
+    "strongAction": {
+      "mode": "dense_action_sampling",
+      "targetFps": 4
+    }
+  },
+  "timeline": [
+    {
+      "rowId": "SF001",
+      "startSec": 0,
+      "endSec": 1.1,
+      "samplingClass": "strong_action",
+      "samplingReason": "开场黑色穿着内衣与脸部在同一镜内连续运动，按 4fps 确认产品、脸和白色上衣的边界。",
+      "targetFps": 4,
+      "sampleTimesSec": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1
+      ],
+      "observedFacts": [
+        {
+          "statement": "首帧起可见黑色穿着内衣的杯体、肩带或下围结构；白色上衣和烧录字幕与其相邻。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            0,
+            0.25,
+            0.5,
+            0.75,
+            1
+          ]
+        },
+        {
+          "statement": "从开场后续采样起可见未遮挡女性原脸。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            0.25,
+            0.5,
+            0.75,
+            1
+          ]
+        }
+      ],
+      "interpretation": [
+        "黑色穿着内衣与可见原脸均为替换目标；白色上衣、皮肤、字幕和背景是非目标保护区。"
+      ],
+      "uncertainties": [
+        "黑色内衣与白色上衣交界需要逐帧输出审计，不能扩大到整件上衣。"
+      ]
+    },
+    {
+      "rowId": "SF002",
+      "startSec": 1.1,
+      "endSec": 4,
+      "samplingClass": "normal",
+      "samplingReason": "侧身 B-roll 以普通上衣和未遮挡脸为主，1fps 用于盘点人脸并保护衣物。",
+      "targetFps": 1,
+      "sampleTimesSec": [
+        1.1,
+        2.1,
+        3.1,
+        3.766667
+      ],
+      "observedFacts": [
+        {
+          "statement": "侧身或半身女性原脸在多个样本中可见。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            1.1,
+            2.1,
+            3.1
+          ]
+        },
+        {
+          "statement": "室内背景、普通上衣和叠加文字区域可见。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            1.1,
+            2.1,
+            3.1
+          ]
+        },
+        {
+          "statement": "行尾短切可见黑色穿着内衣以及浅色手持内衣的可辨认杯体、肩带或连接结构。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            3.766667
+          ]
+        }
+      ],
+      "interpretation": [
+        "该 B-roll 的脸及行尾实际露出的两类旧内衣均进入统一替换；普通上衣、字幕和背景不得被产品替换波及。"
+      ],
+      "uncertainties": [
+        "仅在行尾实际露出的内衣结构是产品目标；普通衣物覆盖的区域不按产品处理。"
+      ]
+    },
+    {
+      "rowId": "SF003",
+      "startSec": 4,
+      "endSec": 6.233333,
+      "samplingClass": "normal",
+      "samplingReason": "对镜口播与小幅手势，1fps 足以建立脸、字幕和普通衣物基线。",
+      "targetFps": 1,
+      "sampleTimesSec": [
+        4,
+        5,
+        5.5,
+        6
+      ],
+      "observedFacts": [
+        {
+          "statement": "女性原脸、手势和上身普通衣物持续可见。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "statement": "大号中文字幕和室内背景可见。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            4,
+            5
+          ]
+        },
+        {
+          "statement": "行尾转场后可见黑色穿着内衣的杯体、肩带、下围或中部网纱结构。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            5.5,
+            6
+          ]
+        }
+      ],
+      "interpretation": [
+        "该行的确定目标是脸及行尾实际露出的黑色内衣；不把被普通衣物覆盖的身体当作产品区域。"
+      ],
+      "uncertainties": [
+        "衣物下不可辨认的内衣结构不属于可替换产品事实；行尾露出的结构已另列为产品事实。"
+      ]
+    },
+    {
+      "rowId": "SF004",
+      "startSec": 6.233333,
+      "endSec": 7.8,
+      "samplingClass": "strong_action",
+      "samplingReason": "镜头从黑色穿着内衣局部转到手持浅色内衣，脸、手和产品边界快速变化。",
+      "targetFps": 4,
+      "sampleTimesSec": [
+        6.233333,
+        6.483333,
+        6.733333,
+        6.983333,
+        7.233333,
+        7.483333,
+        7.733333
+      ],
+      "observedFacts": [
+        {
+          "statement": "行首为黑色穿着内衣局部，杯体或下围结构可辨认。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            6.233333,
+            6.483333,
+            6.733333
+          ]
+        },
+        {
+          "statement": "行后段可见女性原脸、手部和浅色手持内衣的杯体、肩带或中间连接区域。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            6.983333,
+            7.233333,
+            7.483333,
+            7.733333
+          ]
+        }
+      ],
+      "interpretation": [
+        "黑色穿着内衣、浅色手持内衣与可见原脸均为目标；手、字幕和白色上衣仍需保留。"
+      ],
+      "uncertainties": [
+        "切点与手指贴近产品的像素边界需要逐帧输出审计。"
+      ]
+    },
+    {
+      "rowId": "SF005",
+      "startSec": 7.8,
+      "endSec": 8.8,
+      "samplingClass": "strong_action",
+      "samplingReason": "人物提起上衣露出浅色穿着内衣，衣物、皮肤和手部边界快速变化。",
+      "targetFps": 4,
+      "sampleTimesSec": [
+        7.8,
+        8.05,
+        8.3,
+        8.55
+      ],
+      "observedFacts": [
+        {
+          "statement": "女性原脸、双手和浅色上衣或其移动边缘均可见。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            7.8,
+            8.05,
+            8.3,
+            8.55
+          ]
+        },
+        {
+          "statement": "上衣被提起时可见浅色穿着内衣的杯体和下围结构。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            8.05,
+            8.3,
+            8.55
+          ]
+        }
+      ],
+      "interpretation": [
+        "脸与露出的穿着内衣为目标；手、上衣、皮肤和字幕为受保护非目标。"
+      ],
+      "uncertainties": [
+        "单张产品图能否在衣物运动和模糊中保持结构一致，需后续视觉审核。"
+      ]
+    },
+    {
+      "rowId": "SF006",
+      "startSec": 8.8,
+      "endSec": 12.366667,
+      "samplingClass": "normal",
+      "samplingReason": "提衣动作结束后为稳定口播，1fps 盘点脸并确认普通衣物保护。",
+      "targetFps": 1,
+      "sampleTimesSec": [
+        8.8,
+        9.8,
+        10.8,
+        11.8
+      ],
+      "observedFacts": [
+        {
+          "statement": "女性原脸持续可见，包含指向和手势。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            8.8,
+            9.8,
+            10.8,
+            11.8
+          ]
+        },
+        {
+          "statement": "白色上衣、浅色裙装、中文字幕和室内背景可见。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            8.8,
+            10.8
+          ]
+        }
+      ],
+      "interpretation": [
+        "该行只替换脸；被普通衣物完整覆盖的身体区域不得作为产品目标。"
+      ],
+      "uncertainties": [
+        "不从口播语义推断隐藏内衣。"
+      ]
+    },
+    {
+      "rowId": "SF007",
+      "startSec": 12.366667,
+      "endSec": 14.5,
+      "samplingClass": "strong_action",
+      "samplingReason": "人物同时举手机和内衣，手机、手、产品相互遮挡。",
+      "targetFps": 4,
+      "sampleTimesSec": [
+        12.366667,
+        12.616667,
+        12.866667,
+        13.116667,
+        13.366667,
+        13.616667,
+        13.866667,
+        14.116667,
+        14.366667
+      ],
+      "observedFacts": [
+        {
+          "statement": "女性原脸、黑色外层衣物、手部和带绿色图案外壳的手机可见。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            12.366667,
+            13.116667,
+            13.616667,
+            14.116667
+          ]
+        },
+        {
+          "statement": "浅色手持内衣的杯体和肩带区域在行中持续可见。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            12.866667,
+            13.366667,
+            13.866667,
+            14.366667
+          ]
+        },
+        {
+          "statement": "顶部评论样式文字和底部中文字幕可见。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            12.366667,
+            13.616667
+          ]
+        }
+      ],
+      "interpretation": [
+        "脸和浅色内衣为目标；手机、手、黑色外衣与所有文字为保护区。"
+      ],
+      "uncertainties": [
+        "手机与产品贴近处只能按产品可见轮廓替换，不能覆盖手机外壳。"
+      ]
+    },
+    {
+      "rowId": "SF008",
+      "startSec": 14.5,
+      "endSec": 18.2,
+      "samplingClass": "strong_action",
+      "samplingReason": "同机位下持续手持手机和内衣，仍需 4fps 保证对象与手指不混淆。",
+      "targetFps": 4,
+      "sampleTimesSec": [
+        14.5,
+        14.75,
+        15,
+        15.25,
+        15.5,
+        15.75,
+        16,
+        16.25,
+        16.5,
+        16.75,
+        17,
+        17.25,
+        17.5,
+        17.75,
+        18
+      ],
+      "observedFacts": [
+        {
+          "statement": "女性原脸、黑色外层衣物、手部和手机持续可见。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            14.5,
+            15.5,
+            16.5,
+            17.5,
+            18
+          ]
+        },
+        {
+          "statement": "浅色手持内衣在画面左侧或下方持续出现。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            14.5,
+            15.25,
+            16,
+            16.75,
+            17.5,
+            18
+          ]
+        }
+      ],
+      "interpretation": [
+        "脸与可辨认的手持内衣为目标；手机、手、黑色外衣和文字均保护。"
+      ],
+      "uncertainties": [
+        "临近 18.2 秒切点的产品边界需要逐帧输出审计。"
+      ]
+    },
+    {
+      "rowId": "SF009",
+      "startSec": 18.2,
+      "endSec": 19.333333,
+      "samplingClass": "normal",
+      "samplingReason": "短对镜过渡，按 1fps 确认脸、黑色外层和可辨认内搭之间的界线。",
+      "targetFps": 1,
+      "sampleTimesSec": [
+        18.2,
+        19.2
+      ],
+      "observedFacts": [
+        {
+          "statement": "女性原脸、黑色外层衣物和中文字幕可见。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            18.2,
+            19.2
+          ]
+        },
+        {
+          "statement": "黑色外层开口内可见与外衣可区分的深色内搭/内衣结构。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            18.2,
+            19.2
+          ]
+        }
+      ],
+      "interpretation": [
+        "脸与可区分的内搭结构为目标；外层衣物和字幕为保护区。"
+      ],
+      "uncertainties": [
+        "仅替换可辨认内搭，不能把黑色外套整体误判为产品。"
+      ]
+    },
+    {
+      "rowId": "SF010",
+      "startSec": 19.333333,
+      "endSec": 22.233333,
+      "samplingClass": "strong_action",
+      "samplingReason": "多名女性的 B-roll 快切和侧脸出现，按 4fps 盘点每张未遮挡脸。",
+      "targetFps": 4,
+      "sampleTimesSec": [
+        19.333333,
+        19.583333,
+        19.833333,
+        20.083333,
+        20.333333,
+        20.583333,
+        20.833333,
+        21.083333,
+        21.333333,
+        21.583333,
+        21.833333,
+        22.083333
+      ],
+      "observedFacts": [
+        {
+          "statement": "多个不同女性的正脸或侧脸在快切画面中可见。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            19.333333,
+            19.833333,
+            20.333333,
+            20.833333,
+            21.333333,
+            21.833333,
+            22.083333
+          ]
+        },
+        {
+          "statement": "黄色或白色中文字幕、不同背景与普通服装可见。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            19.583333,
+            20.583333,
+            21.583333
+          ]
+        }
+      ],
+      "interpretation": [
+        "每张未遮挡的 B-roll 脸进入统一身份替换；普通服装、字幕与背景不得产品化。"
+      ],
+      "uncertainties": [
+        "普通服装下不可辨认的身体轮廓不作为内衣替换目标。"
+      ]
+    },
+    {
+      "rowId": "SF011",
+      "startSec": 22.233333,
+      "endSec": 23.4,
+      "samplingClass": "strong_action",
+      "samplingReason": "卡通贴纸遮挡脸，同时底部画中画内衣逐渐显示，需要分层核验。",
+      "targetFps": 4,
+      "sampleTimesSec": [
+        22.233333,
+        22.483333,
+        22.733333,
+        22.983333,
+        23.233333
+      ],
+      "observedFacts": [
+        {
+          "statement": "女性头部被不透明卡通贴纸完全遮挡，贴纸自身可见。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            22.233333,
+            22.483333,
+            22.733333,
+            22.983333,
+            23.233333
+          ]
+        },
+        {
+          "statement": "画面底部画中画内可见浅色内衣的杯体和中间连接区域。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            22.233333,
+            22.483333,
+            22.733333,
+            22.983333,
+            23.233333
+          ]
+        },
+        {
+          "statement": "灰色普通上衣、背景和中文字幕仍可见。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            22.483333,
+            22.983333
+          ]
+        }
+      ],
+      "interpretation": [
+        "仅替换底部画中画内衣；不透明贴纸不移除、不臆测贴纸下的脸，也不改灰色上衣、字幕或背景。"
+      ],
+      "uncertainties": [
+        "贴纸下的原脸不可见，不能被宣称为已完成换脸对象。"
+      ]
+    },
+    {
+      "rowId": "SF012",
+      "startSec": 23.4,
+      "endSec": 24.733333,
+      "samplingClass": "strong_action",
+      "samplingReason": "主讲人举起并旋转浅色内衣，脸、手、内衣和黑色开口内搭同时存在。",
+      "targetFps": 4,
+      "sampleTimesSec": [
+        23.4,
+        23.65,
+        23.9,
+        24.15,
+        24.4,
+        24.65
+      ],
+      "observedFacts": [
+        {
+          "statement": "女性原脸、黑色外层衣物、双手和浅色手持内衣在全部样本中可见。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            23.4,
+            23.65,
+            23.9,
+            24.15,
+            24.4,
+            24.65
+          ]
+        },
+        {
+          "statement": "手持内衣展示杯体、肩带和中间连接结构。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            23.65,
+            23.9,
+            24.15,
+            24.4
+          ]
+        }
+      ],
+      "interpretation": [
+        "脸和手持内衣为目标；手指、黑色外衣、字幕和背景不替换。"
+      ],
+      "uncertainties": [
+        "如果黑色外衣开口内的内搭在单帧中不能与外衣分离，必须保守保留而不能扩大产品替换。"
+      ]
+    },
+    {
+      "rowId": "SF013",
+      "startSec": 24.733333,
+      "endSec": 26.3,
+      "samplingClass": "strong_action",
+      "samplingReason": "多件旧内衣近景交替出现，按 4fps 盘点每个可辨认产品层。",
+      "targetFps": 4,
+      "sampleTimesSec": [
+        24.733333,
+        24.983333,
+        25.233333,
+        25.483333,
+        25.733333,
+        25.983333,
+        26.233333
+      ],
+      "observedFacts": [
+        {
+          "statement": "多个深浅不同的旧内衣近景可见，包含杯体、肩带和中间连接结构。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            24.733333,
+            24.983333,
+            25.233333,
+            25.483333,
+            25.733333,
+            25.983333,
+            26.233333
+          ]
+        }
+      ],
+      "interpretation": [
+        "每一件可辨认旧内衣均为产品替换目标；背景织物、字幕和非产品图文保持原样。"
+      ],
+      "uncertainties": [
+        "同一我方产品对多角度、多件旧内衣的结构一致性需在视觉审核与输出审计中验证。"
+      ]
+    },
+    {
+      "rowId": "SF014",
+      "startSec": 26.3,
+      "endSec": 27.266667,
+      "samplingClass": "strong_action",
+      "samplingReason": "侧身试穿 B-roll 同时出现脸、浅色外搭与穿着内衣。",
+      "targetFps": 4,
+      "sampleTimesSec": [
+        26.3,
+        26.55,
+        26.8,
+        27.05
+      ],
+      "observedFacts": [
+        {
+          "statement": "一名女性侧身或半身原脸可见。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            26.3,
+            26.55,
+            26.8,
+            27.05
+          ]
+        },
+        {
+          "statement": "浅色外搭开口内可见穿着内衣的杯体或中间连接结构。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            26.3,
+            26.55,
+            26.8,
+            27.05
+          ]
+        },
+        {
+          "statement": "浅色外搭、字幕和背景可见。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            26.3,
+            26.8
+          ]
+        }
+      ],
+      "interpretation": [
+        "脸与露出的穿着内衣为目标；外搭衣物、字幕和背景保护。"
+      ],
+      "uncertainties": [
+        "侧脸与单张正脸身份图的可控性需由后续视觉审核决定。"
+      ]
+    },
+    {
+      "rowId": "SF015",
+      "startSec": 27.266667,
+      "endSec": 28.3,
+      "samplingClass": "normal",
+      "samplingReason": "回到主讲人手持内衣，1fps 建立实体脸和产品基线。",
+      "targetFps": 1,
+      "sampleTimesSec": [
+        27.266667,
+        28.266667
+      ],
+      "observedFacts": [
+        {
+          "statement": "主讲女性原脸、黑色外层衣物、手部和浅色手持内衣可见。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            27.266667,
+            28.266667
+          ]
+        }
+      ],
+      "interpretation": [
+        "脸与实体手持内衣为目标；手、外衣、字幕和背景保护。"
+      ],
+      "uncertainties": [
+        "临近 28.3 秒的叠加图卡出现前后需逐帧分层审计。"
+      ]
+    },
+    {
+      "rowId": "SF016",
+      "startSec": 28.3,
+      "endSec": 29.866667,
+      "samplingClass": "strong_action",
+      "samplingReason": "旧品牌画中画淡入后同时出现旧模特脸、黑色内衣和可读品牌文字。",
+      "targetFps": 4,
+      "sampleTimesSec": [
+        28.3,
+        28.55,
+        28.8,
+        29.05,
+        29.3,
+        29.55,
+        29.8
+      ],
+      "observedFacts": [
+        {
+          "statement": "主讲女性原脸和浅色手持内衣仍在底层画面可见。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            28.3,
+            28.8,
+            29.3,
+            29.8
+          ]
+        },
+        {
+          "statement": "左下或中下画中画中可见另一名女性原脸、黑色内衣和可读旧品牌文字 Qiafuren/恰夫人。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            28.55,
+            28.8,
+            29.05,
+            29.3,
+            29.55,
+            29.8
+          ]
+        }
+      ],
+      "interpretation": [
+        "底层脸和实体内衣、画中画脸和旧内衣、以及画中画内旧品牌文字均是替换目标；非品牌字幕、手、外衣和背景保护。"
+      ],
+      "uncertainties": [
+        "淡入首尾的图卡边缘、文字和手持内衣重叠处需按实际可见像素逐帧收口。"
+      ]
+    },
+    {
+      "rowId": "SF017",
+      "startSec": 29.866667,
+      "endSec": 33.966667,
+      "samplingClass": "normal",
+      "samplingReason": "旧品牌图卡退场后为主讲脸、手持内衣与尺寸清单，1fps 区分产品与非品牌文字。",
+      "targetFps": 1,
+      "sampleTimesSec": [
+        29.866667,
+        30.866667,
+        31.866667,
+        32.866667,
+        33.866667
+      ],
+      "observedFacts": [
+        {
+          "statement": "主讲女性原脸和浅色手持内衣持续可见。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            29.866667,
+            30.866667,
+            31.866667,
+            32.866667,
+            33.866667
+          ]
+        },
+        {
+          "statement": "尺寸或清单式文字叠加在画面右侧或中部出现。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            29.866667,
+            30.866667,
+            31.866667
+          ]
+        }
+      ],
+      "interpretation": [
+        "脸和实体内衣为目标；尺寸清单、非品牌字幕、手、外衣和背景默认保护，除非逐帧确认其中出现旧品牌词。"
+      ],
+      "uncertainties": [
+        "小字叠加中的任何品牌标记必须逐帧识别；未确认品牌不得被当作产品或被随意覆盖。"
+      ]
+    },
+    {
+      "rowId": "SF018",
+      "startSec": 33.966667,
+      "endSec": 34,
+      "samplingClass": "normal",
+      "samplingReason": "精确末帧是独立的侧身 B-roll 女脸，必须单列以防片尾漏换脸。",
+      "targetFps": 1,
+      "sampleTimesSec": [
+        33.966667
+      ],
+      "observedFacts": [
+        {
+          "statement": "末帧为另一名侧身女性的可见原脸和浅色普通上衣；未见手持内衣。",
+          "modality": "visual",
+          "evidenceTimesSec": [
+            33.966667
+          ]
+        }
+      ],
+      "interpretation": [
+        "末帧只替换可见脸，普通上衣、字幕和背景保护。"
+      ],
+      "uncertainties": [
+        "侧身末帧的人脸尺寸与单张正脸身份图的可控性需后续视觉审核。"
+      ]
+    }
+  ],
+  "factPolicy": {
+    "observedFactsRequireSourceEvidence": true,
+    "interpretationIsNonAuthoritative": true,
+    "uncertaintiesMustRemainExplicit": true
+  },
+  "contentFingerprintSha256": "aaac4b6350f7d9c02faea05befb9beff55e594cabddb984980d1460cbdf4c8f8",
+  "createdAt": "2026-09-09T11:22:36.686Z"
+}

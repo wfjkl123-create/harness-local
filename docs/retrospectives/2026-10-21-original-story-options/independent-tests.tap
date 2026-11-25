@@ -1,0 +1,16 @@
+✔ read-only command preserves state bytes and outputs selected module resources (13.527125ms)
+✔ selection file cannot override a persisted remake route (6.146625ms)
+✔ choice symlink cannot read outside the project (4.871584ms)
+✔ original intake offers a choice, with every option unselected and no blocking (3.13625ms)
+✔ inspiration remains original but source authority, unresolved, mechanical and bypass do not receive the kit (2.48525ms)
+✔ explicit subset loads only chosen resources; recommendation does not become selection (2.248375ms)
+✔ invalid ids, duplicate selections and conflicting source roles cannot enable the kit (0.313625ms)
+✔ every offered resource and optional draft card is reachable, without ready-to-submit claims (2.127584ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 134.191625

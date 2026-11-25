@@ -1,0 +1,680 @@
+{
+  "run": {
+    "id": "libtv-video-30ff2969-75af-4421-a94c-1f09d62c985d",
+    "kind": "libtv_video",
+    "tool": "libtv",
+    "status": "UNCERTAIN",
+    "segmentId": "G02-source1to1-v2",
+    "paidApprovalId": "review-bbb5aae2-8b50-4671-9236-ecfb50e7a015",
+    "fingerprint": {
+      "sha256": "3f271f223cfd11c9953819565def3b63a0788170f75007f54f6b2fe05904fba7"
+    },
+    "projectUuid": "289c6df924ff4e0390010ba2399b58ac",
+    "nodeName": "EPD90-G02-source1to1-v2-12s-20261104",
+    "taskId": null,
+    "nodeKey": "v-OGYJIpCFbY",
+    "preparedNodeKey": "v-OGYJIpCFbY",
+    "canvasPreparationRunId": "libtv-canvas-prep-2368a5c4-bdd4-4cad-88fd-73efe9fb2740",
+    "commands": [
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "v-OGYJIpCFbY",
+          "-p",
+          "289c6df924ff4e0390010ba2399b58ac"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-ZzwtVNe08K",
+          "-p",
+          "289c6df924ff4e0390010ba2399b58ac"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-8aMFC8MzCM",
+          "-p",
+          "289c6df924ff4e0390010ba2399b58ac"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-ZzwtVNe08K",
+          "-p",
+          "289c6df924ff4e0390010ba2399b58ac"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-8aMFC8MzCM",
+          "-p",
+          "289c6df924ff4e0390010ba2399b58ac"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "model",
+          "search",
+          "--type",
+          "video",
+          "Seedance 2.5"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "v-OGYJIpCFbY",
+          "-p",
+          "289c6df924ff4e0390010ba2399b58ac",
+          "--run"
+        ],
+        "exitCode": 1
+      }
+    ],
+    "outputs": [],
+    "createdAt": "2026-11-05T01:09:34.211Z",
+    "updatedAt": "2026-11-05T01:09:44.326Z",
+    "errorMessage": "LibTV node failed with exit code 1",
+    "cliFailureDiagnostic": {
+      "path": "runs/.libtv-diagnostics/libtv-video-30ff2969-75af-4421-a94c-1f09d62c985d/cli-failure-7.json",
+      "sha256": "b31a7532d4941dc48785f1d41ffa861197bb02b2f5cf6b0f55f39eb874ec7361",
+      "commandIndex": 6
+    }
+  },
+  "owner": {
+    "status": "UNCERTAIN",
+    "runId": "libtv-video-30ff2969-75af-4421-a94c-1f09d62c985d"
+  },
+  "prepared": {
+    "id": "libtv-canvas-prep-2368a5c4-bdd4-4cad-88fd-73efe9fb2740",
+    "kind": "libtv_canvas_preparation",
+    "status": "READY_FOR_USER_CANVAS_GENERATION",
+    "segmentId": "G02-source1to1-v2",
+    "projectUuid": "289c6df924ff4e0390010ba2399b58ac",
+    "nodeName": "EPD90-G02-source1to1-v2-12s-20261104",
+    "model": "Seedance 2.0 VIP",
+    "fingerprint": {
+      "sha256": "3f271f223cfd11c9953819565def3b63a0788170f75007f54f6b2fe05904fba7"
+    },
+    "transportDerivations": [],
+    "commands": [
+      {
+        "executable": "libtv",
+        "args": [
+          "upload",
+          "i1-92818dc232",
+          "-p",
+          "df5c652e84004adc8222003c40b182e6",
+          "-t",
+          "image",
+          "--resource",
+          "/Volumes/WD_BLACK/AI学习文件/提升词-harness/outputs/cream-to-shaping-20261019/workflow-project/assets/project/A01-fair-refined-v1.png"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "upload",
+          "i2-92818dc232",
+          "-p",
+          "df5c652e84004adc8222003c40b182e6",
+          "-t",
+          "image",
+          "--resource",
+          "/Volumes/WD_BLACK/AI学习文件/提升词-harness/outputs/cream-to-shaping-20261019/workflow-project/assets/project/supplied-product-reference.png"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "upload",
+          "i3-92818dc232",
+          "-p",
+          "df5c652e84004adc8222003c40b182e6",
+          "-t",
+          "image",
+          "--resource",
+          "/Volumes/WD_BLACK/AI学习文件/提升词-harness/outputs/cream-to-shaping-20261019/workflow-project/assets/segment-004/S04-tail-normal-HD-v1.png"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "upload",
+          "i4-92818dc232",
+          "-p",
+          "df5c652e84004adc8222003c40b182e6",
+          "-t",
+          "image",
+          "--resource",
+          "/Volumes/WD_BLACK/AI学习文件/提升词-harness/outputs/cream-to-shaping-20261019/workflow-project/assets/project/S01-front-v3-proposed.png"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "-p",
+          "df5c652e84004adc8222003c40b182e6",
+          "create",
+          "S04-tail-normal-abdomen-v1",
+          "-t",
+          "video",
+          "-s",
+          "model=Seedance 2.0 VIP",
+          "-s",
+          "modeType=mixed2video",
+          "-s",
+          "count=1",
+          "-s",
+          "ratio=9:16",
+          "-s",
+          "duration=11",
+          "-s",
+          "enableSound=on",
+          "-s",
+          "resolution=480p",
+          "-s",
+          "search_enabled=0",
+          "-s",
+          "autoCompliance=1",
+          "--prompt",
+          "11秒竖屏，夫妻在同一衣帽间接着拌嘴，丈夫持手机，只在画外说话。女主用一次可见的腹部反差让他看懂，仍是在回应丈夫，不扮疼痛或受惊。\n\n{{Node \"i1-92818dc232\"}} 只取女主脸、白皙肤色、发型、绿色植物纹裙装及腹部以外的身体比例，不取灰底、站姿或固定表情。{{Node \"i3-92818dc232\"}} 只取开镜机位、人物位置和大小、房间几何、双手叉腰的瞬时姿态与视线，不取重绘的脸或产品细节，不固定表情。{{Node \"i4-92818dc232\"}} 只取腹部厚度、向下坠的三层横向软肉及腹前裙料开口，不取脸、手臂、其他身体比例、灰底、灯光、垂手站姿或表情。{{Node \"i2-92818dc232\"}} 只取左侧正面内裤设计，作为右台面平放的一条样品，不取其他视图和白底。\n\n开镜接续图中机位和人物尺度：女主腰腹纤细、双手空着叉腰，眉心仍紧、嘴基本收住，看着手机后的丈夫。左侧高镜及镜内柜格、右侧薄石台面下的浅色抽屉和开放腿部空间、后方奶油白嵌板柜门与短金属把手、左侧柔光保持。镜中侧背影随同一人物同步变化。中全景同时看清脸、双手、腰腹及低垂腹部下缘，全段同轴稳定观察，不推近、不切镜、不用手或台面挡住变化。\n\n[0–2.6秒] 女主对丈夫说：“我之前就这么大肚子。”开口时只有腹部从纤细形态迅速向下变成约三倍视觉体量的厚重软肉，从原腰腹附着处连续坠出三层横向垂褶，最下层明显下垂；软肉随重量轻晃后回稳，不是向前顶出的光滑孕肚圆球。腹前裙料依腹部图形成局部开口，其余裙装仍在身上，胸部与骨盆持续覆盖。双手仍撑在腰侧，不托肉、不提裙；脸、手臂、肩胸和腿维持原有比例。\n\n[2.6–4.2秒] 三层软肉已经完整可见并保持后，丈夫才惊讶地问：“有这么大吗？”她仍看着他听，神态像在等他终于看清，腹部不提前回收。\n\n[4.2–7.3秒] 女主顶回去：“咋的，我穿好看点儿，给你闹心呐？”反问的重音带着下颌和上身略向丈夫带一下，目光有对象，不逐字点头。大部分这句话里三层低垂软褶仍可见，句尾才开始局部回收，不把说话变成疼痛、惊叫或展示姿势。\n\n[7.3–8.2秒] 只让腹部连续收回原来的纤细轮廓，腹前裙料恢复覆盖，轻微衣料余势随之回稳；三层垂褶全部消退，脸、手臂及房间不跟着改变。双手仍空着撑腰，台面样品不动。\n\n[8.2–11秒] 已经收回纤细且裙料回稳后，丈夫才追问：“没这意思，那刚才咋收进去的？”她留在交流中看他听，眉间的不满稍留，不抢答、不突然微笑，也不伸手拿产品。\n\n只说以上4句原文，顺序和说话人保持。女主为32岁东北口音，中音清亮；丈夫为38岁东北口音，中低音略粗，争执只改变重音不换声线。对白利落但字词完整，不以快放或吞句尾抢时长；保留轻微衣料摩擦与室内底噪，无音乐、字幕或水印。",
+          "--left",
+          "i1-92818dc232",
+          "--left",
+          "i2-92818dc232",
+          "--left",
+          "i3-92818dc232",
+          "--left",
+          "i4-92818dc232"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "6e645334-2e22-446c-a6aa-36204f47cd94",
+          "-p",
+          "df5c652e84004adc8222003c40b182e6"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i1-92818dc232",
+          "-p",
+          "df5c652e84004adc8222003c40b182e6"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i2-92818dc232",
+          "-p",
+          "df5c652e84004adc8222003c40b182e6"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i3-92818dc232",
+          "-p",
+          "df5c652e84004adc8222003c40b182e6"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i4-92818dc232",
+          "-p",
+          "df5c652e84004adc8222003c40b182e6"
+        ],
+        "exitCode": 0
+      }
+    ],
+    "sceneCheck": {
+      "promptScenes": [
+        "衣帽间"
+      ],
+      "mediaDeclarations": [
+        {
+          "id": "A01-fair-refined-v1",
+          "kind": "image",
+          "controlsScene": false,
+          "sceneHints": []
+        },
+        {
+          "id": "supplied-product-reference",
+          "kind": "image",
+          "controlsScene": false,
+          "sceneHints": []
+        },
+        {
+          "id": "S04-tail-normal-hd-v1",
+          "kind": "image",
+          "controlsScene": false,
+          "sceneHints": []
+        },
+        {
+          "id": "S01-front-v3-proposed",
+          "kind": "image",
+          "controlsScene": false,
+          "sceneHints": []
+        }
+      ],
+      "sceneControllingMedia": [],
+      "warnings": [],
+      "lexicon": "transparent-keyword-v1"
+    },
+    "nodeKey": "v-OGYJIpCFbY",
+    "taskId": null,
+    "paidGenerationTriggered": false,
+    "createdAt": "2026-10-22T04:01:06.921Z",
+    "updatedAt": "2026-10-22T04:01:21.976Z",
+    "verification": {
+      "checkedAt": "2026-10-22T04:01:21.976Z",
+      "diffs": [],
+      "snapshot": {
+        "model": "Seedance 2.0 VIP",
+        "modeType": "mixed2video",
+        "imageListOrder": [
+          "190db7c7-3402-42c4-84bb-a978f3c4b529",
+          "9bb38516-ce84-4b37-b750-64cf902460fc",
+          "6a860570-2b50-4523-ba70-03739234fce8",
+          "c5b03c16-c9e2-4cd6-a6a2-6813a838e556"
+        ],
+        "settings": {
+          "ratio": "9:16",
+          "ratio_auto": "9:16",
+          "resolution": "480p",
+          "duration": 11,
+          "duration_auto": 11,
+          "enableSound": "on",
+          "count": 1,
+          "extendPrompt": null,
+          "multi_shots": false
+        },
+        "mixedList": [
+          {
+            "label": "i1-92818dc232",
+            "mediaType": "image",
+            "nodeId": "190db7c7-3402-42c4-84bb-a978f3c4b529"
+          },
+          {
+            "label": "i2-92818dc232",
+            "mediaType": "image",
+            "nodeId": "9bb38516-ce84-4b37-b750-64cf902460fc"
+          },
+          {
+            "label": "i3-92818dc232",
+            "mediaType": "image",
+            "nodeId": "6a860570-2b50-4523-ba70-03739234fce8"
+          },
+          {
+            "label": "i4-92818dc232",
+            "mediaType": "image",
+            "nodeId": "c5b03c16-c9e2-4cd6-a6a2-6813a838e556"
+          }
+        ]
+      },
+      "referenceRegistration": {
+        "status": "REGISTRATION_REQUIRED",
+        "pending": [
+          {
+            "nodeId": "190db7c7-3402-42c4-84bb-a978f3c4b529",
+            "label": null,
+            "mediaType": "image"
+          },
+          {
+            "nodeId": "9bb38516-ce84-4b37-b750-64cf902460fc",
+            "label": null,
+            "mediaType": "image"
+          },
+          {
+            "nodeId": "6a860570-2b50-4523-ba70-03739234fce8",
+            "label": null,
+            "mediaType": "image"
+          },
+          {
+            "nodeId": "c5b03c16-c9e2-4cd6-a6a2-6813a838e556",
+            "label": null,
+            "mediaType": "image"
+          }
+        ],
+        "contentRejectionConfirmed": false
+      }
+    },
+    "completedAt": "2026-10-22T04:01:21.976Z"
+  },
+  "approval": {
+    "id": "review-bbb5aae2-8b50-4671-9236-ecfb50e7a015",
+    "kind": "paid_generation_approval",
+    "actor": "human",
+    "operatorId": null,
+    "decision": "approved",
+    "segmentId": "G02-source1to1-v2",
+    "preflightId": "preflight-31491375-8c16-4f60-aeb3-76d5d0b30721",
+    "fingerprint": {
+      "sha256": "3f271f223cfd11c9953819565def3b63a0788170f75007f54f6b2fe05904fba7"
+    },
+    "note": "用户已审阅当前3c8023965594e45c并明确批准提交第四段当前节点，只提交一次，台词别改。精确节点6e645334-2e22-446c-a6aa-36204f47cd94，指纹92818dc232a64aafefe8f5183f0b6ce8aeb9cb6c000fd1e151a30a70eb10381c；Seedance2.0 VIP/11秒/9:16/480p/soundon/mixed2video/count1，4句不改、4图不改，不自动重试。",
+    "executor": "libtv",
+    "libtvProjectUuid": "df5c652e84004adc8222003c40b182e6",
+    "nodeName": "S04-tail-normal-abdomen-v1",
+    "maxPaidAttempts": 1,
+    "executionControlEvidence": {
+      "kind": "execution_control_not_required",
+      "strategy": "single_take",
+      "fingerprintSha256": "92818dc232a64aafefe8f5183f0b6ce8aeb9cb6c000fd1e151a30a70eb10381c",
+      "sha256": "6ff24a5423a39f48f8294f527fd4f86e7565949e97d39fa9f1eed78e980701f4"
+    },
+    "consumedByRunId": "libtv-video-30ff2969-75af-4421-a94c-1f09d62c985d",
+    "consumedAt": "2026-10-22T05:45:33.819Z",
+    "createdAt": "2026-10-22T05:45:19.205Z",
+    "preparedNodeKey": "v-OGYJIpCFbY",
+    "canvasPreparationRunId": "libtv-canvas-prep-2368a5c4-bdd4-4cad-88fd-73efe9fb2740",
+    "preparedNodeBoundAt": "2026-10-22T05:45:26.518Z"
+  },
+  "diagnostic": {
+    "kind": "libtv_cli_failure_diagnostics_v1",
+    "command": "node",
+    "exitCode": 1,
+    "stdout": "",
+    "stderr": "API 请求失败: POST https://api.liblib.tv/api/third_asset/check logId=1820805a-b9cc-4194-86d0-afe87d337b86 TypeError: fetch failed\n    at node:internal/deps/undici/undici:15141:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async requestJson (/snapshot/temp/libtv-pkg-runtime.js:5287:11)\n    at async checkThirdAssetsCli (/snapshot/temp/libtv-pkg-runtime.js:7614:15)\n    at async pollComplianceUntilDoneCli (/snapshot/temp/libtv-pkg-runtime.js:7630:22)\n    at async runSeedanceComplianceCheckCli (/snapshot/temp/libtv-pkg-runtime.js:7705:23)\n    at async runGenerationNode (/snapshot/temp/libtv-pkg-runtime.js:10280:26)\n    at async executeCanvasNodeRunFromDetail (/snapshot/temp/libtv-pkg-runtime.js:15752:20)\n    at async refetchCanvasAndRunNode (/snapshot/temp/libtv-pkg-runtime.js:19317:3)\n    at async executeNodeDefaultSubcommand (/snapshot/temp/libtv-pkg-runtime.js:20366:5) {\n  [cause]: Error: Client network socket disconnected before secure TLS connection was established\n      at TLSSocket.onConnectEnd (node:internal/tls/wrap:1839:19)\n      at TLSSocket.emit (node:events:531:35)\n      at endReadableNT (node:internal/streams/readable:1698:12)\n      at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {\n    code: 'ECONNRESET',\n    path: undefined,\n    host: 'api.liblib.tv',\n    port: 443,\n    localAddress: null\n  }\n}\n校验失败:\n  - 您有图片未通过Seedance的合规检测，若为真人图片，请前往角色库进行真人资产录入后再使用\n  - 未通过合规的节点：i1-3f271f223c（i-ZzwtVNe08K）、i2-3f271f223c（i-8aMFC8MzCM）\n",
+    "failureClassification": {
+      "category": "ASSET_REGISTRATION_NETWORK_FAILURE",
+      "contentRejectionConfirmed": false,
+      "taskCreationConfirmed": false
+    },
+    "stdoutBytes": 0,
+    "stderrBytes": 1646,
+    "capturedAt": "2026-11-05T01:09:44.299Z",
+    "redaction": "known secrets plus full credential-bearing lines; max8192characters per stream",
+    "runId": "libtv-video-30ff2969-75af-4421-a94c-1f09d62c985d",
+    "fingerprintSha256": "3f271f223cfd11c9953819565def3b63a0788170f75007f54f6b2fe05904fba7"
+  },
+  "proof": {
+    "kind": "official_cli_offline_control_flow_evidence",
+    "binarySha256": "9ef5e5d1a9958922db93e4e4fc90b5e141ec47f56baf409334351eaec8463b67",
+    "binarySourceExcerptSha256": "4bbb1ddae65f6eb3b6e69d18444b6a2efd0e3485382eebebfa42b410ec2008f0",
+    "originalDiagnosticSha256": "b31a7532d4941dc48785f1d41ffa861197bb02b2f5cf6b0f55f39eb874ec7361",
+    "diagnosticMatchesExactValidateBranch": true,
+    "errorLiteralOccurrences": 1,
+    "networkCallsDuringCheck": 0,
+    "generationRunsDuringCheck": 0,
+    "offlineChecks": [
+      {
+        "complianceAllPassed": false,
+        "createFunctionCalls": 0,
+        "registrationStubCalls": 2,
+        "complianceCheckStubCalls": 1,
+        "result": {
+          "ok": false,
+          "step": "validate",
+          "errors": [
+            "您有图片未通过Seedance的合规检测，若为真人图片，请前往角色库进行真人资产录入后再使用",
+            "未通过合规的节点：i1-3f271f223c（i-ZzwtVNe08K）、i2-3f271f223c（i-8aMFC8MzCM）"
+          ]
+        }
+      },
+      {
+        "complianceAllPassed": true,
+        "createFunctionCalls": 1,
+        "registrationStubCalls": 2,
+        "complianceCheckStubCalls": 1,
+        "result": {
+          "ok": false,
+          "step": "submit",
+          "code": -1,
+          "msg": "offline positive control stops at submit"
+        }
+      }
+    ],
+    "scope": "Exact official runGenerationNode plus compliance helper source executed in an isolated VM with offline stubs; positive control stops at task-create stub, never networks or generates."
+  },
+  "independent": {
+    "kind": "official_cli_control_flow_independent_review_v1",
+    "reviewedAt": "2026-11-05T01:46:53.155Z",
+    "reviewer": "independent g02_cli_pre_submit_audit agent",
+    "verdict": "PASS",
+    "scope": "Static independent control-flow audit of original installed CLI bytes and durable failed invocation; no network or generation calls made by this audit.",
+    "run": {
+      "path": "runs/libtv-video-30ff2969-75af-4421-a94c-1f09d62c985d.json",
+      "sha256": "22329f6728d8a819070ba4b0f43747dca557b68cc475507deda2d655ed485f50",
+      "nodeKey": "v-OGYJIpCFbY",
+      "projectUuid": "289c6df924ff4e0390010ba2399b58ac",
+      "status": "UNCERTAIN",
+      "commandCount": 7
+    },
+    "diagnostic": {
+      "path": "runs/.libtv-diagnostics/libtv-video-30ff2969-75af-4421-a94c-1f09d62c985d/cli-failure-7.json",
+      "sha256": "b31a7532d4941dc48785f1d41ffa861197bb02b2f5cf6b0f55f39eb874ec7361",
+      "stderrSha256": "a5e7647073772767c84d4a398dafa0785b2b20b9f3f51f85c3af53fb0bbbc57c",
+      "stderrBytes": 1646
+    },
+    "binary": {
+      "path": "/Users/wangfan/.libtv/libtv",
+      "sha256": "9ef5e5d1a9958922db93e4e4fc90b5e141ec47f56baf409334351eaec8463b67",
+      "mtimeMs": 1793326763882.8914,
+      "ctimeMs": 1793326772042.1409,
+      "predatesInvocation": true
+    },
+    "suppliedSource": {
+      "path": "planning/g02-source1to1-v3/recovery-audit/runGenerationNode.txt",
+      "sha256": "4bbb1ddae65f6eb3b6e69d18444b6a2efd0e3485382eebebfa42b410ec2008f0",
+      "bytes": 18988,
+      "verifiedByteSubstring": true
+    },
+    "sources": {
+      "runGenerationNode": {
+        "path": "planning/g02-source1to1-v3/recovery-audit/runGenerationNode.txt",
+        "sha256": "4bbb1ddae65f6eb3b6e69d18444b6a2efd0e3485382eebebfa42b410ec2008f0",
+        "bytes": 18988
+      },
+      "runSeedanceComplianceCheckCli": {
+        "path": "planning/g02-source1to1-v3/recovery-audit/runSeedanceComplianceCheckCli.txt",
+        "sha256": "c621ea9b6d1d34a8e7957465c7ba6f530a2309bd8d30fc75a49e0b107827e62c",
+        "bytes": 2188
+      },
+      "createThirdAssetCli": {
+        "path": "planning/g02-source1to1-v3/recovery-audit/createThirdAssetCli.txt",
+        "sha256": "152fedfbb64fb9d1bcc5fe47047bd3bbea2b0f3b2ae86c25efffd2afda4b4915",
+        "bytes": 397
+      },
+      "checkThirdAssetsCli": {
+        "path": "planning/g02-source1to1-v3/recovery-audit/checkThirdAssetsCli.txt",
+        "sha256": "1db067265bb44cddbab504c8adb004f27593cb5093e8009b37d8b1a53d696e6e",
+        "bytes": 270
+      },
+      "pollComplianceUntilDoneCli": {
+        "path": "planning/g02-source1to1-v3/recovery-audit/pollComplianceUntilDoneCli.txt",
+        "sha256": "beaaacf29fd356b6c5b0aa666529048ff08b8ef5a847d06d98132aadafebbe27",
+        "bytes": 1195
+      },
+      "createGenerationTaskCli": {
+        "path": "planning/g02-source1to1-v3/recovery-audit/createGenerationTaskCli.txt",
+        "sha256": "89be57a5355800664757910d2b498e33ac56161331fafc4949e657967d913aec",
+        "bytes": 106
+      },
+      "executeCanvasNodeRunFromDetail": {
+        "path": "planning/g02-source1to1-v3/recovery-audit/executeCanvasNodeRunFromDetail.txt",
+        "sha256": "d9d2023b3687cdf8f0802d03c3d0d9b86ad2115751f3e327cb676f1d9ba8dcef",
+        "bytes": 2587
+      },
+      "requestJson": {
+        "path": "planning/g02-source1to1-v3/recovery-audit/requestJson.txt",
+        "sha256": "28bc43416f1caf963452709787123ac07f1fcd633e1a1537e3d32c527e762c97",
+        "bytes": 3279
+      },
+      "printRunNodeFailure": {
+        "path": "planning/g02-source1to1-v3/recovery-audit/printRunNodeFailure.independent.txt",
+        "sha256": "983897263284a1a23064f99fdb2bd17f8ddc9317d7d83458fe89905c9db9979d",
+        "bytes": 1115
+      },
+      "refetchCanvasAndRunNode": {
+        "path": "planning/g02-source1to1-v3/recovery-audit/refetchCanvasAndRunNode.independent.txt",
+        "sha256": "f9a1a6d7ce2ebfbfb5a702d0426cbe8b730ac094050e1b4628205fc62545de2f",
+        "bytes": 1697
+      },
+      "executeNodeDefaultSubcommand": {
+        "path": "planning/g02-source1to1-v3/recovery-audit/executeNodeDefaultSubcommand.independent.txt",
+        "sha256": "f1159a2c0a888c8ccbdaa803c4422206ad4ca9c07520c1604148546d388a499e",
+        "bytes": 3085
+      },
+      "runNode8": {
+        "path": "planning/g02-source1to1-v3/recovery-audit/runNode8.independent.txt",
+        "sha256": "ee204d4b900948d8dca292ee57600570cf9abc7fe0984df2339faffa7b942bb9",
+        "bytes": 80
+      }
+    },
+    "checks": [
+      {
+        "name": "strict_before_submit",
+        "pass": true,
+        "evidence": "runGenerationNode awaits runSeedanceComplianceCheckCli, and !compliance.allPassed returns step validate with the exact two-error tail. The sole createGenerationTaskCli call in this function occurs strictly after that returned branch. Original diagnostic stack is in checkThirdAssetsCli -> pollComplianceUntilDoneCli -> runSeedanceComplianceCheckCli -> runGenerationNode; run has exactly one --run invocation, exit 1, no task/output, original fingerprint diagnostic binding intact."
+      },
+      {
+        "name": "compliance_is_not_generation",
+        "pass": true,
+        "evidence": "createThirdAssetCli calls /api/third_asset/create; checkThirdAssetsCli calls /api/third_asset/check; createGenerationTaskCli alone uses GENERATION_CREATE_PATH = /api/task/generation/create. Check network failure returns failure envelope; checkThirdAssetsCli throws; pollComplianceUntilDoneCli catches, marks all pending status 2 and breaks. runSeedanceComplianceCheckCli marks both referenced images failed, no exempt certificate, allPassed false. No generation function is called by these helpers. Material-registration side effects can persist."
+      },
+      {
+        "name": "caller_format_exit_and_retry",
+        "pass": true,
+        "evidence": "video CANVAS_NODE_RUN_HANDLERS maps runNode8 to runGenerationNode CONFIG6. executeCanvasNodeRunFromDetail invokes the handler once, calls printRunNodeFailure on !ok, sets exitCode 1 and returns; printRunNodeFailure validate branch prints the exact 校验失败 and error lines. refetchCanvasAndRunNode calls executeCanvasNodeRunFromDetail once; executeNodeDefaultSubcommand with only --run awaits refetch then returns. No retry or second generation call exists in this chain."
+      },
+      {
+        "name": "transport_retry",
+        "pass": true,
+        "evidence": "requestJson calls fetch once inside one try/catch, logs the network error then returns failEnvelope; libtvRequest.post calls requestJson once. The compliance poll explicitly catches this failure, marks pending failed, clears pending and breaks, so this exact transport failure cannot continue toward submission. Any successful earlier asset registration remains a possible external side effect."
+      }
+    ],
+    "assertions": {
+      "originalSourceBindingsMatchBinary": true,
+      "exactTailMatch": true,
+      "stdoutEmpty": true,
+      "oneFailedRunInvocation": true,
+      "noTaskRecorded": true,
+      "noOutputRecorded": true,
+      "sourceCallOrderExcludesGenerationAfterValidateReturn": true
+    },
+    "conclusion": "Under the independently inspected installed official binary, the original single invocation terminated at pre-submit asset compliance validation and did not execute its video-task creation call. A system reconciliation may record RECONCILED_NOT_SUBMITTED while retaining evidence, preserving consumed approval, forbidding automatic retry, and leaving billing unverified.",
+    "limits": [
+      "The executable SHA was not captured by Harness at the historical invocation. The current exact binary predates it by mtime and ctime and matches diagnostic runtime function/line chain, but timestamps alone are not cryptographic proof of historical executable identity.",
+      "No billing ledger or third-party task-history endpoint was queried. This audit does not prove no charge, no externally/manual-created task, or absence of material-registration side effects.",
+      "The reported compliance failure was caused by a network transport error, not confirmed image-content rejection.",
+      "PASS applies only to this exact run, diagnostic bytes, installed binary, and control-flow question. Unknown binary or stderr variants must remain uncertain."
+    ],
+    "newRecoveryProfile": {
+      "binarySha256": "9ef5e5d1a9958922db93e4e4fc90b5e141ec47f56baf409334351eaec8463b67",
+      "runId": "libtv-video-30ff2969-75af-4421-a94c-1f09d62c985d",
+      "nodeKey": "v-OGYJIpCFbY",
+      "diagnosticSha256": "b31a7532d4941dc48785f1d41ffa861197bb02b2f5cf6b0f55f39eb874ec7361",
+      "stderrSha256": "a5e7647073772767c84d4a398dafa0785b2b20b9f3f51f85c3af53fb0bbbc57c",
+      "stderrBytes": 1646,
+      "preserveOldProfile": true,
+      "requireAllExistingStateAndEvidenceBindings": true,
+      "restorePaidApproval": false,
+      "automaticRetryAllowed": false,
+      "billingVerified": false
+    },
+    "runtimeLineMapping": [
+      {
+        "name": "requestJson",
+        "runtimeLine": 5287,
+        "binaryLine": 495390,
+        "offset": 490103,
+        "actual": "res = await fetch(finalUrl, init);",
+        "pass": true
+      },
+      {
+        "name": "checkThirdAssetsCli",
+        "runtimeLine": 7614,
+        "binaryLine": 497717,
+        "offset": 490103,
+        "actual": "const res = await libtvRequest.post(\"/api/third_asset/check\", {",
+        "pass": true
+      },
+      {
+        "name": "pollComplianceUntilDoneCli",
+        "runtimeLine": 7630,
+        "binaryLine": 497733,
+        "offset": 490103,
+        "actual": "checkResults = await checkThirdAssetsCli([...pending]);",
+        "pass": true
+      },
+      {
+        "name": "runSeedanceComplianceCheckCli",
+        "runtimeLine": 7705,
+        "binaryLine": 497808,
+        "offset": 490103,
+        "actual": "const pollResults = await pollComplianceUntilDoneCli([...pendingMap.keys()]);",
+        "pass": true
+      },
+      {
+        "name": "runGenerationNode",
+        "runtimeLine": 10280,
+        "binaryLine": 500383,
+        "offset": 490103,
+        "actual": "const compliance = await runSeedanceComplianceCheckCli(uncheckedMedia);",
+        "pass": true
+      },
+      {
+        "name": "executeCanvasNodeRunFromDetail",
+        "runtimeLine": 15752,
+        "binaryLine": 505855,
+        "offset": 490103,
+        "actual": "const result = await handler({",
+        "pass": true
+      },
+      {
+        "name": "refetchCanvasAndRunNode",
+        "runtimeLine": 19317,
+        "binaryLine": 509420,
+        "offset": 490103,
+        "actual": "await executeCanvasNodeRunFromDetail({",
+        "pass": true
+      },
+      {
+        "name": "executeNodeDefaultSubcommand",
+        "runtimeLine": 20366,
+        "binaryLine": 510469,
+        "offset": 490103,
+        "actual": "await refetchCanvasAndRunNode(projectUuid, q, scopedOpts.group);",
+        "pass": true
+      }
+    ]
+  }
+}

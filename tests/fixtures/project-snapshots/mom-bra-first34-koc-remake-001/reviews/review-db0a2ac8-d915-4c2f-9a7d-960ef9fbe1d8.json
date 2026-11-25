@@ -1,0 +1,12 @@
+{
+  "id": "review-db0a2ac8-d915-4c2f-9a7d-960ef9fbe1d8",
+  "artifactId": "source-facts-v7-281581985b98",
+  "decision": "approved",
+  "note": "Adaptive source analysis passed deterministic evidence validation",
+  "correction": null,
+  "createdAt": "2026-09-09T12:36:17.887Z",
+  "actor": "system",
+  "autoLocked": true,
+  "submittedArtifactSha256": "66ba87ce97ee16c02b056871c35a3aa44e3d92ea089b09946d87d6b002aa08f3",
+  "artifactSha256": "66ba87ce97ee16c02b056871c35a3aa44e3d92ea089b09946d87d6b002aa08f3"
+}

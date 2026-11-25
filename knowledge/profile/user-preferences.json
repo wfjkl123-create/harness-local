@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "description": "跨项目的个人制作偏好。intake 预填时作为最低优先级默认值（配方 > 偏好），全部标记为待确认建议，不是当前项目的用户事实。",
+  "production": {
+    "resolution": "480p",
+    "generateAudio": true,
+    "aspectRatio": "9:16",
+    "defaultVideoModel": "Seedance 2.0 VIP",
+    "paidSubmission": "user_clicks_in_canvas"
+  },
+  "audience": {
+    "platform": "抖音千川信息流",
+    "defaultUse": "商品页转化"
+  },
+  "creativeHabits": [
+    "前三秒必须出现钩子（反差、提问或痛点）。",
+    "产品放进人物因果，不做结尾贴片。",
+    "内衣类素材避免暴露、功效夸大与医疗化表述。"
+  ],
+  "provenance": "由 CLAUDE.md 项目规则与历史项目共性整理；修改此文件即更新后续项目的默认建议。"
+}

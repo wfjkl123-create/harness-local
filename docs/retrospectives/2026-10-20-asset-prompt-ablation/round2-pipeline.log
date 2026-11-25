@@ -1,0 +1,201 @@
+FX1 MIN r1 reused
+FX1 MIN r2 reused
+FX1 MIN r3 reused
+2026-10-21T03:14:32.247Z FX1 MIN+G1 r2 valid (attempts 1) [4/87]
+2026-10-21T03:14:37.776Z FX1 MIN+G1 r1 valid (attempts 1) [5/87]
+2026-10-21T03:14:38.043Z FX1 MIN+G2 r1 valid (attempts 1) [6/87]
+2026-10-21T03:14:39.371Z FX1 MIN+G1 r3 valid (attempts 1) [7/87]
+2026-10-21T03:15:42.381Z FX1 MIN+G2 r2 valid (attempts 1) [8/87]
+2026-10-21T03:15:47.350Z FX1 MIN+G2 r3 valid (attempts 1) [9/87]
+2026-10-21T03:15:55.433Z FX1 MIN+G3 r2 valid (attempts 1) [10/87]
+2026-10-21T03:16:18.999Z FX1 MIN+G3 r1 valid (attempts 1) [11/87]
+2026-10-21T03:16:35.455Z FX1 MIN+G3 r3 valid (attempts 1) [12/87]
+2026-10-21T03:16:41.567Z FX1 MIN+G4 r1 valid (attempts 1) [13/87]
+2026-10-21T03:16:54.181Z FX1 MIN+G4 r2 valid (attempts 1) [14/87]
+2026-10-21T03:16:58.439Z FX1 MIN+G4 r3 valid (attempts 1) [15/87]
+2026-10-21T03:17:18.536Z FX1 MIN+G5 r1 valid (attempts 1) [16/87]
+2026-10-21T03:17:22.951Z FX1 MIN+G5 r2 valid (attempts 1) [17/87]
+2026-10-21T03:17:35.725Z FX1 MIN+G5 r3 valid (attempts 1) [18/87]
+2026-10-21T03:17:44.332Z FX1 MIN+G6 r1 valid (attempts 1) [19/87]
+2026-10-21T03:18:01.527Z FX1 MIN+G6 r2 valid (attempts 1) [20/87]
+2026-10-21T03:18:10.130Z FX1 MIN+G7 r1 valid (attempts 1) [21/87]
+2026-10-21T03:18:10.602Z FX1 MIN+G6 r3 valid (attempts 1) [22/87]
+2026-10-21T03:18:20.317Z FX1 MIN+G7 r2 valid (attempts 1) [23/87]
+2026-10-21T03:18:37.917Z FX1 MIN+G7 r3 valid (attempts 1) [24/87]
+FX1 FULL r1 reused
+FX1 FULL r2 reused
+FX1 FULL r3 reused
+2026-10-21T03:18:47.663Z FX1 MIN+G8 r2 valid (attempts 1) [28/87]
+2026-10-21T03:18:50.405Z FX1 MIN+G8 r1 valid (attempts 1) [29/87]
+2026-10-21T03:18:57.676Z FX1 MIN+G8 r3 valid (attempts 1) [30/87]
+FX2 MIN r1 reused
+FX2 MIN r2 reused
+FX2 MIN r3 reused
+2026-10-21T03:19:24.486Z FX1 FULL+G8 r1 valid (attempts 1) [34/87]
+2026-10-21T03:19:28.848Z FX1 FULL+G8 r2 valid (attempts 1) [35/87]
+2026-10-21T03:19:32.992Z FX1 FULL+G8 r3 valid (attempts 1) [36/87]
+2026-10-21T03:19:33.118Z FX2 MIN+G1 r1 valid (attempts 1) [37/87]
+2026-10-21T03:20:04.507Z FX2 MIN+G1 r2 valid (attempts 1) [38/87]
+2026-10-21T03:20:05.251Z FX2 MIN+G1 r3 valid (attempts 1) [39/87]
+2026-10-21T03:20:09.931Z FX2 MIN+G2 r2 valid (attempts 1) [40/87]
+2026-10-21T03:20:25.869Z FX2 MIN+G2 r1 valid (attempts 1) [41/87]
+2026-10-21T03:20:51.924Z FX2 MIN+G2 r3 valid (attempts 1) [42/87]
+2026-10-21T03:20:56.433Z FX2 MIN+G3 r1 valid (attempts 1) [43/87]
+2026-10-21T03:21:01.293Z FX2 MIN+G3 r2 valid (attempts 1) [44/87]
+2026-10-21T03:21:37.469Z FX2 MIN+G4 r1 valid (attempts 1) [45/87]
+2026-10-21T03:21:46.076Z FX2 MIN+G3 r3 valid (attempts 1) [46/87]
+2026-10-21T03:21:46.788Z FX2 MIN+G4 r2 valid (attempts 1) [47/87]
+2026-10-21T03:21:50.933Z FX2 MIN+G4 r3 valid (attempts 1) [48/87]
+2026-10-21T03:22:14.934Z FX2 MIN+G5 r1 valid (attempts 1) [49/87]
+2026-10-21T03:22:24.296Z FX2 MIN+G5 r2 valid (attempts 1) [50/87]
+2026-10-21T03:22:33.526Z FX2 MIN+G5 r3 valid (attempts 1) [51/87]
+FX2 FULL r1 reused
+FX2 FULL r2 reused
+FX2 FULL r3 reused
+FX4 MIN r1 reused
+FX4 MIN r2 reused
+FX4 MIN r3 reused
+2026-10-21T03:22:37.858Z FX2 MIN+G6 r1 valid (attempts 1) [58/87]
+2026-10-21T03:22:52.156Z FX2 MIN+G6 r2 valid (attempts 1) [59/87]
+2026-10-21T03:23:06.324Z FX2 MIN+G6 r3 valid (attempts 1) [60/87]
+2026-10-21T03:23:15.831Z FX4 MIN+G1 r1 valid (attempts 1) [61/87]
+2026-10-21T03:23:21.859Z FX4 MIN+G1 r2 valid (attempts 1) [62/87]
+2026-10-21T03:23:36.716Z FX4 MIN+G1 r3 valid (attempts 1) [63/87]
+2026-10-21T03:23:59.640Z FX4 MIN+G2 r1 valid (attempts 1) [64/87]
+2026-10-21T03:24:14.040Z FX4 MIN+G2 r2 valid (attempts 1) [65/87]
+2026-10-21T03:24:23.645Z FX4 MIN+G2 r3 valid (attempts 1) [66/87]
+2026-10-21T03:24:41.079Z FX4 MIN+G3 r1 valid (attempts 1) [67/87]
+2026-10-21T03:25:00.256Z FX4 MIN+G3 r2 valid (attempts 1) [68/87]
+2026-10-21T03:25:00.935Z FX4 MIN+G3 r3 valid (attempts 1) [69/87]
+2026-10-21T03:25:08.110Z FX4 MIN+G4 r1 valid (attempts 1) [70/87]
+2026-10-21T03:25:20.156Z FX4 MIN+G4 r2 valid (attempts 1) [71/87]
+2026-10-21T03:25:37.377Z FX4 MIN+G4 r3 valid (attempts 1) [72/87]
+2026-10-21T03:25:43.599Z FX4 MIN+G5 r1 valid (attempts 1) [73/87]
+2026-10-21T03:25:48.416Z FX4 MIN+G5 r2 valid (attempts 1) [74/87]
+2026-10-21T03:26:04.906Z FX4 MIN+G5 r3 valid (attempts 1) [75/87]
+2026-10-21T03:26:16.055Z FX4 MIN+G6 r1 valid (attempts 1) [76/87]
+2026-10-21T03:26:29.662Z FX4 MIN+G6 r3 valid (attempts 1) [77/87]
+2026-10-21T03:26:32.264Z FX4 MIN+G6 r2 valid (attempts 1) [78/87]
+FX4 FULL r1 reused
+FX4 FULL r2 reused
+FX4 FULL r3 reused
+2026-10-21T03:26:47.347Z FX4 MIN+G8 r1 valid (attempts 1) [82/87]
+2026-10-21T03:27:01.518Z FX4 MIN+G8 r2 valid (attempts 1) [83/87]
+2026-10-21T03:27:13.366Z FX4 MIN+G8 r3 valid (attempts 1) [84/87]
+2026-10-21T03:27:21.434Z FX4 FULL+G8 r1 valid (attempts 1) [85/87]
+2026-10-21T03:27:33.401Z FX4 FULL+G8 r2 valid (attempts 1) [86/87]
+2026-10-21T03:27:43.993Z FX4 FULL+G8 r3 valid (attempts 1) [87/87]
+summary { valid: 87 }
+blinded 87; machine pass 86
+2026-10-21T03:28:23.436Z Bc5c7f435 judged [7/87]
+2026-10-21T03:28:23.466Z B632cca29 judged [8/87]
+2026-10-21T03:28:26.282Z Ba7b21c1f judged [9/87]
+2026-10-21T03:28:35.768Z B9c0bed1d judged [10/87]
+2026-10-21T03:29:07.226Z Bb55a1df4 judged [11/87]
+2026-10-21T03:29:12.207Z B7775d17e judged [12/87]
+2026-10-21T03:29:13.292Z B1ce92aaf judged [13/87]
+2026-10-21T03:29:17.374Z B0bef9dcf judged [14/87]
+2026-10-21T03:29:50.415Z Be064c44c judged [15/87]
+2026-10-21T03:29:56.381Z Bb9c84912 judged [16/87]
+2026-10-21T03:29:58.601Z Bbe8e6711 judged [17/87]
+2026-10-21T03:29:59.784Z Bf85e3f98 judged [18/87]
+2026-10-21T03:30:26.505Z B468c23e6 judged [19/87]
+2026-10-21T03:30:33.435Z Bbb930f8f judged [20/87]
+2026-10-21T03:30:40.935Z Bb28a687d judged [21/87]
+2026-10-21T03:30:43.096Z B63fef01f judged [22/87]
+2026-10-21T03:31:04.035Z Bdfb9840e judged [23/87]
+2026-10-21T03:31:14.668Z B31c39339 judged [24/87]
+2026-10-21T03:31:20.786Z B76722b87 judged [25/87]
+2026-10-21T03:31:29.633Z Bbc8ba97f judged [26/87]
+2026-10-21T03:31:42.643Z Bfaf3097f judged [27/87]
+2026-10-21T03:31:49.340Z Be3167580 judged [28/87]
+2026-10-21T03:32:00.101Z Bcf78ef41 judged [29/87]
+2026-10-21T03:32:08.381Z B4bd8c017 judged [30/87]
+2026-10-21T03:32:24.242Z B0f338991 judged [37/87]
+2026-10-21T03:32:29.264Z B47e1c907 judged [38/87]
+2026-10-21T03:32:42.126Z B80e82574 judged [39/87]
+2026-10-21T03:32:46.818Z Be4435b68 judged [40/87]
+2026-10-21T03:33:03.710Z B96cb1791 judged [41/87]
+2026-10-21T03:33:14.149Z B863cf4a9 judged [42/87]
+2026-10-21T03:33:30.226Z B2a4436ac judged [43/87]
+2026-10-21T03:33:34.338Z Bcb85b7f1 judged [44/87]
+2026-10-21T03:33:50.571Z Bc2523170 judged [45/87]
+2026-10-21T03:34:05.161Z B6f414043 judged [46/87]
+2026-10-21T03:34:13.286Z B619842fa judged [47/87]
+2026-10-21T03:34:16.324Z B3d7246f8 judged [48/87]
+2026-10-21T03:34:35.699Z B00329a7c judged [49/87]
+2026-10-21T03:34:43.654Z B8b0d31e2 judged [50/87]
+2026-10-21T03:34:51.000Z B14ea8914 judged [51/87]
+2026-10-21T03:34:59.164Z Bd976c1af judged [52/87]
+2026-10-21T03:35:17.011Z B87778aba judged [53/87]
+2026-10-21T03:35:24.848Z Bc15a1b1e judged [54/87]
+2026-10-21T03:35:37.710Z B4d821762 judged [58/87]
+2026-10-21T03:35:41.584Z B0e9a7616 judged [59/87]
+2026-10-21T03:36:10.859Z B52ac18ac judged [60/87]
+2026-10-21T03:36:14.413Z B2fa0aeaa judged [64/87]
+2026-10-21T03:36:20.590Z Bb7872507 judged [65/87]
+2026-10-21T03:36:34.898Z B5631df1f judged [66/87]
+2026-10-21T03:36:50.458Z Bad93c77b judged [67/87]
+2026-10-21T03:37:03.103Z Bdc5da500 judged [68/87]
+2026-10-21T03:37:04.920Z B3cfa45eb judged [69/87]
+2026-10-21T03:37:18.252Z B3ce6d0f5 judged [70/87]
+2026-10-21T03:37:43.028Z Ba8dd68a4 judged [71/87]
+2026-10-21T03:37:47.715Z B8fe87b6b judged [72/87]
+2026-10-21T03:37:49.144Z B8348b2b4 judged [73/87]
+2026-10-21T03:38:00.880Z B5ce59e71 judged [74/87]
+2026-10-21T03:38:31.091Z B51e464bd judged [75/87]
+2026-10-21T03:38:40.535Z Bd18fe2ce judged [76/87]
+2026-10-21T03:38:40.850Z B24902384 judged [77/87]
+2026-10-21T03:38:47.626Z Bbc2ae877 judged [78/87]
+2026-10-21T03:39:11.476Z B0d0bdc1b judged [79/87]
+2026-10-21T03:39:22.666Z B8feb1c43 judged [80/87]
+2026-10-21T03:39:23.736Z Bff865619 judged [81/87]
+2026-10-21T03:39:35.493Z Bb5ee7f7a judged [82/87]
+2026-10-21T03:39:50.581Z B6e282bbd judged [83/87]
+2026-10-21T03:40:09.588Z Bb143aa14 judged [84/87]
+2026-10-21T03:40:09.703Z B723755bd judged [85/87]
+2026-10-21T03:40:24.451Z Baf712392 judged [86/87]
+2026-10-21T03:40:38.257Z B6369345f judged [87/87]
+judging finished
+
+FX1
+variant   n  e1  e2  e3  e4  e5  conflict
+FULL+G8  3   2   0   3   3   3         0
+FULL     3   0   0   2   3   3         0
+MIN+G1   3   0   0   2   3   0         0
+MIN+G2   3   0   0   2   3   2         0
+MIN+G3   3   0   0   1   3   0         0
+MIN+G4   3   0   0   1   3   1         0
+MIN+G5   3   0   0   3   3   3         2
+MIN+G6   3   0   0   3   3   0         1
+MIN+G7   3   0   0   1   3   0         0
+MIN+G8   3   3   0   1   3   1         0
+MIN      3   0   0   2   3   1         0
+
+FX2
+variant   n  e1  e2  e3  e4  e5  conflict
+FULL     3   3   2   2   3   2         0
+MIN+G1   3   3   2   0   0   0         0
+MIN+G2   3   3   3   1   3   2         0
+MIN+G3   3   3   2   0   0   0         0
+MIN+G4   3   3   3   0   0   1         0
+MIN+G5   3   3   3   2   3   0         0
+MIN+G6   3   3   3   0   0   2         0
+MIN      3   3   2   0   0   2         0
+
+FX4
+variant   n  e1  e2  e3  e4  e5  conflict
+FULL+G8  3   3   2   0   3   3         0
+FULL     3   2   3   0   0   2         0
+MIN+G1   3   0   3   0   0   3         0
+MIN+G2   3   2   2   0   0   3         0
+MIN+G3   3   0   2   0   0   3         0
+MIN+G4   3   0   1   0   0   3         0
+MIN+G5   3   0   1   0   0   3         0
+MIN+G6   3   0   2   0   0   3         0
+MIN+G8   3   0   1   0   3   3         0
+MIN      3   0   3   0   0   3         0
+
+verdicts {"G1":"uncertain","G2":"local_contribution","G3":"uncertain","G4":"uncertain","G5":"local_contribution","G6":"no_solo_contribution","G7":"no_solo_contribution","G8":"uncertain"}
+G8 uptake {"FX1":{"item":"e1","FULL":0,"FULL+G8":2,"uptake":true},"FX4":{"item":"e4","FULL":0,"FULL+G8":3,"uptake":true}}
+PIPELINE_EXIT=0

@@ -1,0 +1,1967 @@
+{
+  "run": {
+    "id": "libtv-video-037d307b-e5c1-4ffc-9702-686c9ec8a72a",
+    "kind": "libtv_video",
+    "tool": "libtv",
+    "status": "UNCERTAIN",
+    "segmentId": "segment-001-seedance25-20s-v1",
+    "paidApprovalId": "review-6397d921-c6ad-435a-b516-f1e5982304d6",
+    "fingerprint": {
+      "executionUnitId": "segment-001-seedance25-20s-v1",
+      "segmentId": "segment-001-seedance25-20s-v1",
+      "generationContract": {
+        "executionRequirements": {
+          "projectId": "airport-posture-overseas-42s-20261101",
+          "scopeId": "segment-001-seedance25-20s-v1",
+          "executionRequirementOverrides": {}
+        },
+        "provider": "libtv",
+        "transport": "official_cli",
+        "projectUuid": "72d93543931947a2971ff4f663c16f53",
+        "nodeName": "seg1-20s-seven-shot-v17-seedance25",
+        "model": "Seedance 2.5",
+        "modeType": "mixed2video",
+        "request": {
+          "duration": 20,
+          "ratio": "9:16",
+          "resolution": "480p",
+          "enableSound": true,
+          "count": 1,
+          "searchEnabled": 0,
+          "autoCompliance": true
+        }
+      },
+      "executionControlContract": {
+        "version": 1,
+        "plannedShotCount": 7,
+        "generatedUnitShotCount": 7,
+        "executionUnitStrategy": "prompt_multi_shot",
+        "requiresIndependentShotControl": false,
+        "platformCapability": {
+          "surface": "LibTV official CLI",
+          "profileId": "star-video2.5-standard",
+          "parameter": "multi_shots",
+          "exposed": false,
+          "enabled": false,
+          "evidence": "Current Seedance 2.5 model schema does not expose multi_shots; seven shots and six cuts are directed in the prompt. Snapshot: planning/director-sheet-seg1-20s/recovery-proposal/seedance25-current.json"
+        }
+      },
+      "packagePath": "prompts/segment-001-seedance25-20s-v1/seedance25-standard-package.json",
+      "packageSha256": "adce1c17dda1c833e418d004366481f45a41604d215b09d88689cd3af1258e7d",
+      "sourcePromptPath": "prompts/segment-001/canonical-source-v17.txt",
+      "sourcePromptSha256": "84a113395c4afb317ccd128e4d9fdf50e12b5b8a15366de2ba9775adfbf86b2f",
+      "executionPromptPath": "prompts/segment-001-seedance25-20s-v1/execution-prompt.txt",
+      "executionPromptSha256": "7b10e3e1018c9773d65aab4a3efcff3c5c4b5fb656427085e645586b80b94eae",
+      "dualSourceVerification": {
+        "path": "planning/director-sheet-seg1-20s/production/dual-source-v17.json",
+        "sha256": "888d5b8b562df3b3e983058b70cf3ffa479e91ea0c49cb9423b8d2715fb16c88"
+      },
+      "inputMedia": {
+        "images": [
+          {
+            "id": "claire-face-r8-cropfix",
+            "path": "assets/claire-accepted-r8-cropfix/claire-face-r8-cropfix.png",
+            "sha256": "b5fff9b4823b8911715930133a1f907804fcf9a30b268a775111c3371df6a033"
+          },
+          {
+            "id": "ethan-face-single-r6",
+            "path": "assets/three-view-r6/ethan-face-single-r6/ethan-face-single-r6.png",
+            "sha256": "5f2b9bec23455914a4da0c4df6edc25da79e26dab9ee72e827f740d671b7aded"
+          },
+          {
+            "id": "ethan-front-single-r6",
+            "path": "assets/three-view-r6/ethan-front-single-r6/ethan-front-single-r6.png",
+            "sha256": "c7177842087b3bfd7819de4a3051857feb9fe8dad5692debed0732cf945fdd97"
+          },
+          {
+            "id": "sophie-front-single-r6",
+            "path": "assets/three-view-r6/sophie-front-single-r6/sophie-front-single-r6.png",
+            "sha256": "a777f4d97abff42911c600778bdb1796e5522452215d9793955b95c21346fec7"
+          },
+          {
+            "id": "claire-front-r8-cropfix",
+            "path": "assets/claire-accepted-r8-cropfix/claire-front-r8-cropfix.png",
+            "sha256": "d676e46e54a1c9e5a9e2e0e37cbb219f8e84b80c7f1d76eabb077b6cd5e5852d"
+          },
+          {
+            "id": "sophie-back-single-r6",
+            "path": "assets/three-view-r6/sophie-back-single-r6/sophie-back-single-r6.png",
+            "sha256": "a9cf127aed174e947bd34646e88d10b58fbd8ba04ef8680f38308d64f0d17d8e"
+          },
+          {
+            "id": "airport-gate-r5",
+            "path": "assets/standalone-r5/airport-gate-r5/airport-gate-r5.png",
+            "sha256": "ad8362f9fc4fdfc40a9841d8d561addca632a3c3015b075ef72bf3f3df723316"
+          },
+          {
+            "id": "baby-visible-appearance-v1",
+            "path": "assets/batch2/baby-stroller-v1/baby-stroller-v1.png",
+            "sha256": "91f2e2643130cd216c99d287d87f0a8a75806d906c3d1abbc8e7532a8c19e690"
+          }
+        ],
+        "videos": [],
+        "audio": []
+      },
+      "sha256": "e88b3718f1b11483b9571a73d44cc4e841ea27674e382f813ceecfe2f0dbcee4",
+      "promptSha256": "7b10e3e1018c9773d65aab4a3efcff3c5c4b5fb656427085e645586b80b94eae",
+      "promptPath": "prompts/segment-001-seedance25-20s-v1/execution-prompt.txt",
+      "thirdPartyPromptAudit": {
+        "id": "third-party-prompt-audit-segment-001-seedance25-20s-v1-v1-d54da2783366",
+        "revision": 1,
+        "auditSha256": "a9e5adade23e9f301a454347167615f0b5645b18513578b0ccf2c342124654e5",
+        "provider": "openai",
+        "model": "gpt-6",
+        "sessionId": "/root/compiled_v17_purity_audit",
+        "reportPath": "reviews/third-party-prompt-audits/delegated-gpt-prompt-audit-9035d3b4-e653-4fed-82a3-479a33fc049b.provider.json",
+        "reportSha256": "263813d9938d76400621de9c084e1a98cc3f776a7d84739a7be4937f35dd8072",
+        "contextMode": "isolated_prompt_bundle",
+        "reviewedAt": "2026-11-05T06:08:41.153Z"
+      }
+    },
+    "projectUuid": "72d93543931947a2971ff4f663c16f53",
+    "nodeName": "seg1-20s-seven-shot-v17-seedance25",
+    "taskId": null,
+    "nodeKey": "v-K8ewanqqRt",
+    "preparedNodeKey": "v-K8ewanqqRt",
+    "canvasPreparationRunId": "libtv-canvas-prep-b00aa268-768f-4969-89de-c2c08e5d7113",
+    "commands": [
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "v-K8ewanqqRt",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-JeR5zGWic3",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 1,
+        "failureClassification": "NETWORK_FAILURE",
+        "retryDelayMs": 1000
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-JeR5zGWic3",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-rgWVGRK3eH",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 1,
+        "failureClassification": "NETWORK_FAILURE",
+        "retryDelayMs": 1000
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-rgWVGRK3eH",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-ETmLD0heqD",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-Y5qrAGztK1",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-3YOPmkEaCs",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-pf8gWbzzMa",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-KWxDqKEHQU",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-vQVnmdK4X8",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-JeR5zGWic3",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-rgWVGRK3eH",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-ETmLD0heqD",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-Y5qrAGztK1",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-3YOPmkEaCs",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-pf8gWbzzMa",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-KWxDqKEHQU",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-vQVnmdK4X8",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "model",
+          "search",
+          "--type",
+          "video",
+          "Seedance 2.5"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "v-K8ewanqqRt",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53",
+          "--run"
+        ],
+        "exitCode": 1,
+        "failureClassification": "ASSET_REGISTRATION_NETWORK_FAILURE"
+      }
+    ],
+    "outputs": [],
+    "createdAt": "2026-11-05T06:22:18.340Z",
+    "updatedAt": "2026-11-05T06:22:27.626Z",
+    "errorMessage": "LibTV node failed with exit code 1",
+    "cliFailureDiagnostic": {
+      "path": "runs/.libtv-diagnostics/libtv-video-037d307b-e5c1-4ffc-9702-686c9ec8a72a/cli-failure-21.json",
+      "sha256": "0a65a767eac58fbfef7312b326597290c2bc9da3b83ee3cfd5d6f353a0291cb2",
+      "commandIndex": 20
+    }
+  },
+  "owner": {
+    "status": "UNCERTAIN",
+    "runId": "libtv-video-037d307b-e5c1-4ffc-9702-686c9ec8a72a",
+    "updatedAt": "2026-11-05T06:22:27.626Z"
+  },
+  "prepared": {
+    "id": "libtv-canvas-prep-b00aa268-768f-4969-89de-c2c08e5d7113",
+    "kind": "libtv_canvas_preparation",
+    "status": "READY_FOR_USER_CANVAS_GENERATION",
+    "segmentId": "segment-001-seedance25-20s-v1",
+    "projectUuid": "72d93543931947a2971ff4f663c16f53",
+    "nodeName": "seg1-20s-seven-shot-v17-seedance25",
+    "model": "Seedance 2.5",
+    "fingerprint": {
+      "executionUnitId": "segment-001-seedance25-20s-v1",
+      "segmentId": "segment-001-seedance25-20s-v1",
+      "generationContract": {
+        "executionRequirements": {
+          "projectId": "airport-posture-overseas-42s-20261101",
+          "scopeId": "segment-001-seedance25-20s-v1",
+          "executionRequirementOverrides": {}
+        },
+        "provider": "libtv",
+        "transport": "official_cli",
+        "projectUuid": "72d93543931947a2971ff4f663c16f53",
+        "nodeName": "seg1-20s-seven-shot-v17-seedance25",
+        "model": "Seedance 2.5",
+        "modeType": "mixed2video",
+        "request": {
+          "duration": 20,
+          "ratio": "9:16",
+          "resolution": "480p",
+          "enableSound": true,
+          "count": 1,
+          "searchEnabled": 0,
+          "autoCompliance": true
+        }
+      },
+      "executionControlContract": {
+        "version": 1,
+        "plannedShotCount": 7,
+        "generatedUnitShotCount": 7,
+        "executionUnitStrategy": "prompt_multi_shot",
+        "requiresIndependentShotControl": false,
+        "platformCapability": {
+          "surface": "LibTV official CLI",
+          "profileId": "star-video2.5-standard",
+          "parameter": "multi_shots",
+          "exposed": false,
+          "enabled": false,
+          "evidence": "Current Seedance 2.5 model schema does not expose multi_shots; seven shots and six cuts are directed in the prompt. Snapshot: planning/director-sheet-seg1-20s/recovery-proposal/seedance25-current.json"
+        }
+      },
+      "packagePath": "prompts/segment-001-seedance25-20s-v1/seedance25-standard-package.json",
+      "packageSha256": "adce1c17dda1c833e418d004366481f45a41604d215b09d88689cd3af1258e7d",
+      "sourcePromptPath": "prompts/segment-001/canonical-source-v17.txt",
+      "sourcePromptSha256": "84a113395c4afb317ccd128e4d9fdf50e12b5b8a15366de2ba9775adfbf86b2f",
+      "executionPromptPath": "prompts/segment-001-seedance25-20s-v1/execution-prompt.txt",
+      "executionPromptSha256": "7b10e3e1018c9773d65aab4a3efcff3c5c4b5fb656427085e645586b80b94eae",
+      "dualSourceVerification": {
+        "path": "planning/director-sheet-seg1-20s/production/dual-source-v17.json",
+        "sha256": "888d5b8b562df3b3e983058b70cf3ffa479e91ea0c49cb9423b8d2715fb16c88"
+      },
+      "inputMedia": {
+        "images": [
+          {
+            "id": "claire-face-r8-cropfix",
+            "path": "assets/claire-accepted-r8-cropfix/claire-face-r8-cropfix.png",
+            "sha256": "b5fff9b4823b8911715930133a1f907804fcf9a30b268a775111c3371df6a033"
+          },
+          {
+            "id": "ethan-face-single-r6",
+            "path": "assets/three-view-r6/ethan-face-single-r6/ethan-face-single-r6.png",
+            "sha256": "5f2b9bec23455914a4da0c4df6edc25da79e26dab9ee72e827f740d671b7aded"
+          },
+          {
+            "id": "ethan-front-single-r6",
+            "path": "assets/three-view-r6/ethan-front-single-r6/ethan-front-single-r6.png",
+            "sha256": "c7177842087b3bfd7819de4a3051857feb9fe8dad5692debed0732cf945fdd97"
+          },
+          {
+            "id": "sophie-front-single-r6",
+            "path": "assets/three-view-r6/sophie-front-single-r6/sophie-front-single-r6.png",
+            "sha256": "a777f4d97abff42911c600778bdb1796e5522452215d9793955b95c21346fec7"
+          },
+          {
+            "id": "claire-front-r8-cropfix",
+            "path": "assets/claire-accepted-r8-cropfix/claire-front-r8-cropfix.png",
+            "sha256": "d676e46e54a1c9e5a9e2e0e37cbb219f8e84b80c7f1d76eabb077b6cd5e5852d"
+          },
+          {
+            "id": "sophie-back-single-r6",
+            "path": "assets/three-view-r6/sophie-back-single-r6/sophie-back-single-r6.png",
+            "sha256": "a9cf127aed174e947bd34646e88d10b58fbd8ba04ef8680f38308d64f0d17d8e"
+          },
+          {
+            "id": "airport-gate-r5",
+            "path": "assets/standalone-r5/airport-gate-r5/airport-gate-r5.png",
+            "sha256": "ad8362f9fc4fdfc40a9841d8d561addca632a3c3015b075ef72bf3f3df723316"
+          },
+          {
+            "id": "baby-visible-appearance-v1",
+            "path": "assets/batch2/baby-stroller-v1/baby-stroller-v1.png",
+            "sha256": "91f2e2643130cd216c99d287d87f0a8a75806d906c3d1abbc8e7532a8c19e690"
+          }
+        ],
+        "videos": [],
+        "audio": []
+      },
+      "sha256": "e88b3718f1b11483b9571a73d44cc4e841ea27674e382f813ceecfe2f0dbcee4",
+      "promptSha256": "7b10e3e1018c9773d65aab4a3efcff3c5c4b5fb656427085e645586b80b94eae",
+      "promptPath": "prompts/segment-001-seedance25-20s-v1/execution-prompt.txt",
+      "thirdPartyPromptAudit": {
+        "id": "third-party-prompt-audit-segment-001-seedance25-20s-v1-v1-d54da2783366",
+        "revision": 1,
+        "auditSha256": "a9e5adade23e9f301a454347167615f0b5645b18513578b0ccf2c342124654e5",
+        "provider": "openai",
+        "model": "gpt-6",
+        "sessionId": "/root/compiled_v17_purity_audit",
+        "reportPath": "reviews/third-party-prompt-audits/delegated-gpt-prompt-audit-9035d3b4-e653-4fed-82a3-479a33fc049b.provider.json",
+        "reportSha256": "263813d9938d76400621de9c084e1a98cc3f776a7d84739a7be4937f35dd8072",
+        "contextMode": "isolated_prompt_bundle",
+        "reviewedAt": "2026-11-05T06:08:41.153Z"
+      }
+    },
+    "transportDerivations": [],
+    "commands": [
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i1-e88b3718f1",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "upload",
+          "i1-e88b3718f1",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53",
+          "-t",
+          "image",
+          "--resource",
+          "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/airport-posture-overseas-42s-20261101/assets/claire-accepted-r8-cropfix/claire-face-r8-cropfix.png"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i2-e88b3718f1",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "upload",
+          "i2-e88b3718f1",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53",
+          "-t",
+          "image",
+          "--resource",
+          "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/airport-posture-overseas-42s-20261101/assets/three-view-r6/ethan-face-single-r6/ethan-face-single-r6.png"
+        ],
+        "exitCode": 1,
+        "failureClassification": "NETWORK_FAILURE"
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i2-e88b3718f1",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0,
+        "retryDelayMs": 1000
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "upload",
+          "i2-e88b3718f1",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53",
+          "-t",
+          "image",
+          "--resource",
+          "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/airport-posture-overseas-42s-20261101/assets/three-view-r6/ethan-face-single-r6/ethan-face-single-r6.png"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i3-e88b3718f1",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "upload",
+          "i3-e88b3718f1",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53",
+          "-t",
+          "image",
+          "--resource",
+          "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/airport-posture-overseas-42s-20261101/assets/three-view-r6/ethan-front-single-r6/ethan-front-single-r6.png"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i4-e88b3718f1",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "upload",
+          "i4-e88b3718f1",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53",
+          "-t",
+          "image",
+          "--resource",
+          "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/airport-posture-overseas-42s-20261101/assets/three-view-r6/sophie-front-single-r6/sophie-front-single-r6.png"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i5-e88b3718f1",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "upload",
+          "i5-e88b3718f1",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53",
+          "-t",
+          "image",
+          "--resource",
+          "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/airport-posture-overseas-42s-20261101/assets/claire-accepted-r8-cropfix/claire-front-r8-cropfix.png"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i6-e88b3718f1",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 1,
+        "failureClassification": "NETWORK_FAILURE",
+        "retryDelayMs": 1000
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i6-e88b3718f1",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "upload",
+          "i6-e88b3718f1",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53",
+          "-t",
+          "image",
+          "--resource",
+          "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/airport-posture-overseas-42s-20261101/assets/three-view-r6/sophie-back-single-r6/sophie-back-single-r6.png"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i7-e88b3718f1",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "upload",
+          "i7-e88b3718f1",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53",
+          "-t",
+          "image",
+          "--resource",
+          "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/airport-posture-overseas-42s-20261101/assets/standalone-r5/airport-gate-r5/airport-gate-r5.png"
+        ],
+        "exitCode": 1,
+        "failureClassification": "NETWORK_FAILURE"
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i7-e88b3718f1",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0,
+        "retryDelayMs": 1000
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "upload",
+          "i7-e88b3718f1",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53",
+          "-t",
+          "image",
+          "--resource",
+          "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/airport-posture-overseas-42s-20261101/assets/standalone-r5/airport-gate-r5/airport-gate-r5.png"
+        ],
+        "exitCode": 1,
+        "failureClassification": "NETWORK_FAILURE"
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i7-e88b3718f1",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0,
+        "retryDelayMs": 2500
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "upload",
+          "i7-e88b3718f1",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53",
+          "-t",
+          "image",
+          "--resource",
+          "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/airport-posture-overseas-42s-20261101/assets/standalone-r5/airport-gate-r5/airport-gate-r5.png"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i8-e88b3718f1",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "upload",
+          "i8-e88b3718f1",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53",
+          "-t",
+          "image",
+          "--resource",
+          "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/airport-posture-overseas-42s-20261101/assets/batch2/baby-stroller-v1/baby-stroller-v1.png"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53",
+          "create",
+          "seg1-20s-seven-shot-v17-seedance25",
+          "-t",
+          "video",
+          "-s",
+          "model=Seedance 2.5",
+          "-s",
+          "modeType=mixed2video",
+          "-s",
+          "count=1",
+          "-s",
+          "ratio=9:16",
+          "-s",
+          "duration=20",
+          "-s",
+          "enableSound=on",
+          "-s",
+          "resolution=480p",
+          "-s",
+          "search_enabled=0",
+          "-s",
+          "autoCompliance=1",
+          "--prompt",
+          "真实摄影的竖屏家庭生活短剧，20秒，七个镜头、六次硬切。机场候机时，Claire满心都在怀里的孩子身上，丈夫Ethan却渐渐把注意力留给路过的Sophie。她看见了，把委屈咽回去，仍轻轻哄孩子。开场的温柔是真实的，末尾的失落由眼前这件事造成。ARRI Alexa的自然肤色与Kodak Vision3 250D的克制日光色彩，保持同一场白天戏的色调。\n\n素材分工\n{{Node \"i1-e88b3718f1\"}}只负责Claire的脸与低马尾；{{Node \"i5-e88b3718f1\"}}负责她的米白短袖针织上衣、黑裤、白鞋、胸部自然下垂轮廓、腹部体量和放松的肩背，托抱时保留这副身体的重量。\n{{Node \"i2-e88b3718f1\"}}只负责Ethan的脸与头发；{{Node \"i3-e88b3718f1\"}}负责灰西装、白衬衫、体型与衣着。\n{{Node \"i4-e88b3718f1\"}}负责Sophie的身份、披肩卷发、红裙、身材与米色高跟鞋；{{Node \"i6-e88b3718f1\"}}只补充同一人物的背面发型与红裙结构。\n{{Node \"i7-e88b3718f1\"}}只负责玻璃候机厅、蓝灰座椅、金属扶手、地面材质与白天窗光，摄影和座位关系按下文重排，不照搬空场照片的远机位。\n{{Node \"i8-e88b3718f1\"}}只负责宝宝可见外貌与米白衣服。本片宝宝横抱在母亲怀里，参考图中的推车、安全带和车内坐姿不迁入。人物参考中的定妆站姿、看镜头和定妆微笑不迁入表演。\n\n场景地图\n同一排相邻三个座位，从通道正面看，左席起初空着，中席Ethan，右席Claire抱娃。座排前方是横向通道，大窗在座排左后侧。全部机位在座排前方的通道侧，切镜不换座、不越到椅背后。Sophie沿通道从画面右向左正常向前走，胸口和脚尖朝左，右侧身体朝着夫妻，夫妻看见的是她经过时的侧身。她走过左席外沿半步，把跟在身后的银色登机箱拉到座排最左外侧停稳，再转身坐进左席。通道与座面前方留出转身、屈膝的空处。她左手一直拿着自己的手机，右手拉箱。Ethan左手持自己的手机，右拇指划屏。\n\n人物此刻\nClaire已经抱了很久，肩臂发沉，仍想把刚有点闹的孩子哄好。她自然地围护宝宝，温柔来自与孩子的交流；她没有在等丈夫关心她。受伤后仍继续照料，因为孩子比当场争辩更要紧。\nEthan外表体面，候机时只想不受打扰地刷手机，把照料留给妻子。他第一眼只是被走过的人打断，低头以后才认出刚才看见了什么，第二眼才主动去确认。确认之后，手机不再吸引他。他没有想到妻子，也没有坏笑或夸张色相。\nSophie走了一路，找个座位歇息，随后处理自己的消息。她高挑、从容，有距离感，注意力在自己的旅途里。她不知道丈夫在看她，也不讨好、挑逗或回应他的目光。\n\n光线和质感\n大窗的柔和日光从左后侧落在头发、肩背和椅沿上，厅内反射光让正脸仍清楚，窗外保留层次。皮肤有轻微肤色差和正常细纹，不磨成蜡面。Claire发际有松散细发，针织上衣在托抱和腹部受压处形成真实褶皱；Ethan转头时西装领肩略受牵动；Sophie红裙的行走褶皱在落座后变为坐压褶皱。接触后的衣料、座垫和身体重量互相回应。\n\n镜头一，0.0至4.5秒。夫妻中景，坐姿眼睛高度，在座排侧正前方近距离固定，视野自然，不把人物缩进候机厅远景。\nClaire在画面右侧为主，从头顶取到大腿，孩子和托抱关系清楚；左缘仅保留Ethan靠近Claire的一部分脸、灰西装肩，以及拿手机的手。身后是原座椅背，左后远处透入窗光。\n开镜Claire已经低头哄孩子，脸上有只对孩子的柔和笑意。宝宝横靠怀里，头在画面右、臀腿在左，她自己的左前臂托住头颈与上背，大腿承托臀腿，宝宝口鼻露出。孩子轻轻扭动，她顺着动静小幅摇哄，右手轻拍侧背，很轻地唱：“Twinkle, twinkle, little star...” 随后顺着曲调轻哼。没有被宝宝遮住的胸腹仍保留参考里的下垂与松软体量。她以自然节奏眨眼，视线留在孩子脸上。Ethan舒舒服服靠着椅背，左手拿手机，右拇指划屏，继续看自己的内容。\n\n镜头二，4.5至6.5秒。硬切低机位局部近景，相机在通道外缘固定，取Sophie腰臀以下至鞋底与地面，头和上胸始终在画外。\nSophie侧身从画面右向左走过近前景，胸口和脚尖朝向行进方向，摄影机看见她左侧的裙缝与腰臀轮廓。高跟鞋交替落地，红裙随步子牵动。右手拉着箱杆，小箱沿地面跟在身后，左手拿着手机。较远处的夫妻仍在原席，Claire继续哄娃，Ethan原本仍在划屏。经过的人影在镜尾才进入他的余光。她继续向左席走，动作跨切镜延续。\n\n镜头三，6.5至11.0秒。硬切Ethan中近景，坐姿眼睛高度，在座排前方固定。他的脸、低于胸口的手机和右拇指同框，身后为中席椅背，画面左侧留出视线空间。\n本镜开始的0.7秒：人影掠过近前方，他划屏的手还没停，只随意抬眼朝左前方看一下，头几乎没动。这一眼只是看看谁经过。\n接下来的1.8秒：他确实把目光放回手机，接着读内容，右拇指划过一条，随后才停住。刚才看见的女人像是这时才在脑中对上。\n本镜最后的2.0秒：他再次抬头，这次是主动确认，头随眼睛转向左席前的Sophie，找到她的脸以后目光留下，拿手机的手放低，右拇指离开屏幕。他保持平常神情，以自然节奏眨眼，眼神始终有近处的人作落点。\n这段时间Sophie在画外继续走过左席外沿，把箱子拉到座排最左外侧停稳，转身背向座面，准备坐下。脚步与箱轮声随她走远，到停箱时结束。Claire在原席的轻哼和托抱持续。\n\n镜头四，11.0至13.5秒。硬切Sophie中景，在左席斜前方固定，画框按她坐稳后的头顶至大腿安排，保留座垫前缘与接触处；站立时头部暂在上沿外，随坐下进入画面。身后为左席椅背，外侧可见停好的箱杆。\n她已经对准座面，右手松开箱杆，双脚承重，屈髋屈膝坐下。臀部接触座垫后才把重量交给椅背，红裙在臀腿处压出褶皱，肩颈随着歇下来而松开。两膝自然略偏向通道，一侧前臂搭在外侧扶手，左手的手机暂放膝上。她舒服地进入自己的休息状态，身体有自然的不对称。Ethan在画外随她坐下稍降目光，仍看近旁的她；Claire的轻哼继续。\n\n镜头五，13.5至15.0秒。硬切Sophie胸上近景，座排前方固定，压简背景，身后仍是左席椅背和侧后窗光。\n她的左手仍把手机稳在左膝上，眼睛落向画外的屏幕，嘴角极轻地动了一下，像看到一条有趣的私人消息。头颈放松，披肩卷发自然贴着肩。她仍忙自己的事，没有朝任何人投来笑容。Claire的轻哼作为画外声连续。\n\n镜头六，15.0至16.5秒。硬切三人关系全景，摄影机在座排正前方的通道侧固定，以三把相邻座椅的总宽安排竖屏构图，上下允许露出地面和少量上方空间。优先读清左Sophie、中Ethan、右Claire抱娃，以及丈夫转向Sophie的关系。这个关系镜只持续1.5秒，其他镜头继续贴近人物。\n左席Sophie靠着椅背看手机；中席Ethan头偏向她，自己的手机闲在腿上方；右席Claire仍低头轻拍宝宝、顺着曲调哼歌。三个身体各在自己的座面内，各有具体的注意对象。宝宝慢慢安稳下来，Claire的摇哄幅度随之减小。画面让观众看清丈夫的脸朝向Sophie，窗户只在后方。\n\n镜头七，16.5至20.0秒。硬切Claire为主的双人中近景，摄影机移到座排前左侧的通道内，向右斜拍，保留足够正面角度，让Ethan不挡住Claire的脸。固定镜头。\nClaire占画面右侧，脸、宝宝和托抱的左臂清楚；左缘带Ethan的部分侧前脸与灰西装肩。Sophie朝通道侧的膝部红裙进入左下近层，只露少量红色和手机所在方向，不遮人物脸。背后仍可辨右席椅背。重点是读清妻子的反应，不强求极浅景深。\n本镜开始的0.8秒：孩子安稳了，她轻拍的手渐渐停成贴护，轻哼仍在。她顺势抬眼，先看左前下方刚坐下女人膝上的手机和红裙。\n接下来的1.3秒：她抬眼移到更近的Ethan侧脸，发现他的脸一直朝着Sophie。这个确认使哼声断在乐句中间，嘴角哄孩子的笑意慢慢收掉。他没有察觉。她以自然节奏眨眼，短暂停在他的脸上，难堪留在自己这里，托抱的手臂始终稳。\n本镜最后的1.4秒：她把目光放回孩子脸上，轻柔地贴护，又小声接上一句：“...how I wonder...” 声音比开头低，仍是唱给孩子听。结束时她低头照料，Ethan仍望着近旁Sophie，Sophie继续自己的手机。\n\n声音\n原生生成同一个候机厅的低声底噪，跨六次切镜连续。只由Claire一人发出温柔、带气声的英语摇篮曲与轻哼，其他人不跟唱、不对口型。从开场到末镜看清丈夫以前是同一条持续的哼唱，切到别人时作为画外声延续；发现后截停，回到宝宝时更小声续上。鞋跟、箱轮、停箱与落座衣料声随实际接触发生，音量不压过轻哼。没有其他对白、旁白、背景配乐、可辨识广播、字幕或可读屏幕文字。\n\n全局补充\n仅在4.5、6.5、11.0、13.5、15.0、16.5秒硬切，切镜不重演已完成动作。左席Sophie、中席Ethan、右席Claire抱娃。宝宝始终头右腿左，左前臂托头颈上背，大腿承臀腿，右手轻拍后贴护；不换抱姿，不悬空。Ethan左手手机，Sophie左手另一部手机。箱子停在左席最外侧。人物身体、宝宝、座垫、扶手、手机各自占有空间，坐下先接触再卸重，手在接触表面停住，不穿过人或家具。",
+          "--left",
+          "i1-e88b3718f1",
+          "--left",
+          "i2-e88b3718f1",
+          "--left",
+          "i3-e88b3718f1",
+          "--left",
+          "i4-e88b3718f1",
+          "--left",
+          "i5-e88b3718f1",
+          "--left",
+          "i6-e88b3718f1",
+          "--left",
+          "i7-e88b3718f1",
+          "--left",
+          "i8-e88b3718f1"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "v-K8ewanqqRt",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-JeR5zGWic3",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-rgWVGRK3eH",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-ETmLD0heqD",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-Y5qrAGztK1",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 1,
+        "failureClassification": "NETWORK_FAILURE",
+        "retryDelayMs": 1000
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-Y5qrAGztK1",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-3YOPmkEaCs",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-pf8gWbzzMa",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-KWxDqKEHQU",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-vQVnmdK4X8",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      }
+    ],
+    "sceneCheck": {
+      "promptScenes": [
+        "车内"
+      ],
+      "mediaDeclarations": [
+        {
+          "id": "claire-face-r8-cropfix",
+          "kind": "image",
+          "controlsScene": false,
+          "sceneHints": []
+        },
+        {
+          "id": "ethan-face-single-r6",
+          "kind": "image",
+          "controlsScene": false,
+          "sceneHints": []
+        },
+        {
+          "id": "ethan-front-single-r6",
+          "kind": "image",
+          "controlsScene": false,
+          "sceneHints": []
+        },
+        {
+          "id": "sophie-front-single-r6",
+          "kind": "image",
+          "controlsScene": false,
+          "sceneHints": []
+        },
+        {
+          "id": "claire-front-r8-cropfix",
+          "kind": "image",
+          "controlsScene": false,
+          "sceneHints": []
+        },
+        {
+          "id": "sophie-back-single-r6",
+          "kind": "image",
+          "controlsScene": false,
+          "sceneHints": []
+        },
+        {
+          "id": "airport-gate-r5",
+          "kind": "image",
+          "controlsScene": false,
+          "sceneHints": []
+        },
+        {
+          "id": "baby-visible-appearance-v1",
+          "kind": "image",
+          "controlsScene": false,
+          "sceneHints": []
+        }
+      ],
+      "sceneControllingMedia": [],
+      "warnings": [],
+      "lexicon": "transparent-keyword-v1"
+    },
+    "nodeKey": "v-K8ewanqqRt",
+    "taskId": null,
+    "paidGenerationTriggered": false,
+    "createdAt": "2026-11-05T06:09:00.437Z",
+    "updatedAt": "2026-11-05T06:11:06.961Z",
+    "verification": {
+      "checkedAt": "2026-11-05T06:11:06.961Z",
+      "diffs": [],
+      "snapshot": {
+        "model": "Seedance 2.5",
+        "modeType": "mixed2video",
+        "imageListOrder": [
+          "i-JeR5zGWic3",
+          "i-rgWVGRK3eH",
+          "i-ETmLD0heqD",
+          "i-Y5qrAGztK1",
+          "i-3YOPmkEaCs",
+          "i-pf8gWbzzMa",
+          "i-KWxDqKEHQU",
+          "i-vQVnmdK4X8"
+        ],
+        "settings": {
+          "ratio": "9:16",
+          "ratio_auto": "9:16",
+          "resolution": "480p",
+          "duration": 20,
+          "duration_auto": 20,
+          "enableSound": "on",
+          "count": 1,
+          "extendPrompt": null,
+          "multi_shots": false
+        },
+        "mixedList": [
+          {
+            "label": "i1-e88b3718f1",
+            "mediaType": "image",
+            "nodeId": "i-JeR5zGWic3"
+          },
+          {
+            "label": "i2-e88b3718f1",
+            "mediaType": "image",
+            "nodeId": "i-rgWVGRK3eH"
+          },
+          {
+            "label": "i3-e88b3718f1",
+            "mediaType": "image",
+            "nodeId": "i-ETmLD0heqD"
+          },
+          {
+            "label": "i4-e88b3718f1",
+            "mediaType": "image",
+            "nodeId": "i-Y5qrAGztK1"
+          },
+          {
+            "label": "i5-e88b3718f1",
+            "mediaType": "image",
+            "nodeId": "i-3YOPmkEaCs"
+          },
+          {
+            "label": "i6-e88b3718f1",
+            "mediaType": "image",
+            "nodeId": "i-pf8gWbzzMa"
+          },
+          {
+            "label": "i7-e88b3718f1",
+            "mediaType": "image",
+            "nodeId": "i-KWxDqKEHQU"
+          },
+          {
+            "label": "i8-e88b3718f1",
+            "mediaType": "image",
+            "nodeId": "i-vQVnmdK4X8"
+          }
+        ]
+      },
+      "referenceRegistration": {
+        "status": "NOT_APPLICABLE",
+        "pending": [],
+        "contentRejectionConfirmed": false
+      }
+    },
+    "completedAt": "2026-11-05T06:11:06.961Z"
+  },
+  "approval": {
+    "id": "review-6397d921-c6ad-435a-b516-f1e5982304d6",
+    "kind": "paid_generation_approval",
+    "actor": "human",
+    "operatorId": null,
+    "decision": "approved",
+    "segmentId": "segment-001-seedance25-20s-v1",
+    "preflightId": "preflight-61ca7b88-b108-47f1-96fb-8c0eb9ae4257",
+    "fingerprint": {
+      "executionUnitId": "segment-001-seedance25-20s-v1",
+      "segmentId": "segment-001-seedance25-20s-v1",
+      "generationContract": {
+        "executionRequirements": {
+          "projectId": "airport-posture-overseas-42s-20261101",
+          "scopeId": "segment-001-seedance25-20s-v1",
+          "executionRequirementOverrides": {}
+        },
+        "provider": "libtv",
+        "transport": "official_cli",
+        "projectUuid": "72d93543931947a2971ff4f663c16f53",
+        "nodeName": "seg1-20s-seven-shot-v17-seedance25",
+        "model": "Seedance 2.5",
+        "modeType": "mixed2video",
+        "request": {
+          "duration": 20,
+          "ratio": "9:16",
+          "resolution": "480p",
+          "enableSound": true,
+          "count": 1,
+          "searchEnabled": 0,
+          "autoCompliance": true
+        }
+      },
+      "executionControlContract": {
+        "version": 1,
+        "plannedShotCount": 7,
+        "generatedUnitShotCount": 7,
+        "executionUnitStrategy": "prompt_multi_shot",
+        "requiresIndependentShotControl": false,
+        "platformCapability": {
+          "surface": "LibTV official CLI",
+          "profileId": "star-video2.5-standard",
+          "parameter": "multi_shots",
+          "exposed": false,
+          "enabled": false,
+          "evidence": "Current Seedance 2.5 model schema does not expose multi_shots; seven shots and six cuts are directed in the prompt. Snapshot: planning/director-sheet-seg1-20s/recovery-proposal/seedance25-current.json"
+        }
+      },
+      "packagePath": "prompts/segment-001-seedance25-20s-v1/seedance25-standard-package.json",
+      "packageSha256": "adce1c17dda1c833e418d004366481f45a41604d215b09d88689cd3af1258e7d",
+      "sourcePromptPath": "prompts/segment-001/canonical-source-v17.txt",
+      "sourcePromptSha256": "84a113395c4afb317ccd128e4d9fdf50e12b5b8a15366de2ba9775adfbf86b2f",
+      "executionPromptPath": "prompts/segment-001-seedance25-20s-v1/execution-prompt.txt",
+      "executionPromptSha256": "7b10e3e1018c9773d65aab4a3efcff3c5c4b5fb656427085e645586b80b94eae",
+      "dualSourceVerification": {
+        "path": "planning/director-sheet-seg1-20s/production/dual-source-v17.json",
+        "sha256": "888d5b8b562df3b3e983058b70cf3ffa479e91ea0c49cb9423b8d2715fb16c88"
+      },
+      "inputMedia": {
+        "images": [
+          {
+            "id": "claire-face-r8-cropfix",
+            "path": "assets/claire-accepted-r8-cropfix/claire-face-r8-cropfix.png",
+            "sha256": "b5fff9b4823b8911715930133a1f907804fcf9a30b268a775111c3371df6a033"
+          },
+          {
+            "id": "ethan-face-single-r6",
+            "path": "assets/three-view-r6/ethan-face-single-r6/ethan-face-single-r6.png",
+            "sha256": "5f2b9bec23455914a4da0c4df6edc25da79e26dab9ee72e827f740d671b7aded"
+          },
+          {
+            "id": "ethan-front-single-r6",
+            "path": "assets/three-view-r6/ethan-front-single-r6/ethan-front-single-r6.png",
+            "sha256": "c7177842087b3bfd7819de4a3051857feb9fe8dad5692debed0732cf945fdd97"
+          },
+          {
+            "id": "sophie-front-single-r6",
+            "path": "assets/three-view-r6/sophie-front-single-r6/sophie-front-single-r6.png",
+            "sha256": "a777f4d97abff42911c600778bdb1796e5522452215d9793955b95c21346fec7"
+          },
+          {
+            "id": "claire-front-r8-cropfix",
+            "path": "assets/claire-accepted-r8-cropfix/claire-front-r8-cropfix.png",
+            "sha256": "d676e46e54a1c9e5a9e2e0e37cbb219f8e84b80c7f1d76eabb077b6cd5e5852d"
+          },
+          {
+            "id": "sophie-back-single-r6",
+            "path": "assets/three-view-r6/sophie-back-single-r6/sophie-back-single-r6.png",
+            "sha256": "a9cf127aed174e947bd34646e88d10b58fbd8ba04ef8680f38308d64f0d17d8e"
+          },
+          {
+            "id": "airport-gate-r5",
+            "path": "assets/standalone-r5/airport-gate-r5/airport-gate-r5.png",
+            "sha256": "ad8362f9fc4fdfc40a9841d8d561addca632a3c3015b075ef72bf3f3df723316"
+          },
+          {
+            "id": "baby-visible-appearance-v1",
+            "path": "assets/batch2/baby-stroller-v1/baby-stroller-v1.png",
+            "sha256": "91f2e2643130cd216c99d287d87f0a8a75806d906c3d1abbc8e7532a8c19e690"
+          }
+        ],
+        "videos": [],
+        "audio": []
+      },
+      "sha256": "e88b3718f1b11483b9571a73d44cc4e841ea27674e382f813ceecfe2f0dbcee4",
+      "promptSha256": "7b10e3e1018c9773d65aab4a3efcff3c5c4b5fb656427085e645586b80b94eae",
+      "promptPath": "prompts/segment-001-seedance25-20s-v1/execution-prompt.txt",
+      "thirdPartyPromptAudit": {
+        "id": "third-party-prompt-audit-segment-001-seedance25-20s-v1-v1-d54da2783366",
+        "revision": 1,
+        "auditSha256": "a9e5adade23e9f301a454347167615f0b5645b18513578b0ccf2c342124654e5",
+        "provider": "openai",
+        "model": "gpt-6",
+        "sessionId": "/root/compiled_v17_purity_audit",
+        "reportPath": "reviews/third-party-prompt-audits/delegated-gpt-prompt-audit-9035d3b4-e653-4fed-82a3-479a33fc049b.provider.json",
+        "reportSha256": "263813d9938d76400621de9c084e1a98cc3f776a7d84739a7be4937f35dd8072",
+        "contextMode": "isolated_prompt_bundle",
+        "reviewedAt": "2026-11-05T06:08:41.153Z"
+      }
+    },
+    "note": "用户在本对话已看到完整节点提示词、八张实际绑定图片及职责和全部参数后，最新明确回复“批准，批准”。授权仅限节点 v-K8ewanqqRt，完整指纹 e88b3718f1b11483b9571a73d44cc4e841ea27674e382f813ceecfe2f0dbcee4；Seedance 2.5 标准版，20秒，七镜，9:16，480p，声音开启，保留哼歌，数量1。单次提交，不自动付费重试。",
+    "executor": "libtv",
+    "libtvProjectUuid": "72d93543931947a2971ff4f663c16f53",
+    "nodeName": "seg1-20s-seven-shot-v17-seedance25",
+    "maxPaidAttempts": 1,
+    "executionControlEvidence": {
+      "kind": "execution_control_not_required",
+      "strategy": "prompt_multi_shot",
+      "fingerprintSha256": "e88b3718f1b11483b9571a73d44cc4e841ea27674e382f813ceecfe2f0dbcee4",
+      "sha256": "ab5b98b24e0abfbd87e290068ae8ef9cc82a6813cc5e4a2cd4064f106a13b423"
+    },
+    "consumedByRunId": "libtv-video-037d307b-e5c1-4ffc-9702-686c9ec8a72a",
+    "consumedAt": "2026-11-05T06:22:18.340Z",
+    "createdAt": "2026-11-05T06:19:32.266Z",
+    "preparedNodeKey": "v-K8ewanqqRt",
+    "canvasPreparationRunId": "libtv-canvas-prep-b00aa268-768f-4969-89de-c2c08e5d7113",
+    "preparedNodeBoundAt": "2026-11-05T06:20:54.859Z",
+    "preparedNodeBindingEvidence": {
+      "commands": [
+        {
+          "executable": "libtv",
+          "args": [
+            "node",
+            "v-K8ewanqqRt",
+            "-p",
+            "72d93543931947a2971ff4f663c16f53"
+          ],
+          "exitCode": 0
+        },
+        {
+          "executable": "libtv",
+          "args": [
+            "node",
+            "i-JeR5zGWic3",
+            "-p",
+            "72d93543931947a2971ff4f663c16f53"
+          ],
+          "exitCode": 0
+        },
+        {
+          "executable": "libtv",
+          "args": [
+            "node",
+            "i-rgWVGRK3eH",
+            "-p",
+            "72d93543931947a2971ff4f663c16f53"
+          ],
+          "exitCode": 0
+        },
+        {
+          "executable": "libtv",
+          "args": [
+            "node",
+            "i-ETmLD0heqD",
+            "-p",
+            "72d93543931947a2971ff4f663c16f53"
+          ],
+          "exitCode": 0
+        },
+        {
+          "executable": "libtv",
+          "args": [
+            "node",
+            "i-Y5qrAGztK1",
+            "-p",
+            "72d93543931947a2971ff4f663c16f53"
+          ],
+          "exitCode": 0
+        },
+        {
+          "executable": "libtv",
+          "args": [
+            "node",
+            "i-3YOPmkEaCs",
+            "-p",
+            "72d93543931947a2971ff4f663c16f53"
+          ],
+          "exitCode": 0
+        },
+        {
+          "executable": "libtv",
+          "args": [
+            "node",
+            "i-pf8gWbzzMa",
+            "-p",
+            "72d93543931947a2971ff4f663c16f53"
+          ],
+          "exitCode": 0
+        },
+        {
+          "executable": "libtv",
+          "args": [
+            "node",
+            "i-KWxDqKEHQU",
+            "-p",
+            "72d93543931947a2971ff4f663c16f53"
+          ],
+          "exitCode": 0
+        },
+        {
+          "executable": "libtv",
+          "args": [
+            "node",
+            "i-vQVnmdK4X8",
+            "-p",
+            "72d93543931947a2971ff4f663c16f53"
+          ],
+          "exitCode": 0
+        },
+        {
+          "executable": "libtv",
+          "args": [
+            "node",
+            "i-JeR5zGWic3",
+            "-p",
+            "72d93543931947a2971ff4f663c16f53"
+          ],
+          "exitCode": 0
+        },
+        {
+          "executable": "libtv",
+          "args": [
+            "node",
+            "i-rgWVGRK3eH",
+            "-p",
+            "72d93543931947a2971ff4f663c16f53"
+          ],
+          "exitCode": 0
+        },
+        {
+          "executable": "libtv",
+          "args": [
+            "node",
+            "i-ETmLD0heqD",
+            "-p",
+            "72d93543931947a2971ff4f663c16f53"
+          ],
+          "exitCode": 0
+        },
+        {
+          "executable": "libtv",
+          "args": [
+            "node",
+            "i-Y5qrAGztK1",
+            "-p",
+            "72d93543931947a2971ff4f663c16f53"
+          ],
+          "exitCode": 1,
+          "failureClassification": "NETWORK_FAILURE",
+          "retryDelayMs": 1000
+        },
+        {
+          "executable": "libtv",
+          "args": [
+            "node",
+            "i-Y5qrAGztK1",
+            "-p",
+            "72d93543931947a2971ff4f663c16f53"
+          ],
+          "exitCode": 0
+        },
+        {
+          "executable": "libtv",
+          "args": [
+            "node",
+            "i-3YOPmkEaCs",
+            "-p",
+            "72d93543931947a2971ff4f663c16f53"
+          ],
+          "exitCode": 0
+        },
+        {
+          "executable": "libtv",
+          "args": [
+            "node",
+            "i-pf8gWbzzMa",
+            "-p",
+            "72d93543931947a2971ff4f663c16f53"
+          ],
+          "exitCode": 0
+        },
+        {
+          "executable": "libtv",
+          "args": [
+            "node",
+            "i-KWxDqKEHQU",
+            "-p",
+            "72d93543931947a2971ff4f663c16f53"
+          ],
+          "exitCode": 0
+        },
+        {
+          "executable": "libtv",
+          "args": [
+            "node",
+            "i-vQVnmdK4X8",
+            "-p",
+            "72d93543931947a2971ff4f663c16f53"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "snapshot": {
+        "model": "Seedance 2.5",
+        "modeType": "mixed2video",
+        "imageListOrder": [
+          "i-JeR5zGWic3",
+          "i-rgWVGRK3eH",
+          "i-ETmLD0heqD",
+          "i-Y5qrAGztK1",
+          "i-3YOPmkEaCs",
+          "i-pf8gWbzzMa",
+          "i-KWxDqKEHQU",
+          "i-vQVnmdK4X8"
+        ],
+        "settings": {
+          "ratio": "9:16",
+          "ratio_auto": "9:16",
+          "resolution": "480p",
+          "duration": 20,
+          "duration_auto": 20,
+          "enableSound": "on",
+          "count": 1,
+          "extendPrompt": null,
+          "multi_shots": false
+        },
+        "mixedList": [
+          {
+            "label": "i1-e88b3718f1",
+            "mediaType": "image",
+            "nodeId": "i-JeR5zGWic3"
+          },
+          {
+            "label": "i2-e88b3718f1",
+            "mediaType": "image",
+            "nodeId": "i-rgWVGRK3eH"
+          },
+          {
+            "label": "i3-e88b3718f1",
+            "mediaType": "image",
+            "nodeId": "i-ETmLD0heqD"
+          },
+          {
+            "label": "i4-e88b3718f1",
+            "mediaType": "image",
+            "nodeId": "i-Y5qrAGztK1"
+          },
+          {
+            "label": "i5-e88b3718f1",
+            "mediaType": "image",
+            "nodeId": "i-3YOPmkEaCs"
+          },
+          {
+            "label": "i6-e88b3718f1",
+            "mediaType": "image",
+            "nodeId": "i-pf8gWbzzMa"
+          },
+          {
+            "label": "i7-e88b3718f1",
+            "mediaType": "image",
+            "nodeId": "i-KWxDqKEHQU"
+          },
+          {
+            "label": "i8-e88b3718f1",
+            "mediaType": "image",
+            "nodeId": "i-vQVnmdK4X8"
+          }
+        ]
+      },
+      "previousApprovalPath": "reviews/.node-binding-history/review-6397d921-c6ad-435a-b516-f1e5982304d6-4090be56-b56e-4d5d-9d5d-5014aa13db43.json"
+    }
+  },
+  "diagnostic": {
+    "kind": "libtv_cli_failure_diagnostics_v1",
+    "command": "node",
+    "exitCode": 1,
+    "stdout": "",
+    "stderr": "API 请求失败: POST https://api.liblib.tv/api/third_asset/create logId=753674c1-8a7b-49c1-9d8d-36c3249a32ad TypeError: fetch failed\n    at node:internal/deps/undici/undici:15141:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async requestJson (/snapshot/temp/libtv-pkg-runtime.js:5287:11)\n    at async createThirdAssetCli (/snapshot/temp/libtv-pkg-runtime.js:7600:15)\n    at async Promise.all (index 6)\n    at async runSeedanceComplianceCheckCli (/snapshot/temp/libtv-pkg-runtime.js:7679:25)\n    at async runGenerationNode (/snapshot/temp/libtv-pkg-runtime.js:10280:26)\n    at async executeCanvasNodeRunFromDetail (/snapshot/temp/libtv-pkg-runtime.js:15752:20)\n    at async refetchCanvasAndRunNode (/snapshot/temp/libtv-pkg-runtime.js:19317:3)\n    at async executeNodeDefaultSubcommand (/snapshot/temp/libtv-pkg-runtime.js:20366:5) {\n  [cause]: Error: read ECONNRESET\n      at TLSWrap.onStreamRead (node:internal/stream_base_commons:216:20) {\n    errno: -54,\n    code: 'ECONNRESET',\n    syscall: 'read'\n  }\n}\nAPI 请求失败: POST https://api.liblib.tv/api/third_asset/create logId=4ac9a602-74ba-4e1b-848c-e317672c1395 TypeError: fetch failed\n    at node:internal/deps/undici/undici:15141:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async requestJson (/snapshot/temp/libtv-pkg-runtime.js:5287:11)\n    at async createThirdAssetCli (/snapshot/temp/libtv-pkg-runtime.js:7600:15)\n    at async Promise.all (index 2)\n    at async runSeedanceComplianceCheckCli (/snapshot/temp/libtv-pkg-runtime.js:7679:25)\n    at async runGenerationNode (/snapshot/temp/libtv-pkg-runtime.js:10280:26)\n    at async executeCanvasNodeRunFromDetail (/snapshot/temp/libtv-pkg-runtime.js:15752:20)\n    at async refetchCanvasAndRunNode (/snapshot/temp/libtv-pkg-runtime.js:19317:3)\n    at async executeNodeDefaultSubcommand (/snapshot/temp/libtv-pkg-runtime.js:20366:5) {\n  [cause]: Error: read ECONNRESET\n      at TLSWrap.onStreamRead (node:internal/stream_base_commons:216:20) {\n    errno: -54,\n    code: 'ECONNRESET',\n    syscall: 'read'\n  }\n}\nAPI 请求失败: POST https://api.liblib.tv/api/third_asset/create logId=67712686-7dd1-46ee-bfe4-b020a48eb3fa TypeError: fetch failed\n    at node:internal/deps/undici/undici:15141:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async requestJson (/snapshot/temp/libtv-pkg-runtime.js:5287:11)\n    at async createThirdAssetCli (/snapshot/temp/libtv-pkg-runtime.js:7600:15)\n    at async Promise.all (index 4)\n    at async runSeedanceComplianceCheckCli (/snapshot/temp/libtv-pkg-runtime.js:7679:25)\n    at async runGenerationNode (/snapshot/temp/libtv-pkg-runtime.js:10280:26)\n    at async executeCanvasNodeRunFromDetail (/snapshot/temp/libtv-pkg-runtime.js:15752:20)\n    at async refetchCanvasAndRunNode (/snapshot/temp/libtv-pkg-runtime.js:19317:3)\n    at async executeNodeDefaultSubcommand (/snapshot/temp/libtv-pkg-runtime.js:20366:5) {\n  [cause]: Error: read ECONNRESET\n      at TLSWrap.onStreamRead (node:internal/stream_base_commons:216:20) {\n    errno: -54,\n    code: 'ECONNRESET',\n    syscall: 'read'\n  }\n}\n校验失败:\n  - 您有图片未通过Seedance的合规检测，若为真人图片，请前往角色库进行真人资产录入后再使用\n  - 未通过合规的节点：i3-e88b3718f1（i-ETmLD0heqD）、i5-e88b3718f1（i-3YOPmkEaCs）、i7-e88b3718f1（i-KWxDqKEHQU）\n",
+    "failureClassification": {
+      "category": "ASSET_REGISTRATION_NETWORK_FAILURE",
+      "contentRejectionConfirmed": false,
+      "taskCreationConfirmed": false
+    },
+    "stdoutBytes": 0,
+    "stderrBytes": 3446,
+    "capturedAt": "2026-11-05T06:22:27.550Z",
+    "redaction": "known secrets plus full credential-bearing lines; max8192characters per stream",
+    "runId": "libtv-video-037d307b-e5c1-4ffc-9702-686c9ec8a72a",
+    "fingerprintSha256": "e88b3718f1b11483b9571a73d44cc4e841ea27674e382f813ceecfe2f0dbcee4"
+  },
+  "proof": {
+    "kind": "official_cli_offline_control_flow_evidence",
+    "binarySha256": "9ef5e5d1a9958922db93e4e4fc90b5e141ec47f56baf409334351eaec8463b67",
+    "binarySourceExcerptSha256": "4bbb1ddae65f6eb3b6e69d18444b6a2efd0e3485382eebebfa42b410ec2008f0",
+    "originalDiagnosticSha256": "0a65a767eac58fbfef7312b326597290c2bc9da3b83ee3cfd5d6f353a0291cb2",
+    "diagnosticMatchesExactValidateBranch": true,
+    "errorLiteralOccurrences": 1,
+    "networkCallsDuringCheck": 0,
+    "generationRunsDuringCheck": 0,
+    "offlineChecks": [
+      {
+        "complianceAllPassed": false,
+        "createFunctionCalls": 0,
+        "registrationStubCalls": 8,
+        "complianceCheckStubCalls": 1,
+        "checkedAssets": 5,
+        "certificateWriteStubItems": 5,
+        "result": {
+          "ok": false,
+          "step": "validate",
+          "errors": [
+            "您有图片未通过Seedance的合规检测，若为真人图片，请前往角色库进行真人资产录入后再使用",
+            "未通过合规的节点：i3-e88b3718f1（i-ETmLD0heqD）、i5-e88b3718f1（i-3YOPmkEaCs）、i7-e88b3718f1（i-KWxDqKEHQU）"
+          ]
+        }
+      },
+      {
+        "complianceAllPassed": true,
+        "createFunctionCalls": 1,
+        "registrationStubCalls": 8,
+        "complianceCheckStubCalls": 1,
+        "checkedAssets": 8,
+        "certificateWriteStubItems": 8,
+        "result": {
+          "ok": false,
+          "step": "submit",
+          "code": -1,
+          "msg": "offline positive control stops at submit"
+        }
+      }
+    ],
+    "transportCheck": {
+      "fetchStubCalls": 1,
+      "realNetworkCalls": 0,
+      "result": {
+        "code": -1,
+        "msg": "request fail",
+        "logId": "offline-log-id"
+      }
+    },
+    "callerCheck": {
+      "handlerStubCalls": 1,
+      "exitCode": 1,
+      "formattedErrorMatchesDiagnosticTail": true
+    },
+    "scope": "Exact official runGenerationNode and compliance helpers executed in an isolated VM with eight offline media stubs and failed registration indexes 2/4/6. Positive control stops at task-create stub. Exact transport catch and CLI --run caller chain separately executed with offline stubs. No real network or generation."
+  },
+  "independent": {
+    "kind": "official_cli_control_flow_independent_review_v1",
+    "reviewedAt": "2026-11-05T06:46:23.412Z",
+    "reviewer": "independent airport_registration_recovery_audit agent",
+    "verdict": "PASS",
+    "scope": "Offline independent inspection of durable airport v17 invocation, exact installed official CLI source bytes, diagnostic errors, caller behavior, and original single-attempt approval. Only audit evidence written. No networking, LibTV command, recovery, task creation, generation, approval restoration, or production-state writes.",
+    "run": {
+      "path": "runs/libtv-video-037d307b-e5c1-4ffc-9702-686c9ec8a72a.json",
+      "sha256": "d4625237374832b4f2276bc230b3d89ebd8ddcb23c812ce92ef39043d8af04d0",
+      "nodeKey": "v-K8ewanqqRt",
+      "projectUuid": "72d93543931947a2971ff4f663c16f53",
+      "status": "UNCERTAIN",
+      "commandCount": 21,
+      "paidApprovalId": "review-6397d921-c6ad-435a-b516-f1e5982304d6",
+      "fingerprintSha256": "e88b3718f1b11483b9571a73d44cc4e841ea27674e382f813ceecfe2f0dbcee4"
+    },
+    "diagnostic": {
+      "path": "runs/.libtv-diagnostics/libtv-video-037d307b-e5c1-4ffc-9702-686c9ec8a72a/cli-failure-21.json",
+      "sha256": "0a65a767eac58fbfef7312b326597290c2bc9da3b83ee3cfd5d6f353a0291cb2",
+      "stderrSha256": "440d7650ca60f8ca3c108e30c07a15ab72ce9058fc42058cd9cbb48a4c56cf5e",
+      "stderrBytes": 3446,
+      "stdoutBytes": 0
+    },
+    "binary": {
+      "path": "/Users/wangfan/.libtv/libtv",
+      "sha256": "9ef5e5d1a9958922db93e4e4fc90b5e141ec47f56baf409334351eaec8463b67",
+      "mtimeMs": 1793326763882.8914,
+      "ctimeMs": 1793326772042.1409,
+      "predatesInvocation": true
+    },
+    "suppliedSource": {
+      "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/runGenerationNode.txt",
+      "sha256": "4bbb1ddae65f6eb3b6e69d18444b6a2efd0e3485382eebebfa42b410ec2008f0",
+      "bytes": 18988,
+      "verifiedByteSubstring": true,
+      "binaryByteOffset": 63095122
+    },
+    "sources": {
+      "runGenerationNode": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/runGenerationNode.txt",
+        "sha256": "4bbb1ddae65f6eb3b6e69d18444b6a2efd0e3485382eebebfa42b410ec2008f0",
+        "bytes": 18988,
+        "verifiedByteSubstring": true,
+        "binaryByteOffset": 63095122
+      },
+      "runSeedanceComplianceCheckCli": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/runSeedanceComplianceCheckCli.txt",
+        "sha256": "c621ea9b6d1d34a8e7957465c7ba6f530a2309bd8d30fc75a49e0b107827e62c",
+        "bytes": 2188,
+        "verifiedByteSubstring": true,
+        "binaryByteOffset": 63003408
+      },
+      "createThirdAssetCli": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/createThirdAssetCli.txt",
+        "sha256": "152fedfbb64fb9d1bcc5fe47047bd3bbea2b0f3b2ae86c25efffd2afda4b4915",
+        "bytes": 397,
+        "verifiedByteSubstring": true,
+        "binaryByteOffset": 63001066
+      },
+      "checkThirdAssetsCli": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/checkThirdAssetsCli.txt",
+        "sha256": "1db067265bb44cddbab504c8adb004f27593cb5093e8009b37d8b1a53d696e6e",
+        "bytes": 270,
+        "verifiedByteSubstring": true,
+        "binaryByteOffset": 63001516
+      },
+      "pollComplianceUntilDoneCli": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/pollComplianceUntilDoneCli.txt",
+        "sha256": "beaaacf29fd356b6c5b0aa666529048ff08b8ef5a847d06d98132aadafebbe27",
+        "bytes": 1195,
+        "verifiedByteSubstring": true,
+        "binaryByteOffset": 63001839
+      },
+      "createGenerationTaskCli": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/createGenerationTaskCli.txt",
+        "sha256": "89be57a5355800664757910d2b498e33ac56161331fafc4949e657967d913aec",
+        "bytes": 106,
+        "verifiedByteSubstring": true,
+        "binaryByteOffset": 62987754
+      },
+      "executeCanvasNodeRunFromDetail": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/executeCanvasNodeRunFromDetail.txt",
+        "sha256": "d9d2023b3687cdf8f0802d03c3d0d9b86ad2115751f3e327cb676f1d9ba8dcef",
+        "bytes": 2587,
+        "verifiedByteSubstring": true,
+        "binaryByteOffset": 63300897
+      },
+      "requestJson": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/requestJson.txt",
+        "sha256": "28bc43416f1caf963452709787123ac07f1fcd633e1a1537e3d32c527e762c97",
+        "bytes": 3279,
+        "verifiedByteSubstring": true,
+        "binaryByteOffset": 62919737
+      },
+      "printRunNodeFailure": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/printRunNodeFailure.independent.txt",
+        "sha256": "983897263284a1a23064f99fdb2bd17f8ddc9317d7d83458fe89905c9db9979d",
+        "bytes": 1115,
+        "verifiedByteSubstring": true,
+        "binaryByteOffset": 62943376
+      },
+      "refetchCanvasAndRunNode": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/refetchCanvasAndRunNode.independent.txt",
+        "sha256": "f9a1a6d7ce2ebfbfb5a702d0426cbe8b730ac094050e1b4628205fc62545de2f",
+        "bytes": 1697,
+        "verifiedByteSubstring": true,
+        "binaryByteOffset": 63433610
+      },
+      "executeNodeDefaultSubcommand": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/executeNodeDefaultSubcommand.independent.txt",
+        "sha256": "f1159a2c0a888c8ccbdaa803c4422206ad4ca9c07520c1604148546d388a499e",
+        "bytes": 3085,
+        "verifiedByteSubstring": true,
+        "binaryByteOffset": 63476212
+      },
+      "runNode8": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/runNode8.independent.txt",
+        "sha256": "ee204d4b900948d8dca292ee57600570cf9abc7fe0984df2339faffa7b942bb9",
+        "bytes": 80,
+        "verifiedByteSubstring": true,
+        "binaryByteOffset": 63138321
+      },
+      "libtvRequest": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/libtvRequest.independent.txt",
+        "sha256": "8870b4083cca0d6b0e8823600b86840bf8c4ea2935e43a88f02e38fd8d33cf5d",
+        "bytes": 209,
+        "verifiedByteSubstring": true,
+        "binaryByteOffset": 62923053
+      },
+      "generationCreatePath": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/generationCreatePath.independent.txt",
+        "sha256": "a56688165407dcf5f7db1ffbeaf1d909882b8892f9045bf4968b59c4efde4e36",
+        "bytes": 59,
+        "verifiedByteSubstring": true,
+        "binaryByteOffset": 62987568
+      },
+      "videoHandlerConfig": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/videoHandlerConfig.independent.txt",
+        "sha256": "fa0f01b8fa8ae2c5d89dec0f790f8fbbbe42a387713ff1e633491e144ad7b0ba",
+        "bytes": 155,
+        "verifiedByteSubstring": true,
+        "binaryByteOffset": 63138165
+      },
+      "canvasNodeRunHandlers": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/canvasNodeRunHandlers.independent.txt",
+        "sha256": "118e80507b67e609315908f3484ee74f4f66f80dc014691cd4e129359dec9cf2",
+        "bytes": 197,
+        "verifiedByteSubstring": true,
+        "binaryByteOffset": 63138432
+      }
+    },
+    "approval": {
+      "path": "reviews/review-6397d921-c6ad-435a-b516-f1e5982304d6.json",
+      "sha256": "c0665e6478d2ba63caef199c28033155c918964f32cb3a0bcbd177ba8117fd29",
+      "consumedByRunId": "libtv-video-037d307b-e5c1-4ffc-9702-686c9ec8a72a",
+      "maxPaidAttempts": 1,
+      "restorationAllowed": false
+    },
+    "checks": [
+      {
+        "name": "strict_before_submit",
+        "pass": true,
+        "evidence": "The exact stderr contains three POST third_asset/create ECONNRESET failures at Promise.all indexes 6, 2, 4. Compliance helper retains failures in input order 2, 4, 6. The exact two-error validate return matches the diagnostic byte content. That return precedes the sole createGenerationTaskCli call in runGenerationNode. Eight-asset offline negative control calls task-create zero times; all-pass positive control calls the task-create stub once and stops at submit."
+      },
+      {
+        "name": "compliance_is_not_generation",
+        "pass": true,
+        "evidence": "The exact binary excerpts bind third_asset/create to material registration and GENERATION_CREATE_PATH to /api/task/generation/create. The compliance helper performs registration/check polling only. Successful certificates can be written through nodesBatch before the validate return even when other images fail: five certificate stub items in the negative control. Therefore this conclusion does not assert no external side effects or zero charges."
+      },
+      {
+        "name": "caller_format_exit_and_retry",
+        "pass": true,
+        "evidence": "The exact installed definitions map video to runNode8 and video CONFIG6. runNode8 calls runGenerationNode once; executeCanvasNodeRunFromDetail calls its handler once and returns after printing failure with exitCode 1. refetchCanvasAndRunNode and the only --run branch each call this chain once. The isolated exact caller chain invoked one handler, exited 1, and formatted exactly the diagnostic validate tail."
+      },
+      {
+        "name": "transport_retry",
+        "pass": true,
+        "evidence": "requestJson contains one fetch in one try/catch, and libtvRequest.post delegates once. Its catch logs and returns failEnvelope without retry. Executing that exact function with an ECONNRESET-throwing fetch stub made one stub fetch, returned code -1 request fail, and never exposed a real networking API."
+      }
+    ],
+    "assertions": {
+      "originalSourceBindingsMatchBinary": true,
+      "exactTailMatch": true,
+      "stdoutEmpty": true,
+      "oneFailedRunInvocation": true,
+      "noTaskRecorded": true,
+      "noOutputRecorded": true,
+      "consumedApprovalPreserved": true,
+      "sourceCallOrderExcludesGenerationAfterValidateReturn": true,
+      "runtimeLineOffsetsConsistent": true
+    },
+    "conclusion": "For this exact recorded invocation, diagnostic bytes, and independently checked installed official CLI control flow, the failed command stopped during pre-submit material registration/compliance and did not execute its video-task creation call. Evidence supports RECONCILED_NOT_SUBMITTED for this invocation while retaining the consumed approval. This review neither authorizes nor executes another generation.",
+    "limits": [
+      "The executable SHA was not captured at historical invocation time. Current binary mtime and ctime predate the invocation, and all seven runtime source frames share one matching line offset; this supports provenance without cryptographically proving historical executable identity.",
+      "No billing ledger or live task history was queried. This does not prove zero charges or absence of independently/manual-created tasks. Material registration and certificate writes may have occurred.",
+      "The three observed failures are transport errors during material registration. The generic compliance hint does not confirm image-content rejection.",
+      "PASS applies only to this exact run, diagnostic, binary, source bytes, and control-flow question. It is not a wildcard for networking failures and cannot restore the consumed single-attempt approval."
+    ],
+    "runtimeLineMapping": [
+      {
+        "name": "requestJson",
+        "runtimeLine": 5287,
+        "binaryLine": 495390,
+        "offset": 490103,
+        "actual": "res = await fetch(finalUrl, init);",
+        "pass": true
+      },
+      {
+        "name": "createThirdAssetCli",
+        "runtimeLine": 7600,
+        "binaryLine": 497703,
+        "offset": 490103,
+        "actual": "const res = await libtvRequest.post(\"/api/third_asset/create\", {",
+        "pass": true
+      },
+      {
+        "name": "runSeedanceComplianceCheckCli",
+        "runtimeLine": 7679,
+        "binaryLine": 497782,
+        "offset": 490103,
+        "actual": "const createResults = await Promise.all(",
+        "pass": true
+      },
+      {
+        "name": "runGenerationNode",
+        "runtimeLine": 10280,
+        "binaryLine": 500383,
+        "offset": 490103,
+        "actual": "const compliance = await runSeedanceComplianceCheckCli(uncheckedMedia);",
+        "pass": true
+      },
+      {
+        "name": "executeCanvasNodeRunFromDetail",
+        "runtimeLine": 15752,
+        "binaryLine": 505855,
+        "offset": 490103,
+        "actual": "const result = await handler({",
+        "pass": true
+      },
+      {
+        "name": "refetchCanvasAndRunNode",
+        "runtimeLine": 19317,
+        "binaryLine": 509420,
+        "offset": 490103,
+        "actual": "await executeCanvasNodeRunFromDetail({",
+        "pass": true
+      },
+      {
+        "name": "executeNodeDefaultSubcommand",
+        "runtimeLine": 20366,
+        "binaryLine": 510469,
+        "offset": 490103,
+        "actual": "await refetchCanvasAndRunNode(projectUuid, q, scopedOpts.group);",
+        "pass": true
+      }
+    ]
+  },
+  "input": {
+    "kind": "libtv_verified_pre_submit_validation_failure_v1",
+    "runId": "libtv-video-037d307b-e5c1-4ffc-9702-686c9ec8a72a",
+    "nodeKey": "v-K8ewanqqRt",
+    "binaryPath": "/Users/wangfan/.libtv/libtv",
+    "evidence": {
+      "diagnostic": {
+        "path": "runs/.libtv-diagnostics/libtv-video-037d307b-e5c1-4ffc-9702-686c9ec8a72a/cli-failure-21.json",
+        "sha256": "0a65a767eac58fbfef7312b326597290c2bc9da3b83ee3cfd5d6f353a0291cb2"
+      },
+      "source": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/runGenerationNode.txt",
+        "sha256": "4bbb1ddae65f6eb3b6e69d18444b6a2efd0e3485382eebebfa42b410ec2008f0"
+      },
+      "complianceSource": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/runSeedanceComplianceCheckCli.txt",
+        "sha256": "c621ea9b6d1d34a8e7957465c7ba6f530a2309bd8d30fc75a49e0b107827e62c"
+      },
+      "thirdAssetSource": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/createThirdAssetCli.txt",
+        "sha256": "152fedfbb64fb9d1bcc5fe47047bd3bbea2b0f3b2ae86c25efffd2afda4b4915"
+      },
+      "pollSource": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/pollComplianceUntilDoneCli.txt",
+        "sha256": "beaaacf29fd356b6c5b0aa666529048ff08b8ef5a847d06d98132aadafebbe27"
+      },
+      "createSource": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/createGenerationTaskCli.txt",
+        "sha256": "89be57a5355800664757910d2b498e33ac56161331fafc4949e657967d913aec"
+      },
+      "checkSource": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/checkThirdAssetsCli.txt",
+        "sha256": "1db067265bb44cddbab504c8adb004f27593cb5093e8009b37d8b1a53d696e6e"
+      },
+      "callerSource": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/executeCanvasNodeRunFromDetail.txt",
+        "sha256": "d9d2023b3687cdf8f0802d03c3d0d9b86ad2115751f3e327cb676f1d9ba8dcef"
+      },
+      "transportSource": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/requestJson.txt",
+        "sha256": "28bc43416f1caf963452709787123ac07f1fcd633e1a1537e3d32c527e762c97"
+      },
+      "proof": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/offline-proof.json",
+        "sha256": "18b05daadfdea3e5c4d4c8c02bb70d033c6ffca02ecb6cbcf2dbec837aa21fa0"
+      },
+      "independentReview": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/independent-control-flow-review.json",
+        "sha256": "13c9532c4ab63d3215fa0780ad3e24c3a3684ee8a4d7066f2e7d79360b8d3289"
+      }
+    }
+  },
+  "bindings": {
+    "binaryPath": "/Users/wangfan/.libtv/libtv",
+    "binarySha256": "9ef5e5d1a9958922db93e4e4fc90b5e141ec47f56baf409334351eaec8463b67",
+    "binaryMtimeMs": 1793326763882.8914,
+    "binaryCtimeMs": 1793326772042.1409,
+    "runId": "libtv-video-037d307b-e5c1-4ffc-9702-686c9ec8a72a",
+    "runSha256": "d4625237374832b4f2276bc230b3d89ebd8ddcb23c812ce92ef39043d8af04d0",
+    "diagnosticPath": "runs/.libtv-diagnostics/libtv-video-037d307b-e5c1-4ffc-9702-686c9ec8a72a/cli-failure-21.json",
+    "diagnosticSha256": "0a65a767eac58fbfef7312b326597290c2bc9da3b83ee3cfd5d6f353a0291cb2",
+    "stderrSha256": "440d7650ca60f8ca3c108e30c07a15ab72ce9058fc42058cd9cbb48a4c56cf5e",
+    "stderrBytes": 3446,
+    "sources": {
+      "runGenerationNode": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/runGenerationNode.txt",
+        "sha256": "4bbb1ddae65f6eb3b6e69d18444b6a2efd0e3485382eebebfa42b410ec2008f0",
+        "bytes": 18988,
+        "verifiedByteSubstring": true,
+        "binaryByteOffset": 63095122
+      },
+      "runSeedanceComplianceCheckCli": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/runSeedanceComplianceCheckCli.txt",
+        "sha256": "c621ea9b6d1d34a8e7957465c7ba6f530a2309bd8d30fc75a49e0b107827e62c",
+        "bytes": 2188,
+        "verifiedByteSubstring": true,
+        "binaryByteOffset": 63003408
+      },
+      "createThirdAssetCli": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/createThirdAssetCli.txt",
+        "sha256": "152fedfbb64fb9d1bcc5fe47047bd3bbea2b0f3b2ae86c25efffd2afda4b4915",
+        "bytes": 397,
+        "verifiedByteSubstring": true,
+        "binaryByteOffset": 63001066
+      },
+      "checkThirdAssetsCli": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/checkThirdAssetsCli.txt",
+        "sha256": "1db067265bb44cddbab504c8adb004f27593cb5093e8009b37d8b1a53d696e6e",
+        "bytes": 270,
+        "verifiedByteSubstring": true,
+        "binaryByteOffset": 63001516
+      },
+      "pollComplianceUntilDoneCli": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/pollComplianceUntilDoneCli.txt",
+        "sha256": "beaaacf29fd356b6c5b0aa666529048ff08b8ef5a847d06d98132aadafebbe27",
+        "bytes": 1195,
+        "verifiedByteSubstring": true,
+        "binaryByteOffset": 63001839
+      },
+      "createGenerationTaskCli": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/createGenerationTaskCli.txt",
+        "sha256": "89be57a5355800664757910d2b498e33ac56161331fafc4949e657967d913aec",
+        "bytes": 106,
+        "verifiedByteSubstring": true,
+        "binaryByteOffset": 62987754
+      },
+      "executeCanvasNodeRunFromDetail": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/executeCanvasNodeRunFromDetail.txt",
+        "sha256": "d9d2023b3687cdf8f0802d03c3d0d9b86ad2115751f3e327cb676f1d9ba8dcef",
+        "bytes": 2587,
+        "verifiedByteSubstring": true,
+        "binaryByteOffset": 63300897
+      },
+      "requestJson": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/requestJson.txt",
+        "sha256": "28bc43416f1caf963452709787123ac07f1fcd633e1a1537e3d32c527e762c97",
+        "bytes": 3279,
+        "verifiedByteSubstring": true,
+        "binaryByteOffset": 62919737
+      },
+      "printRunNodeFailure": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/printRunNodeFailure.independent.txt",
+        "sha256": "983897263284a1a23064f99fdb2bd17f8ddc9317d7d83458fe89905c9db9979d",
+        "bytes": 1115,
+        "verifiedByteSubstring": true,
+        "binaryByteOffset": 62943376
+      },
+      "refetchCanvasAndRunNode": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/refetchCanvasAndRunNode.independent.txt",
+        "sha256": "f9a1a6d7ce2ebfbfb5a702d0426cbe8b730ac094050e1b4628205fc62545de2f",
+        "bytes": 1697,
+        "verifiedByteSubstring": true,
+        "binaryByteOffset": 63433610
+      },
+      "executeNodeDefaultSubcommand": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/executeNodeDefaultSubcommand.independent.txt",
+        "sha256": "f1159a2c0a888c8ccbdaa803c4422206ad4ca9c07520c1604148546d388a499e",
+        "bytes": 3085,
+        "verifiedByteSubstring": true,
+        "binaryByteOffset": 63476212
+      },
+      "runNode8": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/runNode8.independent.txt",
+        "sha256": "ee204d4b900948d8dca292ee57600570cf9abc7fe0984df2339faffa7b942bb9",
+        "bytes": 80,
+        "verifiedByteSubstring": true,
+        "binaryByteOffset": 63138321
+      },
+      "libtvRequest": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/libtvRequest.independent.txt",
+        "sha256": "8870b4083cca0d6b0e8823600b86840bf8c4ea2935e43a88f02e38fd8d33cf5d",
+        "bytes": 209,
+        "verifiedByteSubstring": true,
+        "binaryByteOffset": 62923053
+      },
+      "generationCreatePath": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/generationCreatePath.independent.txt",
+        "sha256": "a56688165407dcf5f7db1ffbeaf1d909882b8892f9045bf4968b59c4efde4e36",
+        "bytes": 59,
+        "verifiedByteSubstring": true,
+        "binaryByteOffset": 62987568
+      },
+      "videoHandlerConfig": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/videoHandlerConfig.independent.txt",
+        "sha256": "fa0f01b8fa8ae2c5d89dec0f790f8fbbbe42a387713ff1e633491e144ad7b0ba",
+        "bytes": 155,
+        "verifiedByteSubstring": true,
+        "binaryByteOffset": 63138165
+      },
+      "canvasNodeRunHandlers": {
+        "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/canvasNodeRunHandlers.independent.txt",
+        "sha256": "118e80507b67e609315908f3484ee74f4f66f80dc014691cd4e129359dec9cf2",
+        "bytes": 197,
+        "verifiedByteSubstring": true,
+        "binaryByteOffset": 63138432
+      }
+    }
+  },
+  "inputSha256": {
+    "run": "d4625237374832b4f2276bc230b3d89ebd8ddcb23c812ce92ef39043d8af04d0",
+    "owner": "6a9453e03d9b9c37f8d0113221b61bf3ee1980dae6fa1fa74325e9bbc18b9188",
+    "prepared": "be2b5eaaf8c7fd04df249359b6a18962f884ff9f55aac16dc2eb3737a42cccd9",
+    "approval": "c0665e6478d2ba63caef199c28033155c918964f32cb3a0bcbd177ba8117fd29",
+    "diagnostic": "0a65a767eac58fbfef7312b326597290c2bc9da3b83ee3cfd5d6f353a0291cb2"
+  }
+}

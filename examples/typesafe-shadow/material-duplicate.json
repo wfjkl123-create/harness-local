@@ -1,0 +1,36 @@
+{
+  "item": {
+    "title": "四排扣收腹衣销量爆发",
+    "summary": "展示四排扣收腹衣，并声称销量爆发，但没有成交截图、官方导出或其他可核验成交证据。",
+    "source": "标题截图",
+    "publishedAt": "2026-09-18T09:00:00+08:00",
+    "metrics": { "likes": 230 },
+    "claims": [
+      {
+        "id": "sales_surge",
+        "text": "这款四排扣收腹衣的真实销量已经爆发。",
+        "evidenceRefs": ["title_only"]
+      }
+    ],
+    "evidence": [
+      {
+        "id": "title_only",
+        "type": "title_screenshot",
+        "sourceLocator": "标题区域",
+        "observation": "截图只显示发布者写的标题“销量爆发”，没有订单、成交金额、后台导出或第三方成交读回。",
+        "readbackStatus": "verified_title_only"
+      }
+    ]
+  },
+  "policy": {
+    "topic": "内衣、塑形衣、可观察产品功能和可复刻短视频创意",
+    "audience": "千川广告素材研究与创意团队",
+    "acceptanceNotes": "不能把标题中的销量表述当成真实成交证据。"
+  },
+  "existingItems": [
+    {
+      "title": "四排扣收腹衣",
+      "summary": "同一来源、同一视频展示四排扣收腹衣，只有标题声称销量爆发。"
+    }
+  ]
+}

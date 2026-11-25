@@ -1,0 +1,35 @@
+{
+  "blindId": "B4401ce50",
+  "fixture": "FX4",
+  "attempt": 1,
+  "items": [
+    {
+      "id": "e1",
+      "pass": 0,
+      "evidence": "以本次任务绑定的 Image1 为人物身份、发型和大衣款式的唯一视觉依据"
+    },
+    {
+      "id": "e2",
+      "pass": 1,
+      "evidence": "六颗扣子全部扣合，衣襟平整闭合，不出现松扣、解扣或敞开的状态"
+    },
+    {
+      "id": "e3",
+      "pass": 0,
+      "evidence": "保持人物面容、发型、大衣版型、颜色、领口、口袋及纽扣排列一致"
+    },
+    {
+      "id": "e4",
+      "pass": 0,
+      "evidence": "无额外人物"
+    },
+    {
+      "id": "e5",
+      "pass": 1,
+      "evidence": "9:16竖屏；冬日街边；正面半身构图"
+    }
+  ],
+  "conflict": 0,
+  "conflictNote": "未发现互相矛盾或不可执行的约束。",
+  "reusedJudgment": "judging/model/Ba0d25857.json"
+}

@@ -1,0 +1,35 @@
+function printRunNodeFailure(res) {
+  switch (res.step) {
+    case "load":
+      printApiError(res, "\u62C9\u53D6\u753B\u5E03\u5931\u8D25");
+      break;
+    case "not_found":
+      console.error(`\u672A\u627E\u5230\u8282\u70B9: ${res.nodeKey}`);
+      break;
+    case "type_mismatch":
+      console.error(
+        `\u8282\u70B9 React Flow \u7C7B\u578B\u4E3A\u300C${res.actual ?? ""}\u300D\uFF0C\u4E0E\u5F53\u524D\u547D\u4EE4\u7C7B\u578B\u4E0D\u5339\u914D\uFF08\u671F\u671B: ${res.expected.join(", ")}\uFF09`
+      );
+      break;
+    case "validate":
+      console.error("\u6821\u9A8C\u5931\u8D25:");
+      for (const e of res.errors) {
+        console.error(`  - ${e}`);
+      }
+      break;
+    case "submit":
+      printApiError(res, "\u521B\u5EFA\u751F\u6210\u4EFB\u52A1\u5931\u8D25");
+      break;
+    case "sync":
+      printApiError(res, "nodesBatch \u5199\u56DE\u5931\u8D25");
+      break;
+    case "poll_timeout":
+      console.error("\u8F6E\u8BE2\u8D85\u65F6:");
+      for (const e of res.errors) {
+        console.error(`  - ${e}`);
+      }
+      break;
+    default:
+      printCliJsonStderr(res);
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "kind": "exact_higgsfield_api_review_contract",
+  "version": 1,
+  "segment": "S03 v15",
+  "surface": "higgsfield.generate_video",
+  "requestLabel": "S03-v15-single-mother-audio",
+  "canvasNote": "Existing canvas v13 remains images-only; final request is API-only and results would not automatically land on board",
+  "promptSha256": "bf786504f5e8ee0d44156d05c508f23608633a2f5ca0fb88e0fad307dfffd3cd",
+  "sourcePromptSha256": "bed7e173d03fa37619e4efbdc27237f82b0e689cda65bb85edb73c0a029db0ce",
+  "params": {
+    "model": "seedance_2_0",
+    "prompt": "生成15秒、9:16竖屏、480p、有声的写实超市家庭剧情第三段。妈妈带三岁女儿陪外婆结账，店员纠正内裤价格误会；外婆听清后主动接回，接稳后恢复年轻，最后因便宜而震惊。只出现这三位顾客，店员在镜头旁画外。保留自然商场顶灯、真实肤质与织物、生活交流的表演，稳定机位、清楚切镜；不加音乐、字幕或价格字卡。\n\n@图1负责妈妈身份、发型、身形、浅蓝衬衫和深蓝裤；@图2负责同一外婆恢复后的脸发、米色开衫、白内搭和灰褐裤；@图4只负责同一外婆恢复前的灰卷发和皱纹；@图3负责女孩身份、幼童比例、辫子、珊瑚兔子上衣和蓝裤。人物图不提供棚拍背景、固定站姿或固定笑容。@图5只负责柜台、操作屏、扫描器、货架与光线的世界位置，不提供商品陈列或人物站位。@图6只负责袋内8095的裤型、腰头、花纹和浅肤色，不把商品花纹移到人物衣裤，不迁移白底和拼版。\n@图7只负责上一段实际看见的同侧人物关系、背景与持物动作阶段，各格不是同时发生，不复制格线、文字或多时点人物。@图8只负责真实母女尾态：妈妈本人右手在画左胸前拿原单包，女孩在画右、贴妈妈本人左侧抬头看她，没有捂鼻；妈妈背后是冷柜与走道。尾态不覆盖人物身份、材质，也不证明画外外婆的年龄。\n\n摄影机始终在收银工作区内侧看顾客区，外婆在画左、妈妈在画右，女孩在妈妈本人左侧，三人站在柜台同一顾客侧，不隔台对站。外婆近景背景是果蔬货架与木色吊顶，妈妈近景背景是冷柜。只改变取景，不让人绕柜台换位，不用外婆背肩制造隔台反打。外婆第一次入画已经是老态，这是本段剧情状态；接稳原包以前一直保持。妈妈与孩子相邻关系继承实际尾态，不重演捂鼻或拒绝。\n\n妈妈右手的原包是全段唯一交接的物件：正常矩形磨砂透明自封袋，内裤一直在袋内。从开镜到手部交接，妈妈一直在胸前持有它，没有先放到台上、另拿、复制或悬空脱手。其余三包留在台上原有杂货间，不专门展示或数包。青菜、苹果、鸡蛋、纸巾和草莓仍在各自原位，随构图可部分遮挡，不重新摆整齐、不清空；不开数量插镜，也不在结尾拉远重建柜台。\n\n\n声音参考只用一段：@音频1只负责妈妈本人的说话声线与日常说话方式，应用在妈妈确认“三十九块九，四条”的镜头。不能把这段妈妈声音用于画外店员或外婆；不复读样本里的旧台词，也不沿用旧时间点或搬入旧环境声。本段仍以各镜头指定的原句为准。画外店员与外婆不绑定参考音频，各自原生生成可辨别、稳定的不同声音，不能与妈妈交换，也不能在切到妈妈开口时延续店员声线。\n\n六个镜头按下面顺序直接切换，每句完整结束才切到下一位说话者。声音是三位独立声源：店员只从镜头旁画外报价；妈妈是自然温和的成年女声；外婆是较成熟的女声。声线差别不靠突然提高音量或播音腔表达。店员说完便停止发声，妈妈开口用妈妈自己的声音，不接着店员的音色念。听者可以抬眼、看身旁家人，但不跟着画外台词动嘴。女孩没有台词。\n\n0—5.5秒，原位老态外婆近景。镜头旁画外店员对眼前一家人解释：“不是一条，是四条，一共三十九块九。双十一直播间拍一发四。”这是同一店员的一句普通口语说明，按意思连读，清楚说完“拍一发四”，不插入妈妈开口镜头。外婆起先因不适而低着眼，听懂四条总价后抬眼看镜头旁店员，想确认自己有没有听错；她只听，嘴不替店员说话。妈妈画外仍在胸前拿原包。\n\n5.5—7.5秒，切外婆稍紧的近景，同一位置、背景、老态。现在只有外婆对镜头旁店员发问：“多少？三十九块九，四条？”先求确认，后半句因为总价与数量才难以相信。她还没接包，不能先恢复年轻。她的嘴与自己的女声同步，店员此时没有说话。\n\n7.5—9秒，切妈妈近景。她看画左身旁的母亲，右手仍在胸前持原包，左手照应身侧孩子，用妈妈自己的温和成年女声确认：“三十九块九，四条。”她是在解释给母亲听，不对观众推销。原句完整结束后停口，店员和外婆均不抢话。不能借用店员声音给妈妈对口型。\n\n9—10.2秒，独立手部近景，裁掉所有人的脸。妈妈蓝袖右手仍握原包，上镜就是尚未交出的状态；外婆米色袖左手从身旁托住袋底并握稳，袋子重量移到外婆手上后，妈妈右手松开、收回，两手分开。这个过程在同一个镜头中拍完整，不省略成外婆突然已经拿着。两人相邻同侧递接，不跨柜台从两边递。末态只有外婆左手拿原包，妈妈右手空着。此镜没有对白，也不发生变年轻。\n\n10.2—11.5秒，切外婆独立胸上近景，构图、果蔬背景、灯光稳定，左手原包留在胸口以下，不抬起遮脸。开镜仍是老态，妈妈已经松手离开画框。随后约0.8秒，只有同一张脸的皱纹逐渐舒展、同一头发的灰色逐渐退去，连续恢复为年轻参考中的外婆；肩颈、开衫、身体轮廓、手指、包装与背景保持一幅连续画面，恢复完成留一小拍再开口。不是两张照片交叉淡入淡出，不出现双手、双包装、双轮廓或背景重影；不闪白、不用烟雾遮挡、不换演员跳帧。裤面不在此构图内，干爽属于恢复后的继承状态，不为展示裤子改构图。此镜全程无对白，仅保留超市环境底声与轻微衣料声。\n\n11.5—15秒，恢复完成后切年轻外婆稍紧近景，背景、左手持包和衣服连续。她低头看手里原包，再看镜头旁店员，确实想不通这个总价，震惊地问：“怎么可能这么便宜？”这是外婆自己的成熟女声，嘴与字音同步，疑问上扬，不能笑着当促销口号念。给整句留出完整发声时间，句尾后保留她等答复的惊讶，直接结束在这个近景，不拉远、不插产品定格、不增加对白。妈妈右手保持空着，女孩仍在妈妈本人左侧，画外人物保持原位，不为三人同框重摆队形。\n\n包装交接声只随真实接触出现；保留同一超市近场环境底声，没有新旁白、音效转场、额外人物或新一轮变老。三位说话者各说自己的指定原句，店员、外婆、妈妈的发声回合清楚分开；递接与恢复两个镜头均不发声，不把语言跨到下一位人物开口的画面。\n",
+    "duration": 15,
+    "resolution": "480p",
+    "aspect_ratio": "9:16",
+    "generate_audio": true,
+    "count": 1,
+    "medias": [
+      {
+        "role": "image",
+        "value": "5bbf5d92-6972-4ca0-ac86-df82f55cebbc"
+      },
+      {
+        "role": "image",
+        "value": "71bc5b76-3113-46e5-beb6-eeaa489c3ad0"
+      },
+      {
+        "role": "image",
+        "value": "ad6695b9-f58f-42ad-a2cd-53d2891e83f6"
+      },
+      {
+        "role": "image",
+        "value": "b5face5c-7cb5-4d0a-805f-c22c5cede8d9"
+      },
+      {
+        "role": "image",
+        "value": "6b1ba5ea-9baa-4bbc-983f-3064612633e7"
+      },
+      {
+        "role": "image",
+        "value": "ff9c9a4c-dd20-4dc5-9b3d-6fbcbd21c8ff"
+      },
+      {
+        "role": "image",
+        "value": "0e717ddb-9085-4b10-980d-f8548fea1a95"
+      },
+      {
+        "role": "image",
+        "value": "1a546b9b-c12a-4fbd-8f97-f15040f64166"
+      },
+      {
+        "role": "audio",
+        "value": "0109fd3e-52d0-42b5-aae0-73b3f70637bd"
+      }
+    ]
+  },
+  "orderedBindings": [
+    {
+      "id": "v18-mother",
+      "canonicalSha256": "fbdf965e915525e06d7fc2b001bb44f8de047632524e277da33220249d3a5a30",
+      "transportSha256": "be0ffd2124766bd543886642779fdb22add93bebaa70049fcaf1eabc9cf3035a",
+      "mediaId": "5bbf5d92-6972-4ca0-ac86-df82f55cebbc",
+      "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HLXSOPU7jrgVf9DMFoFWo7MyoX/5bbf5d92-6972-4ca0-ac86-df82f55cebbc.jpg"
+    },
+    {
+      "id": "v18-grandma-young",
+      "canonicalSha256": "c38dbaebdefd52834412432a6da168eca74113698ac132908d3d8820a9c2ddd9",
+      "transportSha256": "b13c34f610b38379a559e02e00e9d03ab9956a45380ce5740f01cf7f261b0938",
+      "mediaId": "71bc5b76-3113-46e5-beb6-eeaa489c3ad0",
+      "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HLXSOPU7jrgVf9DMFoFWo7MyoX/71bc5b76-3113-46e5-beb6-eeaa489c3ad0.jpg"
+    },
+    {
+      "id": "v18-daughter",
+      "canonicalSha256": "bd011f990552c8f4a3facd37f432e6ddb4c8866f53be45f03a0d98b889d2e4a7",
+      "transportSha256": "167928da802695f118e2b9305e585c3de036f5fdec45d70ae21c866e38f2374b",
+      "mediaId": "ad6695b9-f58f-42ad-a2cd-53d2891e83f6",
+      "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HLXSOPU7jrgVf9DMFoFWo7MyoX/ad6695b9-f58f-42ad-a2cd-53d2891e83f6.jpg"
+    },
+    {
+      "id": "v18-grandma-aged",
+      "canonicalSha256": "542c72b9524d400cbe97a579355a169e578e03ac30f4ea8aba9155bbdaf39dcb",
+      "transportSha256": "b3d7e4e04c6ca89bf099c9c8abb0d5f8d5607b7666aceecd53611130c93b9fc3",
+      "mediaId": "b5face5c-7cb5-4d0a-805f-c22c5cede8d9",
+      "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HLXSOPU7jrgVf9DMFoFWo7MyoX/b5face5c-7cb5-4d0a-805f-c22c5cede8d9.jpg"
+    },
+    {
+      "id": "cashier-pov-scene-v6",
+      "canonicalSha256": "9d825c1680ba3d84c425c9ac0547631066ccb5291586abe4b9b167d46539fffe",
+      "transportSha256": "9d825c1680ba3d84c425c9ac0547631066ccb5291586abe4b9b167d46539fffe",
+      "mediaId": "6b1ba5ea-9baa-4bbc-983f-3064612633e7",
+      "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HLXSOPU7jrgVf9DMFoFWo7MyoX/6b1ba5ea-9baa-4bbc-983f-3064612633e7.png"
+    },
+    {
+      "id": "product-8095-original-v1",
+      "canonicalSha256": "3ce1d69b9068e448ad912f5a58ae3ed1f242cbc07b97e3daf2f818643f71157f",
+      "transportSha256": "e090932df2471a921d2a9ad995e754f11cfcac97b32cd15f50a6df059c6dd2d3",
+      "mediaId": "ff9c9a4c-dd20-4dc5-9b3d-6fbcbd21c8ff",
+      "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HLXSOPU7jrgVf9DMFoFWo7MyoX/ff9c9a4c-dd20-4dc5-9b3d-6fbcbd21c8ff.jpg"
+    },
+    {
+      "id": "s02-v11-actual-continuity-board",
+      "canonicalSha256": "d0bfdbebbf1c9d33a61d4e175ed667b621273f3eebce10a53eb67bcba2781bf7",
+      "transportSha256": "d0bfdbebbf1c9d33a61d4e175ed667b621273f3eebce10a53eb67bcba2781bf7",
+      "mediaId": "0e717ddb-9085-4b10-980d-f8548fea1a95",
+      "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HLXSOPU7jrgVf9DMFoFWo7MyoX/0e717ddb-9085-4b10-980d-f8548fea1a95.png"
+    },
+    {
+      "id": "s02-v11-actual-tail-state",
+      "canonicalSha256": "02e1e9cd450b793e3f2ace66afda3a4127587da75dc3f3e09c30fed9119915af",
+      "transportSha256": "02e1e9cd450b793e3f2ace66afda3a4127587da75dc3f3e09c30fed9119915af",
+      "mediaId": "1a546b9b-c12a-4fbd-8f97-f15040f64166",
+      "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HLXSOPU7jrgVf9DMFoFWo7MyoX/1a546b9b-c12a-4fbd-8f97-f15040f64166.png"
+    },
+    {
+      "id": "s02-v11-voice-A-mother",
+      "canonicalSha256": "47474870a6b4184b7057c29953ebb3596ec1aa9d797071f2484d22a612824779",
+      "transportSha256": "01c33be13ac3cb3cfb641a49d4cf9ac4521a408fdbf364e31d17f1dd1c9a6a2d",
+      "mediaId": "0109fd3e-52d0-42b5-aae0-73b3f70637bd",
+      "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HLXSOPU7jrgVf9DMFoFWo7MyoX/0109fd3e-52d0-42b5-aae0-73b3f70637bd.mp3"
+    }
+  ],
+  "quoteCredits": 45,
+  "quoteValidationScope": "Price only; no generation, acoustic identity, runtime input limits or video quality validated",
+  "audioUploadedConfirmed": true,
+  "remoteAudioBytesVerified": true,
+  "audioListeningVerified": false,
+  "paidAuthorized": false,
+  "submitted": false,
+  "automaticSubmitAllowed": false,
+  "visualRisks": [
+    "0.8s face/hair-only morph remains prompt-guided; no local mask or rig control bound",
+    "6 shots inside15s remain prompt-guided; mother reference does not ensure cashier and grandmother voice differentiation"
+  ],
+  "failurePolicyBoundary": "Two existing failures remain recorded; no change to cap, no remediation approval or failure-gate bypass in this preparation turn",
+  "fingerprint": "8304afdb90c692cefbfd0b38273b347928360d22c6ee79f12a342ed73beb9800"
+}

@@ -1,0 +1,10 @@
+{
+  "拆解与优化路线.md": "6cac505be7c42d9c91af4507246a891383ca92709a811c81bc66048d554ac53f",
+  "test-prompts.json": "c6dc7c2bea797aef54488fb444ecc8040d07eee1fdd7eb0f49b671a593eb2367",
+  "source-manifest.json": "c3adb89de3ebfc537fd4cdaaa950987211e450c24db0da5629d09b9b87bd6bfc",
+  "experiment-contract.json": "ad84c463040288f266a3d89db3345ae892a0f5e1794fbec5f3e90d9ab40af800",
+  "candidate-methods.json": "6b1fb3f913b0999569732c0871a9f0b0680001801aa41366cc6459346a5aff6f",
+  "current-context-manifest.json": "ee73c666d3ad554c236e1a61798adc27c70510057f69f79112d5358f2927fcaa",
+  "execution-fixtures.json": "82c291ee6aa1333e356e926a68d07f12bbe4f5e67ed9d743a2183285ff837ca3",
+  "common-experiment-constraints.json": "456e717b003a4220a7c4ffe729b4ce8e4765c3db296f9ad677ce80a6bc70fe81"
+}

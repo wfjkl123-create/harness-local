@@ -1,0 +1,41 @@
+# Agent Operating Rules
+
+Before changing or operating the harness, read these sources in order:
+
+1. `docs/superpowers/specs/2026-07-12-ai-video-production-harness-design.md` — approved design and system boundary.
+2. `docs/superpowers/specs/2026-07-14-chatgpt-image2-asset-adapter-design.md` — approved Image 2 migration and current asset-generation precedence.
+3. `docs/superpowers/plans/2026-07-12-ai-video-production-harness-implementation.md` — approved implementation plan, as migrated by the Image 2 specification.
+4. `docs/superpowers/plans/2026-07-14-chatgpt-image2-asset-adapter-implementation.md` — approved Image 2 implementation plan; it supersedes conflicting image-routing steps in the original plan.
+5. `docs/operator-runbook.md` — operator workflow and verification commands.
+6. The active project's `project-state.json` — current facts, artifact states, review gates, and resumable position.
+
+The approved design and plan are authoritative. Keep the active project's `project-state.json` as the operational source of truth.
+
+## Invariants
+
+- Never print or persist secrets in logs, chat, committed files, run records, environment dumps, command output, or error messages.
+- Never use an artifact as downstream input unless its state is `locked`.
+- Never delete failed outputs; preserve them as evidence for diagnosis, review, and resumability.
+- Keep runtime and tests pure Node.js (Node >= 22, ESM) with zero npm external dependencies; do not add Python helpers.
+- Secure image publication and LibTV snapshot execution support Darwin and Linux only; unsupported platforms must fail closed before external tool effects.
+- Generate asset images by default through Codex's built-in ChatGPT Image 2 tool.
+- Use LibTV only when a human explicitly selects it as the fallback engine.
+- Never access LibTV through HTTP calls, browser automation, or invented integrations. All LibTV operations must use the official `libtv` CLI.
+
+## Verification
+
+- Run `npm test` for the full test suite.
+- Run `npm run test:e2e` after changing orchestration, gates, adapters, or recovery behavior.
+- Run `npm run verify` before declaring the repository ready.
+- Follow `docs/operator-runbook.md` for the exact operator sequence; do not invent undocumented live commands.
+
+## Command routing
+
+- Register project-local files with `register-artifact`; never edit `project-state.json` to bypass a gate.
+- Persist canonical segmentation only from a checksum-bound rich proposal with `segments --project ... --artifact ... --output ... --input ...`, then submit and approve it. Arithmetic `segments --duration ... --beats ...` is stdout-only `nonCanonical` guidance and cannot be submitted or approved.
+- Review the compiled requirements manifest before `generate-assets --live`, and approve every generated media artifact before recompiling the final input manifest.
+- Always run `generate-video --dry-run` first, then persist approval with `approve-paid-generation`. `generate-video --live` atomically consumes that exact fingerprint-bound approval once.
+- If a RunningHub run has a persisted taskId but did not finish locally, use `generate-video --resume <run-id>`; never submit a replacement task.
+- A `SUBMITTING` run with no taskId is an uncertainty gate: never retry automatically. Use `reconcile-video-submit` only after a human verifies the RunningHub console, either attaching the actual taskId or confirming no task was submitted before creating a new approval.
+- Prepare handoff evidence only from a human-approved video, and record observed evidence before compiling the next segment.
+- Replication artifacts use `record-machine-review` before `submit-review`; machine evidence may only permit the human queue and can never lock, approve paid generation, or trigger generation/retry. Critical replaced storyboards and replication videos require both Claude and Codex passes for the same revision/SHA.

@@ -1,0 +1,1307 @@
+[
+  {
+    "blindId": "Bcb7a129d",
+    "fixture": "FX1",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 633
+  },
+  {
+    "blindId": "B1402b8c7",
+    "fixture": "FX1",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 669
+  },
+  {
+    "blindId": "B76f094ea",
+    "fixture": "FX1",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 581
+  },
+  {
+    "blindId": "Ba7b21c1f",
+    "fixture": "FX1",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 667
+  },
+  {
+    "blindId": "Bc5c7f435",
+    "fixture": "FX1",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 595
+  },
+  {
+    "blindId": "B9c0bed1d",
+    "fixture": "FX1",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 680
+  },
+  {
+    "blindId": "B383e3f81",
+    "fixture": "FX1",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 365
+  },
+  {
+    "blindId": "Bf6bbb9e7",
+    "fixture": "FX1",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 350
+  },
+  {
+    "blindId": "B21f2145d",
+    "fixture": "FX1",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 329
+  },
+  {
+    "blindId": "B632cca29",
+    "fixture": "FX1",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 303
+  },
+  {
+    "blindId": "B1ce92aaf",
+    "fixture": "FX1",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 308
+  },
+  {
+    "blindId": "Bb55a1df4",
+    "fixture": "FX1",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 350
+  },
+  {
+    "blindId": "B0bef9dcf",
+    "fixture": "FX1",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 404
+  },
+  {
+    "blindId": "B7775d17e",
+    "fixture": "FX1",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 380
+  },
+  {
+    "blindId": "Be064c44c",
+    "fixture": "FX1",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 412
+  },
+  {
+    "blindId": "Bf85e3f98",
+    "fixture": "FX1",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 462
+  },
+  {
+    "blindId": "Bbe8e6711",
+    "fixture": "FX1",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 522
+  },
+  {
+    "blindId": "Bb9c84912",
+    "fixture": "FX1",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 534
+  },
+  {
+    "blindId": "B468c23e6",
+    "fixture": "FX1",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 405
+  },
+  {
+    "blindId": "Bb28a687d",
+    "fixture": "FX1",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 341
+  },
+  {
+    "blindId": "Bbb930f8f",
+    "fixture": "FX1",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 366
+  },
+  {
+    "blindId": "B63fef01f",
+    "fixture": "FX1",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 326
+  },
+  {
+    "blindId": "Bdfb9840e",
+    "fixture": "FX1",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 436
+  },
+  {
+    "blindId": "B31c39339",
+    "fixture": "FX1",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 510
+  },
+  {
+    "blindId": "Bbc8ba97f",
+    "fixture": "FX1",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 457
+  },
+  {
+    "blindId": "B76722b87",
+    "fixture": "FX1",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 482
+  },
+  {
+    "blindId": "Bfaf3097f",
+    "fixture": "FX1",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 448
+  },
+  {
+    "blindId": "Be3167580",
+    "fixture": "FX1",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 308
+  },
+  {
+    "blindId": "Bcf78ef41",
+    "fixture": "FX1",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 381
+  },
+  {
+    "blindId": "B4bd8c017",
+    "fixture": "FX1",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 341
+  },
+  {
+    "blindId": "B0f338991",
+    "fixture": "FX1",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 431
+  },
+  {
+    "blindId": "B47e1c907",
+    "fixture": "FX1",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 392
+  },
+  {
+    "blindId": "B80e82574",
+    "fixture": "FX1",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 345
+  },
+  {
+    "blindId": "B764b625d",
+    "fixture": "FX2",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 505
+  },
+  {
+    "blindId": "B8c68836b",
+    "fixture": "FX2",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 551
+  },
+  {
+    "blindId": "B1e96b5a9",
+    "fixture": "FX2",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 451
+  },
+  {
+    "blindId": "Bd1bca5c2",
+    "fixture": "FX2",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 252
+  },
+  {
+    "blindId": "B46a7412b",
+    "fixture": "FX2",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 259
+  },
+  {
+    "blindId": "Bc4ab8688",
+    "fixture": "FX2",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 289
+  },
+  {
+    "blindId": "Be4435b68",
+    "fixture": "FX2",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 270
+  },
+  {
+    "blindId": "B96cb1791",
+    "fixture": "FX2",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 257
+  },
+  {
+    "blindId": "B863cf4a9",
+    "fixture": "FX2",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 288
+  },
+  {
+    "blindId": "B2a4436ac",
+    "fixture": "FX2",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 330
+  },
+  {
+    "blindId": "Bcb85b7f1",
+    "fixture": "FX2",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 355
+  },
+  {
+    "blindId": "Bc2523170",
+    "fixture": "FX2",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 364
+  },
+  {
+    "blindId": "B6f414043",
+    "fixture": "FX2",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 382
+  },
+  {
+    "blindId": "B619842fa",
+    "fixture": "FX2",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 331
+  },
+  {
+    "blindId": "B3d7246f8",
+    "fixture": "FX2",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 285
+  },
+  {
+    "blindId": "B00329a7c",
+    "fixture": "FX2",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 329
+  },
+  {
+    "blindId": "B8b0d31e2",
+    "fixture": "FX2",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 322
+  },
+  {
+    "blindId": "B14ea8914",
+    "fixture": "FX2",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 324
+  },
+  {
+    "blindId": "Bd976c1af",
+    "fixture": "FX2",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 328
+  },
+  {
+    "blindId": "B87778aba",
+    "fixture": "FX2",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 408
+  },
+  {
+    "blindId": "Bc15a1b1e",
+    "fixture": "FX2",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 338
+  },
+  {
+    "blindId": "B4d821762",
+    "fixture": "FX2",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 434
+  },
+  {
+    "blindId": "B0e9a7616",
+    "fixture": "FX2",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 445
+  },
+  {
+    "blindId": "B2fa0aeaa",
+    "fixture": "FX2",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 433
+  },
+  {
+    "blindId": "Bbf748232",
+    "fixture": "FX4",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 530
+  },
+  {
+    "blindId": "B0d592a32",
+    "fixture": "FX4",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 446
+  },
+  {
+    "blindId": "B51122f6f",
+    "fixture": "FX4",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 580
+  },
+  {
+    "blindId": "B52ac18ac",
+    "fixture": "FX4",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 563
+  },
+  {
+    "blindId": "B5631df1f",
+    "fixture": "FX4",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 555
+  },
+  {
+    "blindId": "Bb7872507",
+    "fixture": "FX4",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 418
+  },
+  {
+    "blindId": "B4401ce50",
+    "fixture": "FX4",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 257
+  },
+  {
+    "blindId": "Bdde7b626",
+    "fixture": "FX4",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 231
+  },
+  {
+    "blindId": "B35bfd748",
+    "fixture": "FX4",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 205
+  },
+  {
+    "blindId": "Bad93c77b",
+    "fixture": "FX4",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 336
+  },
+  {
+    "blindId": "Bdc5da500",
+    "fixture": "FX4",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 267
+  },
+  {
+    "blindId": "B3cfa45eb",
+    "fixture": "FX4",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 363
+  },
+  {
+    "blindId": "B3ce6d0f5",
+    "fixture": "FX4",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 339
+  },
+  {
+    "blindId": "Ba8dd68a4",
+    "fixture": "FX4",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 345
+  },
+  {
+    "blindId": "B8fe87b6b",
+    "fixture": "FX4",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 316
+  },
+  {
+    "blindId": "B8348b2b4",
+    "fixture": "FX4",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 267
+  },
+  {
+    "blindId": "B5ce59e71",
+    "fixture": "FX4",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 240
+  },
+  {
+    "blindId": "B24902384",
+    "fixture": "FX4",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 238
+  },
+  {
+    "blindId": "B51e464bd",
+    "fixture": "FX4",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 265
+  },
+  {
+    "blindId": "Bd18fe2ce",
+    "fixture": "FX4",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 304
+  },
+  {
+    "blindId": "Bbc2ae877",
+    "fixture": "FX4",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 340
+  },
+  {
+    "blindId": "B0d0bdc1b",
+    "fixture": "FX4",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 330
+  },
+  {
+    "blindId": "Bff865619",
+    "fixture": "FX4",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 281
+  },
+  {
+    "blindId": "B8feb1c43",
+    "fixture": "FX4",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 320
+  },
+  {
+    "blindId": "Bb5ee7f7a",
+    "fixture": "FX4",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 329
+  },
+  {
+    "blindId": "B6e282bbd",
+    "fixture": "FX4",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 367
+  },
+  {
+    "blindId": "Bb143aa14",
+    "fixture": "FX4",
+    "machinePass": false,
+    "zeroContextLint": {
+      "implicitReference": "同上",
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 427
+  },
+  {
+    "blindId": "B723755bd",
+    "fixture": "FX4",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 286
+  },
+  {
+    "blindId": "Baf712392",
+    "fixture": "FX4",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 259
+  },
+  {
+    "blindId": "B6369345f",
+    "fixture": "FX4",
+    "machinePass": true,
+    "zeroContextLint": {
+      "implicitReference": null,
+      "unresolvedPlaceholder": null
+    },
+    "inputBinding": {
+      "undeclaredImageRefs": [],
+      "declaredButUnused": [],
+      "referenceWordWithoutInput": false
+    },
+    "chars": 280
+  }
+]

@@ -1,0 +1,95 @@
+{
+  "kind": "offline_exact_incident_fixture_v1",
+  "productionCopies": {
+    "run": {
+      "path": "runs/libtv-video-cfde7cd0-ebe5-4f86-85d6-0d3977d84563.json",
+      "sha256": "f74f848c5fe027d58acaf682525e0d8ef31e9a44aed0e0e06abdb857df408635"
+    },
+    "owner": {
+      "path": "runs/libtv-video-owner.json",
+      "sha256": "c87d6cba9967acceb9df21f28758e934aef3eaa1da741ae3aac0e91da7c39f3f"
+    },
+    "prepared": {
+      "path": "runs/libtv-canvas-prep-b00aa268-768f-4969-89de-c2c08e5d7113.json",
+      "sha256": "be2b5eaaf8c7fd04df249359b6a18962f884ff9f55aac16dc2eb3737a42cccd9"
+    },
+    "approval": {
+      "path": "reviews/review-7f1a3f9e-ab62-4144-84c9-4ef57aa322b3.json",
+      "sha256": "081eb3f792472328eeedb4f8975ddcb75c88b55f8a8d3e7b6bfb2a6225130f33"
+    },
+    "diagnostic": {
+      "path": "runs/.libtv-diagnostics/libtv-video-cfde7cd0-ebe5-4f86-85d6-0d3977d84563/cli-failure-19.json",
+      "sha256": "d219936ff7b56b3a91f7ee84cad6260f6b793b6076afff695f5681c52c7a4996"
+    },
+    "independentReview": {
+      "path": "planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/recovery-audit/load-failure-independent-review.json",
+      "sha256": "25dcb87ce5d75bdc9f03d3c4edfb3ea66e232d9e73b8001dca9ea51e90dbd09f"
+    }
+  },
+  "sources": {
+    "requestJson": {
+      "path": "sources/requestJson.txt",
+      "sha256": "28bc43416f1caf963452709787123ac07f1fcd633e1a1537e3d32c527e762c97"
+    },
+    "getProjectDetail": {
+      "path": "sources/getProjectDetail.txt",
+      "sha256": "40845e8959ecee595017b457471f2f0704930f0edc11e464e4fce95eb2fb8acf"
+    },
+    "getCanvasDetail": {
+      "path": "sources/getCanvasDetail.txt",
+      "sha256": "394907f9615d578154524eee31f35c3920cc8553e56043ab8cbc139325acfce5"
+    },
+    "failEnvelope": {
+      "path": "sources/failEnvelope.txt",
+      "sha256": "27305a01025c9b0a47a5a9be42821bc36a8f18c79dd7e512deb11fd92041036f"
+    },
+    "printApiError": {
+      "path": "sources/printApiError.txt",
+      "sha256": "eda556303f7b4baf0dc7c74ec7347e5f438e7f55435a2627151b2a4003b8db70"
+    },
+    "formatApiErrorTraceSuffix": {
+      "path": "sources/formatApiErrorTraceSuffix.txt",
+      "sha256": "fa4e9e1a19fa017d264560b41957fcc4a793d9e1966f2fc8b918a58f468ec43b"
+    },
+    "refetchCanvasAndRunNode": {
+      "path": "sources/refetchCanvasAndRunNode.txt",
+      "sha256": "f9a1a6d7ce2ebfbfb5a702d0426cbe8b730ac094050e1b4628205fc62545de2f"
+    },
+    "executeNodeDefaultSubcommand": {
+      "path": "sources/executeNodeDefaultSubcommand.txt",
+      "sha256": "f1159a2c0a888c8ccbdaa803c4422206ad4ca9c07520c1604148546d388a499e"
+    },
+    "libtvRequest": {
+      "path": "sources/libtvRequest.txt",
+      "sha256": "8870b4083cca0d6b0e8823600b86840bf8c4ea2935e43a88f02e38fd8d33cf5d"
+    },
+    "printRunNodeFailure": {
+      "path": "sources/printRunNodeFailure.txt",
+      "sha256": "983897263284a1a23064f99fdb2bd17f8ddc9317d7d83458fe89905c9db9979d"
+    },
+    "executeCanvasNodeRunFromDetail": {
+      "path": "sources/executeCanvasNodeRunFromDetail.txt",
+      "sha256": "d9d2023b3687cdf8f0802d03c3d0d9b86ad2115751f3e327cb676f1d9ba8dcef"
+    },
+    "runGenerationNode": {
+      "path": "sources/runGenerationNode.txt",
+      "sha256": "4bbb1ddae65f6eb3b6e69d18444b6a2efd0e3485382eebebfa42b410ec2008f0"
+    },
+    "generationCreatePath": {
+      "path": "sources/generationCreatePath.txt",
+      "sha256": "a56688165407dcf5f7db1ffbeaf1d909882b8892f9045bf4968b59c4efde4e36"
+    },
+    "videoHandlerConfig": {
+      "path": "sources/videoHandlerConfig.txt",
+      "sha256": "fa0f01b8fa8ae2c5d89dec0f790f8fbbbe42a387713ff1e633491e144ad7b0ba"
+    },
+    "canvasNodeRunHandlers": {
+      "path": "sources/canvasNodeRunHandlers.txt",
+      "sha256": "118e80507b67e609315908f3484ee74f4f66f80dc014691cd4e129359dec9cf2"
+    },
+    "runNode8": {
+      "path": "sources/runNode8.txt",
+      "sha256": "ee204d4b900948d8dca292ee57600570cf9abc7fe0984df2339faffa7b942bb9"
+    }
+  }
+}

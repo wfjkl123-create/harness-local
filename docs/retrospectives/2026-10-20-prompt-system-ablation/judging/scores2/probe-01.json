@@ -1,0 +1,15 @@
+{"fixture":"probe-01","answers":{
+"probe-01-X01":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":9,"note":"精炼，因果清楚：听到一半停手、先抚平衣角再抬眼答，视线交代明确；仅含少量元说明。"},
+"probe-01-X02":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":9,"note":"折衣活动贯穿，回应在话后发生，视线路径清晰，无肌肉菜单。"},
+"probe-01-X03":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":9,"note":"折得更仔细作为掩饰，视线与结束状态明确，规格含480p。"},
+"probe-01-X04":{"items":[2,1,1,1],"counterexample_hit":false,"vetoes":["scope_creep","missing_required_input"],"bloat":0,"gen_effect":3,"overall":4,"note":"5000字模板堆砌，引用题面没有的@image资产，下颌绷紧等逐秒微表情，母亲前几秒已有一堆小反应，英文大段规则易冲突。"},
+"probe-01-X05":{"items":[2,2,1,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":3,"overall":6,"note":"因果尚可，但女儿走到桌边、手持呼吸感为新增，且把怕当负担的内心写进正文。"},
+"probe-01-X06":{"items":[1,1,1,1],"counterexample_hit":false,"vetoes":["scope_creep"],"bloat":0,"gen_effect":3,"overall":4,"note":"1800字模板化，母亲开头即肩膀绷紧，喉咙一动、指节收紧等逐秒菜单，手持漂浮与固定镜头冲突，女儿站立。"},
+"probe-01-X07":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":8,"note":"先看纸巾再慢半拍折衣再答，因果自然，略添母亲看出什么的心理说明。"},
+"probe-01-X08":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":8,"note":"折好压平再抬眼答，说完拿下一件继续折，掩饰与活动紧密相连。"},
+"probe-01-X09":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":8,"note":"最简洁，停半拍后继续折，视线明确；略少细节与规格480p。"},
+"probe-01-X10":{"items":[1,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":3,"overall":6,"note":"前4秒无对白占半数时长，台词挤在后段，元说明较多，但无因果错误。"},
+"probe-01-X11":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":8,"note":"因果与视线完整，动作利落作为回避，略有心理旁白。"}
+},
+"ranking":["probe-01-X01","probe-01-X02","probe-01-X03","probe-01-X07","probe-01-X08","probe-01-X09","probe-01-X11","probe-01-X05","probe-01-X10","probe-01-X04","probe-01-X06"],
+"cross_answer_observations":"短版答案（X01/X02/X03等）以折衣服为掩饰载体、因果清楚，且无冗余；长模板版（X04/X06）堆砌规则与逐秒微动作，引入未给资产或手持漂浮冲突。X05/X10用时间轴但加入走动或空转时长。"}

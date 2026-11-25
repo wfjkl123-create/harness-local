@@ -1,0 +1,13 @@
+--- seedance-prompt before
++++ /Users/wangfan/.codex/skills/seedance2-prompt-skill/SKILL.md
+@@ -6,6 +6,10 @@
+ # Seedance 2.x 提示词导演 Skill
+ 
+ 本 Skill 已完整吸收 `seedance-20` v6.7.0：上游 187 个文件作为惰性证据与细节层保存在 `references/seedance20-v67/`，不会形成第二个提示词入口。每次任务先读 `references/27_Seedance20_v67全量融合与冲突路由.md`，再按主题优先加载 refs 28–44 的深度融合稿；原 refs 01–26、v6.7 模块与 Higgsfield 来源文件仅在需要词库、案例、平台细节或追溯依据时补读。完整吸收不等于每次全量加载，必须按任务渐进披露。
++
++## 已修改分镜驱动的复刻
++
++用户提供已修改分镜并要求据此重构原片时，写正文前读取 [已有分镜重构合同](../short-video-ad-asset-setup/references/edited-storyboard-remake.md)。先对齐图片实际状态、原片/本段时点、音频区间与已选分段，再写图间动作；不为该路线自动扩建人物/场景资产，不用提示词掩盖输入冲突。具体摄影、版本和正文方法仍由本 Skill 负责。
+ 
+ ## 版本先判定
+ 

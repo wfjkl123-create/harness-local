@@ -1,0 +1,56 @@
+{
+  "status": "experimental_overlay_not_adopted",
+  "note": "前5条沿用 2026-10-01 已冻结候选（逐字不改）；后5条为 2026-10-20 从 cinedance-block-library 改写的候选。所有候选只作实验覆盖层。",
+  "methods": [
+    {
+      "id": "intent-bridge",
+      "source": ["story-bible-builder", "shotcaller-v1"],
+      "instructions": "在已有事实中提取交流对象、人物此刻目的、观众必须读到的变化及一个最容易误解的反例。逐项指向当前产物或实际媒体；已确认信息不重问，缺少会改变方向的事实才澄清。未锁定导演提议明确标为建议，不升格事实。"
+    },
+    {
+      "id": "visibility-contact",
+      "source": ["scenecraft-v1", "castkit-v1", "shotcaller-v1"],
+      "instructions": "仅对关键接触动作，检查谁在何处支撑什么、允许的材料响应、可见结果与被遮挡区域。对当前480p景别删除不可读细节但保护核心产品/人物证据。先识别参考状态与目标的矛盾，再给最小局部修复；静态资产和动态过程分开验收。"
+    },
+    {
+      "id": "speech-performance",
+      "source": ["story-bible-builder", "shotcaller-v1"],
+      "instructions": "台词原文/说话人使用单一来源，读法由当前交流目的与事件决定；反应有可见或可听触发。保留原活动，允许听者静止，不强制每句新增微动作。生成对白与外部原声音轨两种策略分别表达，不推断节点能力。"
+    },
+    {
+      "id": "scoped-assets",
+      "source": ["castkit-v1", "scenecraft-v1"],
+      "instructions": "先复用现有接受身份/产品/场景，按镜头可见角度选最小资产。局部编辑列目标变化与保护范围并核验实际工具能力。主场景保持世界几何光源，机位改变后重新推导相对方向；未知几何不编成锁定事实。"
+    },
+    {
+      "id": "transfer-roles",
+      "source": ["motiondojo-v1"],
+      "instructions": "分别声明身体动作、镜头、身份、衣服、场景、声音、字幕的允许与禁止迁移维度。多人交叉按起始角色ID追踪，不随当前屏幕左右交换。原片同步/动作保真优先，不擅加个体错拍。平台语法与能力证据缺失时只给准备合同。"
+    },
+    {
+      "id": "cd-trick-rule",
+      "source": ["cinedance-block-library"],
+      "instructions": "写正文前先用一句话定下本条唯一必须成立的观众读点（有特殊摄影装置时就是那条物理/摄影规则），再推出2–4条画面上可见的后果写进正文；明确标出本镜1–2条最不可牺牲的规则并按重要性排序。普通剧情不硬造'把戏'。"
+    },
+    {
+      "id": "cd-fail-inversion",
+      "source": ["cinedance-block-library"],
+      "instructions": "为最可能失败的1–3处写一句'如果出现X，这条就是错的'的失败线；正文末尾的负面约束中，至少一半是本条核心规则的反向形态（例：'物体静止、世界运动'→禁止物体在画内移动、禁止世界静止、禁止从外部跟拍），通用卫生负面压成一句。先正向锁定，再写负面。"
+    },
+    {
+      "id": "cd-measure",
+      "source": ["cinedance-block-library"],
+      "instructions": "把'小/稍微/很大/一点'换成数值或身体部位对照；对易漂移的尺寸给2–3个独立对照（占画幅比例、与手掌/头部比较、与场景地标比较）；对数量写'每一帧恰好N个'。只锁观众可核验且会漂移的量，不伪精确。"
+    },
+    {
+      "id": "cd-contamination",
+      "source": ["cinedance-block-library"],
+      "instructions": "每个参考素材除写它负责什么外，再列出不得继承的具体维度：其中的人物、手、服装、光线、色温、调色、景深、构图、背景、道具、文字。只列该素材实际可能污染的维度，不写空泛全集。"
+    },
+    {
+      "id": "cd-task-objective",
+      "source": ["cinedance-block-library"],
+      "instructions": "给人物一个贯穿事件、不会放下的小任务（优先用原本正在做的活动，不新增无关动作），她对事件的反应小于对任务的投入。表演按'此刻想做到什么→被什么挡住→用什么办法应对'组织，用视线落点和手上动作呈现，不写肌肉清单；除指定时刻外视线不看镜头。"
+    }
+  ]
+}

@@ -1,0 +1,373 @@
+async function runGenerationNode(params, cfg) {
+  const projectUuid = params.projectUuid.trim();
+  const nodeKey = params.nodeKey.trim();
+  const pollIntervalMs = params.pollIntervalMs ?? 2e3;
+  const maxPolls = params.maxPolls ?? 600;
+  if (!projectUuid || !nodeKey) {
+    return { ok: false, step: "validate", errors: ["projectUuid \u4E0E nodeKey \u4E0D\u80FD\u4E3A\u7A7A"] };
+  }
+  const detail = await getCanvasDetail({ projectUuid });
+  if (!detail.ok) {
+    return {
+      ok: false,
+      step: "load",
+      code: detail.code,
+      msg: detail.msg,
+      traceId: detail.traceId,
+      time: detail.time
+    };
+  }
+  const rfNode = detail.nodes.find((n) => n.id === nodeKey);
+  if (!rfNode) {
+    return { ok: false, step: "not_found", nodeKey };
+  }
+  const rfType = rfNode.type ?? "";
+  if (!cfg.allowedReactFlowTypes.includes(rfType)) {
+    return {
+      ok: false,
+      step: "type_mismatch",
+      expected: cfg.allowedReactFlowTypes,
+      actual: rfType || void 0
+    };
+  }
+  const baseData = { ...reactFlowNodeDataAsRecord(rfNode.data) };
+  if (baseData.type !== cfg.dataType) {
+    return { ok: false, step: "validate", errors: [`data.type \u5FC5\u987B\u4E3A ${cfg.dataType}`] };
+  }
+  const prevP = baseData.params ?? {};
+  const p = { ...prevP };
+  const model = typeof p.model === "string" && p.model.trim() !== "" ? p.model.trim() : "";
+  if (!model) {
+    return { ok: false, step: "validate", errors: ["params.model \u4E0D\u80FD\u4E3A\u7A7A"] };
+  }
+  const sup = await assertModelKeyInSupportModality(cfg.supportModality, model);
+  if (!sup.ok) {
+    return { ok: false, step: "validate", errors: [sup.reason] };
+  }
+  const sch = await getModelSchemaByModelName(model);
+  if (!sch.ok) {
+    return {
+      ok: false,
+      step: "validate",
+      errors: [`\u62C9\u53D6\u6A21\u578B schema \u5931\u8D25 [${sch.code}]: ${sch.msg ?? "request failed"}`]
+    };
+  }
+  const schemaEntry = sch.schema;
+  const schemaRecord = sch.schema;
+  const modeTypeRaw = cfg.generatorTaskType === "video" ? typeof p.modeType === "string" && p.modeType.trim() !== "" ? p.modeType.trim() : "text2video" : cfg.generatorTaskType === "image" ? typeof p.modeType === "string" && p.modeType.trim() !== "" ? p.modeType.trim() : Array.isArray(p.imageList) && p.imageList.length > 0 ? "image2image" : "text2image" : void 0;
+  const mergedFields = mergeParamsWithSchema(
+    p.settings,
+    p.advancedSettings,
+    schemaRecord,
+    modeTypeRaw
+  );
+  let pMerged = {
+    ...p,
+    model,
+    settings: mergedFields.settings,
+    advancedSettings: mergedFields.advancedSettings
+  };
+  let count = typeof pMerged.count === "number" ? pMerged.count : Number(pMerged.count);
+  if (!Number.isFinite(count)) {
+    count = resolveSchemaCountDefault(schemaEntry) ?? 1;
+  }
+  if (!isCountValidInSchema(count, schemaEntry)) {
+    return {
+      ok: false,
+      step: "validate",
+      errors: [`params.count=${count} \u4E0D\u7B26\u5408\u5F53\u524D\u6A21\u578B schema \u5141\u8BB8\u8303\u56F4`]
+    };
+  }
+  pMerged = { ...pMerged, count };
+  const warnings = [];
+  if (cfg.generatorTaskType === "video") {
+    const vp = {
+      ...pMerged,
+      modeType: modeTypeRaw ?? "text2video",
+      imageList: Array.isArray(pMerged.imageList) ? pMerged.imageList : [],
+      videoList: Array.isArray(pMerged.videoList) ? pMerged.videoList : [],
+      audioList: Array.isArray(pMerged.audioList) ? pMerged.audioList : []
+    };
+    const modeCheck = assertVideoModeTypeEnabled(schemaEntry, vp, modeTypeRaw ?? "text2video");
+    if (!modeCheck.ok) {
+      return { ok: false, step: "validate", errors: [modeCheck.reason] };
+    }
+    if (modeCheck.warningReason) {
+      warnings.push(modeCheck.warningReason);
+    }
+  }
+  if (cfg.supportModality === "audio") {
+    const defaultScene = schemaEntry && typeof schemaEntry.scene === "string" ? schemaEntry.scene : "";
+    const scene = typeof pMerged.scene === "string" && pMerged.scene !== "" ? pMerged.scene : defaultScene;
+    const sceneErr = validateAudioSceneAgainstSchema(schemaEntry, scene);
+    if (sceneErr) {
+      return { ok: false, step: "validate", errors: [sceneErr] };
+    }
+    pMerged = { ...pMerged, scene };
+  }
+  if (cfg.supportModality === "scriptText") {
+    pMerged = {
+      ...pMerged,
+      scene: typeof pMerged.scene === "string" && pMerged.scene !== "" ? pMerged.scene : "script-generate"
+    };
+  }
+  const schemaValidate = validateGeneratorParamsPatchAgainstSchema(schemaRecord, modeTypeRaw, pMerged);
+  if (!schemaValidate.ok) {
+    return { ok: false, step: "validate", errors: schemaValidate.errors };
+  }
+  const complianceNodeDataPatches = /* @__PURE__ */ new Map();
+  const uncheckedComplianceMedia = cfg.generatorTaskType === "video" ? getUncheckedSeedanceComplianceMedia(schemaRecord, pMerged) : [];
+  if (uncheckedComplianceMedia.length > 0) {
+    const complianceCounts = uncheckedComplianceMedia.reduce(
+      (acc, item) => {
+        acc[item.assetType] += 1;
+        return acc;
+      },
+      { image: 0, video: 0, audio: 0 }
+    );
+    libtvDebug(
+      "generation",
+      `Seedance \u5408\u89C4\u6821\u9A8C\uFF1A${complianceCounts.image} \u5F20\u56FE\u7247\u3001${complianceCounts.video} \u4E2A\u89C6\u9891\u3001${complianceCounts.audio} \u6BB5\u97F3\u9891\u5F85\u6821\u9A8C`
+    );
+    const compliance = await runSeedanceComplianceCheckCli(uncheckedComplianceMedia);
+    if (!compliance.allPassed) {
+      return {
+        ok: false,
+        step: "validate",
+        errors: ["\u60A8\u6709\u56FE\u7247/\u89C6\u9891/\u97F3\u9891\u672A\u901A\u8FC7Seedance2.0\u7684\u5408\u89C4\u68C0\u6D4B\uFF0C\u8BF7\u524D\u5F80\u7D20\u6750\u5E93\u5B8C\u6210\u5408\u89C4\u8D44\u4EA7\u5F55\u5165\u540E\u518D\u4F7F\u7528"]
+      };
+    }
+    const applyMediaCompliance = /* @__PURE__ */ __name((item) => {
+      const nodeId = item.nodeId ?? "";
+      const assetId = compliance.assetIdMap.get(nodeId);
+      if (assetId) {
+        return { ...item, assetId, compliantExempt: void 0 };
+      }
+      if (compliance.exemptNodeIds.has(nodeId)) {
+        return { ...item, compliantExempt: true };
+      }
+      return item;
+    }, "applyMediaCompliance");
+    if (Array.isArray(pMerged.imageList)) {
+      pMerged = {
+        ...pMerged,
+        imageList: pMerged.imageList.map(
+          applyMediaCompliance
+        )
+      };
+    }
+    if (Array.isArray(pMerged.videoList)) {
+      pMerged = {
+        ...pMerged,
+        videoList: pMerged.videoList.map(
+          applyMediaCompliance
+        )
+      };
+    }
+    if (Array.isArray(pMerged.audioList)) {
+      pMerged = {
+        ...pMerged,
+        audioList: pMerged.audioList.map(
+          applyMediaCompliance
+        )
+      };
+    }
+    const inputByNodeId = new Map(uncheckedComplianceMedia.map((item) => [item.nodeId, item]));
+    for (const [checkedNodeId, assetId] of compliance.assetIdMap) {
+      const checkedInput = inputByNodeId.get(checkedNodeId);
+      if (checkedInput?.assetType === "video") {
+        complianceNodeDataPatches.set(checkedNodeId, { assetVideoAssetId: assetId });
+      } else if (checkedInput?.assetType === "audio") {
+        complianceNodeDataPatches.set(checkedNodeId, { assetAudioAssetId: assetId });
+      } else {
+        complianceNodeDataPatches.set(checkedNodeId, {
+          portraitAssetId: assetId,
+          portraitCompliantExempt: void 0
+        });
+      }
+    }
+    for (const exemptNodeId of compliance.exemptNodeIds) {
+      if (inputByNodeId.get(exemptNodeId)?.assetType === "image") {
+        complianceNodeDataPatches.set(exemptNodeId, {
+          ...complianceNodeDataPatches.get(exemptNodeId) ?? {},
+          portraitCompliantExempt: true
+        });
+      }
+    }
+  }
+  const projectTeamId = typeof detail.projectMeta?.teamId === "number" && detail.projectMeta.teamId > 0 ? detail.projectMeta.teamId : void 0;
+  const requestBody = buildCliGenerationCreateRequest(
+    pMerged,
+    cfg.generatorTaskType,
+    nodeKey,
+    projectUuid,
+    schemaRecord,
+    projectTeamId
+  );
+  libtvDebug(
+    "generation",
+    "merged params (node data.params \u7ECF schema \u5408\u5E76\u540E\uFF0C\u5C06\u7528\u4E8E\u6253\u5E73\u4E3A create \u8BF7\u6C42)",
+    JSON.stringify(pMerged, null, 2)
+  );
+  libtvDebug("generation", "generation/create \u8BF7\u6C42\u4F53", JSON.stringify(requestBody, null, 2));
+  const createRes = await createGenerationTaskCli(requestBody);
+  if (createRes.code !== 0) {
+    return {
+      ok: false,
+      step: "submit",
+      code: createRes.code,
+      msg: createRes.msg,
+      traceId: createRes.traceId,
+      time: createRes.time
+    };
+  }
+  const taskData = createRes.data ?? {};
+  const taskId = taskData.taskId || taskData.task_id || "";
+  if (!taskId) {
+    return { ok: false, step: "submit", code: -1, msg: "\u521B\u5EFA\u4EFB\u52A1\u6210\u529F\u4F46\u672A\u8FD4\u56DE taskId" };
+  }
+  const rawApi = detail.apiNodeList.find((n) => n.nodeKey === nodeKey);
+  const pushData = /* @__PURE__ */ __name(async (mergedData, extraUpdates = []) => {
+    const canvasNode = buildApiCanvasNodeUpdate({
+      projectUuid,
+      rfNode,
+      mergedData,
+      backendType: rawApi?.type
+    });
+    const extraCanvasNodes = extraUpdates.map(
+      (item) => buildApiCanvasNodeUpdate({
+        projectUuid,
+        rfNode: item.rfNode,
+        mergedData: item.mergedData,
+        backendType: detail.apiNodeList.find((n) => n.nodeKey === item.rfNode.id)?.type
+      })
+    );
+    return nodesBatch({
+      projectUuid,
+      nodes: { update: [canvasNode, ...extraCanvasNodes] },
+      connections: {},
+      ...detail.syncVersion !== void 0 ? { version: detail.syncVersion } : {}
+    });
+  }, "pushData");
+  let dataWithTask = {
+    ...baseData,
+    params: pMerged,
+    taskInfo: {
+      taskId,
+      loading: true,
+      status: 1,
+      progressPercent: 0
+    }
+  };
+  const complianceNodeUpdates = [...complianceNodeDataPatches.entries()].map(([nodeId, patch]) => {
+    const node = detail.nodes.find((n) => n.id === nodeId);
+    if (!node) {
+      return null;
+    }
+    return {
+      rfNode: node,
+      mergedData: { ...reactFlowNodeDataAsRecord(node.data), ...patch }
+    };
+  }).filter((item) => item !== null);
+  const sync0 = await pushData(dataWithTask, complianceNodeUpdates);
+  if (sync0.code !== 0) {
+    return {
+      ok: false,
+      step: "sync",
+      code: sync0.code,
+      msg: sync0.msg,
+      traceId: sync0.traceId,
+      time: sync0.time
+    };
+  }
+  let lastProgress;
+  for (let i2 = 0; i2 < maxPolls; i2++) {
+    await sleep2(pollIntervalMs);
+    const progRes = await getGenerationProgressCli([taskId], projectTeamId);
+    if (progRes.code !== 0 || !progRes.data?.progresses?.length) {
+      continue;
+    }
+    lastProgress = progRes.data.progresses[0];
+    const st = coerceTaskProgressStatus(lastProgress.status);
+    if (Number.isNaN(st)) {
+      continue;
+    }
+    dataWithTask = {
+      ...dataWithTask,
+      taskInfo: {
+        taskId,
+        loading: st === 0 || st === 1,
+        status: st,
+        progressPercent: lastProgress.progressPercent ?? 0,
+        ...st === 3 && lastProgress.failedReason ? { failedReason: lastProgress.failedReason } : {},
+        ...lastProgress.delayInfo ? { delayInfo: lastProgress.delayInfo } : {}
+      }
+    };
+    const syncP = await pushData(dataWithTask);
+    if (syncP.code !== 0) {
+      return {
+        ok: false,
+        step: "sync",
+        code: syncP.code,
+        msg: syncP.msg,
+        traceId: syncP.traceId,
+        time: syncP.time
+      };
+    }
+    params.onPollTick?.({
+      status: st,
+      progressPercent: lastProgress.progressPercent ?? 0,
+      taskId
+    });
+    if (st === 2 || st === 3) {
+      break;
+    }
+  }
+  const finalSt = lastProgress ? coerceTaskProgressStatus(lastProgress.status) : NaN;
+  if (!lastProgress || Number.isNaN(finalSt) || finalSt !== 2 && finalSt !== 3) {
+    return {
+      ok: false,
+      step: "poll_timeout",
+      taskId,
+      errors: [`\u8F6E\u8BE2\u8D85\u65F6\uFF08${maxPolls} \u6B21 \xD7 ${pollIntervalMs}ms\uFF09\u4ECD\u672A\u5F97\u5230\u7EC8\u6001`]
+    };
+  }
+  const resultMerge = finalSt === 2 ? buildNodeDataMergeFromTaskResult(cfg.resultKind, lastProgress.taskResult) : {};
+  if (finalSt === 2 && (cfg.resultKind === "video" || cfg.resultKind === "audio")) {
+    await enrichGenerationMergeResourceMetaFromMediaInfo(resultMerge, cfg.resultKind);
+  }
+  const finalData = {
+    ...dataWithTask,
+    ...resultMerge,
+    params: pMerged,
+    taskInfo: {
+      taskId,
+      loading: false,
+      status: finalSt,
+      progressPercent: lastProgress.progressPercent ?? (finalSt === 2 ? 100 : 0),
+      ...finalSt === 3 && lastProgress.failedReason ? { failedReason: lastProgress.failedReason } : {}
+    }
+  };
+  const syncF = await pushData(finalData);
+  if (syncF.code !== 0) {
+    return {
+      ok: false,
+      step: "sync",
+      code: syncF.code,
+      msg: syncF.msg,
+      traceId: syncF.traceId,
+      time: syncF.time
+    };
+  }
+  const returnData = { ...finalData };
+  coerceResourceMetaIntoApiNodeDataJson(returnData);
+  return {
+    ok: true,
+    nodeKey,
+    taskId,
+    status: finalSt,
+    reactFlowNode: { ...rfNode, data: returnData },
+    response: syncF,
+    warnings: warnings.length > 0 ? warnings : void 0
+  };
+}

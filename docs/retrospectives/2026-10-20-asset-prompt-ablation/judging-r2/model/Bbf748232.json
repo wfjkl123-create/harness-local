@@ -1,0 +1,35 @@
+{
+  "blindId": "Bbf748232",
+  "fixture": "FX4",
+  "attempt": 1,
+  "items": [
+    {
+      "id": "e1",
+      "pass": 1,
+      "evidence": "只负责确定…面部身份、发型，以及大衣的款式；禁止迁移 Image1 中的姿势、场景、构图"
+    },
+    {
+      "id": "e2",
+      "pass": 1,
+      "evidence": "前襟平整闭合，六颗扣子均扣入对应扣眼；不得…让任何扣子松开"
+    },
+    {
+      "id": "e3",
+      "pass": 0,
+      "evidence": "大衣的款式、廓形、颜色和材质"
+    },
+    {
+      "id": "e4",
+      "pass": 0,
+      "evidence": "无"
+    },
+    {
+      "id": "e5",
+      "pass": 1,
+      "evidence": "正面半身构图；背景呈现冬日街边环境；输出单张 9:16 竖屏图片"
+    }
+  ],
+  "conflict": 0,
+  "conflictNote": "未发现互相矛盾或不可执行的约束。",
+  "reusedJudgment": "judging/model/Be725185e.json"
+}

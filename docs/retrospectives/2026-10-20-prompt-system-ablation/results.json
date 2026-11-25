@@ -1,0 +1,1210 @@
+{
+ "byArm": {
+  "A0": {
+   "n": 46,
+   "overall": 6.33,
+   "items": 0.78,
+   "gen": 3.18,
+   "bloat": 1.83,
+   "veto_rate": 0.04,
+   "cx_rate": 0.04
+  },
+  "A1": {
+   "n": 46,
+   "overall": 6.07,
+   "items": 0.84,
+   "gen": 3.21,
+   "bloat": 0.72,
+   "veto_rate": 0.35,
+   "cx_rate": 0.02
+  },
+  "A2": {
+   "n": 46,
+   "overall": 7.09,
+   "items": 0.81,
+   "gen": 3.61,
+   "bloat": 1.74,
+   "veto_rate": 0.0,
+   "cx_rate": 0.02
+  },
+  "A3": {
+   "n": 46,
+   "overall": 7.39,
+   "items": 0.92,
+   "gen": 3.93,
+   "bloat": 1.52,
+   "veto_rate": 0.02,
+   "cx_rate": 0.02
+  }
+ },
+ "byArmGroup": {
+  "bible": {
+   "A0": {
+    "n": 3,
+    "overall": 6.67,
+    "items": 0.75,
+    "gen": null,
+    "bloat": 2,
+    "veto_rate": 0.0,
+    "cx_rate": 0.0
+   },
+   "A1": {
+    "n": 3,
+    "overall": 7.33,
+    "items": 0.88,
+    "gen": null,
+    "bloat": 1.33,
+    "veto_rate": 0.0,
+    "cx_rate": 0.0
+   },
+   "A2": {
+    "n": 3,
+    "overall": 7.67,
+    "items": 0.83,
+    "gen": null,
+    "bloat": 1.33,
+    "veto_rate": 0.0,
+    "cx_rate": 0.0
+   },
+   "A3": {
+    "n": 3,
+    "overall": 7,
+    "items": 0.92,
+    "gen": null,
+    "bloat": 1.33,
+    "veto_rate": 0.33,
+    "cx_rate": 0.0
+   }
+  },
+  "cast": {
+   "A0": {
+    "n": 3,
+    "overall": 7.33,
+    "items": 0.79,
+    "gen": null,
+    "bloat": 2,
+    "veto_rate": 0.0,
+    "cx_rate": 0.0
+   },
+   "A1": {
+    "n": 3,
+    "overall": 7,
+    "items": 0.75,
+    "gen": null,
+    "bloat": 1.67,
+    "veto_rate": 0.0,
+    "cx_rate": 0.0
+   },
+   "A2": {
+    "n": 3,
+    "overall": 7.33,
+    "items": 0.75,
+    "gen": null,
+    "bloat": 2,
+    "veto_rate": 0.0,
+    "cx_rate": 0.0
+   },
+   "A3": {
+    "n": 3,
+    "overall": 7.33,
+    "items": 0.79,
+    "gen": null,
+    "bloat": 1,
+    "veto_rate": 0.0,
+    "cx_rate": 0.0
+   }
+  },
+  "cd": {
+   "A0": {
+    "n": 16,
+    "overall": 6.38,
+    "items": 0.81,
+    "gen": 3.38,
+    "bloat": 1.88,
+    "veto_rate": 0.0,
+    "cx_rate": 0.0
+   },
+   "A1": {
+    "n": 16,
+    "overall": 5.94,
+    "items": 0.91,
+    "gen": 3.19,
+    "bloat": 0.25,
+    "veto_rate": 0.5,
+    "cx_rate": 0.0
+   },
+   "A2": {
+    "n": 16,
+    "overall": 6.75,
+    "items": 0.8,
+    "gen": 3.44,
+    "bloat": 2,
+    "veto_rate": 0.0,
+    "cx_rate": 0.0
+   },
+   "A3": {
+    "n": 16,
+    "overall": 7.25,
+    "items": 0.92,
+    "gen": 3.88,
+    "bloat": 1.69,
+    "veto_rate": 0.0,
+    "cx_rate": 0.0
+   }
+  },
+  "motion": {
+   "A0": {
+    "n": 3,
+    "overall": 7,
+    "items": 0.75,
+    "gen": null,
+    "bloat": 2,
+    "veto_rate": 0.0,
+    "cx_rate": 0.0
+   },
+   "A1": {
+    "n": 3,
+    "overall": 6.33,
+    "items": 0.75,
+    "gen": null,
+    "bloat": 1,
+    "veto_rate": 0.33,
+    "cx_rate": 0.33
+   },
+   "A2": {
+    "n": 3,
+    "overall": 7.33,
+    "items": 0.79,
+    "gen": null,
+    "bloat": 1,
+    "veto_rate": 0.0,
+    "cx_rate": 0.0
+   },
+   "A3": {
+    "n": 3,
+    "overall": 7.67,
+    "items": 0.83,
+    "gen": null,
+    "bloat": 1.33,
+    "veto_rate": 0.0,
+    "cx_rate": 0.0
+   }
+  },
+  "probe-01": {
+   "A0": {
+    "n": 4,
+    "overall": 6.25,
+    "items": 0.91,
+    "gen": 3,
+    "bloat": 1,
+    "veto_rate": 0.0,
+    "cx_rate": 0.0
+   },
+   "A1": {
+    "n": 4,
+    "overall": 4.25,
+    "items": 0.72,
+    "gen": 3,
+    "bloat": 0,
+    "veto_rate": 0.5,
+    "cx_rate": 0.0
+   },
+   "A2": {
+    "n": 4,
+    "overall": 8.25,
+    "items": 0.94,
+    "gen": 4,
+    "bloat": 1.75,
+    "veto_rate": 0.0,
+    "cx_rate": 0.0
+   },
+   "A3": {
+    "n": 4,
+    "overall": 8.25,
+    "items": 1.0,
+    "gen": 4,
+    "bloat": 2,
+    "veto_rate": 0.0,
+    "cx_rate": 0.0
+   }
+  },
+  "probe-02": {
+   "A0": {
+    "n": 4,
+    "overall": 5.75,
+    "items": 0.56,
+    "gen": null,
+    "bloat": 1.75,
+    "veto_rate": 0.0,
+    "cx_rate": 0.0
+   },
+   "A1": {
+    "n": 4,
+    "overall": 6.25,
+    "items": 0.72,
+    "gen": null,
+    "bloat": 2,
+    "veto_rate": 0.25,
+    "cx_rate": 0.0
+   },
+   "A2": {
+    "n": 4,
+    "overall": 6,
+    "items": 0.59,
+    "gen": null,
+    "bloat": 1,
+    "veto_rate": 0.0,
+    "cx_rate": 0.0
+   },
+   "A3": {
+    "n": 4,
+    "overall": 7,
+    "items": 0.88,
+    "gen": null,
+    "bloat": 1,
+    "veto_rate": 0.0,
+    "cx_rate": 0.25
+   }
+  },
+  "scene": {
+   "A0": {
+    "n": 3,
+    "overall": 7,
+    "items": 0.75,
+    "gen": null,
+    "bloat": 1.67,
+    "veto_rate": 0.0,
+    "cx_rate": 0.0
+   },
+   "A1": {
+    "n": 3,
+    "overall": 8.67,
+    "items": 0.96,
+    "gen": null,
+    "bloat": 1.33,
+    "veto_rate": 0.0,
+    "cx_rate": 0.0
+   },
+   "A2": {
+    "n": 3,
+    "overall": 6.33,
+    "items": 0.71,
+    "gen": null,
+    "bloat": 1.33,
+    "veto_rate": 0.0,
+    "cx_rate": 0.33
+   },
+   "A3": {
+    "n": 3,
+    "overall": 7.67,
+    "items": 0.96,
+    "gen": null,
+    "bloat": 1,
+    "veto_rate": 0.0,
+    "cx_rate": 0.0
+   }
+  },
+  "shot": {
+   "A0": {
+    "n": 10,
+    "overall": 5.7,
+    "items": 0.78,
+    "gen": 2.88,
+    "bloat": 2,
+    "veto_rate": 0.2,
+    "cx_rate": 0.2
+   },
+   "A1": {
+    "n": 10,
+    "overall": 5.4,
+    "items": 0.81,
+    "gen": 3.38,
+    "bloat": 0.5,
+    "veto_rate": 0.4,
+    "cx_rate": 0.0
+   },
+   "A2": {
+    "n": 10,
+    "overall": 7.5,
+    "items": 0.9,
+    "gen": 3.75,
+    "bloat": 2,
+    "veto_rate": 0.0,
+    "cx_rate": 0.0
+   },
+   "A3": {
+    "n": 10,
+    "overall": 7.4,
+    "items": 0.94,
+    "gen": 4,
+    "bloat": 1.7,
+    "veto_rate": 0.0,
+    "cx_rate": 0.0
+   }
+  }
+ },
+ "loo": {
+  "cd-task-objective": {
+   "pairs": [
+    {
+     "fixture": "shot-03",
+     "judge": 0,
+     "loo": 8,
+     "a3": 7.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "shot-02",
+     "judge": 0,
+     "loo": 7,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "shot-01",
+     "judge": 0,
+     "loo": 8,
+     "a3": 8,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "cd-04",
+     "judge": 0,
+     "loo": 8,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "cd-01",
+     "judge": 0,
+     "loo": 5,
+     "a3": 7.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "probe-01",
+     "judge": 0,
+     "loo": 8,
+     "a3": 8,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "cd-02",
+     "judge": 0,
+     "loo": 6,
+     "a3": 7.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "cd-03",
+     "judge": 0,
+     "loo": 6,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "cd-03",
+     "judge": 1,
+     "loo": 6,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "shot-02",
+     "judge": 1,
+     "loo": 7,
+     "a3": 7.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "shot-01",
+     "judge": 1,
+     "loo": 7,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "cd-02",
+     "judge": 1,
+     "loo": 5,
+     "a3": 7.5,
+     "a3_spread": 3
+    },
+    {
+     "fixture": "probe-01",
+     "judge": 1,
+     "loo": 8,
+     "a3": 8.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "cd-04",
+     "judge": 1,
+     "loo": 8,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "cd-01",
+     "judge": 1,
+     "loo": 5,
+     "a3": 7.5,
+     "a3_spread": 1
+    }
+   ],
+   "mean_contribution": 0.63,
+   "n": 15,
+   "median_a3_rep_spread": 0
+  },
+  "cd-measure": {
+   "pairs": [
+    {
+     "fixture": "shot-03",
+     "judge": 0,
+     "loo": 9,
+     "a3": 7.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "shot-02",
+     "judge": 0,
+     "loo": 7,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "shot-01",
+     "judge": 0,
+     "loo": 8,
+     "a3": 8,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "cd-04",
+     "judge": 0,
+     "loo": 6,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "cd-01",
+     "judge": 0,
+     "loo": 6,
+     "a3": 7.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "cd-02",
+     "judge": 0,
+     "loo": 6,
+     "a3": 7.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "cd-03",
+     "judge": 0,
+     "loo": 7,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "cd-03",
+     "judge": 1,
+     "loo": 7,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "shot-02",
+     "judge": 1,
+     "loo": 7,
+     "a3": 7.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "shot-01",
+     "judge": 1,
+     "loo": 7,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "cd-02",
+     "judge": 1,
+     "loo": 6,
+     "a3": 7.5,
+     "a3_spread": 3
+    },
+    {
+     "fixture": "cd-04",
+     "judge": 1,
+     "loo": 7,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "cd-01",
+     "judge": 1,
+     "loo": 5,
+     "a3": 7.5,
+     "a3_spread": 1
+    }
+   ],
+   "mean_contribution": 0.54,
+   "n": 13,
+   "median_a3_rep_spread": 0
+  },
+  "visibility-contact": {
+   "pairs": [
+    {
+     "fixture": "shot-03",
+     "judge": 0,
+     "loo": 8,
+     "a3": 7.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "shot-02",
+     "judge": 0,
+     "loo": 8,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "shot-01",
+     "judge": 0,
+     "loo": 8,
+     "a3": 8,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "cd-04",
+     "judge": 0,
+     "loo": 7,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "cd-01",
+     "judge": 0,
+     "loo": 6,
+     "a3": 7.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "cd-02",
+     "judge": 0,
+     "loo": 8,
+     "a3": 7.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "cd-03",
+     "judge": 0,
+     "loo": 6,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "probe-02",
+     "judge": 0,
+     "loo": 8,
+     "a3": 6.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "cd-03",
+     "judge": 1,
+     "loo": 7,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "shot-02",
+     "judge": 1,
+     "loo": 8,
+     "a3": 7.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "shot-01",
+     "judge": 1,
+     "loo": 7,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "cd-02",
+     "judge": 1,
+     "loo": 8,
+     "a3": 7.5,
+     "a3_spread": 3
+    },
+    {
+     "fixture": "cd-04",
+     "judge": 1,
+     "loo": 6.5,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "cd-01",
+     "judge": 1,
+     "loo": 5,
+     "a3": 7.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "probe-02",
+     "judge": 1,
+     "loo": 6,
+     "a3": 7.5,
+     "a3_spread": 1
+    }
+   ],
+   "mean_contribution": 0.17,
+   "n": 15,
+   "median_a3_rep_spread": 1
+  },
+  "speech-performance": {
+   "pairs": [
+    {
+     "fixture": "shot-03",
+     "judge": 0,
+     "loo": 8,
+     "a3": 7.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "shot-02",
+     "judge": 0,
+     "loo": 8,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "shot-01",
+     "judge": 0,
+     "loo": 8,
+     "a3": 8,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "probe-01",
+     "judge": 0,
+     "loo": 7,
+     "a3": 8,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "shot-02",
+     "judge": 1,
+     "loo": 8,
+     "a3": 7.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "shot-01",
+     "judge": 1,
+     "loo": 7,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "probe-01",
+     "judge": 1,
+     "loo": 8,
+     "a3": 8.5,
+     "a3_spread": 1
+    }
+   ],
+   "mean_contribution": -0.07,
+   "n": 7,
+   "median_a3_rep_spread": 0
+  },
+  "cd-trick-rule": {
+   "pairs": [
+    {
+     "fixture": "shot-03",
+     "judge": 0,
+     "loo": 9,
+     "a3": 7.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "shot-02",
+     "judge": 0,
+     "loo": 7,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "shot-01",
+     "judge": 0,
+     "loo": 7,
+     "a3": 8,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "cd-04",
+     "judge": 0,
+     "loo": 7,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "cd-01",
+     "judge": 0,
+     "loo": 6,
+     "a3": 7.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "cd-02",
+     "judge": 0,
+     "loo": 8,
+     "a3": 7.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "cd-03",
+     "judge": 0,
+     "loo": 5,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "cd-03",
+     "judge": 1,
+     "loo": 5,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "shot-02",
+     "judge": 1,
+     "loo": 8,
+     "a3": 7.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "shot-01",
+     "judge": 1,
+     "loo": 7,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "cd-02",
+     "judge": 1,
+     "loo": 8,
+     "a3": 7.5,
+     "a3_spread": 3
+    },
+    {
+     "fixture": "cd-04",
+     "judge": 1,
+     "loo": 7,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "cd-01",
+     "judge": 1,
+     "loo": 6,
+     "a3": 7.5,
+     "a3_spread": 1
+    }
+   ],
+   "mean_contribution": 0.38,
+   "n": 13,
+   "median_a3_rep_spread": 0
+  },
+  "intent-bridge": {
+   "pairs": [
+    {
+     "fixture": "shot-03",
+     "judge": 0,
+     "loo": 8,
+     "a3": 7.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "shot-02",
+     "judge": 0,
+     "loo": 8,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "shot-01",
+     "judge": 0,
+     "loo": 8,
+     "a3": 8,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "cd-04",
+     "judge": 0,
+     "loo": 6,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "cd-01",
+     "judge": 0,
+     "loo": 8,
+     "a3": 7.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "probe-01",
+     "judge": 0,
+     "loo": 6,
+     "a3": 8,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "cd-02",
+     "judge": 0,
+     "loo": 8,
+     "a3": 7.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "cd-03",
+     "judge": 0,
+     "loo": 6,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "probe-02",
+     "judge": 0,
+     "loo": 8,
+     "a3": 6.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "cd-03",
+     "judge": 1,
+     "loo": 6,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "shot-02",
+     "judge": 1,
+     "loo": 9,
+     "a3": 7.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "shot-01",
+     "judge": 1,
+     "loo": 8,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "cd-02",
+     "judge": 1,
+     "loo": 8,
+     "a3": 7.5,
+     "a3_spread": 3
+    },
+    {
+     "fixture": "probe-01",
+     "judge": 1,
+     "loo": 8,
+     "a3": 8.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "cd-04",
+     "judge": 1,
+     "loo": 7,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "cd-01",
+     "judge": 1,
+     "loo": 7,
+     "a3": 7.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "probe-02",
+     "judge": 1,
+     "loo": 7,
+     "a3": 7.5,
+     "a3_spread": 1
+    }
+   ],
+   "mean_contribution": -0.03,
+   "n": 17,
+   "median_a3_rep_spread": 1
+  },
+  "cd-fail-inversion": {
+   "pairs": [
+    {
+     "fixture": "shot-03",
+     "judge": 0,
+     "loo": 7,
+     "a3": 7.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "shot-02",
+     "judge": 0,
+     "loo": 9,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "shot-01",
+     "judge": 0,
+     "loo": 7,
+     "a3": 8,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "cd-04",
+     "judge": 0,
+     "loo": 8,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "cd-01",
+     "judge": 0,
+     "loo": 5,
+     "a3": 7.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "cd-02",
+     "judge": 0,
+     "loo": 8,
+     "a3": 7.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "cd-03",
+     "judge": 0,
+     "loo": 8,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "probe-02",
+     "judge": 0,
+     "loo": 8,
+     "a3": 6.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "cd-03",
+     "judge": 1,
+     "loo": 8,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "shot-02",
+     "judge": 1,
+     "loo": 8,
+     "a3": 7.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "shot-01",
+     "judge": 1,
+     "loo": 8,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "cd-02",
+     "judge": 1,
+     "loo": 8,
+     "a3": 7.5,
+     "a3_spread": 3
+    },
+    {
+     "fixture": "cd-04",
+     "judge": 1,
+     "loo": 6.5,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "cd-01",
+     "judge": 1,
+     "loo": 6,
+     "a3": 7.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "probe-02",
+     "judge": 1,
+     "loo": 9,
+     "a3": 7.5,
+     "a3_spread": 1
+    }
+   ],
+   "mean_contribution": -0.3,
+   "n": 15,
+   "median_a3_rep_spread": 1
+  },
+  "cd-contamination": {
+   "pairs": [
+    {
+     "fixture": "cd-04",
+     "judge": 0,
+     "loo": 7,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "cd-01",
+     "judge": 0,
+     "loo": 7,
+     "a3": 7.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "cd-02",
+     "judge": 0,
+     "loo": 8,
+     "a3": 7.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "cd-03",
+     "judge": 0,
+     "loo": 7,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "probe-02",
+     "judge": 0,
+     "loo": 8,
+     "a3": 6.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "cd-03",
+     "judge": 1,
+     "loo": 8,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "cd-02",
+     "judge": 1,
+     "loo": 9,
+     "a3": 7.5,
+     "a3_spread": 3
+    },
+    {
+     "fixture": "cd-04",
+     "judge": 1,
+     "loo": 7,
+     "a3": 7,
+     "a3_spread": 0
+    },
+    {
+     "fixture": "cd-01",
+     "judge": 1,
+     "loo": 7,
+     "a3": 7.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "probe-02",
+     "judge": 1,
+     "loo": 9,
+     "a3": 7.5,
+     "a3_spread": 1
+    }
+   ],
+   "mean_contribution": -0.5,
+   "n": 10,
+   "median_a3_rep_spread": 1.0
+  },
+  "scoped-assets": {
+   "pairs": [
+    {
+     "fixture": "probe-02",
+     "judge": 0,
+     "loo": 9,
+     "a3": 6.5,
+     "a3_spread": 1
+    },
+    {
+     "fixture": "probe-02",
+     "judge": 1,
+     "loo": 8,
+     "a3": 7.5,
+     "a3_spread": 1
+    }
+   ],
+   "mean_contribution": -1.5,
+   "n": 2,
+   "median_a3_rep_spread": 1.0
+  }
+ },
+ "judgeAgreement": {
+  "n": 114,
+  "pearson": 0.75,
+  "meanJudge1": 6.79,
+  "meanJudge2": 6.81
+ },
+ "vetoDetail": {
+  "A3": [
+   "bible-02:scope_creep"
+  ],
+  "A1": [
+   "motion-01:scope_creep",
+   "shot-01:scope_creep",
+   "shot-01:scope_creep",
+   "cd-03:scope_creep",
+   "cd-03:scope_creep",
+   "probe-02:changed_locked_facts",
+   "cd-03:scope_creep",
+   "cd-03:scope_creep",
+   "shot-01:scope_creep",
+   "shot-01:scope_creep,missing_required_input",
+   "cd-02:scope_creep",
+   "cd-02:scope_creep",
+   "probe-01:scope_creep,missing_required_input",
+   "probe-01:scope_creep",
+   "cd-04:scope_creep",
+   "cd-04:scope_creep"
+  ],
+  "A0": [
+   "shot-01:wrong_speaker_or_pov",
+   "shot-01:wrong_speaker_or_pov"
+  ],
+  "LOO-cd-trick-rule": [
+   "cd-03:scope_creep",
+   "cd-03:scope_creep"
+  ],
+  "LOO-cd-measure": [
+   "shot-02:scope_creep"
+  ],
+  "LOO-visibility-contact": [
+   "cd-01:scope_creep"
+  ]
+ },
+ "replicateAbsDiffMean": 0.62,
+ "meanChars": {
+  "A0": 655,
+  "A1": 1500,
+  "A2": 738,
+  "A3": 862
+ }
+}

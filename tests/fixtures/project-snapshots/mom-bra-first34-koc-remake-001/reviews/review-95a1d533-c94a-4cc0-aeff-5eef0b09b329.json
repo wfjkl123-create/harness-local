@@ -1,0 +1,12 @@
+{
+  "id": "review-95a1d533-c94a-4cc0-aeff-5eef0b09b329",
+  "artifactId": "segment-001-SF001-face-product-mask-reference-v2",
+  "decision": "approved",
+  "note": "Machine-verified KOC successor control: tight face and exposed-product mosaic preserves frames, cadence, crop, captions, and silent-control status",
+  "correction": null,
+  "createdAt": "2026-09-09T11:32:36.822Z",
+  "actor": "system",
+  "autoLocked": true,
+  "submittedArtifactSha256": "48f66993bed7ce39c4614ebba1fd0189807219c507563743a4d28a60e03398d9",
+  "artifactSha256": "48f66993bed7ce39c4614ebba1fd0189807219c507563743a4d28a60e03398d9"
+}

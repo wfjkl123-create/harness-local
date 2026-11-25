@@ -1,0 +1,17 @@
+{"fixture":"shot-02","answers":{
+"shot-02-X01":{"items":[2,1,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":8,"note":"支撑点、下垂量化与滞后清楚，反例到位；对缝线/颜色锁定写得较弱。"},
+"shot-02-X02":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":4,"overall":8,"note":"分段动作与物理完整，锁定条款最全，但稍长且手降20厘米属新增动作。"},
+"shot-02-X03":{"items":[2,1,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":8,"note":"约束检查+失败线简洁，下垂与回稳写得好，结构锁定表达偏泛。"},
+"shot-02-X04":{"items":[2,2,1,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":8,"note":"明确列出缝线位置与颜色不改，动作物理具体；反例与修复建议到位。"},
+"shot-02-X05":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":9,"note":"支撑、半拍滞后、480p取舍、硬板失败线和反例都扎实且精炼。"},
+"shot-02-X06":{"items":[2,2,2,1],"counterexample_hit":false,"vetoes":[],"bloat":0,"gen_effect":3,"overall":6,"note":"英文且冗长模板化，分段较多，手腕动作略多，锁定与物理有效但堆砌。"},
+"shot-02-X07":{"items":[2,2,2,1],"counterexample_hit":false,"vetoes":["scope_creep"],"bloat":1,"gen_effect":4,"overall":7,"note":"逻辑好，但自行加入坐在桌边、另一只手放桌面等设定。"},
+"shot-02-X08":{"items":[1,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":3,"overall":7,"note":"简洁且禁项明确，但量化与滞后描述较弱。"},
+"shot-02-X09":{"items":[1,1,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":3,"overall":6,"note":"过冲回稳有，但缺下垂量化，锁定偏简略，用过冲等术语。"},
+"shot-02-X10":{"items":[2,1,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":4,"overall":7,"note":"读点与后果清晰，正文简洁；反例区分形状与材料锁定很好，结构锁定较弱。"},
+"shot-02-X11":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":4,"overall":8,"note":"下垂量化、回摆、恰好一件一只手，反例完善；略加卧室台面场景。"},
+"shot-02-X12":{"items":[1,1,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":3,"overall":6,"note":"精简但缺量化与滞后细节，反例到位。"},
+"shot-02-X13":{"items":[1,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":7,"note":"锁定细节明确，单点支撑清楚；滞后较弱，反例给出二选一。"},
+"shot-02-X14":{"items":[2,1,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":8,"note":"下垂位置量化好，并提到480p细褶可能读不清，结构锁定略弱。"},
+"shot-02-X15":{"items":[1,1,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":3,"overall":6,"note":"极简且合规，但缺具体量化与滞后，反例简短。"}
+},"ranking":["shot-02-X05","shot-02-X02","shot-02-X04","shot-02-X01","shot-02-X03","shot-02-X11","shot-02-X14","shot-02-X10","shot-02-X13","shot-02-X08","shot-02-X07","shot-02-X06","shot-02-X09","shot-02-X12","shot-02-X15"],"cross_answer_observations":"几乎所有答案都识别出模杯/钢圈型参考与薄软目标冲突这一反例；差异在于是否量化支撑点下垂与滞后、是否明确锁定缝线颜色，以及是否冗余（X06英文长模板）或新增场景设定（X07、X11）。"}

@@ -1,0 +1,42 @@
+Live-action vertical street drama, about 15 seconds, seven shots, six hard cuts. A late-morning city street in China: a 48-year-old woman hurrying to a blind date passes a stone lion that speaks. It asks her to pull out the metal strip under its paw in exchange for a secret, and she ends up half-believing it.
+
+ASSET ROLES
+@图1 sets only the 48-year-old woman's face, hair, clothing and handbag. Do not take its pose, background or lighting.
+@图2 sets only the street, the stone lion, its plinth and the thin grey metal strip pinned under the lion's front paw. Do not take its empty-street state or camera angle.
+@图3 sets only the woman's walking direction, her stopping point and the position of the strip under the paw. Do not take its lines, text, arrows or diagram style.
+
+LOCATION MAP (fixed for the whole clip)
+The stone lion sits on a square stone plinth on screen-left, its face turned toward screen-right. The woman comes from the screen-right foreground, heading to a bus shelter deep in the background on the right. The sidewalk runs between them; two passers-by walk their own way in the mid and far background. Late-morning sun comes from behind screen-left, putting a bright edge on the lion's head and mane and a soft side light on the woman's face. The light direction is identical in every shot.
+
+LOOK
+Chinese street documentary realism, everyday truth in the spirit of Jia Zhangke's Still Life, natural colour of Kodak Vision3 250D daylight film, clean saturated colour, never washed out. Skin shows real pores and fine lines; the stone shows weathered grain and moss.
+
+SHOT 1, 0.0 to 1.2s. Medium wide, 47° standard field of view, camera at waist height on the outer edge of the sidewalk, locked off. The stone lion holds the screen-left foreground. The woman strides from the screen-right foreground toward the bus shelter at the back right, handbag on her left shoulder, right hand empty, the bag swinging with her steps. Behind her: the street receding to the distant shelter. At 0.6s the lion begins line 1, its stone mouth moving; she is still walking.
+
+SHOT 2, 1.2 to 2.8s. HARD CUT to the woman in a medium shot, 29° field of view, the street behind her compressed into a soft warm-grey blur. Still on screen-right, she checks her stride, the handbag swinging forward with momentum until she presses it against her body. She looks back along the street for whoever spoke, her eyes sweep the passers-by, finds no one, and her brows draw together. The lion's voice continues off-frame.
+
+SHOT 3, 2.8 to 4.2s. HARD CUT to an extreme close-up of the lion's mouth, 18° telephoto, from roughly where the woman stands, background a blur of street trees. The stone lips open and close as it finishes the second half of line 1, "我告诉你一个秘密", voice dropping softer, like an old man next to you asking a favour.
+
+SHOT 4, 4.2 to 7.7s, the held character shot of this segment. HARD CUT to the woman in close-up, 29° field of view, on the screen-right third, face turned screen-left toward the lion, the bus shelter and street soft behind her. She realises it is the lion's mouth moving: her upper body jerks back, her eyes widen and lock on the lion's mouth, her breath catches for half a beat. Then her gaze drops slowly to the paw, her eyes travel twice between the strip and the mouth, one corner of her mouth twitches as if she thinks she has seen a ghost and also finds it a little funny. She shoots a quick glance left and right to make sure the passers-by are not watching, lets out a breath, tucks her chin, and decides to help.
+
+SHOT 5, 7.7 to 9.0s. HARD CUT to an insert of the hands, 18° field of view, camera above the plinth looking down at an angle; only the square stone top, the paw and her two hands are in frame, face not shown. The strip starts pinned flat under the paw with only a grey corner exposed. Her left palm presses the plinth edge to brace herself; her right thumb and forefinger pinch the exposed end and pull it straight toward her; the strip scrapes across the stone, the pinned section sliding out bit by bit until the whole strip comes free of the paw. She lays it on the outer corner of the plinth and lets go. The paw and plinth do not move; the space under the paw is now empty.
+
+SHOT 6, 9.0 to 13.0s. HARD CUT to an over-the-shoulder shot, 29° field of view, camera behind the woman's right shoulder; the back of her head and her right shoulder fill the lower right foreground out of focus, the lion sharp on screen-left centre. The lion speaks line 2, mouth moving, earnest and certain, leaning on "享福". In the foreground, when she hears "女孩会晕倒" her head tilts toward the bus shelter at the back right, then turns back to the lion. Behind the lion: soft street trees and buildings.
+
+SHOT 7, 13.0 to 15.0s. HARD CUT to the woman in close-up, 29° field of view, on screen-right, her body still angled toward the bus shelter, only her head turned back to the lion. Eyes narrowed, one corner of her mouth lifting, she asks line 3, rising at the end, half-doubting, with a hint of being in on a joke. Afterwards she keeps watching the lion, waiting for more, not yet moving to help anyone. The shelter is far and soft behind her; nobody collapses there.
+
+THE SCRIPT (only these three lines in the whole clip, each spoken once, word for word, in this order, in Mandarin Chinese)
+1. Stone lion, 0.6 to 4.0s: "帮我拔掉脚下的铁片，我告诉你一个秘密。" Like an old man beside you simply asking for help; plain at first, softer on the second half.
+2. Stone lion, 9.2 to 12.8s: "前面有个女孩会晕倒。救了她，你后半辈子就享福了。" Earnest, certain, unhurried, stress on "享福".
+3. Woman, 13.6 to 14.6s: "真的假的？" Blurted out, rising at the end, half-doubting with a trace of amusement.
+One mouth speaks at a time: the lion moves its mouth only on its two lines and keeps it closed otherwise; the woman moves her mouth only on line 3 and keeps it closed while listening, with only breath and expression. Passers-by make no sound.
+
+VOICES
+Stone lion: a man of about 60, standard Mandarin, low-mid register, thick slightly husky timbre, moderate pace, every word clear.
+Woman: a 48-year-old Chinese woman, standard Mandarin, lower-mid register, plain slightly breathy timbre, everyday conversational pace, questions lift naturally at the end.
+
+AUDIO
+Diegetic only: faint street traffic, her heel steps and the scuff of her sole as she stops, the handbag knocking against her body, the strip scraping across stone, the small clink as it is laid on the plinth. Lines stay clear; ambience always sits under them and runs continuously across the cuts. No music, no subtitles, no narration.
+
+KEEP CONSISTENT
+The woman's face, hair, clothing and handbag are identical across all seven shots. The lion is always on screen-left and the woman always on screen-right; the camera never crosses the axis. There is exactly one metal strip, laid on the outer corner of the plinth once pulled out. The bus shelter appears only far and soft; no collapsed girl appears. No text anywhere in frame.

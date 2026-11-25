@@ -1,0 +1,11 @@
+{
+  "id": "review-9c39cef3-38de-48c6-be46-d7c8bf7dd226",
+  "artifactId": "identity-designer-maker-v1",
+  "decision": "approved",
+  "note": "用户在当前对话选择A，批准Gate 3 v3的33项最终资产；不授权视频生成、上传、付费、自动重试、发布或投放",
+  "correction": null,
+  "createdAt": "2026-08-18T01:14:49.244Z",
+  "actor": "human",
+  "submittedArtifactSha256": "cf38c41a99a9752deef5aae7f8fc51fbad9a267f00892b12af7dd427a8dc46cd",
+  "artifactSha256": "cf38c41a99a9752deef5aae7f8fc51fbad9a267f00892b12af7dd427a8dc46cd"
+}

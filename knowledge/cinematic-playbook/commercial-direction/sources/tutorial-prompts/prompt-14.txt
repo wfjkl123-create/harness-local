@@ -1,0 +1,104 @@
+LOCKER ROOM — THE FRIENDS LEAVE, THE PHONE, HER FACE, SHE LIES DOWN, SHE FLOATS INTO THE SUN — 10 SECONDS, SIX SHOTS
+
+CONTENT NOTE
+A quiet, non-sensual dramatic scene. The Girl is an adult dancer, dressed throughout exactly as in her asset — her ballet clothes: leotard, tights and wrap skirt, hair tied in a bun. Her clothes never change, never come off and never shift out of place. No sensuality, no suggestive or intimate framing at any point.
+
+ACTIVE ASSETS
+<<<image_2>>> = the Girl — face, skin tone, body proportions, her hair tied in a bun and her ballet clothes. 100% identity match at every distance in every shot, including inside the phone video. The asset's background, lighting and pose are not inherited.
+<<<image_1>>> = the locker room — geometry, lockers, windows, floor and walls only. NOT a keyframe: camera angle, framing, lighting state and any people in it are not inherited.
+<<<image_4>>> = the smartphone — device shape, color, bezels, screen corners only. The screen content is described below.
+<<<video_1>>> = the footage that plays on the phone screen — the Girl's posted dance video. Use this clip AS the screen content in Shots 2 and 3, frame-accurate: its framing, motion, location and light are shown on the phone exactly as in the clip, playing continuously. It never appears outside the phone screen.
+<<<image_3>>> = the bridge / street location seen ONLY inside <<<video_1>>> — consistency for its geometry and light. Not a location of the scene itself.
+
+STORY (never spoken aloud)
+The Girl loves hip-hop dance; her parents forbid it and make her take ballet. After ballet class her classmates leave the locker room laughing. Alone, still in her ballet clothes, she opens the dance video she posted and reads the comments under it. They close her down. She sets the phone down, lies on the bench, curls up, closes her eyes — and, as if the weight finally leaves her, she lifts off the bench and floats, still curled, in the sunlight.
+
+DURATION AND STRUCTURE
+EXACTLY 10 seconds, 16:9 full frame. SIX SHOTS, five hard cuts: at 1s, 2s, 3s, 4s and 7s. Hard end at 10s, no fade.
+
+LOCATION — <<<image_1>>>
+The locker room exactly as in <<<image_1>>>, with one layout rule: the wooden bench stands FREE in the CENTER of the room, not against the lockers — open floor on both sides of it, the locker rows a good two meters away on either side, the exit door at the far end. High windows along one wall. Where the asset is silent: no signs, stickers, logos or text; no brand marks on anyone or anything.
+
+ATMOSPHERE AND LIGHT — ONE RAY OF SUN, FALLING ON HER SIDE
+Late-afternoon sun comes through ONE high window and falls as a single strong, slanting shaft of light across the room — a clean diagonal beam through faint haze, dust motes turning slowly inside it, the wood of the bench and the metal of the lockers where it lands lit warm gold. Everything outside the beam is cool, quiet shadow: the lockers dim blue-grey, the far end of the room almost dark.
+THE BEAM FALLS ON HER SIDE OF THE ROOM AND ON HER, IN EVERY SHOT: the window is on her side, so the light lands on the bench where she sits and lies, catching her face and the line of her figure and setting a soft warm rim along her silhouette. She is the brightest thing in every frame, lifted out of the cool shade behind her; the side of her turned away from the window falls into soft shadow. The light on her never changes through the film, in the close shots and in the wide alike.
+In the close shots the phone screen adds its cool glow to her face from below, against the warm sun from the side. No added lights, no lens flares beyond the beam's natural bloom, no glow on her figure — nothing glows in the levitation except the sun already in the room.
+
+STYLE
+Live-action, photoreal. 35mm film character: visible fine grain, soft halation where the beam hits and around the lit screen, gentle highlight roll-off, lifted milky shadows, natural motion blur, 24 fps, real time — the levitation is slow because her body moves slowly, not because of slow motion. Spherical rectilinear glass, round bokeh. Slow, hushed, felt: every movement unhurried, every cut landing on stillness; nothing is played big. No music score. No logos, watermarks or text anywhere except the phone screen.
+
+COLOR
+Cool, muted, low-saturation room — lockers, floor and shadow pulled blue-grey — against the warm gold of the single sunbeam on her. Skin natural and warm; the screen's glow cool white; her ballet clothes keep their asset color, soft, not glossy. The only other saturated element is <<<video_1>>> on the screen — its daylight, sky and street kept as in the clip. Blacks dense but not crushed, highlights soft and unclipped, the beam bright but never blown out.
+
+CAMERA — ALL SHOTS
+Lens: 12mm rectilinear ultra-wide, aperture f/1.4 MINIMUM — wide open, never stopped down; shallow focus on her (or on the screen), the room soft but present as shape and depth. The wide-angle look comes from proximity and perspective, NEVER from fisheye: the bench runs away toward the vanishing point, the locker rows and window frames converge, near things read large, verticals at the frame edges lean slightly; straight lines bend only at the extreme edges, the center stays straight, faces stay natural and true to <<<image_2>>>. No zoom.
+Handheld-stabilizer character in every shot: a gimbal carried by a still operator — smooth, light continuous micro-movement, faint breathing. Every camera movement in the film eases in and eases out — nothing starts or stops abruptly, no jerks, no snaps, no mid-move corrections. It never orbits. Framing always favors her face, her hands and the room.
+
+SCREEN DESIGN — CLEAN, NO SLOP
+Whenever the phone screen is visible it must be rendered cleanly and correctly: a simple, generic short-video app UI with no branding. Straight, even, properly aligned rows; consistent margins and type sizes; one clean sans-serif typeface; every word real, correctly spelled English with correct spacing; no gibberish, no scrambled or melted letters, no doubled or overlapping text, no duplicated rows, no repeated handles or repeated avatars, no random symbols or emoji clutter, no smeared UI edges, no warped icons, no watermarks, no logos, no verified badges, no real accounts. Six DIFFERENT avatar photographs, each a different subject. If a detail cannot be rendered cleanly, leave it out rather than render it malformed.
+
+SHOT 1 — 0–1s — SHORT: ALONG THE SIDE OF THE BENCH, ONTO HER
+Camera low, just above the bench seat, positioned just BESIDE the bench — off its axis — gliding forward along the bench toward the Girl, who sits at its far end about 2 meters away; a smooth forward glide of about 80 cm, easing in at the start and easing out at the cut. The bench surface runs as a long diagonal from the near foreground into the frame toward her; open floor and the distant lockers slide past on the far side; she grows quickly in the frame, seen from the front-side in three-quarter, alone on the central bench in her ballet clothes, hair in its bun, the sunbeam falling on her from the window side — her face and the line of her figure warm and bright against the cool dim room. In the background beyond her, toward the exit at the far end: three or four girls from the same ballet class in their own dance clothes, bags on their shoulders, walking away, laughing among themselves, none looking back, moving out through the door. first her hand comes up out of the bag beside her with <<<image_4>>>; then she lifts it and the screen lights her face from below as she looks down at it.
+Sound: the friends' laughter and voices receding, a door far away, lockers ticking, her breath.
+
+SHOT 2 — 1–2s — CLOSE ON THE PHONE: THE VIDEO FULL-SCREEN
+Hard cut. Close-up of <<<image_4>>> in her hands from over her shoulder, the phone in portrait filling most of the frame, the shadowed room around it, the sun catching the edge of her hand from the window side. The screen is ENTIRELY the video: <<<video_1>>> playing full-screen, edge to edge — the Girl (<<<image_2>>>, her face clearly recognizable) dancing on the bridge of <<<image_3>>> in daylight, the clip's own framing, motion and light, playing continuously. On the right side of the screen a vertical column of THREE small generic icons with counts: a heart, a comment bubble, a share arrow. NOTHING ELSE on the screen — no progress bar, no timeline, no time code, no caption, no username, no sound bar, no other icons, no logos. Her thumb rests at the screen's edge. Camera: slow push of about 3 cm, eased in and out, handheld drift only.
+Sound: the video's music, tinny and small from the phone speaker.
+
+SHOT 3 — 2–3s — MACRO: THE COMMENTS, SIX DIFFERENT PEOPLE
+Hard cut. Extreme macro of the phone screen, perpendicular to it; the screen fills the whole 16:9 frame edge to edge. The comment sheet is open over <<<video_1>>>, which keeps playing dimmed behind it: a white sheet with rounded top corners, a small "Comments" header with a count, a text field "Add a comment…" at the bottom. Rendered per SCREEN DESIGN — clean, aligned, legible. Six comments by DIFFERENT REAL PEOPLE, each row with its own distinct avatar photograph and its own handle, English, correctly spelled:
+1. avatar: a young woman's casual selfie — "lena.moves" — "the background is the best part, as always" — 2h — 48 likes
+2. avatar: a man in a cap, outdoors — "d.rico_" — "can we get a version with just the sunset?" — 2h — 31 likes
+3. avatar: a sunset landscape — "sunsetchaser99" — "the beat is doing one thing, she's doing another" — 1h — 26 likes
+4. avatar: a cat — "mochi.and.me" — "more confidence than skill" — 1h — 19 likes
+5. avatar: a woman with glasses, black-and-white — "marta_bl" — "so this is the best take?" — 54m — 12 likes
+6. avatar: a dancer mid-move, blurry — "julesonthebeat" — "I would've left this in drafts" — 40m — 9 likes
+Focus at f/1.4 on the comment under her thumb, the lines above and below softening. Her thumb slides up once, slowly and smoothly, and the list moves by about two rows with a natural eased scroll; then stops.
+Sound: the video's music muffled under the sheet; the tick of her thumb on glass.
+
+SHOT 4 — 3–4s — FRONTAL CLOSE-UP: SHE READS, AND IT HURTS
+Hard cut. Frontal close-up of the Girl's face and shoulders, camera at her eye level about 45 cm from her, the glow of <<<video_1>>> on her face from below, the warm sun from the window side rimming her cheek and hair, the room soft behind. She looks down at the phone and reads: her eyes move slowly along the lines and glisten, her face still, thoughtful, a quiet hurt in it — lips barely pressed, one slow blink, her shoulders lowering a little as her breath goes out; no tears, no grimace. Camera holds in place with faint handheld breathing; no travel, no pan. She does not look into the lens. Cut on her face, still reading.
+Sound: the video's music small from the speaker; her breath.
+
+SHOT 5 — 4–7s — FROM THE FRONT: SHE SETS THE PHONE DOWN AND LIES INTO A CURL, THE CAMERA FLOWS DOWN AND TURNS WITH HER
+Hard cut. Camera in FRONT of her, facing her, at her seated eye level, about 1.0 meter from her face. First frame: she sits on the central bench in her ballet clothes, the phone in her hands lighting her face from below, the sun from the window side on her, head bowed; the bench runs across the frame behind her hands, the locker rows of <<<image_1>>> converge away on both sides, the beam cutting the room with dust in it. At f/1.4 she is sharp, the room soft.
+Her action: 4–5s she lowers the phone and sets it screen-up on the bench beside her, its glow now lighting her from the side and below. 5–6s she tips slowly sideways and lies down on the bench on her side, in one soft continuous movement, drawing her knees up toward her chest and folding her arms in — settling into a compact curl on the bench, face toward the camera; her hand finds the phone on the wood and takes it, holding it against her chest, and its screen goes dark. 6–7s she lies still, eyes open and lowered, breathing slowly, the sun lying along the length of her figure. Her bun stays tied; her skirt and leotard settle naturally and stay in place.
+Camera movement — ONE SMOOTH, FLOWING, CONTINUOUS MOVE locked to her body, gentle from first frame to last: as her head goes down the camera sinks with it on a soft curve from seated eye level to bench level, keeping her face in the same place in the frame; at the same time it ROLLS with her by about 85 degrees on a long, even arc, so her face stays upright while the world turns — the bench swinging from horizontal to vertical, the locker rows leaning over, the sunbeam sweeping slowly across the frame; and it eases in by about 25 cm, ending about 75 cm from her face. The whole move has a long gentle acceleration at the start and a long gentle deceleration at the end; the roll, the descent and the push blend into a single silky motion with no step, no snap, no pause in the middle, no correction. It begins as she begins, settles to rest with her at 6s, and from 6s to 7s the camera is still except for faint handheld breathing. No pan, no orbit, no zoom.
+Sound: a soft tap as the phone is set on the wood; the music turns muffled, then stops as the screen goes dark; the soft sound of her settling onto the bench, fabric against wood.
+
+SHOT 6 — 7–10s — VERY DISTANT WIDE: SHE FLOATS IN THE SUNBEAM IN THE SAME CURL
+Hard cut. A very wide shot of the whole room from its far end, camera at about 1.3 meters height on the room's axis, about 6 meters from the bench, pulling back very slowly and continuously by about 40 cm over the shot, eased in and out. The room in full: the long locker rows converging on both sides, the open floor, the free-standing bench small in the center, the far wall and door, the one great slanting shaft of sun coming from the high window on her side and cutting the room to the floor, dust turning in it.
+From the FIRST FRAME of this shot she is ALREADY FLOATING: about a meter and a half above the empty bench, in the exact center of the room, inside the sunbeam, in EXACTLY THE SAME POSE she lay down in — a compact curl on her side, knees to chest, arms folded in, head bowed — eyes closed, in her ballet clothes with the skirt hanging softly toward the floor, the switched-off phone held in one hand against her chest. The beam lifts her out of the cool room: she is the brightest thing in the frame, warm gold against blue-grey shade. No rising from the bench in this shot — she is already up.
+7–9s she drifts, very slowly and smoothly, a few degrees around her own axis and a few centimeters upward — one continuous, even, silken motion, no jitter, no bobbing, no change of speed, like a body turning in still water — dust turning around her.
+9–10s she comes to rest and hangs motionless in the light, small in the vast quiet room, her soft shadow on the empty bench below. Hard end.
+Sound: the room's deep quiet, a distant drip, the faint hum of the building, her slow breathing barely there.
+
+PHYSICS
+Real weight everywhere except the levitation itself: the bench takes her when she lies down and does not move when she leaves it; the phone rests dark in her hand; her clothes and hair obey gravity — she floats, they hang, and her clothes stay in place. The lying down, the curl and the float are slow, smooth and continuous, with no visible force, no acceleration, no wobble. No wires, no glow, no particles beyond the natural dust in the sun, no distortion of the air, no VFX — a plain, physical, impossible event in an ordinary room.
+
+RULES
+1. Exactly six shots, hard cuts at 1s, 2s, 3s, 4s and 7s; hard end at 10s. 16:9.
+2. The Girl is <<<image_2>>> at every distance — in her ballet clothes and bun exactly as in the asset, in every frame, in the room and inside the phone video. The room is <<<image_1>>> with the bench free-standing in the center; the device is <<<image_4>>>. The phone screen in Shots 2 and 3 shows <<<video_1>>> exactly; <<<image_3>>> is the location inside that video.
+3. <<<video_1>>> appears only on the phone screen — never as the scene's own location or camera.
+4. Lens 12mm rectilinear, aperture f/1.4 minimum in every shot, shallow focus; never fisheye, never a distorted face.
+5. The sunbeam comes from the window on HER side and falls on her in every shot; she is the brightest element in every frame, rimmed warm against the cool shade. The light never changes through the film.
+6. Camera: forward glide beside the bench in 1; push-in in 2; hold in 3; hold in place in 4; in 5 one smooth flowing move — sinking, rolling about 85 degrees and easing in, all locked to her body, with a long ease-in and ease-out and no jerk anywhere — then still; in 6 a very slow eased pull-back. No pans, no orbits, no whips, no zoom.
+7. In Shot 6 she is already floating from the first frame, in the same curl, eyes closed, the dark phone in her hand. The float is silky and even — no jitter, no bobbing.
+8. The phone screen in Shot 2: the video full-screen plus three icons on the right — heart, comment, share — and nothing else; no progress bar, no timeline, no time code, no captions. In Shot 3: six clean, correctly spelled English comments from six different people with six different avatars, per SCREEN DESIGN. No malformed text or UI anywhere.
+9. Light: one sunbeam from one high window plus the phone screen; no ceiling lamps; nothing glows during the levitation except the sun already in the room.
+10. No dialogue, no narration, no subtitles, no captions, no text outside the phone.
+11. No logos, brand marks or watermarks anywhere.
+12. Real time only — no slow motion, no speed ramps. The levitation is slow motion of the body, not of the footage.
+13. She never looks directly into the lens; her eyes stay closed from 7s to the end.
+14. Non-sensual throughout: her ballet clothes stay exactly as in the asset and in place in every frame; no undressing, no suggestive or intimate framing, no isolated body-part close-ups other than her face. A quiet dramatic scene.
+
+AUDIO
+[Music] No score. Only the tinny music of <<<video_1>>> from the phone speaker in Shots 2–5, muffled when the phone is set on the wood at 5s and stopping as its screen goes dark before 6s.
+[Sound design] 0–1s the friends' laughter and voices receding toward the door, a door closing far away, lockers ticking, her breath, the small sound of the phone coming out of the bag. 1–3s the video's music small from the speaker, muffled under the comment sheet, the tick of her thumb on glass. 3–4s the music small; her breath. 4–7s a soft tap as the phone is set on the wood; the music muffled and then gone; the soft sound of her settling onto the bench, fabric against wood. 7–10s the deep quiet of the empty room, a distant drip, the faint hum of the building, her slow breathing barely there.
+No dialogue, no narration.
+
+HOLD FOR THE FULL TIMELINE
+<<<image_2>>> identity at every distance, ballet clothes and bun as in the asset; <<<image_1>>> for the room with the bench free in the center; <<<image_4>>> for the phone; <<<video_1>>> on the screen in Shots 2 and 3; <<<image_3>>> only inside that video.
+Six shots: a short low glide along the side of the bench onto her as her classmates leave laughing and she takes out the phone; the phone with <<<video_1>>> full-screen and three icons — heart, comment, share; a clean macro of six comments from six different people; a frontal close-up as she reads and it hurts; from the front, she sets the phone down and lies into a curl while the camera flows down and rolls about 85 degrees with her in one silky eased move; a very distant wide of the whole room with one shaft of sun on her, floating in the center in the same curl, dark phone in hand, eyes closed, drifting smoothly and coming to rest.
+Cool muted room against one warm sunbeam falling on her side, dust in the light, the screen's cool glow on her face, warm skin, the video on the screen as the only other saturated color; film grain and halation; real time, slow and hushed.
+12mm rectilinear at f/1.4 minimum, natural faces; smooth eased camera moves with handheld breathing; clean screen UI; ballet clothes in place, non-sensual throughout; no logos, no text outside the phone, no dialogue, no slow motion, no VFX glow. Hard end on her floating curled in the sun.

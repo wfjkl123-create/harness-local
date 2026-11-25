@@ -1,0 +1,48 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "items",
+    "conflict",
+    "conflictNote"
+  ],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "pass",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "pass": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "conflict": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "conflictNote": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,804 @@
+{
+  "kind": "source_edit_method_ledger_v1",
+  "version": 1,
+  "scope": "scenario-alter Skill（SKILL.md、6 份 references、9 个脚本）中可识别的方法，及其在 Harness 中的处置。 2026-11-17 起另收 Higgsfield 博主 adilinthewildtempo 10 篇视频生成教程中与原片改写相关的方法（SE-022 起）。",
+  "honestCoverageDefinition": "每个识别出的方法都有处置和落点；不代表这些方法已在本仓库的真实项目中被验证有效。原 Skill 数据为第三方在 Seedance 2.5 上的自述实测。",
+  "userDecisions": [
+    {
+      "date": "2026-10-25",
+      "decision": "视频生成永远开启声音，不采纳关闭声音的做法"
+    },
+    {
+      "date": "2026-10-25",
+      "decision": "自检结果只作参考，过不过由用户决定"
+    },
+    {
+      "date": "2026-10-25",
+      "decision": "480p 即最终画质，不做低清草稿升 1080p"
+    },
+    {
+      "date": "2026-10-25",
+      "decision": "结尾走样不自动裁剪，截出差异片段由用户判断"
+    },
+    {
+      "date": "2026-10-25",
+      "decision": "需要多版本对照（重跑与不同改法）"
+    },
+    {
+      "date": "2026-10-25",
+      "decision": "不采纳 Scenario 平台的并发上限经验"
+    },
+    {
+      "date": "2026-10-26",
+      "decision": "目标帧方法保留，与现有流程组合，按素材条件选用"
+    },
+    {
+      "date": "2026-10-26",
+      "decision": "LibTV 上 Seedance 2.0 可以上传原片直接编辑；默认 2.0，2.5 按需"
+    },
+    {
+      "date": "2026-11-17",
+      "decision": "默认视频模型统一为 Wan 3.0 Prime，唯一来源是一页需求表“默认设置”；替代 2026-10-26 的“默认 Seedance 2.0”"
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "SA-SKILL",
+      "title": "scenario-alter Skill (Scenario Labs, MIT)",
+      "path": "/Users/wangfan/Downloads/scenario-alter-skill.zip",
+      "sha256": "bb956f8df8b306141b996aaf7405ec3fc0a3448ecdd3812e98658056812f1932",
+      "evidenceStatus": "DIRECT_TEXT_COMPLETE",
+      "reviewedRange": "全部 17 个文件",
+      "visibilityBoundary": "文字与脚本全部读过；作者的实测视频不在包内，数值无法复核。"
+    },
+    {
+      "sourceId": "HF-ADIL-BLOGS",
+      "title": "Higgsfield 博主 adilinthewildtempo 的 10 篇视频生成教程（2026-09-15 至 2026-11-17）",
+      "path": "knowledge/cinematic-playbook/sources/extracted/higgsfield-adil-blogs/",
+      "sha256": "见 knowledge/cinematic-playbook/sources/manifest.json 中逐文件条目",
+      "evidenceStatus": "DIRECT_TEXT_PARTIAL",
+      "reviewedRange": "10 篇正文；3 篇全文精读，其余作者说明全读、长提示词抽读（每个文件首行注明）",
+      "visibilityBoundary": "视频均未观看；效果与原声保留为作者自述，未复核。"
+    }
+  ],
+  "methods": [
+    {
+      "methodId": "SE-001",
+      "name": "三种改法各用固定开头与结尾，开头决定模型可改范围",
+      "sourceEvidence": [
+        {
+          "sourceId": "SA-SKILL",
+          "locator": "SKILL.md 三种模式; references/presets.md 开头块"
+        }
+      ],
+      "currentCoverage": "方法卡第 4 节中文模板",
+      "disposition": "CONDITIONAL_ADOPT",
+      "trigger": "source_modification 编写视频提示词",
+      "boundary": "模板为候选；在 Seedance 2.0 上是否同样有效待实测",
+      "ownerLayer": "prompt_template",
+      "implementationFiles": [
+        "knowledge/replication-library/workflows/10-source-video-edit-method.md"
+      ],
+      "testIds": [
+        "PLANNED-seedance-prompt-lint-source-modification-mode"
+      ],
+      "promotionStatus": "CANDIDATE"
+    },
+    {
+      "methodId": "SE-002",
+      "name": "换画风提示词禁止出现保持光线/场景/一切",
+      "sourceEvidence": [
+        {
+          "sourceId": "SA-SKILL",
+          "locator": "presets.md 换画风规则; alter_prompt.py RESTYLE_KEEPS"
+        }
+      ],
+      "currentCoverage": "方法卡记录；尚无代码检查",
+      "disposition": "CONDITIONAL_ADOPT",
+      "trigger": "换画风",
+      "boundary": "只对换画风生效",
+      "ownerLayer": "prompt_lint",
+      "implementationFiles": [
+        "knowledge/replication-library/workflows/10-source-video-edit-method.md"
+      ],
+      "testIds": [
+        "PLANNED-seedance-prompt-lint-source-modification-mode"
+      ],
+      "promotionStatus": "CANDIDATE"
+    },
+    {
+      "methodId": "SE-003",
+      "name": "人物描述不得包含正在被替换的属性",
+      "sourceEvidence": [
+        {
+          "sourceId": "SA-SKILL",
+          "locator": "SKILL.md 第 4 步; alter_prompt.py CLOTHES"
+        }
+      ],
+      "currentCoverage": "方法卡记录；尚无代码检查",
+      "disposition": "CONDITIONAL_ADOPT",
+      "trigger": "换装、换物",
+      "boundary": "只是提醒，不阻断",
+      "ownerLayer": "prompt_lint",
+      "implementationFiles": [
+        "knowledge/replication-library/workflows/10-source-video-edit-method.md"
+      ],
+      "testIds": [
+        "PLANNED-seedance-prompt-lint-source-modification-mode"
+      ],
+      "promotionStatus": "CANDIDATE"
+    },
+    {
+      "methodId": "SE-004",
+      "name": "目标帧：在原片一帧上先画好改动，作为图1交给视频模型",
+      "sourceEvidence": [
+        {
+          "sourceId": "SA-SKILL",
+          "locator": "references/realism-pass.md"
+        }
+      ],
+      "currentCoverage": "与现有源首帧修复、资产职责绑定组合使用",
+      "disposition": "CONDITIONAL_ADOPT",
+      "trigger": "特写可见的替换、换人、换场景、换画风兜底",
+      "boundary": "出图走 P13；按素材条件选用，不是每次必做",
+      "ownerLayer": "asset_method",
+      "implementationFiles": [
+        "knowledge/replication-library/workflows/10-source-video-edit-method.md",
+        "src/services/asset-responsibility-binding-service.js"
+      ],
+      "testIds": [
+        "tests/services/asset-responsibility-binding-service.test.js"
+      ],
+      "promotionStatus": "CANDIDATE"
+    },
+    {
+      "methodId": "SE-005",
+      "name": "目标帧出 2 张、100% 检查光线比例文字；换人穿原片衣服；换场景人物大小位置不变",
+      "sourceEvidence": [
+        {
+          "sourceId": "SA-SKILL",
+          "locator": "realism-pass.md 第 4 步; presets.md notes"
+        }
+      ],
+      "currentCoverage": "方法卡\"怎么选\"表",
+      "disposition": "CONDITIONAL_ADOPT",
+      "trigger": "制作目标帧",
+      "boundary": "\"出 2 张\"受付费批次精确任务数约束",
+      "ownerLayer": "asset_acceptance",
+      "implementationFiles": [
+        "knowledge/replication-library/workflows/10-source-video-edit-method.md"
+      ],
+      "testIds": [
+        "PLANNED-project-validation"
+      ],
+      "promotionStatus": "CANDIDATE"
+    },
+    {
+      "methodId": "SE-006",
+      "name": "一次只改一样；串联与多版本的区分",
+      "sourceEvidence": [
+        {
+          "sourceId": "SA-SKILL",
+          "locator": "SKILL.md 第 2 步"
+        }
+      ],
+      "currentCoverage": "方法卡第 2 节",
+      "disposition": "ADOPT",
+      "trigger": "用户一次提出多处改动",
+      "boundary": "建议性，不阻断",
+      "ownerLayer": "planning",
+      "implementationFiles": [
+        "knowledge/replication-library/workflows/10-source-video-edit-method.md"
+      ],
+      "testIds": [
+        "PLANNED-advisory-only"
+      ],
+      "promotionStatus": "CANDIDATE"
+    },
+    {
+      "methodId": "SE-007",
+      "name": "换画风把背景写成画出来的；仍是照片感时重画第一帧并绑定为结果首帧",
+      "sourceEvidence": [
+        {
+          "sourceId": "SA-SKILL",
+          "locator": "presets.md 换画风; SKILL.md 第 7 步"
+        }
+      ],
+      "currentCoverage": "方法卡第 4 节",
+      "disposition": "CONDITIONAL_ADOPT",
+      "trigger": "换画风",
+      "boundary": "重画首帧为新资产，走门3",
+      "ownerLayer": "prompt_template",
+      "implementationFiles": [
+        "knowledge/replication-library/workflows/10-source-video-edit-method.md"
+      ],
+      "testIds": [
+        "PLANNED-project-validation"
+      ],
+      "promotionStatus": "CANDIDATE"
+    },
+    {
+      "methodId": "SE-008",
+      "name": "36 个预设改动句",
+      "sourceEvidence": [
+        {
+          "sourceId": "SA-SKILL",
+          "locator": "references/presets.json"
+        }
+      ],
+      "currentCoverage": "方法卡第 5 节中文化",
+      "disposition": "CONDITIONAL_ADOPT",
+      "trigger": "原视频编辑写改动句",
+      "boundary": "英文原句为 2.5 调优，中文化后需实测",
+      "ownerLayer": "prompt_template",
+      "implementationFiles": [
+        "knowledge/replication-library/workflows/10-source-video-edit-method.md"
+      ],
+      "testIds": [
+        "PLANNED-project-validation"
+      ],
+      "promotionStatus": "CANDIDATE"
+    },
+    {
+      "methodId": "SE-009",
+      "name": "原片对照自检：帧数、改动面积、边缘结构、粗网格动作节奏、突变、冻结、结尾走样、100% 裁切",
+      "sourceEvidence": [
+        {
+          "sourceId": "SA-SKILL",
+          "locator": "scripts/alter_check.py; references/qa.md"
+        }
+      ],
+      "currentCoverage": "Node 实现，npm run video:diff-check",
+      "disposition": "ADOPT",
+      "trigger": "原视频编辑成片回收后、门5人审前",
+      "boundary": "只作参考证据，不写入审核决定；阈值未校准",
+      "ownerLayer": "local_qa_tool",
+      "implementationFiles": [
+        "src/domain/video-source-diff.js",
+        "src/services/video-source-diff-service.js",
+        "src/commands/video-diff-check.js"
+      ],
+      "testIds": [
+        "tests/domain/video-source-diff.test.js",
+        "tests/services/video-source-diff-service.test.js"
+      ],
+      "promotionStatus": "IMPLEMENTED"
+    },
+    {
+      "methodId": "SE-010",
+      "name": "可疑区段截成左右对照片段，由用户判断",
+      "sourceEvidence": [
+        {
+          "sourceId": "SA-SKILL",
+          "locator": "用户 2026-10-25 要求（替代原 Skill 自动裁尾）"
+        }
+      ],
+      "currentCoverage": "video:diff-check 的 segments/ 输出",
+      "disposition": "ADOPT",
+      "trigger": "自检标出任何带帧范围的问题",
+      "boundary": "工具不裁剪、不修改成片",
+      "ownerLayer": "local_qa_tool",
+      "implementationFiles": [
+        "src/domain/video-source-diff.js",
+        "src/services/video-source-diff-service.js",
+        "src/commands/video-diff-check.js"
+      ],
+      "testIds": [
+        "tests/domain/video-source-diff.test.js",
+        "tests/services/video-source-diff-service.test.js"
+      ],
+      "promotionStatus": "IMPLEMENTED"
+    },
+    {
+      "methodId": "SE-011",
+      "name": "多版本同一时间轴对照",
+      "sourceEvidence": [
+        {
+          "sourceId": "SA-SKILL",
+          "locator": "scripts/alter_versions.py"
+        }
+      ],
+      "currentCoverage": "Node 实现，npm run video:versions-reel（并排对照，不是原 Skill 的交替剪辑）",
+      "disposition": "ADOPT",
+      "trigger": "同一原片有多个版本",
+      "boundary": "只读已有成片，不触发生成",
+      "ownerLayer": "local_qa_tool",
+      "implementationFiles": [
+        "src/services/video-versions-reel-service.js",
+        "src/commands/video-versions-reel.js"
+      ],
+      "testIds": [
+        "tests/services/video-source-diff-service.test.js"
+      ],
+      "promotionStatus": "IMPLEMENTED"
+    },
+    {
+      "methodId": "SE-012",
+      "name": "关闭生成声音，事后放回原声或另做环境声",
+      "sourceEvidence": [
+        {
+          "sourceId": "SA-SKILL",
+          "locator": "references/sound.md"
+        }
+      ],
+      "currentCoverage": "用户决定永远开启声音",
+      "disposition": "REJECT",
+      "trigger": "—",
+      "boundary": "—",
+      "ownerLayer": "audio",
+      "implementationFiles": [
+        "knowledge/replication-library/workflows/10-source-video-edit-method.md"
+      ],
+      "testIds": [
+        "PLANNED-not-applicable-rejected"
+      ],
+      "promotionStatus": "REJECTED"
+    },
+    {
+      "methodId": "SE-013",
+      "name": "480p 草稿再用 Draft Complete 升 1080p",
+      "sourceEvidence": [
+        {
+          "sourceId": "SA-SKILL",
+          "locator": "references/scenario-mcp.md"
+        }
+      ],
+      "currentCoverage": "480p 即最终画质",
+      "disposition": "REJECT",
+      "trigger": "—",
+      "boundary": "—",
+      "ownerLayer": "execution",
+      "implementationFiles": [
+        "knowledge/replication-library/workflows/10-source-video-edit-method.md"
+      ],
+      "testIds": [
+        "PLANNED-not-applicable-rejected"
+      ],
+      "promotionStatus": "REJECTED"
+    },
+    {
+      "methodId": "SE-014",
+      "name": "自动裁掉结尾走样帧",
+      "sourceEvidence": [
+        {
+          "sourceId": "SA-SKILL",
+          "locator": "alter_finish.py --trim-tail"
+        }
+      ],
+      "currentCoverage": "改为截出片段由用户判断（SE-010）",
+      "disposition": "REJECT",
+      "trigger": "—",
+      "boundary": "—",
+      "ownerLayer": "post_processing",
+      "implementationFiles": [
+        "src/domain/video-source-diff.js",
+        "src/services/video-source-diff-service.js",
+        "src/commands/video-diff-check.js"
+      ],
+      "testIds": [
+        "tests/domain/video-source-diff.test.js",
+        "tests/services/video-source-diff-service.test.js"
+      ],
+      "promotionStatus": "REJECTED"
+    },
+    {
+      "methodId": "SE-015",
+      "name": "并发上限 5 个、卡住 15 分钟自动重跑",
+      "sourceEvidence": [
+        {
+          "sourceId": "SA-SKILL",
+          "locator": "references/scenario-mcp.md"
+        }
+      ],
+      "currentCoverage": "Scenario 平台经验；自动付费重试违反底线",
+      "disposition": "REJECT",
+      "trigger": "—",
+      "boundary": "—",
+      "ownerLayer": "execution",
+      "implementationFiles": [
+        "knowledge/replication-library/workflows/10-source-video-edit-method.md"
+      ],
+      "testIds": [
+        "PLANNED-not-applicable-rejected"
+      ],
+      "promotionStatus": "REJECTED"
+    },
+    {
+      "methodId": "SE-016",
+      "name": "通过 Scenario MCP 上传、报价和提交",
+      "sourceEvidence": [
+        {
+          "sourceId": "SA-SKILL",
+          "locator": "SKILL.md; references/scenario-mcp.md"
+        }
+      ],
+      "currentCoverage": "LibTV 只走官方 CLI",
+      "disposition": "REJECT",
+      "trigger": "—",
+      "boundary": "—",
+      "ownerLayer": "execution",
+      "implementationFiles": [
+        "knowledge/replication-library/workflows/10-source-video-edit-method.md"
+      ],
+      "testIds": [
+        "PLANNED-not-applicable-rejected"
+      ],
+      "promotionStatus": "REJECTED"
+    },
+    {
+      "methodId": "SE-017",
+      "name": "视频编辑平替：默认按一页需求表（Wan 3.0 Prime，mixed2video 绑定原片）；需要 videoEdit2video 时点名 Seedance 2.0/2.5",
+      "sourceEvidence": [
+        {
+          "sourceId": "SA-SKILL",
+          "locator": "用户 2026-10-26 确认"
+        }
+      ],
+      "currentCoverage": "10 号卡 Harness 边界第 1 条（2026-11-17 改为引用默认设置）",
+      "disposition": "CONDITIONAL_ADOPT",
+      "trigger": "原视频编辑执行",
+      "boundary": "默认模型以 docs/rules/quick-intake.md 为准；Wan 3.0 Prime 上的原片编辑效果待实测；Seedance 点名使用时说明成本",
+      "ownerLayer": "execution",
+      "implementationFiles": [
+        "src/services/libtv-video-generation-service.js",
+        "src/services/source-modification-execution-service.js"
+      ],
+      "testIds": [
+        "PLANNED-libtv-seedance20-video-edit"
+      ],
+      "promotionStatus": "PLANNED"
+    },
+    {
+      "methodId": "SE-018",
+      "name": "手机素材预处理（HDR、旋转、不稳帧率）",
+      "sourceEvidence": [
+        {
+          "sourceId": "SA-SKILL",
+          "locator": "scripts/alter_probe.py; alter_prep.py"
+        }
+      ],
+      "currentCoverage": "未实现，低优先级",
+      "disposition": "EXPERIMENT",
+      "trigger": "用户使用手机素材时",
+      "boundary": "产物须登记为源派生产物（P02）",
+      "ownerLayer": "source_preparation",
+      "implementationFiles": [
+        "docs/research/drafts/2026-10-25-scenario-alter-intake-plan.md"
+      ],
+      "testIds": [
+        "PLANNED-low-priority"
+      ],
+      "promotionStatus": "PLANNED"
+    },
+    {
+      "methodId": "SE-019",
+      "name": "遇内容或版权过滤不改写提示词绕过",
+      "sourceEvidence": [
+        {
+          "sourceId": "SA-SKILL",
+          "locator": "references/scenario-mcp.md; SKILL.md 常见错误"
+        }
+      ],
+      "currentCoverage": "方法卡避坑点记录；P10 未明文覆盖",
+      "disposition": "CONDITIONAL_ADOPT",
+      "trigger": "生成被平台过滤拒绝",
+      "boundary": "经验条目，不新增规则",
+      "ownerLayer": "operator_practice",
+      "implementationFiles": [
+        "knowledge/replication-library/workflows/10-source-video-edit-method.md"
+      ],
+      "testIds": [
+        "PLANNED-advisory-only"
+      ],
+      "promotionStatus": "CANDIDATE"
+    },
+    {
+      "methodId": "SE-020",
+      "name": "参考图中不放文字、价格、logo，文字后期合成",
+      "sourceEvidence": [
+        {
+          "sourceId": "SA-SKILL",
+          "locator": "SKILL.md 常见错误"
+        }
+      ],
+      "currentCoverage": "P13 排除项",
+      "disposition": "ALREADY_COVERED",
+      "trigger": "所有资产提示词",
+      "boundary": "—",
+      "ownerLayer": "asset_contract",
+      "implementationFiles": [
+        "docs/rules/production/P13.md"
+      ],
+      "testIds": [
+        "PLANNED-already-covered"
+      ],
+      "promotionStatus": "IMPLEMENTED"
+    },
+    {
+      "methodId": "SE-021",
+      "name": "超 30 秒按真实镜头切段，帧精确拼回",
+      "sourceEvidence": [
+        {
+          "sourceId": "SA-SKILL",
+          "locator": "scripts/alter_split.py; alter_assemble.py"
+        }
+      ],
+      "currentCoverage": "现有分段工作流与源时码账本",
+      "disposition": "ALREADY_COVERED",
+      "trigger": "长片",
+      "boundary": "镜头切换检测只作 nonCanonical 粗切参考",
+      "ownerLayer": "segmentation",
+      "implementationFiles": [
+        "src/services/segmentation-workflow-service.js"
+      ],
+      "testIds": [
+        "tests/services/segmentation-workflow-service.test.js"
+      ],
+      "promotionStatus": "IMPLEMENTED"
+    },
+    {
+      "methodId": "SE-022",
+      "name": "帧锁母版：输出第 n 帧=原片第 n 帧，表演幅度 100%，冲突时原片为准",
+      "sourceEvidence": [
+        {
+          "sourceId": "HF-ADIL-BLOGS",
+          "locator": "2026-11-17 01 节 MASTER；2026-10-30 How It Works；2026-09-15 MASTER DIRECTION"
+        }
+      ],
+      "currentCoverage": "补充卡第 1 节",
+      "disposition": "EXPERIMENT",
+      "trigger": "A/C 类整段原片编辑写提示词",
+      "boundary": "候选写法；作者在 Seedance 2.5 上自述，LibTV 与当前默认模型上未验证；授权、480p、声音规则不变",
+      "ownerLayer": "prompt_template",
+      "implementationFiles": [
+        "knowledge/replication-library/workflows/13-frame-lock-rewrite-and-preproduction.md"
+      ],
+      "testIds": [
+        "PLANNED-a-type-frame-lock-vs-storyboard-trial"
+      ],
+      "promotionStatus": "CANDIDATE"
+    },
+    {
+      "methodId": "SE-023",
+      "name": "改动事件锚定台词时间码，状态硬切一帧完成",
+      "sourceEvidence": [
+        {
+          "sourceId": "HF-ADIL-BLOGS",
+          "locator": "2026-11-17 01、04 节"
+        }
+      ],
+      "currentCoverage": "补充卡第 2 节",
+      "disposition": "CONDITIONAL_ADOPT",
+      "trigger": "一次改写含多个事件",
+      "boundary": "候选写法；作者在 Seedance 2.5 上自述，LibTV 与当前默认模型上未验证；授权、480p、声音规则不变",
+      "ownerLayer": "prompt_template",
+      "implementationFiles": [
+        "knowledge/replication-library/workflows/13-frame-lock-rewrite-and-preproduction.md"
+      ],
+      "testIds": [
+        "PLANNED-a-type-frame-lock-vs-storyboard-trial"
+      ],
+      "promotionStatus": "CANDIDATE"
+    },
+    {
+      "methodId": "SE-024",
+      "name": "参考输入不继承清单与'图视频冲突视频赢'",
+      "sourceEvidence": [
+        {
+          "sourceId": "HF-ADIL-BLOGS",
+          "locator": "2026-11-17 01/02/05 节；2026-10-30 04 节 Source roles"
+        }
+      ],
+      "currentCoverage": "补充卡第 3 节；P13 输入绑定已有原则",
+      "disposition": "CONDITIONAL_ADOPT",
+      "trigger": "原片编辑绑定多张参考图",
+      "boundary": "候选写法；作者在 Seedance 2.5 上自述，LibTV 与当前默认模型上未验证；授权、480p、声音规则不变",
+      "ownerLayer": "prompt_template",
+      "implementationFiles": [
+        "knowledge/replication-library/workflows/13-frame-lock-rewrite-and-preproduction.md"
+      ],
+      "testIds": [
+        "PLANNED-a-type-frame-lock-vs-storyboard-trial"
+      ],
+      "promotionStatus": "CANDIDATE"
+    },
+    {
+      "methodId": "SE-025",
+      "name": "首帧当照片编辑陈设，再视频改写加/清道具",
+      "sourceEvidence": [
+        {
+          "sourceId": "HF-ADIL-BLOGS",
+          "locator": "2026-11-17 02 节"
+        }
+      ],
+      "currentCoverage": "补充卡第 4 节；10 号卡目标帧相近",
+      "disposition": "CONDITIONAL_ADOPT",
+      "trigger": "原片中增加或移除陈设",
+      "boundary": "候选写法；作者在 Seedance 2.5 上自述，LibTV 与当前默认模型上未验证；授权、480p、声音规则不变",
+      "ownerLayer": "prompt_template",
+      "implementationFiles": [
+        "knowledge/replication-library/workflows/13-frame-lock-rewrite-and-preproduction.md"
+      ],
+      "testIds": [
+        "PLANNED-a-type-frame-lock-vs-storyboard-trial"
+      ],
+      "promotionStatus": "CANDIDATE"
+    },
+    {
+      "methodId": "SE-026",
+      "name": "新机位：不复制原相机、人优先于相机、视线朝原机位、数字化机位、附静帧揭示空间",
+      "sourceEvidence": [
+        {
+          "sourceId": "HF-ADIL-BLOGS",
+          "locator": "2026-11-17 03 节；2026-10-30 01 节；2026-09-15"
+        }
+      ],
+      "currentCoverage": "补充卡第 5 节",
+      "disposition": "EXPERIMENT",
+      "trigger": "从单机位素材生成新机位或多机位",
+      "boundary": "候选写法；作者在 Seedance 2.5 上自述，LibTV 与当前默认模型上未验证；授权、480p、声音规则不变",
+      "ownerLayer": "prompt_template",
+      "implementationFiles": [
+        "knowledge/replication-library/workflows/13-frame-lock-rewrite-and-preproduction.md"
+      ],
+      "testIds": [
+        "PLANNED-a-type-frame-lock-vs-storyboard-trial"
+      ],
+      "promotionStatus": "CANDIDATE"
+    },
+    {
+      "methodId": "SE-027",
+      "name": "物理位置与画面位置分离、跨切物体状态匹配、新元素限定镜头出现",
+      "sourceEvidence": [
+        {
+          "sourceId": "HF-ADIL-BLOGS",
+          "locator": "2026-09-15 CONTINUITY"
+        }
+      ],
+      "currentCoverage": "补充卡第 5 节",
+      "disposition": "CONDITIONAL_ADOPT",
+      "trigger": "一条素材扩成多机位",
+      "boundary": "候选写法；作者在 Seedance 2.5 上自述，LibTV 与当前默认模型上未验证；授权、480p、声音规则不变",
+      "ownerLayer": "prompt_template",
+      "implementationFiles": [
+        "knowledge/replication-library/workflows/13-frame-lock-rewrite-and-preproduction.md"
+      ],
+      "testIds": [
+        "PLANNED-a-type-frame-lock-vs-storyboard-trial"
+      ],
+      "promotionStatus": "CANDIDATE"
+    },
+    {
+      "methodId": "SE-028",
+      "name": "改光扩散时序、文字参考帧加逐物 HEX 调色",
+      "sourceEvidence": [
+        {
+          "sourceId": "HF-ADIL-BLOGS",
+          "locator": "2026-11-17 04 节；2026-10-30 05 节"
+        }
+      ],
+      "currentCoverage": "补充卡第 6 节",
+      "disposition": "CONDITIONAL_ADOPT",
+      "trigger": "原片改光或调色",
+      "boundary": "候选写法；作者在 Seedance 2.5 上自述，LibTV 与当前默认模型上未验证；授权、480p、声音规则不变",
+      "ownerLayer": "prompt_template",
+      "implementationFiles": [
+        "knowledge/replication-library/workflows/13-frame-lock-rewrite-and-preproduction.md"
+      ],
+      "testIds": [
+        "PLANNED-a-type-frame-lock-vs-storyboard-trial"
+      ],
+      "promotionStatus": "CANDIDATE"
+    },
+    {
+      "methodId": "SE-029",
+      "name": "先去身份（模糊头/假人头）再注入新身份；转头视频作身份参考",
+      "sourceEvidence": [
+        {
+          "sourceId": "HF-ADIL-BLOGS",
+          "locator": "2026-11-04 Shot 01、Shot 12"
+        }
+      ],
+      "currentCoverage": "补充卡第 7 节；白灰假模同原理",
+      "disposition": "EXPERIMENT",
+      "trigger": "换人后原片身份残留",
+      "boundary": "候选写法；作者在 Seedance 2.5 上自述，LibTV 与当前默认模型上未验证；授权、480p、声音规则不变",
+      "ownerLayer": "prompt_template",
+      "implementationFiles": [
+        "knowledge/replication-library/workflows/13-frame-lock-rewrite-and-preproduction.md"
+      ],
+      "testIds": [
+        "PLANNED-identity-residue-two-step-trial"
+      ],
+      "promotionStatus": "CANDIDATE"
+    },
+    {
+      "methodId": "SE-030",
+      "name": "失败清单来自失败结果、写入上一版被拒原因、结尾复述",
+      "sourceEvidence": [
+        {
+          "sourceId": "HF-ADIL-BLOGS",
+          "locator": "2026-10-30 How It Works、04 节 Step 2；2026-11-17 各节 FAILURE/ONE MORE TIME"
+        }
+      ],
+      "currentCoverage": "补充卡第 8 节；与 ai-video-qa-rework-brief 衔接",
+      "disposition": "ADOPT",
+      "trigger": "任何原片编辑重做",
+      "boundary": "写法采纳；不放宽授权与重试规则",
+      "ownerLayer": "prompt_template",
+      "implementationFiles": [
+        "knowledge/replication-library/workflows/13-frame-lock-rewrite-and-preproduction.md"
+      ],
+      "testIds": [
+        "PLANNED-rework-prompt-failure-list-usage"
+      ],
+      "promotionStatus": "CANDIDATE"
+    },
+    {
+      "methodId": "SE-031",
+      "name": "源片段时间拉伸后再改写",
+      "sourceEvidence": [
+        {
+          "sourceId": "HF-ADIL-BLOGS",
+          "locator": "2026-11-04 Shot 04"
+        }
+      ],
+      "currentCoverage": "补充卡第 9 节",
+      "disposition": "EXPERIMENT",
+      "trigger": "动作过快难以生成的短段",
+      "boundary": "候选写法；作者在 Seedance 2.5 上自述，LibTV 与当前默认模型上未验证；授权、480p、声音规则不变",
+      "ownerLayer": "prompt_template",
+      "implementationFiles": [
+        "knowledge/replication-library/workflows/13-frame-lock-rewrite-and-preproduction.md"
+      ],
+      "testIds": [
+        "PLANNED-a-type-frame-lock-vs-storyboard-trial"
+      ],
+      "promotionStatus": "CANDIDATE"
+    },
+    {
+      "methodId": "SE-032",
+      "name": "Voice Change 后期换声",
+      "sourceEvidence": [
+        {
+          "sourceId": "HF-ADIL-BLOGS",
+          "locator": "2026-11-07 The Bear's Interview"
+        }
+      ],
+      "currentCoverage": "不采纳",
+      "disposition": "REJECT",
+      "trigger": "—",
+      "boundary": "违反声音只在生成时完成",
+      "ownerLayer": "prompt_template",
+      "implementationFiles": [
+        "knowledge/replication-library/workflows/13-frame-lock-rewrite-and-preproduction.md"
+      ],
+      "testIds": [
+        "docs/rules/audio-at-generation.md"
+      ],
+      "promotionStatus": "CANDIDATE"
+    },
+    {
+      "methodId": "SE-033",
+      "name": "Genjutsu 动作迁移/换物模式",
+      "sourceEvidence": [
+        {
+          "sourceId": "HF-ADIL-BLOGS",
+          "locator": "2026-10-30 03、04 节"
+        }
+      ],
+      "currentCoverage": "LibTV 对应能力未核实",
+      "disposition": "UNVERIFIED",
+      "trigger": "换地点、换物",
+      "boundary": "Higgsfield 平台功能，须先用 LibTV CLI 核实",
+      "ownerLayer": "prompt_template",
+      "implementationFiles": [
+        "knowledge/replication-library/workflows/13-frame-lock-rewrite-and-preproduction.md"
+      ],
+      "testIds": [
+        "PLANNED-libtv-capability-check"
+      ],
+      "promotionStatus": "CANDIDATE"
+    }
+  ]
+}

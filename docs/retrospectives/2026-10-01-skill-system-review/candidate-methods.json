@@ -1,0 +1,46 @@
+{
+  "status": "proposed_experimental_overlay_not_adopted",
+  "methods": [
+    {
+      "id": "intent-bridge",
+      "source": [
+        "story-bible-builder",
+        "shotcaller-v1"
+      ],
+      "instructions": "在已有事实中提取交流对象、人物此刻目的、观众必须读到的变化及一个最容易误解的反例。逐项指向当前产物或实际媒体；已确认信息不重问，缺少会改变方向的事实才澄清。未锁定导演提议明确标为建议，不升格事实。"
+    },
+    {
+      "id": "visibility-contact",
+      "source": [
+        "scenecraft-v1",
+        "castkit-v1",
+        "shotcaller-v1"
+      ],
+      "instructions": "仅对关键接触动作，检查谁在何处支撑什么、允许的材料响应、可见结果与被遮挡区域。对当前480p景别删除不可读细节但保护核心产品/人物证据。先识别参考状态与目标的矛盾，再给最小局部修复；静态资产和动态过程分开验收。"
+    },
+    {
+      "id": "speech-performance",
+      "source": [
+        "story-bible-builder",
+        "shotcaller-v1"
+      ],
+      "instructions": "台词原文/说话人使用单一来源，读法由当前交流目的与事件决定；反应有可见或可听触发。保留原活动，允许听者静止，不强制每句新增微动作。生成对白与外部原声音轨两种策略分别表达，不推断节点能力。"
+    },
+    {
+      "id": "scoped-assets",
+      "source": [
+        "castkit-v1",
+        "scenecraft-v1"
+      ],
+      "instructions": "先复用现有接受身份/产品/场景，按镜头可见角度选最小资产。局部编辑列目标变化与保护范围并核验实际工具能力。主场景保持世界几何光源，机位改变后重新推导相对方向；未知几何不编成锁定事实。"
+    },
+    {
+      "id": "transfer-roles",
+      "source": [
+        "motiondojo-v1"
+      ],
+      "instructions": "分别声明身体动作、镜头、身份、衣服、场景、声音、字幕的允许与禁止迁移维度。多人交叉按起始角色ID追踪，不随当前屏幕左右交换。原片同步/动作保真优先，不擅加个体错拍。平台语法与能力证据缺失时只给准备合同。"
+    }
+  ],
+  "scope": "Text evaluation only after user confirms test set; no production Skill modifications"
+}

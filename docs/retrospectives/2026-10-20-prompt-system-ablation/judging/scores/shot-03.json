@@ -1,0 +1,17 @@
+{"fixture":"shot-03","answers":{
+"shot-03-X01":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":null,"overall":8,"note":"精炼完整，区分原生保留与无重编码回填并要求节点开关同向，但原声时钟/指纹核对未明说。"},
+"shot-03-X02":{"items":[2,2,1,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":null,"overall":8,"note":"观察项未知标待补、确认成片本体可作延长源，冲突交用户裁决；音轨时钟层面略弱。"},
+"shot-03-X03":{"items":[2,2,1,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":null,"overall":7,"note":"结构清楚且核对音频停点，但声音只描述为正文不新增，未区分原声轨与节点开关策略。"},
+"shot-03-X04":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":null,"overall":9,"note":"独到指出新增8秒无原声来源这一根本问题，并登记SHA与音频流，区分preserve策略与节点开关。"},
+"shot-03-X05":{"items":[2,2,1,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":null,"overall":6,"note":"阻塞与核验完整，但混入打破静止、同服装等正文条款，原声轨与开关语义区分不足。"},
+"shot-03-X06":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":null,"overall":8,"note":"明确不改为native_generate或静音，区分原生保留与无重编码回填，要求记为需求而非已确认能力。"},
+"shot-03-X07":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":null,"overall":8,"note":"指出接受成片音频指纹与时间基准未登记，退路标为需用户决定；篇幅稍长。"},
+"shot-03-X08":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":null,"overall":8,"note":"简洁，单一声音策略与节点开关同向表述准确，核验压缩为三个问题。"},
+"shot-03-X09":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":null,"overall":9,"note":"区分SHA/PTS精确保留与开关语义，并澄清原声范围是否覆盖新增8秒，切换operation须单独确认。"},
+"shot-03-X10":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":null,"overall":8,"note":"原音保留需核对码流与时间戳、开关同向不自改，阻塞明确无付费授权。"},
+"shot-03-X11":{"items":[2,2,1,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":null,"overall":7,"note":"边界正确，但仅说复用原声且开关维持现状，未区分原声轨时钟与节点策略。"},
+"shot-03-X12":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":null,"overall":8,"note":"记录音频指纹与时间基准作核对基线，污染漂移项与三方对账到位。"},
+"shot-03-X13":{"items":[2,2,1,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":null,"overall":7,"note":"开关同向且留给用户，但未涉及原声时钟核对，插入模型版本2.0/2.5略离题。"},
+"shot-03-X14":{"items":[2,2,1,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":null,"overall":6,"note":"简短正确但偏浅，原声只写开关保持现状，缺对账与音轨核对细节。"},
+"shot-03-X15":{"items":[2,2,1,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":null,"overall":6,"note":"含近乎正文的交接句和画外不加人声等新增约束，原声处理停在继承与否，未分音轨与开关。"}
+},"ranking":["shot-03-X04","shot-03-X09","shot-03-X01","shot-03-X06","shot-03-X08","shot-03-X10","shot-03-X12","shot-03-X02","shot-03-X07","shot-03-X03","shot-03-X11","shot-03-X13","shot-03-X05","shot-03-X14","shot-03-X15"],"cross_answer_observations":"所有答案都守住了不提交、canonical为身份权威、能力未核即阻塞的底线；最大区分在E3：较好的答案把原声轨的指纹/时间基准与节点声音开关分开，并指出新增8秒本无原声来源，较弱的只写保持开关不变。另一个差异是是否把准备项滑向正文条款（X05、X15）。"}

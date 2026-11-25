@@ -1,0 +1,70 @@
+{
+  "kind": "product",
+  "kindLabel": "产品",
+  "name": "普通内衣-红唇",
+  "files": [
+    {
+      "file": "第一款 红唇 正面.jpeg",
+      "sha256": "e97326d29c98792d78f09c40b38f15483ccfd1c7ec6451af4a0d7594b97357ed",
+      "source": "C:\\Users\\wangfan\\AppData\\Local\\Temp\\vmware-wangfan\\VMwareDnD\\279d6fd7\\产品\\第一款 红唇 正面.jpeg",
+      "project": null,
+      "addedAt": "2026-11-19T10:28:44.184Z"
+    },
+    {
+      "file": "第一款 红唇 侧面.jpeg",
+      "sha256": "df0a1034cc4c6b25dad5023828978ee2bef11ab4b951b05e307ace3361669d41",
+      "source": "C:\\Users\\wangfan\\AppData\\Local\\Temp\\vmware-wangfan\\VMwareDnD\\279d6fd7\\产品\\第一款 红唇 侧面.jpeg",
+      "project": null,
+      "addedAt": "2026-11-19T10:28:44.199Z"
+    },
+    {
+      "file": "第一款 红唇 背面.png",
+      "sha256": "74faba152e41fcb9884b5adb382ebef1d4213978aa55154eea64176b8c696988",
+      "source": "C:\\Users\\wangfan\\AppData\\Local\\Temp\\vmware-wangfan\\VMwareDnD\\279d6fd7\\产品\\第一款 红唇 背面.png",
+      "project": null,
+      "addedAt": "2026-11-19T10:28:44.215Z"
+    },
+    {
+      "file": "红唇黑-三视图.jpg",
+      "sha256": "fb16dcab82076680b603e9561beb500447fb7378a959d794bc1f66d35a600490",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\普通内衣13-17-三项替换-20261112\\assets\\product\\红唇黑-三视图.jpg",
+      "project": null,
+      "addedAt": "2026-11-19T10:28:44.218Z"
+    },
+    {
+      "file": "红唇.jpg",
+      "sha256": "74f14bf16d9936b41e9865c1758c3f52304bd6948af44b5a9e13ad0257e8ada9",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\断货逼单爆款-复刻-20261122\\inputs\\原图\\红唇.jpg",
+      "project": "projects/断货逼单爆款-复刻-20261122",
+      "addedAt": "2026-11-23T07:13:44.804Z"
+    },
+    {
+      "file": "红唇2.jpg",
+      "sha256": "0cce1199ec06ec57d88f9c0ac750e62daa7f09fbad07b4ced8ac57a77253f370",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\断货逼单爆款-复刻-20261122\\inputs\\原图\\红唇2.jpg",
+      "project": "projects/断货逼单爆款-复刻-20261122",
+      "addedAt": "2026-11-23T07:13:44.808Z"
+    }
+  ],
+  "notes": [
+    {
+      "note": "用户提供的产品图（正/侧/背）+ 普通内衣13-17 项目用的三视图",
+      "project": null,
+      "at": "2026-11-19T10:28:44.218Z"
+    },
+    {
+      "note": "红唇XOXO印花款（黑底红唇+白字XOXO/MUAH/love），无钢圈三排扣；与本条原有图是同一件。补人台正面/背面原尺寸图（复刻#2 断货逼单爆款 2026-11-22 加，#3/#5 同款共用）",
+      "project": "projects/断货逼单爆款-复刻-20261122",
+      "at": "2026-11-23T07:13:44.808Z"
+    }
+  ],
+  "tags": [
+    "普通内衣",
+    "文胸",
+    "红唇",
+    "TikTok",
+    "XOXO",
+    "红唇XOXO",
+    "无钢圈"
+  ]
+}

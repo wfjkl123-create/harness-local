@@ -1,0 +1,46 @@
+{
+  "kind": "scene",
+  "kindLabel": "场景",
+  "name": "米白卧室-书桌粉玩偶-床",
+  "files": [
+    {
+      "file": "背景-高清.png",
+      "sha256": "963e6f042202d82290a0a347b082fe6b415e8525c00b1ef21c12d618417613a9",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\同材质同款式爆款-复刻-20261122\\work\\bg\\背景-高清.png",
+      "project": null,
+      "addedAt": "2026-11-23T07:04:58.685Z"
+    },
+    {
+      "file": "背景-去状态栏-原尺寸.png",
+      "sha256": "d9346625868ed9be386f3ff7ed8904de05beeab5e686bc2516a23ba51ba6e8d6",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\同材质同款式爆款-复刻-20261122\\work\\bg\\背景-去状态栏-原尺寸.png",
+      "project": null,
+      "addedAt": "2026-11-23T07:04:59.038Z"
+    },
+    {
+      "file": "背景-高清-去天花板.png",
+      "sha256": "c74a613ddc2e13f02c3059ba0572d9290f24c61c820cbcbc5c7b37f61665519d",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\同材质同款式爆款-复刻-20261122\\work\\bg\\背景-高清-去天花板.png",
+      "project": null,
+      "addedAt": "2026-11-23T08:45:00.837Z"
+    }
+  ],
+  "notes": [
+    {
+      "note": "用户给的背景图 image(11)：裁掉手机状态栏；高清版为 Seedream 只提清晰度（构图物件不变）。天花板有红色喷淋头，取景别带天花板",
+      "project": null,
+      "at": "2026-11-23T07:04:58.685Z"
+    },
+    {
+      "note": "用户给的背景图 image(11)：裁掉手机状态栏；高清版为 Seedream 只提清晰度（构图物件不变）。天花板有红色喷淋头，取景别带天花板",
+      "project": null,
+      "at": "2026-11-23T07:04:59.038Z"
+    },
+    {
+      "note": "高清版裁掉天花板和喷淋头（2026-11-23）；绑视频时优先用这张",
+      "project": null,
+      "at": "2026-11-23T08:45:00.837Z"
+    }
+  ],
+  "tags": []
+}

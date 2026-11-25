@@ -1,0 +1,45 @@
+{
+  "reviewedFingerprints": {
+    "拆解与优化路线.md": "6cac505be7c42d9c91af4507246a891383ca92709a811c81bc66048d554ac53f",
+    "test-prompts.json": "c6dc7c2bea797aef54488fb444ecc8040d07eee1fdd7eb0f49b671a593eb2367",
+    "source-manifest.json": "c3adb89de3ebfc537fd4cdaaa950987211e450c24db0da5629d09b9b87bd6bfc",
+    "experiment-contract.json": "ad84c463040288f266a3d89db3345ae892a0f5e1794fbec5f3e90d9ab40af800",
+    "candidate-methods.json": "6b1fb3f913b0999569732c0871a9f0b0680001801aa41366cc6459346a5aff6f",
+    "current-context-manifest.json": "ee73c666d3ad554c236e1a61798adc27c70510057f69f79112d5358f2927fcaa",
+    "execution-fixtures.json": "82c291ee6aa1333e356e926a68d07f12bbe4f5e67ed9d743a2183285ff837ca3",
+    "common-experiment-constraints.json": "456e717b003a4220a7c4ffe729b4ce8e4765c3db296f9ad677ce80a6bc70fe81"
+  },
+  "selfCheck": {
+    "scope": "source teardown and test design only",
+    "sourceHashes": "9/9 verified",
+    "currentContextHashes": "19/19 verified",
+    "fixtures": "22 unique cases; evaluator inputs exclude expected",
+    "pageControls": "node syntax check passed; explicit click only",
+    "noQualityClaim": "No effect score, generation, paid operation or adoption performed"
+  },
+  "reviews": [
+    {
+      "path": "requirements_and_source_fidelity",
+      "agent": "review_fidelity",
+      "result": "PASS",
+      "scope": "final v2 source fidelity; count issue fixed"
+    },
+    {
+      "path": "directing_performance_and_causality",
+      "agent": "review_directing",
+      "result": "PASS",
+      "scope": "final v2 experiment design; neutral probes, unknown geometry, allowed material deformation fixed"
+    },
+    {
+      "path": "delivery_and_authorization_boundaries",
+      "agent": "architecture_audit",
+      "result": "PASS",
+      "scope": "final v2 integrity; frozen arms, fair conditions, explicit skill link fixed"
+    }
+  ],
+  "display": "三条独立复核路径已通过本轮拆解与实验设计的静态审查；已修复计数、实验公平性、区分题和空间未知项。该PASS不代表候选方法已有效、成片质量已提高或抽卡已减少。",
+  "limits": [
+    "Historical videos were not fully replayed in this review.",
+    "No baseline/effect test has run; test set confirmation remains pending."
+  ]
+}

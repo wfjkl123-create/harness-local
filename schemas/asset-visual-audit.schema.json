@@ -1,0 +1,246 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "asset-visual-audit.schema.json",
+  "title": "Multimodal Asset Visual Audit",
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "assetId",
+    "assetType",
+    "assetRevision",
+    "assetSha256",
+    "decision",
+    "inspectionMode",
+    "inspectorContextMode",
+    "inspectorTaskId",
+    "observedIdentityCount",
+    "checks",
+    "blockerCount",
+    "reviewedAt"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": ".*\\S.*"
+    },
+    "kind": {
+      "const": "asset_visual_audit"
+    },
+    "assetId": {
+      "type": "string",
+      "pattern": ".*\\S.*"
+    },
+    "assetType": {
+      "type": "string",
+      "pattern": ".*\\S.*"
+    },
+    "assetRevision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "assetSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "decision": {
+      "enum": [
+        "PASS",
+        "FAIL"
+      ]
+    },
+    "inspectionMode": {
+      "enum": ["multimodal_pixels", "multimodal_audio"]
+    },
+    "inspectorContextMode": {
+      "const": "clean_zero_context"
+    },
+    "inspectorTaskId": {
+      "type": "string",
+      "pattern": ".*\\S.*"
+    },
+    "observedIdentityCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "result",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": ".*\\S.*"
+          },
+          "result": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "NA"
+            ]
+          },
+          "evidence": {
+            "type": "string",
+            "pattern": ".*\\S.*"
+          },
+          "impact": {
+            "type": "string"
+          },
+          "correction": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "blockerCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "reviewedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "mediaKind": {
+      "enum": [
+        "image",
+        "video",
+        "audio",
+        "svg"
+      ]
+    },
+    "segmentId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourcePreservation": {
+      "type": "object",
+      "required": [
+        "kind",
+        "referenceVideoId",
+        "referenceVideoSha256",
+        "storyPlanId",
+        "storyPlanSha256",
+        "capabilityManifestId",
+        "capabilityManifestSha256",
+        "segmentId",
+        "characterIds"
+      ],
+      "properties": {
+        "kind": {
+          "const": "source_preservation"
+        },
+        "referenceVideoId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "storyPlanId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "capabilityManifestId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "segmentId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "referenceVideoSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "storyPlanSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "capabilityManifestSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "characterIds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "sourceFaceCrop": {
+      "$ref": "source-face-crop.schema.json"
+    },
+    "characterId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceFaceCropVerified": {
+      "type": "boolean"
+    },
+    "postproductionText": {
+      "$ref": "postproduction-text-layer.schema.json"
+    },
+    "postproductionTextVerified": {
+      "type": "boolean"
+    },
+    "generationInputAllowed": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "assetType": {
+            "const": "character_identity_source_face_crop_v1"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "sourceFaceCrop",
+          "characterId",
+          "mediaKind"
+        ],
+        "properties": {
+          "mediaKind": {
+            "const": "image"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "assetType": {
+            "const": "postproduction_text_layer_v1"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "postproductionText",
+          "mediaKind"
+        ],
+        "properties": {
+          "mediaKind": {
+            "const": "svg"
+          },
+          "generationInputAllowed": {
+            "const": false
+          }
+        }
+      }
+    }
+  ]
+}

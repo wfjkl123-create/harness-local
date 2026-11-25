@@ -1,0 +1,12 @@
+{
+  "id": "review-c22cd8f8-f3c0-4ad5-946f-1f6483b78b7c",
+  "artifactId": "source-modification-package-segment-002-unit-001-mask-v1",
+  "decision": "approved",
+  "note": "system: source-aligned tight-mask package; generated sound remains enabled",
+  "correction": null,
+  "createdAt": "2026-09-09T12:23:01.204Z",
+  "actor": "system",
+  "autoLocked": true,
+  "submittedArtifactSha256": "ffde3dd675ac1cffce2dd605fcb9324593901f067469a437425dcf0d6c932af5",
+  "artifactSha256": "ffde3dd675ac1cffce2dd605fcb9324593901f067469a437425dcf0d6c932af5"
+}

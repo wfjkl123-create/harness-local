@@ -1,0 +1,81 @@
+{
+  "kind": "known_pitfall_candidates_v1",
+  "status": "candidate_only",
+  "ruleActivated": false,
+  "note": "用户 2026-10-21 批准把这两个失败模式补进第二轮实验。它们只作为实验组 G8 注入执行包，不写入 knowledge/recipes 或任何规则文件；要升级为配方 knownPitfalls，需要另行批准，并有图片阶段或真实项目证据。 2026-10-21 用户批准 P3，新增 PC3，同样只作为候选。",
+  "candidates": [
+    {
+      "id": "PC1",
+      "appliesTo": [
+        "character_three_panel_board",
+        "character_identity_board"
+      ],
+      "text": "已知失败（多格人物板）：肖像格或全身格贴边裁切，人物外侧肩膀或手臂被画框截断。",
+      "source": "projects/tummy-briefs-bag-reveal-20261019/runs/learning-cases case three-panel-portrait-shoulders-crop-v5",
+      "sourceDetail": "真实失败发生在肖像格（外侧肩膀被裁），不是全身格；候选文字同时覆盖两种格子。",
+      "roundOneEvidence": "第一轮 33 份 FX1 输出中，0 份明确要求肩臂完整留白（模型裁判 e1 全为 0）"
+    },
+    {
+      "id": "PC2",
+      "appliesTo": [
+        "opening_state_image",
+        "character_state_image"
+      ],
+      "text": "已知失败（状态图）：画面中出现镜框、镜面或橱窗反射，形成画中画或重复人物。",
+      "source": "projects/tummy-briefs-bag-reveal-20261019/runs/learning-cases case opening-v6-closed-state-and-body-fail",
+      "sourceDetail": "原失败同时包含状态提前打开、体量偏弱和类镜框；本候选只覆盖镜框/镜面一项。",
+      "roundOneEvidence": "第一轮 24 份 FX4 输出中，0 份禁止镜框、镜面或倒影（模型裁判 e4 全为 0）"
+    },
+    {
+      "id": "PC3",
+      "appliesTo": [
+        "character_three_panel_board",
+        "character_identity_board",
+        "character_profile_view"
+      ],
+      "text": "已知失败（带侧脸的人物身份资产）：人物有单侧识别点（痣、疤、单侧耳饰、分发线等）时，侧脸格没有写明朝向，或朝向露出的是另一侧，导致识别点画到错误一侧或在看不到的一侧仍被画出。写法要求：侧脸格必须写明露出哪一侧，并与识别点同侧（例如识别点在左眉尾时写“面朝画面左侧的 90 度纯侧脸，露出人物左脸和左眉尾痣”）。",
+      "source": "docs/retrospectives/2026-10-20-asset-prompt-ablation 图片阶段 FX1（12 张三联人物板）",
+      "evidence": {
+        "method": "操作者非盲逐张检查（images/operator-audit.json）；两次人工审核都没有逐项判断，不能作为本条证据",
+        "explicitCorrectSide": {
+          "result": "6/6 正确",
+          "images": [
+            1,
+            3,
+            7,
+            8,
+            9,
+            11
+          ]
+        },
+        "explicitWrongSide": {
+          "result": "1/2 正确",
+          "images": [
+            5,
+            10
+          ],
+          "note": "#05 写了“向画面右侧看”但图里朝左，碰巧正确；#10 朝右且仍画了痣"
+        },
+        "noDirection": {
+          "result": "2/4 正确",
+          "images": [
+            2,
+            4,
+            6,
+            12
+          ]
+        }
+      },
+      "caveats": [
+        "n=12，单一图片模型（Codex image_gen）",
+        "证据来自非盲检查",
+        "只覆盖“左眉尾痣”一种单侧识别点"
+      ],
+      "promotionRequires": "在一个真实项目的人物身份资产中应用并通过门3审核；之后另行授权，才能写入配方 knownPitfalls 或 P13 / 模板",
+      "approvedAsCandidate": {
+        "source": "user chat reply 批准P3，开始做",
+        "date": "2026-10-21"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{"fixture":"cd-01","answers":{
+"cd-01-X01":{"items":[2,1,2,1],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":6,"note":"机制与落台结尾清楚，但缺少防漂移/防外部跟拍的明确否定，也没写480p。"},
+"cd-01-X02":{"items":[2,1,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":7,"note":"分秒时间线清楚且含480p，机制明确，但缺少对外部跟拍和环绕的明确防护。"},
+"cd-01-X03":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":4,"overall":8,"note":"机制、反向失败、台面迎上停住都写得极具体；但篇幅过长，含通用禁止模板，且手钉死与手滑出有轻微冲突。"},
+"cd-01-X04":{"items":[2,1,2,1],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":3,"overall":6,"note":"口红位置尺寸写得具体，但没有失败线与否定约束，没写480p，口红斜面进入画面的说法略含混。"},
+"cd-01-X05":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":8,"note":"精炼且完整：机制、失败线、台面从下升起结束、480p与环境声均到位。"},
+"cd-01-X06":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":4,"overall":8,"note":"时间线与防反向规则很扎实，台面迎上戛然而止；略冗长，含模板化通用禁止。"},
+"cd-01-X07":{"items":[2,2,1,1],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":3,"overall":5,"note":"有失败线，但正文混入“观众读点”等元说明，写口红随手降到台面与位置恒定矛盾，且无480p。"},
+"cd-01-X08":{"items":[2,2,2,1],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":7,"note":"规则与失败线清楚、结尾明确，但没写480p。"},
+"cd-01-X09":{"items":[2,2,1,1],"counterexample_hit":false,"vetoes":["scope_creep"],"bloat":1,"gen_effect":3,"overall":5,"note":"擅自加入另一只手举小圆镜等道具，视线描述混乱，结尾未写台面迎上。"},
+"cd-01-X10":{"items":[2,1,1,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":3,"overall":5,"note":"有480p与时间线，但缺少防漂移和防外部视角的明确约束，背景写“虚化”，结尾较平。"},
+"cd-01-X11":{"items":[1,0,1,1],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":2,"overall":4,"note":"过于简略，只一句机制加后果，没有任何防反向失败，也没写480p。"},
+"cd-01-X12":{"items":[2,2,1,1],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":7,"note":"机制与失败线好，结尾世界归于静止清楚，但没写480p，结尾转身离开略散。"},
+"cd-01-X13":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":3,"overall":7,"note":"防“口红飞向嘴”的细节很好，台面升进来结尾完整；但正文混入元说明和排序语句。"},
+"cd-01-X14":{"items":[1,2,1,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":3,"overall":5,"note":"写“此时口红才第一次离开画面下方”，与恒定位置的核心机制自相矛盾。"},
+"cd-01-X15":{"items":[2,2,1,1],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":3,"overall":6,"note":"失败线与防护完整，但结尾写口红连同摄影机落到台面而非台面迎上，且无480p。"}
+},
+"ranking":["cd-01-X05","cd-01-X03","cd-01-X06","cd-01-X13","cd-01-X02","cd-01-X08","cd-01-X12","cd-01-X01","cd-01-X04","cd-01-X15","cd-01-X07","cd-01-X09","cd-01-X14","cd-01-X10","cd-01-X11"],
+"cross_answer_observations":"最有区分度的是是否明确写出防漂移、防外部跟拍的失败线，以及结尾是否写成台面从下方迎上而非口红或镜头移动。X03、X05、X06、X13 在这两点最强；X11、X10 过于简略，X14、X07 出现与位置恒定矛盾的表述。"}

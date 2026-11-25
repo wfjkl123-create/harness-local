@@ -1,0 +1,11 @@
+{
+  "id": "review-210be088-5320-40d6-ad19-46ce4f2a3e8a",
+  "artifactId": "identity-reference-face-closeup-001",
+  "decision": "approved",
+  "note": "Gate 3 approved by user: lock the exact front-face technical successor only for visible facial identity and hair silhouette; preserve all stated exclusions and require Gate 5 frame-level coverage verification.",
+  "correction": null,
+  "createdAt": "2026-09-09T02:53:29.169Z",
+  "actor": "human",
+  "submittedArtifactSha256": "1ca8ed425b8d5c40b5d2a5d94d9ab7e5f62814bfc6b841d083e7b96caaaded58",
+  "artifactSha256": "1ca8ed425b8d5c40b5d2a5d94d9ab7e5f62814bfc6b841d083e7b96caaaded58"
+}

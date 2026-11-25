@@ -1,0 +1,3 @@
+# Compact image-heavy project sessions before accumulated history approaches
+# the model's default window. Original media and project records stay on disk.
+model_auto_compact_token_limit = 120000

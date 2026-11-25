@@ -1,0 +1,29 @@
+{
+  "fixture": "FX3",
+  "variant": "-G4",
+  "sample": 3,
+  "packSha256": "489179bcab46e027c37b08b2680c29b4cf33e9e12ed0bc030d90baae2cbc8fd6",
+  "model": "gpt-6-sol",
+  "status": "valid",
+  "outputFile": "runs/FX3/-G4/r3.a1.txt",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started": "2026-10-21T02:20:59.946Z",
+      "exitCode": 0,
+      "status": "valid",
+      "itemTypes": {
+        "error": 1,
+        "agent_message": 1
+      },
+      "usage": {
+        "input_tokens": 31714,
+        "cached_input_tokens": 12800,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 925,
+        "reasoning_output_tokens": 325
+      },
+      "outputSha256": "2250e1a8f952cc7d7d3366297b3135274e1f5967638da4834da6b245bd2d9e32"
+    }
+  ]
+}

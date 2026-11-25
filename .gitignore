@@ -1,0 +1,49 @@
+.superpowers/
+.lavish/
+.worktrees/
+._*
+.env
+.env.*
+!.env.example
+
+# 电影方法库的大体积视频，只在本地保留（清单里有 SHA）
+knowledge/cinematic-playbook/sources/media/
+knowledge/cinematic-playbook/sources/originals/*.mp4
+
+# 本地生产数据与产物（体积大，留在本地）
+/projects/
+/outputs/
+/output/
+/artifacts/
+/deliverables/
+/deliveries/
+/work/
+/workbench/
+/tmp/
+/.tmp/
+/.tmp-*
+/undefined/
+
+# 工具运行时与依赖
+/.harness-studio/
+/.hypit/
+/.libtv/
+/.codex-task/
+/.playwright-mcp/
+node_modules/
+__pycache__/
+/tools/vendor/
+/tools/libtv-chatgpt-mcp/outputs/
+
+# 原子写残留
+*.json.tmp
+/tools/libtv-chatgpt-mcp/verification.json
+
+# 2026-11-25 新建仓库时补：本机运行文件、虚拟环境、交付打包、模型权重
+**/.venv/
+/Microsoft/
+/交付打包*/
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+.claude/hooks/.verify-stamp
+tools/depth-onnx/models/

@@ -1,0 +1,1917 @@
+{
+  "projectId": "mom-bra-first34-koc-remake-001",
+  "workflowVersion": 2,
+  "realismContractsVersion": 2,
+  "realismContractsWriteMode": "enabled",
+  "phase": "story_plan_review",
+  "activeSegmentId": null,
+  "blockedReason": null,
+  "artifacts": [
+    {
+      "id": "source-001",
+      "type": "reference_video",
+      "revision": 1,
+      "status": "locked",
+      "path": "brief/reference/source-001-c04c91890456.mp4",
+      "sourceMimeType": "video/mp4",
+      "sourceInputSha256": "c04c918904563afaa7245864ccfd8feb0d33d278fe82693940e26358d3c209d0",
+      "sha256": "c04c918904563afaa7245864ccfd8feb0d33d278fe82693940e26358d3c209d0",
+      "lockedByReviewId": "review-91ab1c5e-d2c8-4859-9b0a-3085ff594750"
+    },
+    {
+      "id": "creative-brief-v1",
+      "type": "creative_brief",
+      "revision": 1,
+      "status": "locked",
+      "path": "planning/creative-briefs/creative-brief-v1.json",
+      "sha256": "d138b607bac2e358ea8ef9ca1654b0a73f10951b4b5d5357e0d75a2c59d0791e",
+      "lockedByReviewId": "review-7ffd1bae-41ba-4981-ade9-1efaabad65aa",
+      "invalidatedByScopeRevisionId": "direction-revision-2",
+      "invalidationReason": "用户明确改为前34秒全片产品与全体可见人脸替换，包含B-roll；KOC的A-roll-only/B-roll-preserve合同不再适用"
+    },
+    {
+      "id": "source-001-first34-authority-scope-v1",
+      "type": "reference_video",
+      "revision": 1,
+      "status": "locked",
+      "path": "brief/reference/source-001-first34-authority-scope-v1.mp4",
+      "sourceMimeType": "video/mp4",
+      "sourceInputSha256": "c04c918904563afaa7245864ccfd8feb0d33d278fe82693940e26358d3c209d0",
+      "sourceRange": {
+        "startSec": 0,
+        "endSec": 34,
+        "videoFrameRange": {
+          "startInclusive": 0,
+          "endExclusive": 1020,
+          "frameRate": "30/1"
+        },
+        "derivation": "decoded-frame trim with lossless H.264 video encoding; scope exists only for source analysis and KOC control preparation. Final B-roll and audio must be reinserted from the locked full source-001 at the same frame/time range."
+      },
+      "sha256": "eda91b45eb3e589a19c0c48786c7be13cfa8fc0d38b048688a0da75c046227d5",
+      "lockedByReviewId": "review-7ca590f0-b793-4b7e-8c10-8075659dc772"
+    },
+    {
+      "id": "source-facts-v1-5cea27020713",
+      "type": "source_fact_analysis",
+      "revision": 1,
+      "status": "locked",
+      "path": "planning/source-facts/source-facts-v1-5cea27020713.json",
+      "sourceVideoId": "source-001-first34-authority-scope-v1",
+      "sourceVideoRevision": 1,
+      "sourceVideoSha256": "eda91b45eb3e589a19c0c48786c7be13cfa8fc0d38b048688a0da75c046227d5",
+      "contentFingerprintSha256": "5cea27020713c17aba9ed6ae53bafc6cddb37160ba826c5c39ac5eb8f7080cec",
+      "sha256": "964a9c5b77d9bbe8165e3f242ec19ba93b9ea0c30a185b535cf66f790f09f0e0",
+      "lockedByReviewId": "review-32f31cf0-6c36-4955-a742-f1d39f8a36ae",
+      "invalidatedByScopeRevisionId": "direction-revision-2",
+      "invalidationReason": "用户明确改为前34秒全片产品与全体可见人脸替换，包含B-roll；KOC的A-roll-only/B-roll-preserve合同不再适用"
+    },
+    {
+      "id": "story-plan-koc-first34-v1",
+      "type": "story_plan",
+      "revision": 1,
+      "status": "draft",
+      "path": "planning/story-plans/story-plan-koc-first34-v1.json",
+      "sha256": "e3acbfa7e1669c4617a75be7cc8af6c43e50ab4396cec8f4698842d6c3187a01",
+      "invalidatedByScopeRevisionId": "direction-revision-2",
+      "invalidationReason": "用户明确改为前34秒全片产品与全体可见人脸替换，包含B-roll；KOC的A-roll-only/B-roll-preserve合同不再适用"
+    },
+    {
+      "id": "story-plan-koc-first34-v2",
+      "type": "story_plan",
+      "revision": 2,
+      "status": "rejected",
+      "path": "planning/story-plans/story-plan-koc-first34-v2.json",
+      "sha256": "47d115988b1344e55a7f00bb3535d9aaa9b29f4ed91ab0cacfb59862c4517d20",
+      "invalidatedByScopeRevisionId": "direction-revision-2",
+      "invalidationReason": "用户明确改为前34秒全片产品与全体可见人脸替换，包含B-roll；KOC的A-roll-only/B-roll-preserve合同不再适用",
+      "rejectedByReviewId": "review-93d67bc0-f10b-4b8e-bb82-a587ca22a1c9"
+    },
+    {
+      "id": "creative-brief-full-replacement-v2",
+      "type": "creative_brief",
+      "revision": 2,
+      "status": "draft",
+      "path": "planning/creative-briefs/creative-brief-full-replacement-v2.json",
+      "sha256": "6b4f363fdf94322b6a1fa07cc018d2ccc38290f0b79e6a398d579cd51dd97d21",
+      "supersedesArtifactId": "creative-brief-v1"
+    },
+    {
+      "id": "source-001-first34-full-replacement-scope-v2",
+      "type": "reference_video",
+      "revision": 2,
+      "status": "locked",
+      "path": "brief/reference/source-001-first34-full-replacement-scope-v2.mp4",
+      "sourceMimeType": "video/mp4",
+      "sourceInputSha256": "c04c918904563afaa7245864ccfd8feb0d33d278fe82693940e26358d3c209d0",
+      "sourceRange": {
+        "startSec": 0,
+        "endSec": 34,
+        "videoFrameRange": {
+          "startInclusive": 0,
+          "endExclusive": 1020,
+          "frameRate": "30/1"
+        },
+        "derivation": "Decoded-frame trim of the locked source. This is the exact 0–34 second authority range for native full-source replacement: every frame, including B-roll, is in scope for human-face and recognizable original-bra or branded-bra-product replacement analysis. Keep all non-target pixels, timing, crop, speed, captions, and source audio unchanged unless separately authorized by locked audio evidence."
+      },
+      "sha256": "eda91b45eb3e589a19c0c48786c7be13cfa8fc0d38b048688a0da75c046227d5",
+      "lockedByReviewId": "review-acd77809-7106-405f-afd7-5192063582cb"
+    },
+    {
+      "id": "creative-brief-full-replacement-v3",
+      "type": "creative_brief",
+      "revision": 3,
+      "status": "draft",
+      "path": "planning/creative-briefs/creative-brief-full-replacement-v3.json",
+      "sha256": "c1609255f1c60fd95876e847838625152a54ba92030c2cf1ef4afbc8d15ac6e0",
+      "supersedesArtifactId": "creative-brief-full-replacement-v2"
+    },
+    {
+      "id": "product-reference-001",
+      "type": "project_asset",
+      "assetType": "product_reference",
+      "mediaKind": "image",
+      "revision": 1,
+      "status": "draft",
+      "path": "assets/project/uploads/product-reference-001-6f53acabeb1e.png",
+      "sourceMimeType": "image/png",
+      "sourceInputSha256": "efffb544049adf3b2aa83f15fcb2695233d3d6a15b2bb461914402a456bddb65",
+      "sha256": "efffb544049adf3b2aa83f15fcb2695233d3d6a15b2bb461914402a456bddb65"
+    },
+    {
+      "id": "identity-reference-001",
+      "type": "project_asset",
+      "assetType": "character_identity_single_view",
+      "characterId": "replacement-mom-001",
+      "visualContractVersion": 1,
+      "mediaKind": "image",
+      "revision": 1,
+      "status": "draft",
+      "path": "assets/project/uploads/identity-reference-001-a7f6487a4437.png",
+      "sourceMimeType": "image/png",
+      "sourceInputSha256": "1ca8ed425b8d5c40b5d2a5d94d9ab7e5f62814bfc6b841d083e7b96caaaded58",
+      "sha256": "1ca8ed425b8d5c40b5d2a5d94d9ab7e5f62814bfc6b841d083e7b96caaaded58"
+    },
+    {
+      "id": "creative-brief-full-replacement-v4",
+      "type": "creative_brief",
+      "revision": 4,
+      "status": "draft",
+      "path": "planning/creative-briefs/creative-brief-full-replacement-v4.json",
+      "sha256": "562ad3bda9ea762257b00e9258dbbddaa8c46dc910054e4ef8d23e4f8cfc79da",
+      "supersedesArtifactId": "creative-brief-full-replacement-v3"
+    },
+    {
+      "id": "source-001-first34-full-replacement-scope-v3",
+      "type": "reference_video",
+      "revision": 3,
+      "status": "locked",
+      "supersedesArtifactId": "source-001-first34-authority-scope-v1",
+      "path": "brief/reference/source-001-first34-full-replacement-scope-v3.mp4",
+      "sourceMimeType": "video/mp4",
+      "sourceInputSha256": "c04c918904563afaa7245864ccfd8feb0d33d278fe82693940e26358d3c209d0",
+      "sourceRange": {
+        "startSec": 0,
+        "endSec": 34,
+        "videoFrameRange": {
+          "startInclusive": 0,
+          "endExclusive": 1020,
+          "frameRate": "30/1"
+        },
+        "derivation": "Decoded-frame trim of the locked source. This exact 0–34 second authority range supersedes the historical KOC-only scope as the current source range for native full-source replacement. Every frame, including B-roll, is in scope for human-face and recognizable original-bra or branded-bra-product replacement analysis. Keep all non-target pixels, timing, crop, speed, captions, and source audio unchanged unless separately authorized by locked audio evidence."
+      },
+      "sha256": "eda91b45eb3e589a19c0c48786c7be13cfa8fc0d38b048688a0da75c046227d5",
+      "lockedByReviewId": "review-0a93a990-e771-4ac4-a0f3-8363e11638e6"
+    },
+    {
+      "id": "creative-brief-full-replacement-v5",
+      "type": "creative_brief",
+      "revision": 5,
+      "status": "locked",
+      "path": "planning/creative-briefs/creative-brief-full-replacement-v5.json",
+      "sha256": "c65f021a1b5e3247aaa1f69ea617434f9252eb315deb71b24aef7433839718b8",
+      "supersedesArtifactId": "creative-brief-full-replacement-v4",
+      "lockedByReviewId": "review-22cdae2d-af1d-472c-884b-8dc89c5d28cc"
+    },
+    {
+      "id": "source-facts-v2-1397e125cd98",
+      "type": "source_fact_analysis",
+      "revision": 2,
+      "status": "locked",
+      "path": "planning/source-facts/source-facts-v2-1397e125cd98.json",
+      "sourceVideoId": "source-001-first34-full-replacement-scope-v3",
+      "sourceVideoRevision": 3,
+      "sourceVideoSha256": "eda91b45eb3e589a19c0c48786c7be13cfa8fc0d38b048688a0da75c046227d5",
+      "contentFingerprintSha256": "1397e125cd98b73cdbc686fdc2789675c7b68a8eb1006ac24342bde9a9f19aea",
+      "sha256": "d38dc343224c8d151ccd0e1d45bfd7dea8d64b355806fd4c023216ab9878c6dc",
+      "lockedByReviewId": "review-7551ea7f-5698-491a-9edf-2ab595181de4"
+    },
+    {
+      "id": "story-plan-full-replacement-first34-v5",
+      "type": "story_plan",
+      "revision": 3,
+      "status": "draft",
+      "path": "planning/story-plans/story-plan-full-replacement-first34-v5.json",
+      "sha256": "6c84626a2085626f1ce7060865fb9689b97434970cc978d1907bb52726cb0491",
+      "excludedAssetIds": [
+        "source-001-first34-authority-scope-v1",
+        "source-001-first34-full-replacement-scope-v2",
+        "source-facts-v1-5cea27020713",
+        "story-plan-koc-first34-v1",
+        "story-plan-koc-first34-v2"
+      ]
+    },
+    {
+      "id": "source-facts-v3-d93117f0f6c3",
+      "type": "source_fact_analysis",
+      "revision": 3,
+      "status": "locked",
+      "path": "planning/source-facts/source-facts-v3-d93117f0f6c3.json",
+      "sourceVideoId": "source-001-first34-full-replacement-scope-v3",
+      "sourceVideoRevision": 3,
+      "sourceVideoSha256": "eda91b45eb3e589a19c0c48786c7be13cfa8fc0d38b048688a0da75c046227d5",
+      "contentFingerprintSha256": "d93117f0f6c3c7976f9223756c361c9c191493fb2400f5b5f8bbca681cc0315b",
+      "supersedesArtifactId": "source-facts-v2-1397e125cd98",
+      "sha256": "11abee6e9480176be1185bd5d268be12c39251bc897838ea6114d46c4240b11d",
+      "lockedByReviewId": "review-66fbd0ea-2f79-4a05-a931-019049a3706e"
+    },
+    {
+      "id": "story-plan-full-replacement-first34-v6",
+      "type": "story_plan",
+      "revision": 4,
+      "status": "locked",
+      "path": "planning/story-plans/story-plan-full-replacement-first34-v6.json",
+      "sha256": "21b8b37cf5c182ad9886fdc99188df21086feb42fbff9db6b840e56d94c73ba2",
+      "excludedAssetIds": [
+        "source-001-first34-authority-scope-v1",
+        "source-001-first34-full-replacement-scope-v2",
+        "source-facts-v1-5cea27020713",
+        "source-facts-v2-1397e125cd98",
+        "story-plan-koc-first34-v1",
+        "story-plan-koc-first34-v2",
+        "story-plan-full-replacement-first34-v5"
+      ],
+      "lockedByReviewId": "review-d9855d12-f3ba-44db-a226-ecfdabf29329"
+    },
+    {
+      "id": "capability-story-plan-full-replacement-first34-v6-v7",
+      "type": "capability_manifest",
+      "revision": 4,
+      "status": "locked",
+      "path": "planning/capability-manifests/capability-story-plan-full-replacement-first34-v6-v7.json",
+      "storyPlanId": "story-plan-full-replacement-first34-v6",
+      "storyPlanSha256": "21b8b37cf5c182ad9886fdc99188df21086feb42fbff9db6b840e56d94c73ba2",
+      "routeVersion": "director-route-v7",
+      "routePrecision": "explicit_v2",
+      "storyPlanSchemaVersion": 2,
+      "segmentIds": [
+        "segment-001",
+        "segment-002",
+        "segment-003",
+        "segment-004"
+      ],
+      "projectRequiredAssets": [
+        "character_identity_single_view",
+        "product_reference"
+      ],
+      "requiredAssetsBySegment": {
+        "segment-001": [
+          "character_identity_single_view",
+          "product_reference"
+        ],
+        "segment-002": [
+          "character_identity_single_view",
+          "product_reference"
+        ],
+        "segment-003": [
+          "character_identity_single_view",
+          "product_reference"
+        ],
+        "segment-004": [
+          "character_identity_single_view",
+          "product_reference"
+        ]
+      },
+      "requiredArtifactsBySegment": {
+        "segment-001": [],
+        "segment-002": [],
+        "segment-003": [],
+        "segment-004": []
+      },
+      "sha256": "4e32fe67595975224d5843d57ddd204ab6903d48e313d101f3fd1606dabfe19b",
+      "lockedByReviewId": "review-589d19fd-75e6-4e75-ae2b-b4a7ebeac948"
+    },
+    {
+      "id": "segmentation-full-replacement-v1",
+      "type": "segmentation",
+      "revision": 1,
+      "status": "locked",
+      "path": "versions/segmentation.review-b40cca89-233a-4177-b2ec-c803e81b1372.locked.json",
+      "sha256": "c5b621c940a5970fbbc8b6b794d07ba3a4f75e4c5835ceb781c22d20d95bb352",
+      "lockedByReviewId": "review-b40cca89-233a-4177-b2ec-c803e81b1372"
+    },
+    {
+      "id": "identity-reference-face-closeup-001",
+      "type": "project_asset",
+      "assetType": "character_front_face_closeup_v1",
+      "characterId": "replacement-mom-001",
+      "visualContractVersion": 1,
+      "visualAuditId": "visual-audit-identity-reference-face-closeup-001-v1",
+      "mediaKind": "image",
+      "revision": 1,
+      "status": "locked",
+      "path": "assets/project/uploads/identity-reference-001-a7f6487a4437.png",
+      "sourceMimeType": "image/png",
+      "sourceInputSha256": "1ca8ed425b8d5c40b5d2a5d94d9ab7e5f62814bfc6b841d083e7b96caaaded58",
+      "authorityScope": "Replacement identity only: visible frontal facial identity, hair silhouette, and the neckline actually present in the supplied single front-face image. It does not authorize inferred profile, full-body, wardrobe, product, scene, performance, or camera details.",
+      "supersedesArtifactId": "identity-reference-001",
+      "sha256": "1ca8ed425b8d5c40b5d2a5d94d9ab7e5f62814bfc6b841d083e7b96caaaded58",
+      "lockedByReviewId": "review-210be088-5320-40d6-ad19-46ce4f2a3e8a"
+    },
+    {
+      "id": "product-reference-reviewed-001",
+      "type": "project_asset",
+      "assetType": "product_reference",
+      "visualContractVersion": 1,
+      "visualAuditId": "visual-audit-product-reference-reviewed-001-v1",
+      "mediaKind": "image",
+      "revision": 1,
+      "status": "locked",
+      "path": "assets/project/uploads/product-reference-001-6f53acabeb1e.png",
+      "sourceMimeType": "image/png",
+      "sourceInputSha256": "efffb544049adf3b2aa83f15fcb2695233d3d6a15b2bb461914402a456bddb65",
+      "authorityScope": "Replacement product only: the exact beige bra's three visible views, adjustable shoulder construction, front mesh panel, side silhouette, back closure extension, color, material appearance, and unbranded presentation. It does not authorize an inferred person, wardrobe, scene, pose, camera, text, or a guarantee of unobserved on-body deformation.",
+      "supersedesArtifactId": "product-reference-001",
+      "sha256": "efffb544049adf3b2aa83f15fcb2695233d3d6a15b2bb461914402a456bddb65",
+      "lockedByReviewId": "review-29cdbdd5-0741-49a0-a3ce-55ee9dcda946"
+    },
+    {
+      "id": "visual-audit-identity-reference-face-closeup-001-v1",
+      "type": "asset_visual_audit",
+      "revision": 1,
+      "status": "locked",
+      "path": "reviews/asset-visual-audits/visual-audit-identity-reference-face-closeup-001-v1.json",
+      "assetId": "identity-reference-face-closeup-001",
+      "assetType": "character_front_face_closeup_v1",
+      "assetRevision": 1,
+      "assetSha256": "1ca8ed425b8d5c40b5d2a5d94d9ab7e5f62814bfc6b841d083e7b96caaaded58",
+      "decision": "PASS",
+      "inspectionMode": "multimodal_pixels",
+      "inspectorContextMode": "clean_zero_context",
+      "inspectorTaskId": "gate3-identity-face-closeup-pixel-review-v1",
+      "characterMedium": "live_action",
+      "observedIdentityCount": 1,
+      "blockerCount": 0,
+      "checkIds": [
+        "single_identity",
+        "front_face_closeup",
+        "identity_anchor_match",
+        "hair_silhouette_consistency",
+        "natural_skin_texture",
+        "natural_eye_focus",
+        "natural_asymmetry_no_plastic_ai_face",
+        "no_extra_subject_text_watermark"
+      ],
+      "failedCheckIds": [],
+      "sha256": "733fa6ebfd4c22d0ad6391db0d33c9273dd19e7a28d955dd71e267d186b70ad2",
+      "lockedByReviewId": "review-f3c155bf-b5e0-4553-b045-34d42c9a8a9f"
+    },
+    {
+      "id": "visual-audit-product-reference-reviewed-001-v1",
+      "type": "asset_visual_audit",
+      "revision": 1,
+      "status": "locked",
+      "path": "reviews/asset-visual-audits/visual-audit-product-reference-reviewed-001-v1.json",
+      "assetId": "product-reference-reviewed-001",
+      "assetType": "product_reference",
+      "assetRevision": 1,
+      "assetSha256": "efffb544049adf3b2aa83f15fcb2695233d3d6a15b2bb461914402a456bddb65",
+      "decision": "PASS",
+      "inspectionMode": "multimodal_pixels",
+      "inspectorContextMode": "clean_zero_context",
+      "inspectorTaskId": "gate3-product-reference-pixel-review-v1",
+      "observedIdentityCount": 0,
+      "blockerCount": 0,
+      "checkIds": [
+        "asset_role_fidelity"
+      ],
+      "failedCheckIds": [],
+      "sha256": "5b990da8eec7b1ef9b8ba71d0bd051c25c1a8abae31975dbfe54fd3f72b1fcd0",
+      "lockedByReviewId": "review-6e0d5996-3972-4337-b0cb-ed33cc245af4"
+    },
+    {
+      "id": "asset-successor-resolution-ledger-v1",
+      "type": "segment_contract",
+      "revision": 1,
+      "status": "locked",
+      "path": "planning/contracts/asset-successor-resolution-ledger-v1.json",
+      "authorityScope": "Internal successor-resolution ledger: maps only the reviewed Gate 3 technical successor asset IDs into future manifests without altering the locked Gate 2 story plan, source facts, coverage ledger, or segmentation.",
+      "sha256": "8dd9841421a97dd8005b288c906c8104ea96976f2380e3348d6bf729b08a4a32",
+      "lockedByReviewId": "review-6cffc9aa-bff0-4d9b-b33c-0014e6ad2a3f"
+    },
+    {
+      "id": "quality-rubric-full-replacement-first34-v1",
+      "type": "quality_rubric",
+      "revision": 1,
+      "status": "locked",
+      "path": "planning/quality-rubrics/quality-rubric-full-replacement-first34-v1.json",
+      "authorityScope": "Gate 5 output-only quality rubric for the locked 0–34 second full-source-replacement scope; it cannot authorize media creation, paid submission, or an audio rewrite.",
+      "sha256": "585275cbf1653e18992cc3ba2b6a1788155f957a1e7be3236089776527f06fed",
+      "lockedByReviewId": "review-5fa8e71f-0980-4e4e-88fc-521e696ad9e5"
+    },
+    {
+      "id": "replacement-mom-001-acting-master-v1",
+      "type": "character_acting_master",
+      "authorityKind": "character_acting_master_v1",
+      "revision": 1,
+      "status": "locked",
+      "path": "authority/character_acting_master/replacement-mom-001-acting-master-v1-r1.json",
+      "characterId": "replacement-mom-001",
+      "sha256": "3bd9cce07c1fb009c20fc6de97954424cc08f39c0cb0aca077f8d903def63bc2",
+      "lockedByReviewId": "review-bd515fb3-ff85-43b4-855b-836a98a618ce"
+    },
+    {
+      "id": "segment-001-full-replacement-contract-v1",
+      "type": "segment_contract",
+      "segmentId": "segment-001",
+      "revision": 1,
+      "status": "rejected",
+      "path": "segments/segment-001-contract-v1.json",
+      "sha256": "61197bed5610d6f1a2aafb1c9b8b758adf458ba2a146b3c2663fb6c0c8404c01",
+      "rejectedByReviewId": "review-55e529f7-6125-4ba3-9b28-3666697bad5a"
+    },
+    {
+      "id": "segment-001-full-replacement-contract-v2",
+      "type": "segment_contract",
+      "segmentId": "segment-001",
+      "revision": 2,
+      "status": "locked",
+      "path": "segments/segment-001-contract-v2.json",
+      "sha256": "84f85b258b8e486d88d19f38adf804ae01c2d68e24cf7a52b8856a9967efd706",
+      "lockedByReviewId": "review-8635a457-0a54-4b45-9b38-61f48c48a15f"
+    },
+    {
+      "id": "segment-001-SF001-silent-reference-v1",
+      "type": "reference_video",
+      "segmentId": "segment-001",
+      "revision": 1,
+      "status": "locked",
+      "path": "execution-media/segment-001/SF001-silent.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF001",
+      "sourceFrameRange": {
+        "startInclusive": 0,
+        "endExclusive": 33,
+        "frameRate": "30/1"
+      },
+      "audioPolicy": "none; exact source AAC is retained only for final stream-copy remux",
+      "sha256": "d1e5746776cf680cce66e30ab0cb8f4d84f89605df0db74eadf7c5d8900505c0",
+      "lockedByReviewId": "review-1a5f3d5d-d5b6-4769-8e9a-f4a81e2e1c72"
+    },
+    {
+      "id": "segment-001-SF002-silent-reference-v1",
+      "type": "reference_video",
+      "segmentId": "segment-001",
+      "revision": 1,
+      "status": "locked",
+      "path": "execution-media/segment-001/SF002-silent.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF002",
+      "sourceFrameRange": {
+        "startInclusive": 33,
+        "endExclusive": 120,
+        "frameRate": "30/1"
+      },
+      "audioPolicy": "none; exact source AAC is retained only for final stream-copy remux",
+      "sha256": "0e7a78832e2417ec3630c2905d1913e8924b52a4b0595a98624ce5f132b4430c",
+      "lockedByReviewId": "review-96324ec3-0cd4-4d70-9168-4f9218cd66d5"
+    },
+    {
+      "id": "segment-001-SF003-silent-reference-v1",
+      "type": "reference_video",
+      "segmentId": "segment-001",
+      "revision": 1,
+      "status": "locked",
+      "path": "execution-media/segment-001/SF003-silent.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF003",
+      "sourceFrameRange": {
+        "startInclusive": 120,
+        "endExclusive": 187,
+        "frameRate": "30/1"
+      },
+      "audioPolicy": "none; exact source AAC is retained only for final stream-copy remux",
+      "sha256": "59786803861129e564b9085a16cb9a61b4eb8e60a7aa02a7fb25239a4bd2d2de",
+      "lockedByReviewId": "review-800b90cf-ad0b-4c20-a5f2-1d47ba53678c"
+    },
+    {
+      "id": "segment-001-SF004-silent-reference-v1",
+      "type": "reference_video",
+      "segmentId": "segment-001",
+      "revision": 1,
+      "status": "locked",
+      "path": "execution-media/segment-001/SF004-silent.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF004",
+      "sourceFrameRange": {
+        "startInclusive": 187,
+        "endExclusive": 234,
+        "frameRate": "30/1"
+      },
+      "audioPolicy": "none; exact source AAC is retained only for final stream-copy remux",
+      "sha256": "e8dd937892338a6f0becfeeb935f63346cb7d622c4781fa7891e23b42a7502c7",
+      "lockedByReviewId": "review-8fc19098-f31c-4ea4-9fbf-f3abbb71ff05"
+    },
+    {
+      "id": "segment-001-SF001-context-reference-v1",
+      "type": "reference_video",
+      "segmentId": "segment-001",
+      "revision": 1,
+      "status": "locked",
+      "path": "execution-media/segment-001/SF001-context-2s-silent.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF001",
+      "sourceFrameRange": {
+        "startInclusive": 0,
+        "endExclusive": 60,
+        "frameRate": "30/1"
+      },
+      "outputCoreFrameRange": {
+        "startInclusive": 0,
+        "endExclusive": 33,
+        "relativeToContext": true
+      },
+      "audioPolicy": "none; exact source AAC is retained only for final stream-copy remux",
+      "sha256": "352a43f2525cdb1ac7962666b77cf7acd47b0688c1dde1e574a78c0d1520ca36",
+      "lockedByReviewId": "review-a5b749f4-f7b4-4f4b-b409-b42b06ae9a47"
+    },
+    {
+      "id": "segment-001-SF004-context-reference-v1",
+      "type": "reference_video",
+      "segmentId": "segment-001",
+      "revision": 1,
+      "status": "locked",
+      "path": "execution-media/segment-001/SF004-context-2s-silent.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF004",
+      "sourceFrameRange": {
+        "startInclusive": 180,
+        "endExclusive": 240,
+        "frameRate": "30/1"
+      },
+      "outputCoreFrameRange": {
+        "startInclusive": 7,
+        "endExclusive": 54,
+        "relativeToContext": true
+      },
+      "audioPolicy": "none; exact source AAC is retained only for final stream-copy remux",
+      "sha256": "e7d3a9c39d17c64710845f0ea90f5701c43b1f111bb53d94d3b000006f4f1cd6",
+      "lockedByReviewId": "review-42d2cc4e-353e-446f-9db6-fdf376efe1cc"
+    },
+    {
+      "id": "source-modification-package-segment-001-unit-001-v1",
+      "type": "execution_package",
+      "segmentId": "segment-001",
+      "executionUnitId": "segment-001-unit-001",
+      "revision": 1,
+      "status": "locked",
+      "path": "prompts/segment-001-unit-001/source-modification-package.json",
+      "sha256": "4d8be1f0e74bc2ce2a50e9278f3c1cfe330a2a600a9665ccded2fd352db43bb1",
+      "lockedByReviewId": "review-8656bd14-9cf5-4f48-900d-ba9ca7807e5e"
+    },
+    {
+      "id": "source-modification-package-segment-001-unit-002-v1",
+      "type": "execution_package",
+      "segmentId": "segment-001",
+      "executionUnitId": "segment-001-unit-002",
+      "revision": 1,
+      "status": "locked",
+      "path": "prompts/segment-001-unit-002/source-modification-package.json",
+      "sha256": "83f49312e111cb99d874f4e0410146167f7b32b88ed65ba465ae0770871c14c4",
+      "lockedByReviewId": "review-0ef81297-ab29-4bfc-b89c-677bbeef8153"
+    },
+    {
+      "id": "source-modification-package-segment-001-unit-003-v1",
+      "type": "execution_package",
+      "segmentId": "segment-001",
+      "executionUnitId": "segment-001-unit-003",
+      "revision": 1,
+      "status": "locked",
+      "path": "prompts/segment-001-unit-003/source-modification-package.json",
+      "sha256": "adcd6cce2c549c317f2dca75d2c9fc559adfc2bc1087fb459605984c5a517ff1",
+      "lockedByReviewId": "review-56eadc18-6fd2-4fb0-8de5-d04c772d53a8"
+    },
+    {
+      "id": "source-modification-package-segment-001-unit-004-v1",
+      "type": "execution_package",
+      "segmentId": "segment-001",
+      "executionUnitId": "segment-001-unit-004",
+      "revision": 1,
+      "status": "locked",
+      "path": "prompts/segment-001-unit-004/source-modification-package.json",
+      "sha256": "789518987f076ad8533186bab14ec1b889810c0e9ba61d049df07b9c8a50edd5",
+      "lockedByReviewId": "review-df0eb651-e32f-477d-a5b5-fa24b324044f"
+    },
+    {
+      "id": "independent-source-modification-identity-audit-v1",
+      "type": "independent_creative_audit",
+      "segmentId": "segment-001",
+      "revision": 1,
+      "status": "locked",
+      "path": "reviews/independent-audits/segment-001-source-modification-identity-audit-v1.json",
+      "sha256": "98eafe3a957333dade30fc394ce5aedbf048a240baa4f80405faa45b0d0ba162",
+      "lockedByReviewId": "review-40911fea-90fe-49c2-96c2-0c97f5b9cce9"
+    },
+    {
+      "id": "independent-source-modification-transport-audit-v1",
+      "type": "independent_creative_audit",
+      "segmentId": "segment-001",
+      "revision": 1,
+      "status": "locked",
+      "path": "reviews/independent-audits/segment-001-source-modification-transport-audit-v1.json",
+      "sha256": "1e6ccc5e73959fb2c7818cf1d9a566dc8a0fc90a996ee1e0b0395e66759fa7c7",
+      "lockedByReviewId": "review-842840a0-6957-4965-aef6-409ae45e120e"
+    },
+    {
+      "id": "segment-001-full-replacement-contract-v3",
+      "type": "segment_contract",
+      "segmentId": "segment-001",
+      "revision": 3,
+      "status": "locked",
+      "path": "segments/segment-001-contract-v3.json",
+      "sha256": "1244c15f4b1cbea77548b18b9683371f22e282e54a148a6c59e8dd0adbcaa16d",
+      "lockedByReviewId": "review-8182df64-4cae-4d65-9f29-d20b7d18bfe7"
+    },
+    {
+      "id": "source-modification-package-segment-001-unit-001-audioon-v2",
+      "type": "execution_package",
+      "segmentId": "segment-001",
+      "executionUnitId": "segment-001-unit-001-audioon-v2",
+      "revision": 2,
+      "status": "locked",
+      "path": "prompts/segment-001-unit-001-audioon-v2/source-modification-package.json",
+      "sha256": "edc33d5c2d8a8dd748e91f678a2c3bdca64b507f9743ed15470bde795bd755a9",
+      "lockedByReviewId": "review-c57dce12-95ac-4474-884e-54f03c4b2596"
+    },
+    {
+      "id": "source-modification-package-segment-001-unit-002-audioon-v2",
+      "type": "execution_package",
+      "segmentId": "segment-001",
+      "executionUnitId": "segment-001-unit-002-audioon-v2",
+      "revision": 2,
+      "status": "locked",
+      "path": "prompts/segment-001-unit-002-audioon-v2/source-modification-package.json",
+      "sha256": "47c8fa98c11277501b965b8b001bd247dc8027da7acfa2898886da108bdb0b54",
+      "lockedByReviewId": "review-2449e209-23df-4228-8f96-9d208a30106b"
+    },
+    {
+      "id": "source-modification-package-segment-001-unit-003-audioon-v2",
+      "type": "execution_package",
+      "segmentId": "segment-001",
+      "executionUnitId": "segment-001-unit-003-audioon-v2",
+      "revision": 2,
+      "status": "locked",
+      "path": "prompts/segment-001-unit-003-audioon-v2/source-modification-package.json",
+      "sha256": "b484edb8a7d9225cacfd405f3b23d087d512210b19cc704cba920a82fc6cacb8",
+      "lockedByReviewId": "review-e7ae54b6-d1d4-46f3-bb46-78d0362e2c61"
+    },
+    {
+      "id": "source-modification-package-segment-001-unit-004-audioon-v2",
+      "type": "execution_package",
+      "segmentId": "segment-001",
+      "executionUnitId": "segment-001-unit-004-audioon-v2",
+      "revision": 2,
+      "status": "locked",
+      "path": "prompts/segment-001-unit-004-audioon-v2/source-modification-package.json",
+      "sha256": "4bfc4c8fe95801ca642808a0ae58bffc53df1c318110e457e3cd026db0053d3f",
+      "lockedByReviewId": "review-c49eddd1-289b-47c5-ba94-cdbc3fdb7011"
+    },
+    {
+      "id": "source-facts-v4-aaac4b6350f7",
+      "type": "source_fact_analysis",
+      "revision": 4,
+      "status": "locked",
+      "path": "planning/source-facts/source-facts-v4-aaac4b6350f7.json",
+      "sourceVideoId": "source-001-first34-full-replacement-scope-v3",
+      "sourceVideoRevision": 3,
+      "sourceVideoSha256": "eda91b45eb3e589a19c0c48786c7be13cfa8fc0d38b048688a0da75c046227d5",
+      "contentFingerprintSha256": "aaac4b6350f7d9c02faea05befb9beff55e594cabddb984980d1460cbdf4c8f8",
+      "supersedesArtifactId": "source-facts-v3-d93117f0f6c3",
+      "sha256": "fb67947d6b03496279ace6391e7b1a995a601b7cdad3d8fac03eda7b8b74fe70",
+      "lockedByReviewId": "review-ad21ab25-039f-4faf-ba61-78e7ea64df0f"
+    },
+    {
+      "id": "segment-001-SF001-face-product-mask-reference-v2",
+      "type": "reference_video",
+      "segmentId": "segment-001",
+      "revision": 2,
+      "status": "locked",
+      "path": "execution-media/segment-001/SF001-context-2s-face-product-mask-v2.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF001",
+      "sourceFrameRange": {
+        "startInclusive": 0,
+        "endExclusive": 60,
+        "frameRate": "30/1"
+      },
+      "outputCoreFrameRange": {
+        "startInclusive": 0,
+        "endExclusive": 33,
+        "relativeToContext": true
+      },
+      "controlMaskPolicy": "v2 tight mosaic: every visible old face and actual exposed old bra; no timing, crop, subtitle, or audio change",
+      "audioPolicy": "none; silent visual control only",
+      "supersedesArtifactId": "segment-001-SF001-context-reference-v1",
+      "sha256": "48f66993bed7ce39c4614ebba1fd0189807219c507563743a4d28a60e03398d9",
+      "lockedByReviewId": "review-95a1d533-c94a-4cc0-aeff-5eef0b09b329"
+    },
+    {
+      "id": "segment-001-SF002-face-product-mask-reference-v2",
+      "type": "reference_video",
+      "segmentId": "segment-001",
+      "revision": 2,
+      "status": "locked",
+      "path": "execution-media/segment-001/SF002-face-product-mask-v2.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF002",
+      "sourceFrameRange": {
+        "startInclusive": 33,
+        "endExclusive": 120,
+        "frameRate": "30/1"
+      },
+      "controlMaskPolicy": "v2 tight mosaic: every visible old face and actual exposed old bras in the tail cut; no timing, crop, subtitle, or audio change",
+      "audioPolicy": "none; silent visual control only",
+      "supersedesArtifactId": "segment-001-SF002-silent-reference-v1",
+      "sha256": "77b199ebb2254e26df1041a5215d44ea654f20f2dfc204c0df7a5bfedaecca9b",
+      "lockedByReviewId": "review-f96c46bb-4200-4a35-9a20-43b2edbd3648"
+    },
+    {
+      "id": "segment-001-SF003-face-product-mask-reference-v2",
+      "type": "reference_video",
+      "segmentId": "segment-001",
+      "revision": 2,
+      "status": "locked",
+      "path": "execution-media/segment-001/SF003-face-product-mask-v2.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF003",
+      "sourceFrameRange": {
+        "startInclusive": 120,
+        "endExclusive": 187,
+        "frameRate": "30/1"
+      },
+      "controlMaskPolicy": "v2 tight mosaic: every visible old face and actual exposed old bra in the tail transition; no timing, crop, subtitle, or audio change",
+      "audioPolicy": "none; silent visual control only",
+      "supersedesArtifactId": "segment-001-SF003-silent-reference-v1",
+      "sha256": "ce5fdc56d24a49642bc8eb92fd185077bc5c86aefe880a6af2b9c43347c26d44",
+      "lockedByReviewId": "review-d529295e-dc0a-44df-8c7a-43d61853f653"
+    },
+    {
+      "id": "segment-001-SF004-face-product-mask-reference-v2",
+      "type": "reference_video",
+      "segmentId": "segment-001",
+      "revision": 2,
+      "status": "locked",
+      "path": "execution-media/segment-001/SF004-context-2s-face-product-mask-v2.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF004",
+      "sourceFrameRange": {
+        "startInclusive": 180,
+        "endExclusive": 240,
+        "frameRate": "30/1"
+      },
+      "outputCoreFrameRange": {
+        "startInclusive": 7,
+        "endExclusive": 54,
+        "relativeToContext": true
+      },
+      "controlMaskPolicy": "v2 tight mosaic: every visible old face, black worn bra, and light handheld bra; no timing, crop, subtitle, or audio change",
+      "audioPolicy": "none; silent visual control only",
+      "supersedesArtifactId": "segment-001-SF004-context-reference-v1",
+      "sha256": "7d60baa5fc6ba2bdf566c3441663766847e0171fdd35ffddae39a82f2e33c157",
+      "lockedByReviewId": "review-33496c9f-0f41-4600-a29f-7c95d646f627"
+    },
+    {
+      "id": "segment-001-full-replacement-contract-v4",
+      "type": "segment_contract",
+      "segmentId": "segment-001",
+      "revision": 4,
+      "status": "locked",
+      "path": "segments/segment-001-contract-v4.json",
+      "sha256": "1d2a4c9eabfbf2e042f93f21ad60b97c7dee894b7a758975ac90edcf7b1a9853",
+      "lockedByReviewId": "review-218d7d02-6a16-417b-b9b0-43505074637c"
+    },
+    {
+      "id": "source-modification-package-segment-001-unit-001-mask-v3",
+      "type": "execution_package",
+      "segmentId": "segment-001",
+      "executionUnitId": "segment-001-unit-001-mask-v3",
+      "revision": 3,
+      "status": "locked",
+      "path": "prompts/segment-001-unit-001-mask-v3/source-modification-package.json",
+      "sha256": "d5a10c9382b95b07be63f859aaffb2204705bbb1318d6dfe1c534830b56c943e",
+      "lockedByReviewId": "review-d042de5b-fb50-4e56-b86e-8f09b1393797"
+    },
+    {
+      "id": "source-modification-package-segment-001-unit-002-mask-v3",
+      "type": "execution_package",
+      "segmentId": "segment-001",
+      "executionUnitId": "segment-001-unit-002-mask-v3",
+      "revision": 3,
+      "status": "locked",
+      "path": "prompts/segment-001-unit-002-mask-v3/source-modification-package.json",
+      "sha256": "fed741c55b6653c3d6784fd63103ffec590630baa8271f0a806d469049c5ff0d",
+      "lockedByReviewId": "review-e8f47926-bf43-4b54-8bbc-8d711dead0ba"
+    },
+    {
+      "id": "source-modification-package-segment-001-unit-003-mask-v3",
+      "type": "execution_package",
+      "segmentId": "segment-001",
+      "executionUnitId": "segment-001-unit-003-mask-v3",
+      "revision": 3,
+      "status": "locked",
+      "path": "prompts/segment-001-unit-003-mask-v3/source-modification-package.json",
+      "sha256": "7725746765038621296b481be0f1537cdbc63576a7a7328f36e3693c754439f6",
+      "lockedByReviewId": "review-c975ae2f-a4ed-439f-9a41-a5b485ae7afc"
+    },
+    {
+      "id": "source-modification-package-segment-001-unit-004-mask-v3",
+      "type": "execution_package",
+      "segmentId": "segment-001",
+      "executionUnitId": "segment-001-unit-004-mask-v3",
+      "revision": 3,
+      "status": "locked",
+      "path": "prompts/segment-001-unit-004-mask-v3/source-modification-package.json",
+      "sha256": "50d580566e1962b6eb2e9a8468107ad3c4ffaa1f07debe4e33cd8ab67f67f569",
+      "lockedByReviewId": "review-d9517ff8-3dd0-43ab-8fb4-dffd769bcd0c"
+    },
+    {
+      "id": "source-facts-v5-d6fb8d492ab6",
+      "type": "source_fact_analysis",
+      "revision": 5,
+      "status": "locked",
+      "path": "planning/source-facts/source-facts-v5-d6fb8d492ab6.json",
+      "sourceVideoId": "source-001-first34-full-replacement-scope-v3",
+      "sourceVideoRevision": 3,
+      "sourceVideoSha256": "eda91b45eb3e589a19c0c48786c7be13cfa8fc0d38b048688a0da75c046227d5",
+      "contentFingerprintSha256": "d6fb8d492ab6c2330d126dab058d300e61f75abc9323556f8084917c565197dd",
+      "supersedesArtifactId": "source-facts-v4-aaac4b6350f7",
+      "sha256": "623f4f21a51f117a292890a93c2fea56a4a2c82cf1c593f160d68b89d34509c2",
+      "lockedByReviewId": "review-4bf1a94c-a377-43a9-a0f2-f4685afe537f"
+    },
+    {
+      "id": "source-facts-v6-32701b365a74",
+      "type": "source_fact_analysis",
+      "revision": 6,
+      "status": "locked",
+      "path": "planning/source-facts/source-facts-v6-32701b365a74.json",
+      "sourceVideoId": "source-001-first34-full-replacement-scope-v3",
+      "sourceVideoRevision": 3,
+      "sourceVideoSha256": "eda91b45eb3e589a19c0c48786c7be13cfa8fc0d38b048688a0da75c046227d5",
+      "contentFingerprintSha256": "32701b365a7498c82f5baad7b3ff225e4cd57bef2534236f4da70561287e6276",
+      "supersedesArtifactId": "source-facts-v5-d6fb8d492ab6",
+      "sha256": "e7d83815c81b8c5b651dca1a2aac485634acab5c6af563927152e4e439dbc76f",
+      "lockedByReviewId": "review-19039e72-d000-4639-bb0d-41468ac0d2ab"
+    },
+    {
+      "id": "segment-002-SF005-face-product-mask-reference-v2",
+      "type": "reference_video",
+      "segmentId": "segment-002",
+      "revision": 2,
+      "status": "locked",
+      "path": "execution-media/segment-002/SF005-face-product-mask-v2.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF005",
+      "sourceFrameRange": {
+        "startInclusive": 234,
+        "endExclusive": 264,
+        "frameRate": "30/1"
+      },
+      "controlMaskPolicy": "v2 tight mosaic: every visible old face and actual exposed pale worn bra; no timing, crop, subtitle, or audio change",
+      "audioPolicy": "none; silent visual control only",
+      "sha256": "600397c610205cb599ac17effbb6df06a4458dcfe652289e2aabcac60f70a809",
+      "lockedByReviewId": "review-dc6b9cea-703a-4906-be21-e9389bf4765b"
+    },
+    {
+      "id": "segment-002-SF006-face-product-mask-reference-v2",
+      "type": "reference_video",
+      "segmentId": "segment-002",
+      "revision": 2,
+      "status": "locked",
+      "path": "execution-media/segment-002/SF006-face-product-mask-v2.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF006",
+      "sourceFrameRange": {
+        "startInclusive": 264,
+        "endExclusive": 371,
+        "frameRate": "30/1"
+      },
+      "controlMaskPolicy": "v2 tight mosaic: every visible old face only; ordinary clothes, hands, captions, and background remain untouched",
+      "audioPolicy": "none; silent visual control only",
+      "sha256": "067e47d885a0a422bfbf9f4a1f6b83a93336033e086c4dd694673a1c02a7d2b9",
+      "lockedByReviewId": "review-de054266-bc16-46ab-b7ee-feafcc1a1d0c"
+    },
+    {
+      "id": "segment-002-SF007-face-product-mask-reference-v2",
+      "type": "reference_video",
+      "segmentId": "segment-002",
+      "revision": 2,
+      "status": "locked",
+      "path": "execution-media/segment-002/SF007-face-product-mask-v2.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF007",
+      "sourceFrameRange": {
+        "startInclusive": 371,
+        "endExclusive": 435,
+        "frameRate": "30/1"
+      },
+      "controlMaskPolicy": "v2 tight mosaic: every visible old face, exposed black worn mesh bra, and pale handheld bra; phone, hands, jacket, captions, and background remain untouched",
+      "audioPolicy": "none; silent visual control only",
+      "sha256": "ceefd2f62b49b8d37850058ff71cebe574e49a762e9111dcff5f895679eef4fa",
+      "lockedByReviewId": "review-6f9583db-5c92-424d-8103-7ad48a6ae4ff"
+    },
+    {
+      "id": "segment-002-SF008-face-product-mask-reference-v2",
+      "type": "reference_video",
+      "segmentId": "segment-002",
+      "revision": 2,
+      "status": "locked",
+      "path": "execution-media/segment-002/SF008-face-product-mask-v2.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF008",
+      "sourceFrameRange": {
+        "startInclusive": 435,
+        "endExclusive": 546,
+        "frameRate": "30/1"
+      },
+      "controlMaskPolicy": "v2 tight mosaic: every visible old face, exposed black worn mesh bra, and pale handheld bra; phone, hands, jacket, captions, and background remain untouched",
+      "audioPolicy": "none; silent visual control only",
+      "sha256": "ffefaf20a136b35cb162302b3d0d457602091e585ee3aecd73e3a6896a624685",
+      "lockedByReviewId": "review-ea09f930-9d44-49d3-932a-735e80f1b656"
+    },
+    {
+      "id": "segment-002-SF009-face-product-mask-reference-v2",
+      "type": "reference_video",
+      "segmentId": "segment-002",
+      "revision": 2,
+      "status": "locked",
+      "path": "execution-media/segment-002/SF009-face-product-mask-v2.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF009",
+      "sourceFrameRange": {
+        "startInclusive": 546,
+        "endExclusive": 580,
+        "frameRate": "30/1"
+      },
+      "controlMaskPolicy": "v2 tight mosaic: every visible old face only; the light collared ordinary top, captions, and background remain untouched",
+      "audioPolicy": "none; silent visual control only",
+      "sha256": "9062e960cae7a80c78c5b0c888e687e301cde74588d422f6f9d6eb579a602910",
+      "lockedByReviewId": "review-1f306148-48bb-43aa-a98a-eb3b088fe686"
+    },
+    {
+      "id": "segment-003-SF009-face-product-mask-reference-v2",
+      "type": "reference_video",
+      "segmentId": "segment-003",
+      "revision": 2,
+      "status": "locked",
+      "path": "execution-media/segment-002/SF009-face-product-mask-v2.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF009",
+      "sourceFrameRange": {
+        "startInclusive": 546,
+        "endExclusive": 580,
+        "frameRate": "30/1"
+      },
+      "controlMaskPolicy": "v2 tight mosaic: every visible old face only; the light collared ordinary top, captions, and background remain untouched",
+      "audioPolicy": "none; silent visual control only",
+      "supersedesArtifactId": "segment-002-SF009-face-product-mask-reference-v2",
+      "sha256": "9062e960cae7a80c78c5b0c888e687e301cde74588d422f6f9d6eb579a602910",
+      "lockedByReviewId": "review-f806150a-f517-459d-991a-0b6b6efb410b"
+    },
+    {
+      "id": "segment-002-full-replacement-contract-v1",
+      "type": "segment_contract",
+      "segmentId": "segment-002",
+      "revision": 1,
+      "status": "locked",
+      "path": "segments/segment-002-contract-v1.json",
+      "sha256": "6dddce1b23c5f0090b49d02f934e24b723b204738ecc652a5557eacf24c872f2",
+      "lockedByReviewId": "review-cb6259d7-2f34-4faa-bb26-81a68fc329b6"
+    },
+    {
+      "id": "source-modification-package-segment-002-unit-001-mask-v1",
+      "type": "execution_package",
+      "segmentId": "segment-002",
+      "executionUnitId": "segment-002-unit-001-mask-v1",
+      "revision": 1,
+      "status": "locked",
+      "path": "prompts/segment-002-unit-001-mask-v1/source-modification-package.json",
+      "sha256": "ffde3dd675ac1cffce2dd605fcb9324593901f067469a437425dcf0d6c932af5",
+      "lockedByReviewId": "review-c22cd8f8-f3c0-4ad5-946f-1f6483b78b7c"
+    },
+    {
+      "id": "source-modification-package-segment-002-unit-002-mask-v1",
+      "type": "execution_package",
+      "segmentId": "segment-002",
+      "executionUnitId": "segment-002-unit-002-mask-v1",
+      "revision": 1,
+      "status": "locked",
+      "path": "prompts/segment-002-unit-002-mask-v1/source-modification-package.json",
+      "sha256": "9c7614bce8a4e1d5c0c116c33a5aeb2ab5df8ccc4365686c74e94315e534328e",
+      "lockedByReviewId": "review-e32fdef6-dcda-4b85-b7c3-ef5ff0f00fab"
+    },
+    {
+      "id": "source-modification-package-segment-002-unit-003-mask-v1",
+      "type": "execution_package",
+      "segmentId": "segment-002",
+      "executionUnitId": "segment-002-unit-003-mask-v1",
+      "revision": 1,
+      "status": "locked",
+      "path": "prompts/segment-002-unit-003-mask-v1/source-modification-package.json",
+      "sha256": "3f47ec4a53f15d66c5b2c27a0ee3d0c25dabb5207120eec66a6f5a9dda524139",
+      "lockedByReviewId": "review-04fca6f0-2f28-4227-a42c-42be372196ae"
+    },
+    {
+      "id": "source-modification-package-segment-002-unit-004-mask-v1",
+      "type": "execution_package",
+      "segmentId": "segment-002",
+      "executionUnitId": "segment-002-unit-004-mask-v1",
+      "revision": 1,
+      "status": "locked",
+      "path": "prompts/segment-002-unit-004-mask-v1/source-modification-package.json",
+      "sha256": "6fe117191f4e0c502ba179e44b389f13051544cd990609e38a5c5ac974a5f081",
+      "lockedByReviewId": "review-05913997-640b-45fe-b5d8-78d024fad347"
+    },
+    {
+      "id": "source-facts-v7-281581985b98",
+      "type": "source_fact_analysis",
+      "revision": 7,
+      "status": "locked",
+      "path": "planning/source-facts/source-facts-v7-281581985b98.json",
+      "sourceVideoId": "source-001-first34-full-replacement-scope-v3",
+      "sourceVideoRevision": 3,
+      "sourceVideoSha256": "eda91b45eb3e589a19c0c48786c7be13cfa8fc0d38b048688a0da75c046227d5",
+      "contentFingerprintSha256": "281581985b98a642ac24428c8f6a3d575d749fe59f1ca9b7f2c48c99326253e6",
+      "supersedesArtifactId": "source-facts-v6-32701b365a74",
+      "sha256": "66ba87ce97ee16c02b056871c35a3aa44e3d92ea089b09946d87d6b002aa08f3",
+      "lockedByReviewId": "review-db0a2ac8-d915-4c2f-9a7d-960ef9fbe1d8"
+    },
+    {
+      "id": "segment-003-SF010-face-product-mask-reference-v2",
+      "type": "reference_video",
+      "segmentId": "segment-003",
+      "revision": 2,
+      "status": "locked",
+      "path": "execution-media/segment-003/SF010-face-product-mask-v2.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF010",
+      "sourceFrameRange": {
+        "startInclusive": 580,
+        "endExclusive": 667,
+        "frameRate": "30/1"
+      },
+      "controlMaskPolicy": "v2 tight mosaic: every visible old face in every B-roll cut; ordinary clothes, captions, and backgrounds remain untouched",
+      "audioPolicy": "none; silent visual control only",
+      "sha256": "d6ce421491909453cd9d9046aa70892f08f6b1e96ed98189fa47b5b864c14151",
+      "lockedByReviewId": "review-54d2160c-9b8e-4971-aca8-67eaacb3d88b"
+    },
+    {
+      "id": "segment-003-SF011-face-product-mask-reference-v2",
+      "type": "reference_video",
+      "segmentId": "segment-003",
+      "revision": 2,
+      "status": "locked",
+      "path": "execution-media/segment-003/SF011-face-product-mask-v2.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF011",
+      "sourceFrameRange": {
+        "startInclusive": 667,
+        "endExclusive": 702,
+        "frameRate": "30/1"
+      },
+      "controlMaskPolicy": "v2 tight mosaic: every actual old bra pixel in the lower picture-in-picture; opaque cartoon face sticker, grey top, captions, and background remain untouched",
+      "audioPolicy": "none; silent visual control only",
+      "sha256": "e0f86e43d43b94bd377f23c9492e5dcb790bcf589208cdf93e9a83dc5779e718",
+      "lockedByReviewId": "review-6357903c-bcf8-43da-8b98-2be5c62f1bb3"
+    },
+    {
+      "id": "segment-003-SF012-face-product-mask-reference-v2",
+      "type": "reference_video",
+      "segmentId": "segment-003",
+      "revision": 2,
+      "status": "locked",
+      "path": "execution-media/segment-003/SF012-face-product-mask-v2.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF012",
+      "sourceFrameRange": {
+        "startInclusive": 702,
+        "endExclusive": 742,
+        "frameRate": "30/1"
+      },
+      "controlMaskPolicy": "v2 tight mosaic: old face, exposed black worn mesh bra, and pale handheld bra only; hands, black outer garment, captions, and background remain untouched",
+      "audioPolicy": "none; silent visual control only",
+      "sha256": "100f27e55a6397bef255a1ff21c41560409f8724385d9d2840abd1cb0a57092d",
+      "lockedByReviewId": "review-f7c5bdc8-3ec6-45e2-a3f6-589723ddea26"
+    },
+    {
+      "id": "segment-003-SF013-face-product-mask-reference-v2",
+      "type": "reference_video",
+      "segmentId": "segment-003",
+      "revision": 2,
+      "status": "locked",
+      "path": "execution-media/segment-003/SF013-face-product-mask-v2.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF013",
+      "sourceFrameRange": {
+        "startInclusive": 742,
+        "endExclusive": 789,
+        "frameRate": "30/1"
+      },
+      "controlMaskPolicy": "v2 tight mosaic: every actual old bra layer and angle; surrounding book, textile, non-product graphics, captions, and background remain untouched",
+      "audioPolicy": "none; silent visual control only",
+      "sha256": "47d75e18a291967eb9e47b1345b4f673ac6c9270137e0bc3ad054574a247f63c",
+      "lockedByReviewId": "review-6368ce53-5f1d-4cf8-b567-fe24708a594f"
+    },
+    {
+      "id": "segment-003-SF014-face-product-mask-reference-v2",
+      "type": "reference_video",
+      "segmentId": "segment-003",
+      "revision": 2,
+      "status": "locked",
+      "path": "execution-media/segment-003/SF014-face-product-mask-v2.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF014",
+      "sourceFrameRange": {
+        "startInclusive": 789,
+        "endExclusive": 818,
+        "frameRate": "30/1"
+      },
+      "controlMaskPolicy": "v2 tight mosaic: old face and exposed worn pale bra only; white outer garment, captions, and background remain untouched",
+      "audioPolicy": "none; silent visual control only",
+      "sha256": "9de9e547552602a6b66aa3070fa9f88bfb3cf3c4e2518e4d390ccd89559ae11a",
+      "lockedByReviewId": "review-e1316673-06b7-4041-b488-a05e007f368d"
+    },
+    {
+      "id": "segment-003-full-replacement-contract-v1",
+      "type": "segment_contract",
+      "segmentId": "segment-003",
+      "revision": 1,
+      "status": "locked",
+      "path": "segments/segment-003-contract-v1.json",
+      "sha256": "3865b2a856ecbdf5557e0fcda7d9ccc7b068a18cc47c0f8e05c3f9e4f670c1f6",
+      "lockedByReviewId": "review-aa7e8a16-6d22-4d53-8129-507a75da30ae"
+    },
+    {
+      "id": "source-modification-package-segment-003-unit-001-mask-v1",
+      "type": "execution_package",
+      "segmentId": "segment-003",
+      "executionUnitId": "segment-003-unit-001-mask-v1",
+      "revision": 1,
+      "status": "locked",
+      "path": "prompts/segment-003-unit-001-mask-v1/source-modification-package.json",
+      "sha256": "23e18e70fffdc5027751a2f6d168b38246e91926a19676540a636e9b44a5615f",
+      "lockedByReviewId": "review-36bd8f7d-81cc-4d7b-a0c4-5bf68fc230a7"
+    },
+    {
+      "id": "source-modification-package-segment-003-unit-002-mask-v1",
+      "type": "execution_package",
+      "segmentId": "segment-003",
+      "executionUnitId": "segment-003-unit-002-mask-v1",
+      "revision": 1,
+      "status": "locked",
+      "path": "prompts/segment-003-unit-002-mask-v1/source-modification-package.json",
+      "sha256": "179ca2a8fbedd57881952d3e429e0c8dc28ae79acbbaa1733dca858b3dfc7bdb",
+      "lockedByReviewId": "review-f4577418-a47f-43dd-9a48-f833e87ab1cd"
+    },
+    {
+      "id": "source-modification-package-segment-003-unit-003-mask-v1",
+      "type": "execution_package",
+      "segmentId": "segment-003",
+      "executionUnitId": "segment-003-unit-003-mask-v1",
+      "revision": 1,
+      "status": "locked",
+      "path": "prompts/segment-003-unit-003-mask-v1/source-modification-package.json",
+      "sha256": "4232a3776d7e53c2ffcb496c89e8cbc5bb2c0bf43bfd455a8b3487b628ef1286",
+      "lockedByReviewId": "review-c4bcc365-25e2-44be-bde6-0779f4053c31"
+    },
+    {
+      "id": "source-modification-package-segment-003-unit-004-mask-v1",
+      "type": "execution_package",
+      "segmentId": "segment-003",
+      "executionUnitId": "segment-003-unit-004-mask-v1",
+      "revision": 1,
+      "status": "locked",
+      "path": "prompts/segment-003-unit-004-mask-v1/source-modification-package.json",
+      "sha256": "fc5e3d49f1624992ff63ea2d6a8d47b34dfdd16b20fe524b2b14940cbc6fa2ea",
+      "lockedByReviewId": "review-9f4d29bd-e355-4c69-90a1-2ec0158fdb08"
+    },
+    {
+      "id": "source-modification-package-segment-003-unit-005-mask-v1",
+      "type": "execution_package",
+      "segmentId": "segment-003",
+      "executionUnitId": "segment-003-unit-005-mask-v1",
+      "revision": 1,
+      "status": "locked",
+      "path": "prompts/segment-003-unit-005-mask-v1/source-modification-package.json",
+      "sha256": "e3f3a8bbfff7ba3de2d64f72693c1e8b395b137427cb293b1508f12d99e40307",
+      "lockedByReviewId": "review-fcc05163-2ff6-4e48-8f11-eed52174c30a"
+    },
+    {
+      "id": "source-modification-package-segment-003-unit-006-mask-v1",
+      "type": "execution_package",
+      "segmentId": "segment-003",
+      "executionUnitId": "segment-003-unit-006-mask-v1",
+      "revision": 1,
+      "status": "locked",
+      "path": "prompts/segment-003-unit-006-mask-v1/source-modification-package.json",
+      "sha256": "ffe2babab22dcb5cfe7fee0c8f63683e477579b11be9513ecdd2d275e22418ba",
+      "lockedByReviewId": "review-3d5f1ae8-ee4b-4ddf-b808-215ef6693e77"
+    },
+    {
+      "id": "segment-003-full-replacement-contract-v2",
+      "type": "segment_contract",
+      "segmentId": "segment-003",
+      "revision": 2,
+      "status": "locked",
+      "path": "segments/segment-003-contract-v2.json",
+      "sha256": "a9ad546b0223c269813cb9da660899d346d9eb8253a4d473d85185d428d1f1dc",
+      "lockedByReviewId": "review-42f66d6c-664f-419f-b0b8-a0709905f8e6"
+    },
+    {
+      "id": "source-modification-package-segment-003-unit-001-mask-v2",
+      "type": "execution_package",
+      "segmentId": "segment-003",
+      "executionUnitId": "segment-003-unit-001-mask-v2",
+      "revision": 2,
+      "status": "locked",
+      "path": "prompts/segment-003-unit-001-mask-v2/source-modification-package.json",
+      "supersedesArtifactId": "source-modification-package-segment-003-unit-001-mask-v1",
+      "sha256": "c31fc34b6861dd8319dea41e84cce8fd3bc827b1d039d654669d198db21223e1",
+      "lockedByReviewId": "review-f877df7e-397d-49b5-9948-8f03eb4bd386"
+    },
+    {
+      "id": "source-modification-package-segment-003-unit-002-mask-v2",
+      "type": "execution_package",
+      "segmentId": "segment-003",
+      "executionUnitId": "segment-003-unit-002-mask-v2",
+      "revision": 2,
+      "status": "locked",
+      "path": "prompts/segment-003-unit-002-mask-v2/source-modification-package.json",
+      "supersedesArtifactId": "source-modification-package-segment-003-unit-002-mask-v1",
+      "sha256": "00f650cd98743781dbaef4ec8ba85320935750e155600424847645501c8b06b0",
+      "lockedByReviewId": "review-aadec059-699c-40ab-b632-482c801ad1f2"
+    },
+    {
+      "id": "source-modification-package-segment-003-unit-003-mask-v2",
+      "type": "execution_package",
+      "segmentId": "segment-003",
+      "executionUnitId": "segment-003-unit-003-mask-v2",
+      "revision": 2,
+      "status": "locked",
+      "path": "prompts/segment-003-unit-003-mask-v2/source-modification-package.json",
+      "supersedesArtifactId": "source-modification-package-segment-003-unit-003-mask-v1",
+      "sha256": "303266746c913e56cede75e8b4c20d0bf9cad0a6b08c72e19b3eb9a13cde9041",
+      "lockedByReviewId": "review-83f733b6-10a1-49bb-82ad-a153118646f4"
+    },
+    {
+      "id": "source-modification-package-segment-003-unit-004-mask-v2",
+      "type": "execution_package",
+      "segmentId": "segment-003",
+      "executionUnitId": "segment-003-unit-004-mask-v2",
+      "revision": 2,
+      "status": "locked",
+      "path": "prompts/segment-003-unit-004-mask-v2/source-modification-package.json",
+      "supersedesArtifactId": "source-modification-package-segment-003-unit-004-mask-v1",
+      "sha256": "5fa1b2148952f71bc4a297624fbb5bc45b6aec0edfbd8a5fafae39ef4c0474ef",
+      "lockedByReviewId": "review-e7df4a52-a8f7-422f-a272-ae92f7a5eaaa"
+    },
+    {
+      "id": "source-modification-package-segment-003-unit-005-mask-v2",
+      "type": "execution_package",
+      "segmentId": "segment-003",
+      "executionUnitId": "segment-003-unit-005-mask-v2",
+      "revision": 2,
+      "status": "locked",
+      "path": "prompts/segment-003-unit-005-mask-v2/source-modification-package.json",
+      "supersedesArtifactId": "source-modification-package-segment-003-unit-005-mask-v1",
+      "sha256": "6c050a41964705c8a1cd8b2ce91fc46105e73f7a09d4c796c0fd06edd1ce87b1",
+      "lockedByReviewId": "review-5327273f-e4db-4261-8483-a1842c85548f"
+    },
+    {
+      "id": "source-modification-package-segment-003-unit-006-mask-v2",
+      "type": "execution_package",
+      "segmentId": "segment-003",
+      "executionUnitId": "segment-003-unit-006-mask-v2",
+      "revision": 2,
+      "status": "locked",
+      "path": "prompts/segment-003-unit-006-mask-v2/source-modification-package.json",
+      "supersedesArtifactId": "source-modification-package-segment-003-unit-006-mask-v1",
+      "sha256": "29e71bc9f62270220e8e6c3bd85dd487dea5444e3c61c676d848fbd29d6af674",
+      "lockedByReviewId": "review-bb36ee5d-fc28-4aa4-99ed-90d21f345686"
+    },
+    {
+      "id": "segment-003-SF010-face-product-mask-reference-v3",
+      "type": "reference_video",
+      "segmentId": "segment-003",
+      "revision": 3,
+      "status": "locked",
+      "path": "execution-media/segment-003/SF010-face-product-mask-v3.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF010",
+      "sourceFrameRange": {
+        "startInclusive": 580,
+        "endExclusive": 667,
+        "frameRate": "30/1"
+      },
+      "controlMaskPolicy": "v3 pixel-tight mosaic: visible facial features only; clothing, shoulder, neck, captions, and background remain untouched",
+      "audioPolicy": "none; silent visual control only",
+      "supersedesArtifactId": "segment-003-SF010-face-product-mask-reference-v2",
+      "sha256": "d0950430a1eb247fa79fbda40f764ea2483b48e34432f02b0948013bbafbdb44",
+      "lockedByReviewId": "review-1bbebfd2-427b-4f69-aa3d-039233d1344e"
+    },
+    {
+      "id": "segment-003-SF011-face-product-mask-reference-v3",
+      "type": "reference_video",
+      "segmentId": "segment-003",
+      "revision": 3,
+      "status": "locked",
+      "path": "execution-media/segment-003/SF011-face-product-mask-v3.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF011",
+      "sourceFrameRange": {
+        "startInclusive": 667,
+        "endExclusive": 702,
+        "frameRate": "30/1"
+      },
+      "controlMaskPolicy": "v3 pixel-tight mosaic: lower-PIP visible bra only; opaque cartoon sticker, grey top, shorts before bra appearance, captions, and background remain untouched",
+      "audioPolicy": "none; silent visual control only",
+      "supersedesArtifactId": "segment-003-SF011-face-product-mask-reference-v2",
+      "sha256": "9e6749e9f09a58fc3aee9344a3f87594d088efcfdc6e580b2e3ad83dabdb9656",
+      "lockedByReviewId": "review-9955a9a6-0c8a-4e02-9bb3-0996595107ed"
+    },
+    {
+      "id": "segment-003-SF012-face-product-mask-reference-v3",
+      "type": "reference_video",
+      "segmentId": "segment-003",
+      "revision": 3,
+      "status": "locked",
+      "path": "execution-media/segment-003/SF012-face-product-mask-v3.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF012",
+      "sourceFrameRange": {
+        "startInclusive": 702,
+        "endExclusive": 742,
+        "frameRate": "30/1"
+      },
+      "controlMaskPolicy": "v3 pixel-tight mosaic: facial features, exposed black worn bra, and held pale bra only; hands, black outer garment, captions, and background remain untouched",
+      "audioPolicy": "none; silent visual control only",
+      "supersedesArtifactId": "segment-003-SF012-face-product-mask-reference-v2",
+      "sha256": "36966fbf3de565074d651b49ca536e6616121ee4f4a276aa6135077b01e13ffd",
+      "lockedByReviewId": "review-6e59485f-9fa2-4455-98a4-cce116e95c6d"
+    },
+    {
+      "id": "segment-003-SF013-face-product-mask-reference-v3",
+      "type": "reference_video",
+      "segmentId": "segment-003",
+      "revision": 3,
+      "status": "locked",
+      "path": "execution-media/segment-003/SF013-face-product-mask-v3.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF013",
+      "sourceFrameRange": {
+        "startInclusive": 742,
+        "endExclusive": 789,
+        "frameRate": "30/1"
+      },
+      "controlMaskPolicy": "v3 pixel-tight mosaic: every visible bra layer, with the burned-in caption and newspaper/textile background cut out of the mask",
+      "audioPolicy": "none; silent visual control only",
+      "supersedesArtifactId": "segment-003-SF013-face-product-mask-reference-v2",
+      "sha256": "c1b04898fddf0e6e5704285f7ed7872fa7d3d34e7bf80cb56df0ed989144b6ec",
+      "lockedByReviewId": "review-b0dcfd5e-7116-4ce7-9317-f3e8b84821d1"
+    },
+    {
+      "id": "segment-003-SF014-face-product-mask-reference-v3",
+      "type": "reference_video",
+      "segmentId": "segment-003",
+      "revision": 3,
+      "status": "locked",
+      "path": "execution-media/segment-003/SF014-face-product-mask-v3.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF014",
+      "sourceFrameRange": {
+        "startInclusive": 789,
+        "endExclusive": 818,
+        "frameRate": "30/1"
+      },
+      "controlMaskPolicy": "v3 pixel-tight mosaic: moving facial features and worn bra contours only; white outer garment, hands, captions, and background remain untouched",
+      "audioPolicy": "none; silent visual control only",
+      "supersedesArtifactId": "segment-003-SF014-face-product-mask-reference-v2",
+      "sha256": "664ae9a5393ed21df3c3171853c4d11ff8d00fd71f46873f3c7c392b47b42321",
+      "lockedByReviewId": "review-14bcf26c-43e2-49d5-b693-9ebc835a8754"
+    },
+    {
+      "id": "segment-003-full-replacement-contract-v3",
+      "type": "segment_contract",
+      "segmentId": "segment-003",
+      "revision": 3,
+      "status": "locked",
+      "path": "segments/segment-003-contract-v3.json",
+      "sha256": "bff217f6ef0cad6c6ec7c5f15e9aad3e70e16d566a95a0719708ed58eb2a3743",
+      "lockedByReviewId": "review-ed53a978-4275-4871-9698-32e3cae5380e"
+    },
+    {
+      "id": "source-modification-package-segment-003-unit-001-mask-v3",
+      "type": "execution_package",
+      "segmentId": "segment-003",
+      "executionUnitId": "segment-003-unit-001-mask-v3",
+      "revision": 3,
+      "status": "locked",
+      "path": "prompts/segment-003-unit-001-mask-v3/source-modification-package.json",
+      "supersedesArtifactId": "source-modification-package-segment-003-unit-001-mask-v2",
+      "sha256": "1759077f406fb3f94657956bd913d6e2a4cf9b3d85c628187dc50b9442afc9e5",
+      "lockedByReviewId": "review-dd3380fc-e772-4dd6-bc72-2420f0c78951"
+    },
+    {
+      "id": "source-modification-package-segment-003-unit-002-mask-v3",
+      "type": "execution_package",
+      "segmentId": "segment-003",
+      "executionUnitId": "segment-003-unit-002-mask-v3",
+      "revision": 3,
+      "status": "locked",
+      "path": "prompts/segment-003-unit-002-mask-v3/source-modification-package.json",
+      "supersedesArtifactId": "source-modification-package-segment-003-unit-002-mask-v2",
+      "sha256": "ca291265be466e1e7c7e256089b3f17a27da3003904110f1dbbd0fa1779ac1fa",
+      "lockedByReviewId": "review-c1117d2f-18a4-4321-90fb-c4adb60c930e"
+    },
+    {
+      "id": "source-modification-package-segment-003-unit-003-mask-v3",
+      "type": "execution_package",
+      "segmentId": "segment-003",
+      "executionUnitId": "segment-003-unit-003-mask-v3",
+      "revision": 3,
+      "status": "locked",
+      "path": "prompts/segment-003-unit-003-mask-v3/source-modification-package.json",
+      "supersedesArtifactId": "source-modification-package-segment-003-unit-003-mask-v2",
+      "sha256": "71568c1e0efb059371273de57ec4f75295e38a23226654ad618e0ca390e3e5e1",
+      "lockedByReviewId": "review-5ab441c2-721c-4fd1-9b5c-a83deecdeb81"
+    },
+    {
+      "id": "source-modification-package-segment-003-unit-004-mask-v3",
+      "type": "execution_package",
+      "segmentId": "segment-003",
+      "executionUnitId": "segment-003-unit-004-mask-v3",
+      "revision": 3,
+      "status": "locked",
+      "path": "prompts/segment-003-unit-004-mask-v3/source-modification-package.json",
+      "supersedesArtifactId": "source-modification-package-segment-003-unit-004-mask-v2",
+      "sha256": "f961ab7105d0c04d4c7dd826f5876015b54294223c95f39fbab20789698dbfa3",
+      "lockedByReviewId": "review-2b134efa-8641-4f5e-a341-3c8d70dbb80f"
+    },
+    {
+      "id": "source-modification-package-segment-003-unit-005-mask-v3",
+      "type": "execution_package",
+      "segmentId": "segment-003",
+      "executionUnitId": "segment-003-unit-005-mask-v3",
+      "revision": 3,
+      "status": "locked",
+      "path": "prompts/segment-003-unit-005-mask-v3/source-modification-package.json",
+      "supersedesArtifactId": "source-modification-package-segment-003-unit-005-mask-v2",
+      "sha256": "47f0653aba325ff15e0f28d2871ff31a3deb4c4866770afd1a50d730b180d240",
+      "lockedByReviewId": "review-7d95a41a-23ee-49ab-a23a-b98185359962"
+    },
+    {
+      "id": "source-modification-package-segment-003-unit-006-mask-v3",
+      "type": "execution_package",
+      "segmentId": "segment-003",
+      "executionUnitId": "segment-003-unit-006-mask-v3",
+      "revision": 3,
+      "status": "locked",
+      "path": "prompts/segment-003-unit-006-mask-v3/source-modification-package.json",
+      "supersedesArtifactId": "source-modification-package-segment-003-unit-006-mask-v2",
+      "sha256": "3c1e6d70b87ece1b3ededa3f5db080e9fb4838109036ff6819a1e3f799e76be4",
+      "lockedByReviewId": "review-44284bc8-4514-43ce-b73f-37748a720ffd"
+    },
+    {
+      "id": "segment-003-SF010-face-product-mask-reference-v6",
+      "type": "reference_video",
+      "segmentId": "segment-003",
+      "revision": 6,
+      "status": "locked",
+      "path": "execution-media/segment-003/SF010-face-product-mask-v6.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF010",
+      "sourceFrameRange": {
+        "startInclusive": 580,
+        "endExclusive": 667,
+        "frameRate": "30/1"
+      },
+      "controlMaskPolicy": "v6 Vision per-frame face rectangles: all visible old facial features only; hair, neck, normal clothing, captions, and background remain untouched",
+      "audioPolicy": "none; silent visual control only",
+      "supersedesArtifactId": "segment-003-SF010-face-product-mask-reference-v3",
+      "sha256": "b9ab737224f422a2c3864cad17756a457ac07581b637b4d8b3588d4dc1481e04",
+      "lockedByReviewId": "review-4f32e61a-6426-450f-b446-366f383e0131"
+    },
+    {
+      "id": "segment-003-SF011-face-product-mask-reference-v6",
+      "type": "reference_video",
+      "segmentId": "segment-003",
+      "revision": 6,
+      "status": "locked",
+      "path": "execution-media/segment-003/SF011-face-product-mask-v6.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF011",
+      "sourceFrameRange": {
+        "startInclusive": 667,
+        "endExclusive": 702,
+        "frameRate": "30/1"
+      },
+      "controlMaskPolicy": "v6 tight product contours: lower-PIP visible bra only; opaque cartoon sticker, grey top, shorts before bra appearance, captions, and background remain untouched",
+      "audioPolicy": "none; silent visual control only",
+      "supersedesArtifactId": "segment-003-SF011-face-product-mask-reference-v3",
+      "sha256": "9e6749e9f09a58fc3aee9344a3f87594d088efcfdc6e580b2e3ad83dabdb9656",
+      "lockedByReviewId": "review-7a3be322-3587-4843-946f-94e58c3c3c7b"
+    },
+    {
+      "id": "segment-003-SF012-face-product-mask-reference-v6",
+      "type": "reference_video",
+      "segmentId": "segment-003",
+      "revision": 6,
+      "status": "locked",
+      "path": "execution-media/segment-003/SF012-face-product-mask-v6.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF012",
+      "sourceFrameRange": {
+        "startInclusive": 702,
+        "endExclusive": 742,
+        "frameRate": "30/1"
+      },
+      "controlMaskPolicy": "v6 Vision face rectangle plus light-product pixel selection and hand occlusion: facial features, exposed black worn bra, and held pale bra only; hands, forearms, black outer garment, shorts, captions, and background remain untouched",
+      "audioPolicy": "none; silent visual control only",
+      "supersedesArtifactId": "segment-003-SF012-face-product-mask-reference-v3",
+      "sha256": "f6993434ef3866638f35e13afb38ed11f5534992232db4d5760ae51a2d4ea23d",
+      "lockedByReviewId": "review-0321295e-a46d-42f8-8d92-5ba512c98d58"
+    },
+    {
+      "id": "segment-003-SF013-face-product-mask-reference-v6",
+      "type": "reference_video",
+      "segmentId": "segment-003",
+      "revision": 6,
+      "status": "locked",
+      "path": "execution-media/segment-003/SF013-face-product-mask-v6.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF013",
+      "sourceFrameRange": {
+        "startInclusive": 742,
+        "endExclusive": 789,
+        "frameRate": "30/1"
+      },
+      "controlMaskPolicy": "v6 layered-bra contours plus five moving right-strap paths: every visible bra layer and strap only; burned-in caption, newspaper/newsprint, textile, rug, and background remain untouched",
+      "audioPolicy": "none; silent visual control only",
+      "supersedesArtifactId": "segment-003-SF013-face-product-mask-reference-v3",
+      "sha256": "2bfbf28f4e41f57504a090eebadc031e2aa1166ef4eaafbf612b24528fca5136",
+      "lockedByReviewId": "review-9e0fc2fb-70f6-4e64-93fb-b18fa02a6020"
+    },
+    {
+      "id": "segment-003-SF014-face-product-mask-reference-v6",
+      "type": "reference_video",
+      "segmentId": "segment-003",
+      "revision": 6,
+      "status": "locked",
+      "path": "execution-media/segment-003/SF014-face-product-mask-v6.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF014",
+      "sourceFrameRange": {
+        "startInclusive": 789,
+        "endExclusive": 818,
+        "frameRate": "30/1"
+      },
+      "controlMaskPolicy": "v6 Vision per-frame face rectangles and three tight worn-bra movement contours; white outer garment, hands, skirt, captions, and background remain untouched",
+      "audioPolicy": "none; silent visual control only",
+      "supersedesArtifactId": "segment-003-SF014-face-product-mask-reference-v3",
+      "sha256": "cfabd870757f0c2304de800ecb2f883eeda62563d3bb3569ab9bc94fb876acb3",
+      "lockedByReviewId": "review-457bed4a-ac3e-47af-9f7a-19da003dff20"
+    },
+    {
+      "id": "segment-003-full-replacement-contract-v6",
+      "type": "segment_contract",
+      "segmentId": "segment-003",
+      "revision": 6,
+      "status": "locked",
+      "path": "segments/segment-003-contract-v6.json",
+      "sha256": "0e0bcfd23ac497f3412fbaef8d33f7b9b117972845e0981e9b118e5cfecfc949",
+      "lockedByReviewId": "review-af6b0109-3904-45a3-8af7-1f3cdbb433e6"
+    },
+    {
+      "id": "source-modification-package-segment-003-unit-001-mask-v6",
+      "type": "execution_package",
+      "segmentId": "segment-003",
+      "executionUnitId": "segment-003-unit-001-mask-v6",
+      "revision": 6,
+      "status": "locked",
+      "path": "prompts/segment-003-unit-001-mask-v6/source-modification-package.json",
+      "supersedesArtifactId": "source-modification-package-segment-003-unit-001-mask-v3",
+      "sha256": "351bb0f3eeffe82535d820fb7369207a8ebbcad12518a9e82c420fbf0a93cbe2",
+      "lockedByReviewId": "review-e396c72a-32ac-4d1b-8279-d4d2f8fce0cf"
+    },
+    {
+      "id": "source-modification-package-segment-003-unit-002-mask-v6",
+      "type": "execution_package",
+      "segmentId": "segment-003",
+      "executionUnitId": "segment-003-unit-002-mask-v6",
+      "revision": 6,
+      "status": "locked",
+      "path": "prompts/segment-003-unit-002-mask-v6/source-modification-package.json",
+      "supersedesArtifactId": "source-modification-package-segment-003-unit-002-mask-v3",
+      "sha256": "1676812aad73285c1a72d60afd81640a35532e7adbb0b87258a9c6b736b9d1d1",
+      "lockedByReviewId": "review-0f1c58b7-2952-4d95-af83-94d2cf2819dc"
+    },
+    {
+      "id": "source-modification-package-segment-003-unit-003-mask-v6",
+      "type": "execution_package",
+      "segmentId": "segment-003",
+      "executionUnitId": "segment-003-unit-003-mask-v6",
+      "revision": 6,
+      "status": "locked",
+      "path": "prompts/segment-003-unit-003-mask-v6/source-modification-package.json",
+      "supersedesArtifactId": "source-modification-package-segment-003-unit-003-mask-v3",
+      "sha256": "2ddcaddc669863b79d4a845c518fa1b4599dd114a0c535665e26e7c19b8bf24a",
+      "lockedByReviewId": "review-a8a303ed-a3b6-45f0-81db-4be03220e561"
+    },
+    {
+      "id": "source-modification-package-segment-003-unit-004-mask-v6",
+      "type": "execution_package",
+      "segmentId": "segment-003",
+      "executionUnitId": "segment-003-unit-004-mask-v6",
+      "revision": 6,
+      "status": "locked",
+      "path": "prompts/segment-003-unit-004-mask-v6/source-modification-package.json",
+      "supersedesArtifactId": "source-modification-package-segment-003-unit-004-mask-v3",
+      "sha256": "6373fcfeed26606e1e01a1b49c98a16ba9ba9045861df24883fa1274e296e441",
+      "lockedByReviewId": "review-fbe3b528-0e4c-414e-bd98-6775d89f942d"
+    },
+    {
+      "id": "source-modification-package-segment-003-unit-005-mask-v6",
+      "type": "execution_package",
+      "segmentId": "segment-003",
+      "executionUnitId": "segment-003-unit-005-mask-v6",
+      "revision": 6,
+      "status": "locked",
+      "path": "prompts/segment-003-unit-005-mask-v6/source-modification-package.json",
+      "supersedesArtifactId": "source-modification-package-segment-003-unit-005-mask-v3",
+      "sha256": "7b42a20e3ecbd0df3acc7cf5b15b89d2c651aa72f611ec8e0743219d29c98b24",
+      "lockedByReviewId": "review-c7381235-ec9e-41ae-a46d-ebe86daa1026"
+    },
+    {
+      "id": "source-modification-package-segment-003-unit-006-mask-v6",
+      "type": "execution_package",
+      "segmentId": "segment-003",
+      "executionUnitId": "segment-003-unit-006-mask-v6",
+      "revision": 6,
+      "status": "locked",
+      "path": "prompts/segment-003-unit-006-mask-v6/source-modification-package.json",
+      "supersedesArtifactId": "source-modification-package-segment-003-unit-006-mask-v3",
+      "sha256": "96756707b634b44c2b1e409cdea222975ce7196eca960490357c8ce57c522652",
+      "lockedByReviewId": "review-9c3dfbda-a07a-44ea-b70a-cabf609f8142"
+    },
+    {
+      "id": "segment-004-SF015-face-product-brand-mask-reference-v5",
+      "type": "reference_video",
+      "segmentId": "segment-004",
+      "revision": 5,
+      "status": "locked",
+      "path": "execution-media/segment-004/SF015-face-product-brand-mask-v5.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF015",
+      "sourceFrameRange": {
+        "startInclusive": 818,
+        "endExclusive": 849,
+        "frameRate": "30/1"
+      },
+      "controlMaskPolicy": "Vision per-frame face rectangle plus tight light-bra pixel selection: only the old face and actual held old bra are mosaicked; hands, black outer layer, subtitles and background remain untouched",
+      "audioPolicy": "none; silent visual control only",
+      "sha256": "436c3386b4ef9f3a5061829325fed9b2c589e7df8dd72a57aa89f818aefb3922",
+      "lockedByReviewId": "review-e2feb89b-4dee-4c78-9275-c53a55a6bf2c"
+    },
+    {
+      "id": "segment-004-SF016-face-product-brand-mask-reference-v5",
+      "type": "reference_video",
+      "segmentId": "segment-004",
+      "revision": 5,
+      "status": "locked",
+      "path": "execution-media/segment-004/SF016-face-product-brand-mask-v5.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF016",
+      "sourceFrameRange": {
+        "startInclusive": 849,
+        "endExclusive": 896,
+        "frameRate": "30/1"
+      },
+      "controlMaskPolicy": "Vision per-frame main and PIP face rectangles, tight held-light-bra selection, complete PIP black-bra contour including its grey mesh V and edges, plus two tight PIP rectangles over Qiafuren and 恰夫人 only; hands, generic PIP claims, subtitles and background remain untouched",
+      "audioPolicy": "none; silent visual control only",
+      "sha256": "c8369267269a6a392692d6f7c19ace458fb3df424bd8857efd06ecd94c823404",
+      "lockedByReviewId": "review-536ca390-fa64-48f4-a246-4e7c55aced2a"
+    },
+    {
+      "id": "segment-004-SF017-face-product-brand-mask-reference-v5",
+      "type": "reference_video",
+      "segmentId": "segment-004",
+      "revision": 5,
+      "status": "locked",
+      "path": "execution-media/segment-004/SF017-face-product-brand-mask-v5.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF017",
+      "sourceFrameRange": {
+        "startInclusive": 896,
+        "endExclusive": 1019,
+        "frameRate": "30/1"
+      },
+      "controlMaskPolicy": "Vision per-frame face rectangle plus full held-light-bra selection. The exact opaque non-brand size-list card is protected only from frames 6–63; the early fade and all card-exterior product pixels stay covered, and after frame 63 the full held bra remains mosaicked. Subtitles, hands, black outer layer and background remain untouched",
+      "audioPolicy": "none; silent visual control only",
+      "sha256": "46995333125332d4df6864ea95f6d80341fe0ac41ca5298429b93e6682a50710",
+      "lockedByReviewId": "review-05655004-798f-415b-aaaa-075c658b3a9e"
+    },
+    {
+      "id": "segment-004-SF018-face-product-brand-mask-reference-v5",
+      "type": "reference_video",
+      "segmentId": "segment-004",
+      "revision": 5,
+      "status": "locked",
+      "path": "execution-media/segment-004/SF018-face-product-brand-mask-v5.mp4",
+      "sourceMimeType": "video/mp4",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "sourceFactRowId": "SF018",
+      "sourceFrameRange": {
+        "startInclusive": 1019,
+        "endExclusive": 1020,
+        "frameRate": "30/1"
+      },
+      "controlMaskPolicy": "Vision face rectangle only: the one-frame side-face is mosaicked while light ordinary clothing, subtitle and background remain untouched",
+      "audioPolicy": "none; silent visual control only",
+      "sha256": "967b6a846baeec2f5afe4c1eeccd7a8a9e6ee4c32cc227ba475c683315416aa3",
+      "lockedByReviewId": "review-e6191220-4670-4ff2-b79f-9d141ff24ff9"
+    },
+    {
+      "id": "segment-004-full-replacement-contract-v1",
+      "type": "segment_contract",
+      "segmentId": "segment-004",
+      "revision": 1,
+      "status": "locked",
+      "path": "segments/segment-004-contract-v1.json",
+      "sha256": "da6bed88dc3cb6b8e8daae90f2c06b84fb2382853f1618e9cae597e6597a8cd4",
+      "lockedByReviewId": "review-10fd0907-bcb0-44a2-a4ed-11bdbe42db96"
+    },
+    {
+      "id": "source-modification-package-segment-004-unit-001-mask-v2",
+      "type": "execution_package",
+      "segmentId": "segment-004",
+      "executionUnitId": "segment-004-unit-001-mask-v2",
+      "revision": 1,
+      "status": "locked",
+      "path": "prompts/segment-004-unit-001-mask-v2/source-modification-package.json",
+      "sha256": "bf100541d7ce0547806d1f94508a02e233b9be176b86b5839a9637446db2caf4",
+      "lockedByReviewId": "review-b980aa8b-beb6-4f54-9013-37a87a0f6d71"
+    },
+    {
+      "id": "source-modification-package-segment-004-unit-002-mask-v2",
+      "type": "execution_package",
+      "segmentId": "segment-004",
+      "executionUnitId": "segment-004-unit-002-mask-v2",
+      "revision": 1,
+      "status": "locked",
+      "path": "prompts/segment-004-unit-002-mask-v2/source-modification-package.json",
+      "sha256": "7a64af3fb5e0e5b48ba2473a49d489cae2ffee59f0b0e4f501a339ae50506e9c",
+      "lockedByReviewId": "review-daf70a63-f057-46ad-9558-4d5e081ad2f9"
+    },
+    {
+      "id": "source-modification-package-segment-004-unit-003-mask-v2",
+      "type": "execution_package",
+      "segmentId": "segment-004",
+      "executionUnitId": "segment-004-unit-003-mask-v2",
+      "revision": 1,
+      "status": "locked",
+      "path": "prompts/segment-004-unit-003-mask-v2/source-modification-package.json",
+      "sha256": "37f1807b7c3c188240d6a54014037a6a5739547ec86b85e161d467c709cc56c3",
+      "lockedByReviewId": "review-964f710a-11ae-4bf5-b91e-08d7dd93db49"
+    },
+    {
+      "id": "source-modification-package-segment-004-unit-004-mask-v2",
+      "type": "execution_package",
+      "segmentId": "segment-004",
+      "executionUnitId": "segment-004-unit-004-mask-v2",
+      "revision": 1,
+      "status": "locked",
+      "path": "prompts/segment-004-unit-004-mask-v2/source-modification-package.json",
+      "sha256": "c73fc3ea6349b6a55a7c2be1d6c596bf28b8b23e28d4c22710ee8822fb909f0f",
+      "lockedByReviewId": "review-6f2b41fe-6e9f-484c-8c57-373f8d89dba2"
+    }
+  ],
+  "updatedAt": "2026-09-10T06:57:45.228Z",
+  "ingressPolicyVersion": "ingress-route-v1",
+  "routeDecision": {
+    "policyVersion": "ingress-route-v1",
+    "harnessRequired": true,
+    "reason": "video_input_and_creation_intent",
+    "inputTypes": [
+      "video",
+      "image"
+    ],
+    "sourceVideoIds": [
+      "source-001"
+    ],
+    "assetInputIds": [
+      "product-reference-001",
+      "identity-reference-001"
+    ],
+    "referenceRoleStatus": "authority",
+    "executionClass": "creative_production"
+  },
+  "referenceWorkflow": {
+    "status": "routed",
+    "referenceIntent": "source_modification",
+    "sourceVideoIds": [
+      "source-001"
+    ],
+    "sourceRole": "authority",
+    "workflowRoute": "source_fact",
+    "requiresSourceFactWorkflow": true,
+    "requiredStages": [
+      "adaptive_source_analysis",
+      "source_fact_contract",
+      "source_comparator_audit"
+    ]
+  },
+  "videoGovernanceVersion": 2,
+  "directionRevision": {
+    "id": "direction-revision-2",
+    "revision": 2,
+    "status": "confirmed",
+    "routeFingerprint": "2e36dd955002799965a35b83eb12f5eb92419f5df496246218ce0f55e6b96f88",
+    "reason": "用户明确改为前34秒全片产品与全体可见人脸替换，包含B-roll；KOC的A-roll-only/B-roll-preserve合同不再适用",
+    "invalidatedArtifactIds": [
+      "creative-brief-v1",
+      "source-facts-v1-5cea27020713",
+      "story-plan-koc-first34-v1",
+      "story-plan-koc-first34-v2"
+    ],
+    "updatedAt": "2026-09-08T10:39:58.421Z",
+    "interviewInputFingerprint": "868cc43745abf98efad5c9cd17543304894ccaff237f56e9e810a85d711febbc"
+  },
+  "workflowProfile": {
+    "id": "simple_remake",
+    "selectedBy": "user",
+    "reason": "用户明确要求以前34秒原片为事实权威，使用原视频全片替换控制；所有可见旧人脸和原片内衣及品牌化内衣露出（含B-roll）均替换，KOC不适用。",
+    "updatedAt": "2026-09-08T10:49:53.668Z"
+  },
+  "remakeControlSelection": {
+    "profileId": "simple_remake",
+    "selectedModes": [
+      "native_source"
+    ],
+    "requiresReversePrompt": false,
+    "promptPolicy": "native_source_replacement_instruction_only",
+    "updatedAt": "2026-09-08T10:39:40.724Z"
+  },
+  "assetSelection": {
+    "profileId": "simple_remake",
+    "selected": [
+      "product_image"
+    ],
+    "userProvided": [],
+    "estimatedPaidImageTasks": 0,
+    "updatedAt": "2026-09-08T10:39:40.724Z"
+  },
+  "verifiedCapabilityManifestId": "capability-story-plan-full-replacement-first34-v6-v7",
+  "directorRoutingVersion": 1
+}

@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "kind": "source_modification_execution_package",
+  "status": "compiled",
+  "compiledFrom": {
+    "executionUnitPath": "planning/execution-units/segment-002-unit-002-mask-v1.json",
+    "executionUnitId": "segment-002-unit-002-mask-v1",
+    "prompt": {
+      "path": "prompts/segment-002-unit-002-mask-v1/source-prompt.txt",
+      "sha256": "a40c8cb2a7bf8a26157c2b854d55cf1e19877b5e001b40f81fcb6366e2e584a0"
+    },
+    "sourceFactAnalysis": {
+      "id": "source-facts-v6-32701b365a74",
+      "sha256": "e7d83815c81b8c5b651dca1a2aac485634acab5c6af563927152e4e439dbc76f"
+    },
+    "segmentContract": {
+      "id": "segment-002-full-replacement-contract-v1",
+      "sha256": "6dddce1b23c5f0090b49d02f934e24b723b204738ecc652a5557eacf24c872f2"
+    }
+  },
+  "executionUnitId": "segment-002-unit-002-mask-v1",
+  "projectId": "mom-bra-first34-koc-remake-001",
+  "segmentId": "segment-002",
+  "sourceFactRowId": "SF006",
+  "model": "Seedance 2.5",
+  "operation": "source_modification",
+  "ratio": "adaptive",
+  "resolution": "480p",
+  "generateAudio": true,
+  "enableSound": true,
+  "sourcePromptPath": "prompts/segment-002-unit-002-mask-v1/source-prompt.txt",
+  "imageInputs": [
+    {
+      "id": "identity-reference-face-closeup-001",
+      "path": "assets/project/uploads/identity-reference-001-a7f6487a4437.png",
+      "sha256": "1ca8ed425b8d5c40b5d2a5d94d9ab7e5f62814bfc6b841d083e7b96caaaded58",
+      "status": "locked"
+    }
+  ],
+  "videoInputs": [
+    {
+      "id": "segment-002-SF006-face-product-mask-reference-v2",
+      "path": "execution-media/segment-002/SF006-face-product-mask-v2.mp4",
+      "sha256": "067e47d885a0a422bfbf9f4a1f6b83a93336033e086c4dd694673a1c02a7d2b9",
+      "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+      "canvasNodeName": "s002-006-control-mask-v2",
+      "status": "locked",
+      "absolutePath": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/mom-bra-first34-koc-remake-001/execution-media/segment-002/SF006-face-product-mask-v2.mp4"
+    }
+  ],
+  "audioInputs": [],
+  "responsibilityMap": {
+    "identity-reference-face-closeup-001": {
+      "controls": [
+        "replacement facial identity",
+        "facial proportions",
+        "skin appearance"
+      ],
+      "mustNotControl": [
+        "hair",
+        "body",
+        "clothes",
+        "product",
+        "background",
+        "timing",
+        "audio"
+      ]
+    },
+    "segment-002-SF006-face-product-mask-reference-v2": {
+      "controls": [
+        "source frame order",
+        "composition",
+        "camera",
+        "body action",
+        "hands and contact timing",
+        "existing captions"
+      ],
+      "mustNotControl": [
+        "old facial identity",
+        "old bra structure",
+        "old product material",
+        "new brand text",
+        "generated audio identity"
+      ]
+    }
+  },
+  "executionControlContract": {
+    "version": 1,
+    "plannedShotCount": 4,
+    "generatedUnitShotCount": 1,
+    "executionUnitStrategy": "segmented_editorial",
+    "requiresIndependentShotControl": true,
+    "platformCapability": {
+      "surface": "libtv model schema",
+      "profileId": "star-video2.5/videoEdit2video",
+      "parameter": "modeType=videoEdit2video",
+      "exposed": true,
+      "enabled": false,
+      "evidence": "libtv-star-video2.5-audio-enabled-readback-f3a4d2ea5c27: 2026-09-09T06:14:39Z exact schema exposes videoEdit2video with one video input, up to 30 images, no runtime audio slot, and enableSound on/off with default on; no multi-shot setting is claimed."
+    }
+  },
+  "targets": {
+    "face": true,
+    "product": false
+  },
+  "outputCore": {
+    "sourceFrameStartInclusive": 264,
+    "sourceFrameEndExclusive": 371,
+    "transportFrameStartInclusive": 0,
+    "transportFrameEndExclusive": 107
+  },
+  "audioPlan": {
+    "strategy": "native_generate",
+    "runtimeUpload": false,
+    "generateAudio": true,
+    "enableSound": true
+  },
+  "mediaBindingContractVersion": 1,
+  "mediaBindings": [
+    {
+      "tag": "@图1",
+      "semanticToken": "@素材[identity-reference-face-closeup-001]",
+      "id": "identity-reference-face-closeup-001",
+      "mediaKind": "image",
+      "index": 1,
+      "sha256": "1ca8ed425b8d5c40b5d2a5d94d9ab7e5f62814bfc6b841d083e7b96caaaded58",
+      "controls": [
+        "replacement facial identity",
+        "facial proportions",
+        "skin appearance"
+      ],
+      "mustNotControl": [
+        "hair",
+        "body",
+        "clothes",
+        "product",
+        "background",
+        "timing",
+        "audio"
+      ]
+    },
+    {
+      "tag": "@视频1",
+      "semanticToken": "@素材[segment-002-SF006-face-product-mask-reference-v2]",
+      "id": "segment-002-SF006-face-product-mask-reference-v2",
+      "mediaKind": "video",
+      "index": 1,
+      "sha256": "067e47d885a0a422bfbf9f4a1f6b83a93336033e086c4dd694673a1c02a7d2b9",
+      "controls": [
+        "source frame order",
+        "composition",
+        "camera",
+        "body action",
+        "hands and contact timing",
+        "existing captions"
+      ],
+      "mustNotControl": [
+        "old facial identity",
+        "old bra structure",
+        "old product material",
+        "new brand text",
+        "generated audio identity"
+      ]
+    }
+  ],
+  "executionPromptSha256": "ca43a02468c0613e34da58fa1f8fa9aa7bbb9028c33bf5c083300dda2708aff4",
+  "canvasPreparation": {
+    "userAuthorizedScope": "upload reviewed video and selected images, create and read back the node only",
+    "paidGenerationSubmitted": false,
+    "userActionAfterReadback": "user reviews the exact LibTV node and clicks Generate themselves if desired"
+  },
+  "submissionBlockers": [
+    "this package may prepare and read back a canvas node but must not submit paid generation"
+  ],
+  "executionPromptPath": "prompts/segment-002-unit-002-mask-v1/execution-prompt.txt"
+}

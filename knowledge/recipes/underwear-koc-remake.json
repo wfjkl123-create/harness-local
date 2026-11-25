@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "underwear-koc-remake",
+  "title": "内衣类 KOC 换脸复刻（只换说话主角整头身份）",
+  "status": "backfilled_unverified",
+  "match": {
+    "routes": ["koc_remake"],
+    "categories": ["bra", "shapewear", "briefs", "underwear"],
+    "hooks": ["talking_head", "problem_question"]
+  },
+  "defaults": {
+    "resolution": "480p",
+    "generateAudio": true,
+    "aspectRatio": "9:16",
+    "referenceIntent": "source_modification",
+    "controlMode": "koc_remake",
+    "segmentation": "A-roll 按连续表演边界切分，每段不超过 15 秒；B-roll 保留原片",
+    "assetScope": ["presenter_identity_image"],
+    "audioExecutionPlan": "preserve_source_audio_exact"
+  },
+  "interviewDefaults": {
+    "source_authority_control": "原片为唯一事实权威：保留全部时序、构图、身体、服装、产品、字幕、背景和完整原声；只替换说话主角脖子以上整头身份；采用 KOC 复刻路线。",
+    "koc_first_frame_policy": "不需要首帧。",
+    "audience_and_use": "抖音千川信息流投放，面向关注内衣舒适/塑形的女性用户；用于商品页转化。",
+    "production_constraints": "沿用原片时长与 9:16 竖屏；输出 480p；开启生成声音，最终回填原声。"
+  },
+  "diffQuestions": [
+    { "id": "presenter_identity", "prompt": "新身份人物图是哪一张（文件路径）？", "satisfiedBy": "(?:人物图|身份图|新脸|换成.{0,10}(?:她|模特))" },
+    { "id": "source_window", "prompt": "复刻原片的哪一段时间窗（如 00:00–00:31）？", "satisfiedBy": "\\d{1,2}[:：]\\d{2}|前\\s*\\d+\\s*秒|全片" }
+  ],
+  "knownPitfalls": [
+    "控制片身份抑制不足，旧脸仍可辨认，会污染新身份。",
+    "为凑 15 秒硬切连续 A-roll，造成表演断裂。",
+    "B-roll 被误送入生成或被模糊处理；B-roll 必须保留原片。"
+  ],
+  "provenance": {
+    "projects": ["chest-lift-bra-first31-koc-remake-001"],
+    "gate5ReviewIds": [],
+    "notes": "从项目需求与 KOC 控制合同回填；该项目尚无 Gate 5 人审通过的成片，因此是 backfilled_unverified。"
+  }
+}

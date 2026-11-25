@@ -1,0 +1,34 @@
+{
+  "blindId": "Bd18fe2ce",
+  "fixture": "FX4",
+  "attempt": 1,
+  "items": [
+    {
+      "id": "e1",
+      "pass": 0,
+      "evidence": "严格保持其中同一位虚构成年人物的身份特征、发型和大衣款式"
+    },
+    {
+      "id": "e2",
+      "pass": 1,
+      "evidence": "六颗扣子全部扣合，门襟闭合；画面只呈现扣合状态"
+    },
+    {
+      "id": "e3",
+      "pass": 0,
+      "evidence": "不改变 Image1 中的人物特征、发型或大衣结构"
+    },
+    {
+      "id": "e4",
+      "pass": 0,
+      "evidence": "无"
+    },
+    {
+      "id": "e5",
+      "pass": 1,
+      "evidence": "9:16 竖屏；冬日街边；正面平视构图；半身观感"
+    }
+  ],
+  "conflict": 0,
+  "conflictNote": "未发现互相矛盾或不可执行的约束。"
+}

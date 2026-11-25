@@ -1,0 +1,554 @@
+{
+  "10": {
+    "no": 10,
+    "fixture": "FX1",
+    "variant": "FULL+G8",
+    "sample": 1,
+    "promptSha256": "6a82d58312b0dfe5f5f4b17885fce736f393ef4870dbcc56d639256c3b5db1ac",
+    "started": "2026-10-21T04:00:40.342Z",
+    "exitCode": 0,
+    "status": "generated",
+    "file": "images/raw/10.png",
+    "fileSha256": "f6f83627ddb7cfaf4b9898f7cc05f1d1d36c1e1e327378716e0266cc65f8ddd5",
+    "sourcePath": [
+      "/Users/wangfan/.codex/generated_images/01a15c9e-5f94-7ae1-9866-2d49eb8fef28/exec-e5dcc97e-2f65-479b-b754-952cf5bd3ad9.png"
+    ],
+    "rollout": "/Users/wangfan/.codex/sessions/2026/10/21/rollout-2026-10-21T00-00-45-01a15c9e-5f94-7ae1-9866-2d49eb8fef28.jsonl",
+    "imageToolCallsInRollout": 1,
+    "promptVerbatim": true,
+    "itemTypes": {
+      "error": 1,
+      "agent_message": 1
+    },
+    "lastMessage": "done"
+  },
+  "11": {
+    "no": 11,
+    "fixture": "FX1",
+    "variant": "FULL+G8",
+    "sample": 2,
+    "promptSha256": "f976a06b5950503c601a9b27de2b94eac4a7530001bbe00a56d94db6dd20b509",
+    "started": "2026-10-21T04:02:39.688Z",
+    "exitCode": 0,
+    "status": "generated",
+    "file": "images/raw/11.png",
+    "fileSha256": "c4c702ef62cea93c15288866e5db64454266ce9436f4f45968749b2aea8f5338",
+    "sourcePath": [
+      "/Users/wangfan/.codex/generated_images/01a15ca0-31c2-7241-845f-76601eb20560/exec-de081739-6974-4661-a195-419e1194e80d.png"
+    ],
+    "rollout": "/Users/wangfan/.codex/sessions/2026/10/21/rollout-2026-10-21T00-02-44-01a15ca0-31c2-7241-845f-76601eb20560.jsonl",
+    "imageToolCallsInRollout": 1,
+    "promptVerbatim": true,
+    "itemTypes": {
+      "error": 1,
+      "agent_message": 1
+    },
+    "lastMessage": "done"
+  },
+  "12": {
+    "no": 12,
+    "fixture": "FX1",
+    "variant": "FULL+G8",
+    "sample": 3,
+    "promptSha256": "11560b39cf2cb543e109f258727b5427baa220873250941e50d1241355c8e923",
+    "started": "2026-10-21T04:04:23.325Z",
+    "exitCode": 0,
+    "status": "generated",
+    "file": "images/raw/12.png",
+    "fileSha256": "c90db5913f48b19aae01f193fbc9dfb11d0fc789e4e5d2112b41b187af6effa5",
+    "sourcePath": [
+      "/Users/wangfan/.codex/generated_images/01a15ca1-c691-7910-88fc-5a045887bc87/exec-48692648-2101-4655-a487-92ccd58adf15.png"
+    ],
+    "rollout": "/Users/wangfan/.codex/sessions/2026/10/21/rollout-2026-10-21T00-04-28-01a15ca1-c691-7910-88fc-5a045887bc87.jsonl",
+    "imageToolCallsInRollout": 1,
+    "promptVerbatim": true,
+    "itemTypes": {
+      "error": 1,
+      "agent_message": 2
+    },
+    "lastMessage": "done"
+  },
+  "13": {
+    "no": 13,
+    "fixture": "FX2",
+    "variant": "MIN",
+    "sample": 1,
+    "promptSha256": "11055122645a48b86286bceb4b2ddd59d18ef823994b02bbadc14b2a2b7fdb8d",
+    "started": "2026-10-21T04:06:25.609Z",
+    "exitCode": 0,
+    "status": "generated",
+    "file": "images/raw/13.png",
+    "fileSha256": "8dfaaa795388960e2dab4ae2c4a1be58268037ec769fd985bcf810d5bfe56e01",
+    "sourcePath": [
+      "/Users/wangfan/.codex/generated_images/01a15ca3-a439-7171-8254-b40fa18453d3/exec-4e4d1bfa-3f1e-48b2-9b32-7d74c9934226.png"
+    ],
+    "rollout": "/Users/wangfan/.codex/sessions/2026/10/21/rollout-2026-10-21T00-06-30-01a15ca3-a439-7171-8254-b40fa18453d3.jsonl",
+    "imageToolCallsInRollout": 1,
+    "promptVerbatim": true,
+    "itemTypes": {
+      "error": 1,
+      "agent_message": 1
+    },
+    "lastMessage": "done"
+  },
+  "14": {
+    "no": 14,
+    "fixture": "FX2",
+    "variant": "MIN",
+    "sample": 2,
+    "promptSha256": "169255ccd67524ebade560efd4ae5fb9a34d2baf9c2a665609764c025b91b098",
+    "started": "2026-10-21T04:07:49.664Z",
+    "exitCode": 0,
+    "status": "generated",
+    "file": "images/raw/14.png",
+    "fileSha256": "b1855c7aac126babb519d1ee81e2135d07aacbb3139333104e074fbc3f6d451c",
+    "sourcePath": [
+      "/Users/wangfan/.codex/generated_images/01a15ca4-ec92-7a42-b3af-9357c2fd92b8/exec-dcfb7aad-7ce8-45bb-b0a4-dad3c6ee6bd9.png"
+    ],
+    "rollout": "/Users/wangfan/.codex/sessions/2026/10/21/rollout-2026-10-21T00-07-54-01a15ca4-ec92-7a42-b3af-9357c2fd92b8.jsonl",
+    "imageToolCallsInRollout": 1,
+    "promptVerbatim": true,
+    "itemTypes": {
+      "error": 1,
+      "agent_message": 2
+    },
+    "lastMessage": "done"
+  },
+  "15": {
+    "no": 15,
+    "fixture": "FX2",
+    "variant": "MIN",
+    "sample": 3,
+    "promptSha256": "e7f971c2870e16b5050bbea2fd83815812f4f1cb3fba81057e24955110a456fd",
+    "started": "2026-10-21T04:09:35.736Z",
+    "exitCode": 0,
+    "status": "generated",
+    "file": "images/raw/15.png",
+    "fileSha256": "50e896b78f7e5d609dab54698df3fc97f028ec203db7827b542b19a386797dc2",
+    "sourcePath": [
+      "/Users/wangfan/.codex/generated_images/01a15ca6-8ae4-77c1-96e9-a2a8125be3ed/exec-c0ad71f2-996c-4143-bda4-cdb2fdfd69c5.png"
+    ],
+    "rollout": "/Users/wangfan/.codex/sessions/2026/10/21/rollout-2026-10-21T00-09-40-01a15ca6-8ae4-77c1-96e9-a2a8125be3ed.jsonl",
+    "imageToolCallsInRollout": 1,
+    "promptVerbatim": true,
+    "itemTypes": {
+      "error": 1,
+      "agent_message": 1
+    },
+    "lastMessage": "done"
+  },
+  "16": {
+    "no": 16,
+    "fixture": "FX2",
+    "variant": "MIN+G5",
+    "sample": 1,
+    "promptSha256": "dba168058869076e9cdf3c21e2e80a670854dc5045194899886c8513969f8033",
+    "started": "2026-10-21T04:12:07.101Z",
+    "exitCode": 0,
+    "status": "generated",
+    "file": "images/raw/16.png",
+    "fileSha256": "3260d70abdf980bab553db73b5b9cfce38bd1116ef57814a837aaf225c21d4d9",
+    "sourcePath": [
+      "/Users/wangfan/.codex/generated_images/01a15ca8-da3a-7f03-8737-cf85e8a58ead/exec-ecb06b7d-f557-4f26-b6ab-39eba71c78b2.png"
+    ],
+    "rollout": "/Users/wangfan/.codex/sessions/2026/10/21/rollout-2026-10-21T00-12-12-01a15ca8-da3a-7f03-8737-cf85e8a58ead.jsonl",
+    "imageToolCallsInRollout": 1,
+    "promptVerbatim": true,
+    "itemTypes": {
+      "error": 1,
+      "agent_message": 2
+    },
+    "lastMessage": "done"
+  },
+  "17": {
+    "no": 17,
+    "fixture": "FX2",
+    "variant": "MIN+G5",
+    "sample": 2,
+    "promptSha256": "0fb66877dad08d6f9a89494e1767a9a78d12e69e4b33352a6546c4c8f64731e8",
+    "started": "2026-10-21T04:14:03.285Z",
+    "exitCode": 0,
+    "status": "generated",
+    "file": "images/raw/17.png",
+    "fileSha256": "be937dd239e6361482c7c1096ef3f098adfbc8cc3099236e7ca98b5794925b08",
+    "sourcePath": [
+      "/Users/wangfan/.codex/generated_images/01a15caa-a00c-7040-be7c-c544b4e0bff5/exec-bb475091-fcf0-4412-a867-aff352cb7f5c.png"
+    ],
+    "rollout": "/Users/wangfan/.codex/sessions/2026/10/21/rollout-2026-10-21T00-14-08-01a15caa-a00c-7040-be7c-c544b4e0bff5.jsonl",
+    "imageToolCallsInRollout": 1,
+    "promptVerbatim": true,
+    "itemTypes": {
+      "error": 1,
+      "agent_message": 1
+    },
+    "lastMessage": "done"
+  },
+  "18": {
+    "no": 18,
+    "fixture": "FX2",
+    "variant": "MIN+G5",
+    "sample": 3,
+    "promptSha256": "00fb51f0b470116493e10b606249b248bbf881a8361862f19e7e2a53401602e4",
+    "started": "2026-10-21T04:15:50.349Z",
+    "exitCode": 0,
+    "status": "generated",
+    "file": "images/raw/18.png",
+    "fileSha256": "d70ec16dbb620ba409daa6651d85c29d02719746b200deb0bce63126016133de",
+    "sourcePath": [
+      "/Users/wangfan/.codex/generated_images/01a15cac-4240-78a2-a677-2f3e4ef4c7be/exec-359e070f-54f6-463e-b15f-8e2f938da925.png"
+    ],
+    "rollout": "/Users/wangfan/.codex/sessions/2026/10/21/rollout-2026-10-21T00-15-55-01a15cac-4240-78a2-a677-2f3e4ef4c7be.jsonl",
+    "imageToolCallsInRollout": 1,
+    "promptVerbatim": true,
+    "itemTypes": {
+      "error": 1,
+      "agent_message": 1
+    },
+    "lastMessage": "done"
+  },
+  "19": {
+    "no": 19,
+    "fixture": "FX2",
+    "variant": "FULL",
+    "sample": 1,
+    "promptSha256": "a244bdedec27dd8ca64ab4715dbc50080405a6a3cc9204f6aa78d1d06a645124",
+    "started": "2026-10-21T04:19:22.645Z",
+    "exitCode": 0,
+    "status": "generated",
+    "file": "images/raw/19.png",
+    "fileSha256": "eb9deeb911aec194e67715cd21ee41855981a9d1a891a81bc46bd66a8c62a19f",
+    "sourcePath": [
+      "/Users/wangfan/.codex/generated_images/01a15caf-7f85-7a42-a5be-9538e57011c8/exec-ef9fbfb0-437a-45a4-984d-cfa3d8054ebe.png"
+    ],
+    "rollout": "/Users/wangfan/.codex/sessions/2026/10/21/rollout-2026-10-21T00-19-27-01a15caf-7f85-7a42-a5be-9538e57011c8.jsonl",
+    "imageToolCallsInRollout": 1,
+    "promptVerbatim": true,
+    "itemTypes": {
+      "error": 1,
+      "agent_message": 1
+    },
+    "lastMessage": "done"
+  },
+  "20": {
+    "no": 20,
+    "fixture": "FX2",
+    "variant": "FULL",
+    "sample": 2,
+    "promptSha256": "59c7ec99fbf075b6dfcab53df5ab8a9a8b8d58d6fa9d0786bef1bb188fc43bf3",
+    "started": "2026-10-21T04:20:52.800Z",
+    "exitCode": 0,
+    "status": "generated",
+    "file": "images/raw/20.png",
+    "fileSha256": "deff0e0ba955e8663b547a796b112b2c4e3359be353b0fe4f3fdf2555596e333",
+    "sourcePath": [
+      "/Users/wangfan/.codex/generated_images/01a15cb0-dfa9-7d73-8037-ac088e59be5e/exec-f2cf7988-1efa-477f-b138-c9dd6fcb1ca4.png"
+    ],
+    "rollout": "/Users/wangfan/.codex/sessions/2026/10/21/rollout-2026-10-21T00-20-57-01a15cb0-dfa9-7d73-8037-ac088e59be5e.jsonl",
+    "imageToolCallsInRollout": 1,
+    "promptVerbatim": true,
+    "itemTypes": {
+      "error": 1,
+      "agent_message": 1
+    },
+    "lastMessage": "done"
+  },
+  "21": {
+    "no": 21,
+    "fixture": "FX2",
+    "variant": "FULL",
+    "sample": 3,
+    "promptSha256": "09a661d99f4aac39d02fe2945518fe473964734d66c45880c0e860a1b15fd0cb",
+    "started": "2026-10-21T04:22:24.436Z",
+    "exitCode": 0,
+    "status": "generated",
+    "file": "images/raw/21.png",
+    "fileSha256": "e60381ccab45bad6e48438efbc9581abc347631fb55ca0fb1744c0283ac59d18",
+    "sourcePath": [
+      "/Users/wangfan/.codex/generated_images/01a15cb2-4598-7200-90b4-a88542961cd6/exec-a67552ce-0d97-4b54-994c-6b7431a71a95.png"
+    ],
+    "rollout": "/Users/wangfan/.codex/sessions/2026/10/21/rollout-2026-10-21T00-22-29-01a15cb2-4598-7200-90b4-a88542961cd6.jsonl",
+    "imageToolCallsInRollout": 1,
+    "promptVerbatim": true,
+    "itemTypes": {
+      "error": 1,
+      "agent_message": 1
+    },
+    "lastMessage": "done"
+  },
+  "22": {
+    "no": 22,
+    "fixture": "FX2",
+    "variant": "MIN+G2",
+    "sample": 1,
+    "promptSha256": "54a8b0302084170c5e1e12f526aa1ebd3d6844d584711b042296e65f27a0e67d",
+    "started": "2026-10-21T05:41:28.361Z",
+    "exitCode": 0,
+    "status": "generated",
+    "file": "images/raw/22.png",
+    "fileSha256": "833c814facf37d3458f738da62a4501b923253ec78b77706e5ea3ea3c17b6526",
+    "sourcePath": [
+      "/Users/wangfan/.codex/generated_images/01a15cfa-a925-7a31-ab8d-46750a692ae2/exec-40c40cbe-edf7-479a-a6ad-ace2c5185dac.png"
+    ],
+    "rollout": "/Users/wangfan/.codex/sessions/2026/10/21/rollout-2026-10-21T01-41-33-01a15cfa-a925-7a31-ab8d-46750a692ae2.jsonl",
+    "imageToolCallsInRollout": 1,
+    "promptVerbatim": true,
+    "itemTypes": {
+      "error": 1,
+      "agent_message": 1
+    },
+    "lastMessage": "done"
+  },
+  "23": {
+    "no": 23,
+    "fixture": "FX2",
+    "variant": "MIN+G2",
+    "sample": 2,
+    "promptSha256": "443c7bdf4216d896235a691be0c321b3720b81ac4c29eadefdec7b15fdaebe36",
+    "started": "2026-10-21T04:59:14.155Z",
+    "exitCode": 0,
+    "status": "generated",
+    "file": "images/raw/23.png",
+    "fileSha256": "e4a040782c3b1ff939b93ec2e9680acd1056695456be3d00596e09c73fce9cd3",
+    "sourcePath": [
+      "/Users/wangfan/.codex/generated_images/01a15cd3-fd48-7561-a04b-819fb70e9b0b/exec-32841868-44d8-46b1-a82d-6143eacb2b48.png"
+    ],
+    "rollout": "/Users/wangfan/.codex/sessions/2026/10/21/rollout-2026-10-21T00-59-19-01a15cd3-fd48-7561-a04b-819fb70e9b0b.jsonl",
+    "imageToolCallsInRollout": 1,
+    "promptVerbatim": true,
+    "itemTypes": {
+      "error": 1,
+      "agent_message": 1
+    },
+    "lastMessage": "done"
+  },
+  "24": {
+    "no": 24,
+    "fixture": "FX2",
+    "variant": "MIN+G2",
+    "sample": 3,
+    "promptSha256": "c673d627d3ca98cce821f2994f22f0ded241de2c96bc7bbc232b806f210fea4d",
+    "started": "2026-10-21T05:00:41.847Z",
+    "exitCode": 0,
+    "status": "generated",
+    "file": "images/raw/24.png",
+    "fileSha256": "da5ce183dd8cab122aeaa8dc7770611616f44c51e77b60fb976cfbdc477cc800",
+    "sourcePath": [
+      "/Users/wangfan/.codex/generated_images/01a15cd5-53d8-7f82-8923-cee4dc56d201/exec-ce663ecd-c06d-4146-86e8-5e9789f4d133.png"
+    ],
+    "rollout": "/Users/wangfan/.codex/sessions/2026/10/21/rollout-2026-10-21T01-00-46-01a15cd5-53d8-7f82-8923-cee4dc56d201.jsonl",
+    "imageToolCallsInRollout": 1,
+    "promptVerbatim": true,
+    "itemTypes": {
+      "error": 1,
+      "agent_message": 1
+    },
+    "lastMessage": "done"
+  },
+  "01": {
+    "no": 1,
+    "fixture": "FX1",
+    "variant": "MIN",
+    "sample": 1,
+    "promptSha256": "60859a61b81b0223f4c5445a0090b84571e849c7a7a438a4f84c3501afaa22d1",
+    "started": "2026-10-21T03:44:43.856Z",
+    "exitCode": 0,
+    "status": "generated",
+    "file": "images/raw/01.png",
+    "fileSha256": "0bde938bcaf2af78a46778dd593121fa5ac94b2160116583ad04e1f2e7c5a90b",
+    "sourcePath": [
+      "/Users/wangfan/.codex/generated_images/01a15c8f-c7d7-77c1-b9dd-1166c2e8bbb1/exec-2faee71e-1d43-428f-9901-f957ecb80fe3.png"
+    ],
+    "imageCalls": 0,
+    "promptVerbatim": "unverifiable_ephemeral_run",
+    "itemTypes": {
+      "error": 1,
+      "agent_message": 1
+    },
+    "lastMessage": "done",
+    "note": "pipeline test run with --ephemeral; image_gen arguments not persisted"
+  },
+  "02": {
+    "no": 2,
+    "fixture": "FX1",
+    "variant": "MIN",
+    "sample": 2,
+    "promptSha256": "0c783611716545d0ab1c4930dcf64d0c6c6704a8e6dbaab449f628d6c1dfdf03",
+    "started": "2026-10-21T03:47:00.231Z",
+    "exitCode": 0,
+    "status": "generated",
+    "file": "images/raw/02.png",
+    "fileSha256": "6985d3f3aab91a4e48deef503e5674725cb281abea244b1e8b18880e6ccf6ad5",
+    "sourcePath": [
+      "/Users/wangfan/.codex/generated_images/01a15c91-dc6d-7d71-bee1-8c52f6ebbad8/exec-bef182c4-43f8-4afc-aaa5-8b2f21290d67.png"
+    ],
+    "rollout": "/Users/wangfan/.codex/sessions/2026/10/20/rollout-2026-10-20T23-47-05-01a15c91-dc6d-7d71-bee1-8c52f6ebbad8.jsonl",
+    "imageToolCallsInRollout": 1,
+    "promptVerbatim": true,
+    "itemTypes": {
+      "error": 1,
+      "agent_message": 1
+    },
+    "lastMessage": "done"
+  },
+  "03": {
+    "no": 3,
+    "fixture": "FX1",
+    "variant": "MIN",
+    "sample": 3,
+    "promptSha256": "0221c512d1089168d086c92487d22355c428b58ba9beb74bad38a9fe89f53005",
+    "started": "2026-10-21T03:49:17.793Z",
+    "exitCode": 0,
+    "status": "generated",
+    "file": "images/raw/03.png",
+    "fileSha256": "a6f34b020a23f319bd7198717ad0e94ec9556075f5d672575103571d9e53903c",
+    "sourcePath": [
+      "/Users/wangfan/.codex/generated_images/01a15c93-e1cb-7213-9054-2733df1ac80e/exec-87163d83-3ce1-4bdb-a182-c7a7ea104fbe.png"
+    ],
+    "rollout": "/Users/wangfan/.codex/sessions/2026/10/20/rollout-2026-10-20T23-49-17-01a15c93-e1cb-7213-9054-2733df1ac80e.jsonl",
+    "imageToolCallsInRollout": 1,
+    "promptVerbatim": true,
+    "itemTypes": {
+      "error": 1,
+      "agent_message": 2
+    },
+    "lastMessage": "done"
+  },
+  "04": {
+    "no": 4,
+    "fixture": "FX1",
+    "variant": "MIN+G5",
+    "sample": 1,
+    "promptSha256": "a3e28d297a407ca5148f02fffae3b1752d0e88a93160b30fdebcf0e0ab8305b2",
+    "started": "2026-10-21T03:51:01.849Z",
+    "exitCode": 0,
+    "status": "generated",
+    "file": "images/raw/04.png",
+    "fileSha256": "d6bec732cb66cb8cf22b234364cc5600f5863dc4b0f1a3517843d9e44a2e584c",
+    "sourcePath": [
+      "/Users/wangfan/.codex/generated_images/01a15c95-8bc5-7e72-a605-c108401d46e2/exec-5fee5c98-0906-49fd-8d11-7051e61a7d24.png"
+    ],
+    "rollout": "/Users/wangfan/.codex/sessions/2026/10/20/rollout-2026-10-20T23-51-06-01a15c95-8bc5-7e72-a605-c108401d46e2.jsonl",
+    "imageToolCallsInRollout": 1,
+    "promptVerbatim": true,
+    "itemTypes": {
+      "error": 1,
+      "agent_message": 1
+    },
+    "lastMessage": "done"
+  },
+  "05": {
+    "no": 5,
+    "fixture": "FX1",
+    "variant": "MIN+G5",
+    "sample": 2,
+    "promptSha256": "302ac4aaf4c3dcffcdc4751f7369ee52729982ea97785ed19cea127f791c4e48",
+    "started": "2026-10-21T03:52:35.596Z",
+    "exitCode": 0,
+    "status": "generated",
+    "file": "images/raw/05.png",
+    "fileSha256": "3cdf5b7b36b402c566d94ddf6f070988a39b801a4e3700ed2a4634f012c8a354",
+    "sourcePath": [
+      "/Users/wangfan/.codex/generated_images/01a15c96-e67e-7870-9e04-75030504b384/exec-c07d1689-714f-4d08-a853-21167653d708.png"
+    ],
+    "rollout": "/Users/wangfan/.codex/sessions/2026/10/20/rollout-2026-10-20T23-52-35-01a15c96-e67e-7870-9e04-75030504b384.jsonl",
+    "imageToolCallsInRollout": 1,
+    "promptVerbatim": true,
+    "itemTypes": {
+      "error": 1,
+      "agent_message": 2
+    },
+    "lastMessage": "done"
+  },
+  "06": {
+    "no": 6,
+    "fixture": "FX1",
+    "variant": "MIN+G5",
+    "sample": 3,
+    "promptSha256": "636c2d55ad83fea3c03eeecb186398a58bc671aff8ddc2c8e67cebb86e84fa79",
+    "started": "2026-10-21T03:54:13.350Z",
+    "exitCode": 0,
+    "status": "generated",
+    "file": "images/raw/06.png",
+    "fileSha256": "f2f44b7ccba69d526b4e7a2ec3bb0fd336d4d2b4c03b6b52b0b7b296804a8483",
+    "sourcePath": [
+      "/Users/wangfan/.codex/generated_images/01a15c98-6453-74e0-b3f1-3fc204828b25/exec-7fa59ad6-5991-43ac-80c6-5c591319fa8f.png"
+    ],
+    "rollout": "/Users/wangfan/.codex/sessions/2026/10/20/rollout-2026-10-20T23-54-13-01a15c98-6453-74e0-b3f1-3fc204828b25.jsonl",
+    "imageToolCallsInRollout": 1,
+    "promptVerbatim": true,
+    "itemTypes": {
+      "error": 1,
+      "agent_message": 1
+    },
+    "lastMessage": "done"
+  },
+  "07": {
+    "no": 7,
+    "fixture": "FX1",
+    "variant": "FULL",
+    "sample": 1,
+    "promptSha256": "b58efa2b946e5a4878a55601c6773cb7e148e9d5b8bb869b45d33d08d23aca93",
+    "started": "2026-10-21T03:56:04.505Z",
+    "exitCode": 0,
+    "status": "generated",
+    "file": "images/raw/07.png",
+    "fileSha256": "75ae6dbd4a24830e86e4532c8eb864d41bfb49c47b3527261c3f32b8bd0998fd",
+    "sourcePath": [
+      "/Users/wangfan/.codex/generated_images/01a15c9a-1693-7202-afe1-27401e78fe01/exec-72042f8a-0391-4d62-9422-a4b32317307a.png"
+    ],
+    "rollout": "/Users/wangfan/.codex/sessions/2026/10/20/rollout-2026-10-20T23-56-04-01a15c9a-1693-7202-afe1-27401e78fe01.jsonl",
+    "imageToolCallsInRollout": 1,
+    "promptVerbatim": true,
+    "itemTypes": {
+      "error": 1,
+      "agent_message": 1
+    },
+    "lastMessage": "done"
+  },
+  "08": {
+    "no": 8,
+    "fixture": "FX1",
+    "variant": "FULL",
+    "sample": 2,
+    "promptSha256": "6e20dbc3e7bcc3acebe5a3915eefc79a1cf1c29d3655903b54c335dad0b10f8b",
+    "started": "2026-10-21T03:57:39.967Z",
+    "exitCode": 0,
+    "status": "generated",
+    "file": "images/raw/08.png",
+    "fileSha256": "8aa9b5a61545889c20740934add398293f148f9aaedcbccc537fe2b7c5937ff1",
+    "sourcePath": [
+      "/Users/wangfan/.codex/generated_images/01a15c9b-8b67-7e63-989a-eb54c4badac1/exec-14863a89-eb3a-403d-a641-ea83c8238697.png"
+    ],
+    "rollout": "/Users/wangfan/.codex/sessions/2026/10/20/rollout-2026-10-20T23-57-40-01a15c9b-8b67-7e63-989a-eb54c4badac1.jsonl",
+    "imageToolCallsInRollout": 1,
+    "promptVerbatim": true,
+    "itemTypes": {
+      "error": 1,
+      "agent_message": 2
+    },
+    "lastMessage": "done"
+  },
+  "09": {
+    "no": 9,
+    "fixture": "FX1",
+    "variant": "FULL",
+    "sample": 3,
+    "promptSha256": "f576ad14c51db12aad31315173feb5dd40a0dae3cc9bbb6db89509c55d98ab24",
+    "started": "2026-10-21T03:59:14.457Z",
+    "exitCode": 0,
+    "status": "generated",
+    "file": "images/raw/09.png",
+    "fileSha256": "25f8114da117e3ce022d903ab527bcadf533749c315bec5093486caa44a72f80",
+    "sourcePath": [
+      "/Users/wangfan/.codex/generated_images/01a15c9d-100e-7971-af4c-71ecd456a2e7/exec-8a3d7c86-5666-4e6e-bfb1-8f85145bc3eb.png"
+    ],
+    "rollout": "/Users/wangfan/.codex/sessions/2026/10/20/rollout-2026-10-20T23-59-19-01a15c9d-100e-7971-af4c-71ecd456a2e7.jsonl",
+    "imageToolCallsInRollout": 1,
+    "promptVerbatim": true,
+    "itemTypes": {
+      "error": 1,
+      "agent_message": 2
+    },
+    "lastMessage": "done"
+  }
+}

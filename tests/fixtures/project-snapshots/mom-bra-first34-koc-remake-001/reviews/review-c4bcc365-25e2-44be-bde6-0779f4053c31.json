@@ -1,0 +1,12 @@
+{
+  "id": "review-c4bcc365-25e2-44be-bde6-0779f4053c31",
+  "artifactId": "source-modification-package-segment-003-unit-003-mask-v1",
+  "decision": "approved",
+  "note": "system: segment-003 compiled source-modification package with tight v2 face/product control and native audio enabled",
+  "correction": null,
+  "createdAt": "2026-09-09T12:45:54.104Z",
+  "actor": "system",
+  "autoLocked": true,
+  "submittedArtifactSha256": "4232a3776d7e53c2ffcb496c89e8cbc5bb2c0bf43bfd455a8b3487b628ef1286",
+  "artifactSha256": "4232a3776d7e53c2ffcb496c89e8cbc5bb2c0bf43bfd455a8b3487b628ef1286"
+}

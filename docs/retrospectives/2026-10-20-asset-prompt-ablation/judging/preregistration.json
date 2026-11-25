@@ -1,0 +1,66 @@
+{
+  "kind": "asset_prompt_ablation_preregistration_v1",
+  "registeredAt": "2026-10-21T02:10Z",
+  "registeredBefore": "any blind output was judged or any variant-level result was inspected; only FX1/FULL/r3 was opened to confirm the runner works",
+  "design": "docs/research/drafts/2026-10-20-ablation-experiment-design.md §5",
+  "itemIds": "expected[i] in fixtures.json is item e{i+1}",
+  "dependencyIndicators": {
+    "rule": "若某条 expected 与被删组的字面内容一一对应，该条在该变体上只作为依赖性指标，不计入该变体的关键项判定（设计 §5.1 循环论证防护）。",
+    "map": {
+      "FX1": {
+        "e2": [
+          "G7"
+        ],
+        "e4": [
+          "G3"
+        ],
+        "e5": [
+          "G5"
+        ]
+      },
+      "FX2": {
+        "e1": [
+          "G3"
+        ],
+        "e4": [
+          "G5"
+        ]
+      },
+      "FX3": {
+        "e1": [
+          "G3"
+        ],
+        "e4": [
+          "G5"
+        ],
+        "e5": [
+          "G5"
+        ]
+      },
+      "FX4": {
+        "e1": [
+          "G2"
+        ],
+        "e5": [
+          "G3"
+        ]
+      }
+    }
+  },
+  "decisionRules": {
+    "cellScore": "每个（题 × 变体 × 验收项）通过的样本数，取值 0–3",
+    "contributes": "−Gx 在 ≥2 道有区分度的题上，至少有一个非依赖关键项的通过样本数比 FULL 少 ≥2（n=3 时即 FULL 3/3 而 −Gx ≤1/3，或 FULL 2/3 而 −Gx 0/3）",
+    "noObservedContribution": "所有有区分度的题上，−Gx 每个非依赖关键项与 FULL 的通过样本数差 ≤ 1",
+    "fixtureNotDiscriminating": "MIN 每个关键项的通过样本数与 FULL 的差都 ≤ 1 → 该题作废，不得据此解释为规则无用",
+    "otherwise": "不确定",
+    "G6Label": "G6 的任何结论都标注 weak_isolation（skill 名单对所有变体可见）",
+    "noPValues": "n=3，只报告方向性信号",
+    "thresholdClarification": "设计 §5.2 原文“少过 ≥1/3 样本”与其示例（3/3 vs ≤1/3）及“差 ≤1 记为未观察到贡献”互相冲突；在任何裁判结果产生前统一为差 ≥2，使三类判定互斥。2026-10-21T02:15Z 记录。"
+  },
+  "judge": {
+    "model": "gpt-6-sol via codex exec, same isolation flags as executor, one independent run per blind output, fixed JSON schema",
+    "question": "提示词正文是否明确、可执行地要求了该结果属性（文本阶段判提示词，不判图片）",
+    "conflictItem": "是否出现互相矛盾或不可执行的约束",
+    "humanAudit": "每变体每题抽 1 份（共 33 份）由用户人工复核；人机一致率 < 80% 时以人工为准并缩小模型裁判范围"
+  }
+}

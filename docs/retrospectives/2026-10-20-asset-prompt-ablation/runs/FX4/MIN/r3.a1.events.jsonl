@@ -1,0 +1,5 @@
+{"type":"thread.started","thread_id":"01a15c4a-dfdf-7cc1-8802-910ba132be69"}
+{"type":"item.completed","item":{"id":"item_0","type":"error","message":"Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/wangfan/.codex/config.toml."}}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"生成一张用于 9:16 竖屏服装短视频的开场状态图，作为视频第一帧。以随本次生成请求一同输入的 Image1 确定虚构成年人物的身份、面部特征、发型和大衣款式，保持一致。人物站在冬日街边，正面面对镜头，半身构图；大衣前襟的六颗扣子全部扣合，六颗扣子清晰可见，双手自然插在大衣口袋里。画面呈现真实的冬日街景、自然光线和写实摄影质感。保持大衣完整、端正，不出现解开扣子或敞开衣襟的状态；不添加文字、标识或其他人物。"}}
+{"type":"turn.completed","usage":{"input_tokens":29867,"cached_input_tokens":29696,"cache_write_input_tokens":0,"output_tokens":474,"reasoning_output_tokens":294}}

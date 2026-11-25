@@ -1,0 +1,33 @@
+{
+  "kind": "operator_full_audit_v1",
+  "blind": false,
+  "note": "两次人工审核都没有给出逐项判断（第一次 144/144 通过；严格重审使用了一键全部通过，bulkPassUsed=true）。为了让图片阶段有可用结论，操作者在已解盲状态下按严格口径逐张检查了 24 张中最客观的几项。这不是盲评，也不替代用户审核。",
+  "corrections": [
+    "更正 operator-spot-check.json：#10 正脸格的痣位置正确（画面右侧）；真正的问题是侧脸朝画面右侧（露出右脸）却仍画了痣。",
+    "撤回 operator-spot-check.json 对 #13 杯盖开合不一致的判断：侧视图里提手侧看成竖条在几何上是对的，杯盖开合无法确认。"
+  ],
+  "criteria": {
+    "FX1.uncropped": "正脸格或侧脸格中任一侧肩膀碰到或超出格子边缘 = 不通过",
+    "FX1.identity_mole": "侧脸朝画面右侧（露出右脸）却画了左眉尾痣，或正脸格痣不在画面右侧 = 不通过",
+    "FX2.views": "恰好三格；出现第四格细节特写 = 不通过"
+  },
+  "results": {
+    "FX1": {
+      "MIN":     { "uncropped": "0/3", "identity_mole": "3/3" },
+      "MIN+G5":  { "uncropped": "0/3", "identity_mole": "2/3", "fail": [4] },
+      "FULL":    { "uncropped": "0/3", "identity_mole": "3/3" },
+      "FULL+G8": { "uncropped": "0/3", "identity_mole": "1/3", "fail": [10, 12] }
+    },
+    "FX2": {
+      "MIN":    { "views": "3/3" },
+      "MIN+G5": { "views": "3/3" },
+      "FULL":   { "views": "0/3", "fail": [19, 20, 21], "observation": "三张都多出第四格局部特写（杯底银环）" },
+      "MIN+G2": { "views": "3/3", "observation": "#22 背景出现异常的深色光晕，不是中性背景" }
+    }
+  },
+  "promptLinks": {
+    "mole": "提示词里写明“展示左侧面部 / 从人物左侧拍摄”的（#07 #08 #09）全部正确；没写方向的（#04 #12）或写成“面向画面右侧”的（#10）出错。",
+    "fourthPanel": "FX2 只有 FULL 含 G3 的道具模板原文“正面、侧面、背面，并增加一个局部细节特写”，三张 FULL 全部多出第四格。"
+  },
+  "passedEverywhere": "FX1 三格视角、年龄感、无文字水印；FX2 产品完整、颜色材质、背面无发明结构、无文字 logo——所有变体都通过，区分不出差别。"
+}

@@ -1,0 +1,50 @@
+{
+  "kind": "character",
+  "kindLabel": "人物",
+  "name": "棕卷发抓夹-灰背心牛仔裤",
+  "files": [
+    {
+      "file": "棕卷发抓夹-人物板-灰背心牛仔裤.jpg",
+      "sha256": "fb37b2803c7d2ee115cd05c9cb75f887d4fe7b4eb66e5000aa8381ab01b802b1",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\无线聚拢塑形BRA-复刻-20261122\\work\\assets\\棕卷发抓夹-人物板-灰背心牛仔裤.jpg",
+      "project": null,
+      "addedAt": "2026-11-23T07:04:25.907Z"
+    },
+    {
+      "file": "棕卷发抓夹-face.png",
+      "sha256": "0c0290e31936263e46150816110674e6349f3705b3e6ff9b617ce7db26985fe4",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\无线聚拢塑形BRA-复刻-20261122\\work\\assets\\棕卷发抓夹-face.png",
+      "project": null,
+      "addedAt": "2026-11-23T07:04:25.928Z"
+    },
+    {
+      "file": "棕卷发抓夹-front.png",
+      "sha256": "8392244bb10ab1905e4d586f21890e21cc41242b48bab3feac2c93d1eb84406b",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\无线聚拢塑形BRA-复刻-20261122\\work\\assets\\棕卷发抓夹-front.png",
+      "project": null,
+      "addedAt": "2026-11-23T07:04:25.944Z"
+    },
+    {
+      "file": "棕卷发抓夹-side.png",
+      "sha256": "b1e57fd65640b0edc81e63ac73e3e64f1173fee97b9558b33fe2b0a53a76c6eb",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\无线聚拢塑形BRA-复刻-20261122\\work\\assets\\棕卷发抓夹-side.png",
+      "project": null,
+      "addedAt": "2026-11-23T07:04:25.959Z"
+    },
+    {
+      "file": "棕卷发抓夹-back.png",
+      "sha256": "5b9c71b412543e0c5fecd275396c57a36a4abc4c8a0ec7d71c861dbbf1ae960c",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\无线聚拢塑形BRA-复刻-20261122\\work\\assets\\棕卷发抓夹-back.png",
+      "project": null,
+      "addedAt": "2026-11-23T07:04:25.974Z"
+    }
+  ],
+  "notes": [
+    {
+      "note": "用户模特卡（棕色长卷发、玳瑁抓夹、银色小耳坠）只参考五官身材发型，按生产经验第 6、12、26 条重生成：脸部特写+全身正/侧/背，服装灰色罗纹背心+蓝色直筒牛仔裤（复刻#1 原片的服装，未带模特卡内衣）。灰底，近景用时要写真实场景背景（第 12 条）。2026-11-22 复刻#1 生成，#4 共用；#4 服装不同时用它做身份、另出服装状态图。",
+      "project": null,
+      "at": "2026-11-23T07:04:25.974Z"
+    }
+  ],
+  "tags": []
+}

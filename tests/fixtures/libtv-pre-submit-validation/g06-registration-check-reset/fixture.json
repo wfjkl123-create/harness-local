@@ -1,0 +1,993 @@
+{
+  "run": {
+    "id": "libtv-video-066fe4ec-49de-49d7-81e5-0852442476b1",
+    "kind": "libtv_video",
+    "tool": "libtv",
+    "status": "UNCERTAIN",
+    "segmentId": "G06-source1to1-v1",
+    "paidApprovalId": "review-4910e9c6-b7ee-4c78-8a1c-416e09eaf685",
+    "fingerprint": {
+      "executionUnitId": "G06-source1to1-v1",
+      "segmentId": "G06-source1to1-v1",
+      "generationContract": {
+        "executionRequirements": {
+          "projectId": "english-posture-drama-90s-20261101",
+          "scopeId": "G06-source1to1-v1",
+          "executionRequirementOverrides": {}
+        },
+        "provider": "libtv",
+        "transport": "official_cli",
+        "projectUuid": "289c6df924ff4e0390010ba2399b58ac",
+        "nodeName": "EPD90-G06-source1to1-v1-16s-20261105",
+        "model": "Seedance 2.5",
+        "modeType": "mixed2video",
+        "request": {
+          "duration": 16,
+          "ratio": "9:16",
+          "resolution": "480p",
+          "enableSound": true,
+          "count": 1,
+          "searchEnabled": 0,
+          "autoCompliance": true
+        }
+      },
+      "executionControlContract": {
+        "version": 1,
+        "plannedShotCount": 1,
+        "generatedUnitShotCount": 1,
+        "executionUnitStrategy": "single_take",
+        "requiresIndependentShotControl": false,
+        "platformCapability": {
+          "surface": "LibTV official CLI",
+          "profileId": "seedance25-standard-image-reference",
+          "parameter": "multi_shots",
+          "exposed": false,
+          "enabled": false,
+          "evidence": "planning/g06-source1to1-v1/model-schema-current.json; one fixed continuous take directed in prompt"
+        }
+      },
+      "packagePath": "prompts/G06-source1to1-v1/seedance25-standard-package.json",
+      "packageSha256": "b6b35ab8227edad500b5d3fa911d6ba78e19e0d2b1d0037f4679c9c5e91bd9a1",
+      "sourcePromptPath": "planning/g06-source1to1-v1/G06.txt",
+      "sourcePromptSha256": "fce0f1405c2f7410ba126b5421ff273a603dddc9da4071a133892c5874d788f1",
+      "executionPromptPath": "prompts/G06-source1to1-v1/execution-prompt.txt",
+      "executionPromptSha256": "05dc6f23ffd09be055bdb8daf183646f2066a3f6cb8b2a81cf53111f5567ab23",
+      "dualSourceVerification": {
+        "path": "planning/g06-source1to1-v1/G06-dual-source-final.json",
+        "sha256": "f53f89bf082dcac70655ccef09c9ba65f127f78990e36c0dacfe6569349489df"
+      },
+      "inputMedia": {
+        "images": [
+          {
+            "id": "female-before-v5",
+            "path": "assets/female-before-threeview-v5-source/download/EPD90-女主穿前-原片空杯弯腰-三视图-v5.png",
+            "sha256": "8afded72ec1894099ec71685cf12cd4a276e5da8339644e473f8bd99e40f029c"
+          },
+          {
+            "id": "aligned-A10",
+            "path": "assets/aligned-batch-v1/A10.png",
+            "sha256": "a2c887e8766429bee46d0e35681ec29a56c2505a215048c6978654d6044c0b76"
+          },
+          {
+            "id": "mia-look-a07",
+            "path": "assets/aligned-batch-v1/A07.png",
+            "sha256": "814a8bd0faebfdead7859f517a62969b9b9a4a318b97c6d226d4d75d25d4dc1d"
+          }
+        ],
+        "videos": [],
+        "audio": []
+      },
+      "sha256": "1615af10ad2b0b06e14c1ce5a4a0cabf8a2d13603574408f0957bf2d4b531809",
+      "promptSha256": "05dc6f23ffd09be055bdb8daf183646f2066a3f6cb8b2a81cf53111f5567ab23",
+      "promptPath": "prompts/G06-source1to1-v1/execution-prompt.txt",
+      "thirdPartyPromptAudit": {
+        "id": "third-party-prompt-audit-G06-source1to1-v1-v1-2bde6ea749d2",
+        "revision": 1,
+        "auditSha256": "1245ed5d7b1d6cfe6775def754423246668febf3495217c1f43caa4aa4bde336",
+        "provider": "openai",
+        "model": "gpt-6-astra",
+        "sessionId": "01a1ab07-3690-7b73-8e01-0564cdf98a60",
+        "reportPath": "reviews/third-party-prompt-audits/delegated-gpt-prompt-audit-baa5f8da-c3a0-4e7c-87d8-b0aef10cb2aa.provider.json",
+        "reportSha256": "bb86f8a04be6d285c005921df5153feab8cddfac88f7ec59d09c3b4d3ba08a04",
+        "contextMode": "isolated_prompt_bundle",
+        "reviewedAt": "2026-11-05T09:26:34.916Z"
+      }
+    },
+    "projectUuid": "289c6df924ff4e0390010ba2399b58ac",
+    "nodeName": "EPD90-G06-source1to1-v1-16s-20261105",
+    "taskId": null,
+    "nodeKey": "v-xwk3WpGpTv",
+    "preparedNodeKey": "v-xwk3WpGpTv",
+    "canvasPreparationRunId": "libtv-canvas-prep-78e4efa7-489e-4e88-9f97-00771513d86d",
+    "commands": [
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "v-xwk3WpGpTv",
+          "-p",
+          "289c6df924ff4e0390010ba2399b58ac"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-V0J4Xa6K6B",
+          "-p",
+          "289c6df924ff4e0390010ba2399b58ac"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-vyjuKOs5qY",
+          "-p",
+          "289c6df924ff4e0390010ba2399b58ac"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-i3BCoWqDuS",
+          "-p",
+          "289c6df924ff4e0390010ba2399b58ac"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-V0J4Xa6K6B",
+          "-p",
+          "289c6df924ff4e0390010ba2399b58ac"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-vyjuKOs5qY",
+          "-p",
+          "289c6df924ff4e0390010ba2399b58ac"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-i3BCoWqDuS",
+          "-p",
+          "289c6df924ff4e0390010ba2399b58ac"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "model",
+          "search",
+          "--type",
+          "video",
+          "Seedance 2.5"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "v-xwk3WpGpTv",
+          "-p",
+          "289c6df924ff4e0390010ba2399b58ac",
+          "--run"
+        ],
+        "exitCode": 1,
+        "failureClassification": "ASSET_REGISTRATION_NETWORK_FAILURE"
+      }
+    ],
+    "outputs": [],
+    "createdAt": "2026-11-05T09:41:47.158Z",
+    "updatedAt": "2026-11-05T09:42:01.540Z",
+    "errorMessage": "LibTV node failed with exit code 1",
+    "cliFailureDiagnostic": {
+      "path": "runs/.libtv-diagnostics/libtv-video-066fe4ec-49de-49d7-81e5-0852442476b1/cli-failure-9.json",
+      "sha256": "381a32e0f06e970d567ddf0d9bfe05fe82eb3dec103e207610d3bf597d00318a",
+      "commandIndex": 8
+    }
+  },
+  "owner": {
+    "status": "UNCERTAIN",
+    "runId": "libtv-video-066fe4ec-49de-49d7-81e5-0852442476b1",
+    "updatedAt": "2026-11-05T09:42:01.540Z"
+  },
+  "prepared": {
+    "id": "libtv-canvas-prep-78e4efa7-489e-4e88-9f97-00771513d86d",
+    "kind": "libtv_canvas_preparation",
+    "status": "READY_FOR_USER_CANVAS_GENERATION",
+    "segmentId": "G06-source1to1-v1",
+    "projectUuid": "289c6df924ff4e0390010ba2399b58ac",
+    "nodeName": "EPD90-G06-source1to1-v1-16s-20261105",
+    "model": "Seedance 2.5",
+    "fingerprint": {
+      "executionUnitId": "G06-source1to1-v1",
+      "segmentId": "G06-source1to1-v1",
+      "generationContract": {
+        "executionRequirements": {
+          "projectId": "english-posture-drama-90s-20261101",
+          "scopeId": "G06-source1to1-v1",
+          "executionRequirementOverrides": {}
+        },
+        "provider": "libtv",
+        "transport": "official_cli",
+        "projectUuid": "289c6df924ff4e0390010ba2399b58ac",
+        "nodeName": "EPD90-G06-source1to1-v1-16s-20261105",
+        "model": "Seedance 2.5",
+        "modeType": "mixed2video",
+        "request": {
+          "duration": 16,
+          "ratio": "9:16",
+          "resolution": "480p",
+          "enableSound": true,
+          "count": 1,
+          "searchEnabled": 0,
+          "autoCompliance": true
+        }
+      },
+      "executionControlContract": {
+        "version": 1,
+        "plannedShotCount": 1,
+        "generatedUnitShotCount": 1,
+        "executionUnitStrategy": "single_take",
+        "requiresIndependentShotControl": false,
+        "platformCapability": {
+          "surface": "LibTV official CLI",
+          "profileId": "seedance25-standard-image-reference",
+          "parameter": "multi_shots",
+          "exposed": false,
+          "enabled": false,
+          "evidence": "planning/g06-source1to1-v1/model-schema-current.json; one fixed continuous take directed in prompt"
+        }
+      },
+      "packagePath": "prompts/G06-source1to1-v1/seedance25-standard-package.json",
+      "packageSha256": "b6b35ab8227edad500b5d3fa911d6ba78e19e0d2b1d0037f4679c9c5e91bd9a1",
+      "sourcePromptPath": "planning/g06-source1to1-v1/G06.txt",
+      "sourcePromptSha256": "fce0f1405c2f7410ba126b5421ff273a603dddc9da4071a133892c5874d788f1",
+      "executionPromptPath": "prompts/G06-source1to1-v1/execution-prompt.txt",
+      "executionPromptSha256": "05dc6f23ffd09be055bdb8daf183646f2066a3f6cb8b2a81cf53111f5567ab23",
+      "dualSourceVerification": {
+        "path": "planning/g06-source1to1-v1/G06-dual-source-final.json",
+        "sha256": "f53f89bf082dcac70655ccef09c9ba65f127f78990e36c0dacfe6569349489df"
+      },
+      "inputMedia": {
+        "images": [
+          {
+            "id": "female-before-v5",
+            "path": "assets/female-before-threeview-v5-source/download/EPD90-女主穿前-原片空杯弯腰-三视图-v5.png",
+            "sha256": "8afded72ec1894099ec71685cf12cd4a276e5da8339644e473f8bd99e40f029c"
+          },
+          {
+            "id": "aligned-A10",
+            "path": "assets/aligned-batch-v1/A10.png",
+            "sha256": "a2c887e8766429bee46d0e35681ec29a56c2505a215048c6978654d6044c0b76"
+          },
+          {
+            "id": "mia-look-a07",
+            "path": "assets/aligned-batch-v1/A07.png",
+            "sha256": "814a8bd0faebfdead7859f517a62969b9b9a4a318b97c6d226d4d75d25d4dc1d"
+          }
+        ],
+        "videos": [],
+        "audio": []
+      },
+      "sha256": "1615af10ad2b0b06e14c1ce5a4a0cabf8a2d13603574408f0957bf2d4b531809",
+      "promptSha256": "05dc6f23ffd09be055bdb8daf183646f2066a3f6cb8b2a81cf53111f5567ab23",
+      "promptPath": "prompts/G06-source1to1-v1/execution-prompt.txt",
+      "thirdPartyPromptAudit": {
+        "id": "third-party-prompt-audit-G06-source1to1-v1-v1-2bde6ea749d2",
+        "revision": 1,
+        "auditSha256": "1245ed5d7b1d6cfe6775def754423246668febf3495217c1f43caa4aa4bde336",
+        "provider": "openai",
+        "model": "gpt-6-astra",
+        "sessionId": "01a1ab07-3690-7b73-8e01-0564cdf98a60",
+        "reportPath": "reviews/third-party-prompt-audits/delegated-gpt-prompt-audit-baa5f8da-c3a0-4e7c-87d8-b0aef10cb2aa.provider.json",
+        "reportSha256": "bb86f8a04be6d285c005921df5153feab8cddfac88f7ec59d09c3b4d3ba08a04",
+        "contextMode": "isolated_prompt_bundle",
+        "reviewedAt": "2026-11-05T09:26:34.916Z"
+      }
+    },
+    "transportDerivations": [],
+    "commands": [
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i1-1615af10ad",
+          "-p",
+          "289c6df924ff4e0390010ba2399b58ac"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "upload",
+          "i1-1615af10ad",
+          "-p",
+          "289c6df924ff4e0390010ba2399b58ac",
+          "-t",
+          "image",
+          "--resource",
+          "/Users/wangfan/Documents/Codex/production-staging/english-posture-drama-90s-20261101-g05-20261105/assets/female-before-threeview-v5-source/download/EPD90-女主穿前-原片空杯弯腰-三视图-v5.png"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i2-1615af10ad",
+          "-p",
+          "289c6df924ff4e0390010ba2399b58ac"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "upload",
+          "i2-1615af10ad",
+          "-p",
+          "289c6df924ff4e0390010ba2399b58ac",
+          "-t",
+          "image",
+          "--resource",
+          "/Users/wangfan/Documents/Codex/production-staging/english-posture-drama-90s-20261101-g05-20261105/assets/aligned-batch-v1/A10.png"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i3-1615af10ad",
+          "-p",
+          "289c6df924ff4e0390010ba2399b58ac"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "upload",
+          "i3-1615af10ad",
+          "-p",
+          "289c6df924ff4e0390010ba2399b58ac",
+          "-t",
+          "image",
+          "--resource",
+          "/Users/wangfan/Documents/Codex/production-staging/english-posture-drama-90s-20261101-g05-20261105/assets/aligned-batch-v1/A07.png"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "-p",
+          "289c6df924ff4e0390010ba2399b58ac",
+          "create",
+          "EPD90-G06-source1to1-v1-16s-20261105",
+          "-t",
+          "video",
+          "-s",
+          "model=Seedance 2.5",
+          "-s",
+          "modeType=mixed2video",
+          "-s",
+          "count=1",
+          "-s",
+          "ratio=9:16",
+          "-s",
+          "duration=16",
+          "-s",
+          "enableSound=on",
+          "-s",
+          "resolution=480p",
+          "-s",
+          "search_enabled=0",
+          "-s",
+          "autoCompliance=1",
+          "--prompt",
+          "Create a 16-second photorealistic English dialogue scene in a gym changing room: one continuous fixed frontal shot, real speed. Everyday observational realism, two adult women caught in a private conversation. The scene starts during EMMA's attempt to fix an uncomfortable bra, with dialogue from the opening beat.\n\nUse {{Node \"i1-1615af10ad\"}} only for EMMA's face, skin tone, adult build, chestnut-brown LOW ponytail, grey short-sleeved top tied at the centre front, black high-waisted leggings and white shoes. The three views show ONE woman. Do not take its bent smiling pose, camera gaze, studio background or multi-panel layout. Replace the old magenta-and-black bra visible in this image with the bra described below; keep her outer clothes.\nUse {{Node \"i2-1615af10ad\"}} only for the changing room's architecture, grey lockers, black-framed window, pale wooden bench, tall mirror, closed grey curtain and soft neutral window daylight. Do not copy its cylindrical duffel or empty-room framing. The mirror stays a background landmark, not a second view of the action.\nUse {{Node \"i3-1615af10ad\"}} only for MIA's face, adult build, brown HIGH ponytail, cream short-sleeved T-shirt, dark-green joggers and white shoes. Both image panels show ONE woman. Do not copy its studio background, panel layout, open-mouth expression or camera gaze.\n\nSCENE CONTEXT\nEMMA has already changed into a spare ordinary underwire bra with blue-purple lace cups and magenta shoulder straps and side wings. The changing happened offscreen. The bra is too roomy at the upper cup edges but tight around the lower band; it is intact. Its straps and upper cup edges are visible within the existing neckline of her grey top. Her chest stays covered. The old bra and her tote are out of view. She wants this replacement to work and keeps trying practical adjustments before admitting it does not. Her shoulders are slightly rounded as she looks down at the fit, without holding the character sheet's deep bend.\n\nMIA arrives carrying HER OWN small structured brown patterned handbag with short tan handles. She notices what EMMA is struggling with before speaking. She is brisk, self-assured and familiar with EMMA, comfortable making an insensitive joke about the fit. She directs her remarks to EMMA, without turning into a smiling product presenter. EMMA's embarrassment grows because someone else has now noticed the problem she was trying to fix.\n\nCAMERA AND LIGHT\nOne locked eye-level frontal medium-long shot, heads to upper thighs, natural 50mm perspective. EMMA begins in the foreground slightly screen left. Leave room behind her for MIA's entry and beside her on screen right for their conversation. The wooden bench is visible in the rear screen left; lockers and the closed curtain establish the room. Hold this composition throughout. No cuts, inserts, camera movement, mirror inspection or arm-raising test. Broad window daylight falls softly across both faces; natural skin texture, cotton folds and the dull leather of the handbag stay readable. Ordinary muted colour, no glamour lighting, bloom or skin smoothing.\n\nSHOT 1 — single uninterrupted take, continuous action and speech:\n0–3s: EMMA begins with both hands at the edges of her neckline, checking the loose upper cup edges, then lowers her hands toward the front fabric over the band. In a frustrated, conversational American English voice, more disappointed with the failed fix than performing for anyone, EMMA says: \"Ugh, these cups won't fit my small chest.\" At about 0.3s MIA enters from the rear screen right, crosses behind EMMA and sets her handbag on the rear screen-left wooden bench at about 1s. She remains behind EMMA, partly occluded, watching the fit; she does not interrupt.\n\n3–5.2s: Still occupied with the bra, EMMA turns her torso slightly to inspect its shape and glances from the loose upper cup edge to the tight lower band. Keeping the top on, she makes a small tug at the front fabric over the band. EMMA says: \"It's gaping on top and squeezing underneath.\" Her irritation follows what her hands are discovering; she is talking through the problem, not delivering a list to camera. MIA stays behind her and listens.\n\n5.2–7.2s: EMMA brings her left forearm across her upper chest and uses both hands at her RIGHT shoulder, screen left, to adjust the magenta strap. She tests the tension briefly, sees that the cup still gaps, and lets the attempt trail off. EMMA says: \"Adjusting the straps doesn't help either.\" The last words lose energy as she realises the adjustment has failed. MIA has seen this unsuccessful attempt before she moves closer.\n\n7.2–11.4s: MIA steps out from behind EMMA to stand beside her on screen right, angled toward her. In a brisk, matter-of-fact American English voice with familiar teasing disbelief, MIA says: \"Girl, what century is this? Still wearing that crappy underwire bra?\" She is criticising the outdated bra, not claiming that its wire is broken. EMMA stops adjusting her shoulder strap when addressed, turns her head toward MIA and lowers her hands toward the front band. She listens, caught off guard; her mouth settles and her earlier practical frustration becomes self-conscious discomfort.\n\n11.4–14.7s: Looking at the fit she has just observed from behind and to the side, MIA says: \"From the side, I could fit my whole fist in there.\" She makes one small fist-size gesture low in front of HER OWN body. Her hand never enters or adjusts EMMA's clothes. On hearing the comparison, EMMA looks down at the gap again, brings her right hand to the upper front of her top and keeps her left at the lower front fabric. The unwanted attention makes her draw inward slightly; she does not share the joke.\n\n14.7–16s: Still looking at EMMA, MIA finishes with a lightly pointed question: \"Isn't that awkward?\" Let the question land on EMMA's visibly embarrassed, mildly put-out listening face. End with EMMA screen left and MIA screen right, before EMMA answers. The handbag remains on the bench. No new garment or solution is introduced.\n\nSOUND\nOnly the six quoted lines, in that order, with the named speaker speaking each line once. EMMA: an adult American English female voice, clear elastic mid register, ordinary conversational pace, sentence endings shortening as her fix fails. MIA: a distinct adult American English female voice, upper-mid register, brisk and direct, teasing without laughter. Mouth movement follows each speaker's own words; the listener stays silent. Dialogue and small clothing adjustments overlap naturally within their allotted beats. Quiet room ambience, subdued footsteps, soft cotton handling and a small handbag-on-wood sound. No voiceover, music, subtitles, captions, text, logos, watermark, extra people or camera address.",
+          "--left",
+          "i1-1615af10ad",
+          "--left",
+          "i2-1615af10ad",
+          "--left",
+          "i3-1615af10ad"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "v-xwk3WpGpTv",
+          "-p",
+          "289c6df924ff4e0390010ba2399b58ac"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-V0J4Xa6K6B",
+          "-p",
+          "289c6df924ff4e0390010ba2399b58ac"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-vyjuKOs5qY",
+          "-p",
+          "289c6df924ff4e0390010ba2399b58ac"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-i3BCoWqDuS",
+          "-p",
+          "289c6df924ff4e0390010ba2399b58ac"
+        ],
+        "exitCode": 0
+      }
+    ],
+    "sceneCheck": {
+      "promptScenes": [
+        "健身房"
+      ],
+      "mediaDeclarations": [
+        {
+          "id": "female-before-v5",
+          "kind": "image",
+          "controlsScene": false,
+          "sceneHints": []
+        },
+        {
+          "id": "aligned-A10",
+          "kind": "image",
+          "controlsScene": false,
+          "sceneHints": []
+        },
+        {
+          "id": "mia-look-a07",
+          "kind": "image",
+          "controlsScene": false,
+          "sceneHints": []
+        }
+      ],
+      "sceneControllingMedia": [],
+      "warnings": [],
+      "lexicon": "transparent-keyword-v1"
+    },
+    "nodeKey": "v-xwk3WpGpTv",
+    "taskId": null,
+    "paidGenerationTriggered": false,
+    "createdAt": "2026-11-05T09:27:03.493Z",
+    "updatedAt": "2026-11-05T09:27:34.765Z",
+    "verification": {
+      "checkedAt": "2026-11-05T09:27:34.765Z",
+      "diffs": [],
+      "snapshot": {
+        "model": "Seedance 2.5",
+        "modeType": "mixed2video",
+        "imageListOrder": [
+          "i-V0J4Xa6K6B",
+          "i-vyjuKOs5qY",
+          "i-i3BCoWqDuS"
+        ],
+        "settings": {
+          "ratio": "9:16",
+          "ratio_auto": "9:16",
+          "resolution": "480p",
+          "duration": 16,
+          "duration_auto": 16,
+          "enableSound": "on",
+          "count": 1,
+          "extendPrompt": null,
+          "multi_shots": false
+        },
+        "mixedList": [
+          {
+            "label": "i1-1615af10ad",
+            "mediaType": "image",
+            "nodeId": "i-V0J4Xa6K6B"
+          },
+          {
+            "label": "i2-1615af10ad",
+            "mediaType": "image",
+            "nodeId": "i-vyjuKOs5qY"
+          },
+          {
+            "label": "i3-1615af10ad",
+            "mediaType": "image",
+            "nodeId": "i-i3BCoWqDuS"
+          }
+        ]
+      },
+      "referenceRegistration": {
+        "status": "NOT_APPLICABLE",
+        "pending": [],
+        "contentRejectionConfirmed": false
+      }
+    },
+    "completedAt": "2026-11-05T09:27:34.765Z"
+  },
+  "approval": {
+    "id": "review-4910e9c6-b7ee-4c78-8a1c-416e09eaf685",
+    "kind": "paid_generation_approval",
+    "actor": "human",
+    "operatorId": null,
+    "decision": "approved",
+    "segmentId": "G06-source1to1-v1",
+    "preflightId": "preflight-804241a4-ed28-4b12-865d-8f3829e3e32a",
+    "fingerprint": {
+      "executionUnitId": "G06-source1to1-v1",
+      "segmentId": "G06-source1to1-v1",
+      "generationContract": {
+        "executionRequirements": {
+          "projectId": "english-posture-drama-90s-20261101",
+          "scopeId": "G06-source1to1-v1",
+          "executionRequirementOverrides": {}
+        },
+        "provider": "libtv",
+        "transport": "official_cli",
+        "projectUuid": "289c6df924ff4e0390010ba2399b58ac",
+        "nodeName": "EPD90-G06-source1to1-v1-16s-20261105",
+        "model": "Seedance 2.5",
+        "modeType": "mixed2video",
+        "request": {
+          "duration": 16,
+          "ratio": "9:16",
+          "resolution": "480p",
+          "enableSound": true,
+          "count": 1,
+          "searchEnabled": 0,
+          "autoCompliance": true
+        }
+      },
+      "executionControlContract": {
+        "version": 1,
+        "plannedShotCount": 1,
+        "generatedUnitShotCount": 1,
+        "executionUnitStrategy": "single_take",
+        "requiresIndependentShotControl": false,
+        "platformCapability": {
+          "surface": "LibTV official CLI",
+          "profileId": "seedance25-standard-image-reference",
+          "parameter": "multi_shots",
+          "exposed": false,
+          "enabled": false,
+          "evidence": "planning/g06-source1to1-v1/model-schema-current.json; one fixed continuous take directed in prompt"
+        }
+      },
+      "packagePath": "prompts/G06-source1to1-v1/seedance25-standard-package.json",
+      "packageSha256": "b6b35ab8227edad500b5d3fa911d6ba78e19e0d2b1d0037f4679c9c5e91bd9a1",
+      "sourcePromptPath": "planning/g06-source1to1-v1/G06.txt",
+      "sourcePromptSha256": "fce0f1405c2f7410ba126b5421ff273a603dddc9da4071a133892c5874d788f1",
+      "executionPromptPath": "prompts/G06-source1to1-v1/execution-prompt.txt",
+      "executionPromptSha256": "05dc6f23ffd09be055bdb8daf183646f2066a3f6cb8b2a81cf53111f5567ab23",
+      "dualSourceVerification": {
+        "path": "planning/g06-source1to1-v1/G06-dual-source-final.json",
+        "sha256": "f53f89bf082dcac70655ccef09c9ba65f127f78990e36c0dacfe6569349489df"
+      },
+      "inputMedia": {
+        "images": [
+          {
+            "id": "female-before-v5",
+            "path": "assets/female-before-threeview-v5-source/download/EPD90-女主穿前-原片空杯弯腰-三视图-v5.png",
+            "sha256": "8afded72ec1894099ec71685cf12cd4a276e5da8339644e473f8bd99e40f029c"
+          },
+          {
+            "id": "aligned-A10",
+            "path": "assets/aligned-batch-v1/A10.png",
+            "sha256": "a2c887e8766429bee46d0e35681ec29a56c2505a215048c6978654d6044c0b76"
+          },
+          {
+            "id": "mia-look-a07",
+            "path": "assets/aligned-batch-v1/A07.png",
+            "sha256": "814a8bd0faebfdead7859f517a62969b9b9a4a318b97c6d226d4d75d25d4dc1d"
+          }
+        ],
+        "videos": [],
+        "audio": []
+      },
+      "sha256": "1615af10ad2b0b06e14c1ce5a4a0cabf8a2d13603574408f0957bf2d4b531809",
+      "promptSha256": "05dc6f23ffd09be055bdb8daf183646f2066a3f6cb8b2a81cf53111f5567ab23",
+      "promptPath": "prompts/G06-source1to1-v1/execution-prompt.txt",
+      "thirdPartyPromptAudit": {
+        "id": "third-party-prompt-audit-G06-source1to1-v1-v1-2bde6ea749d2",
+        "revision": 1,
+        "auditSha256": "1245ed5d7b1d6cfe6775def754423246668febf3495217c1f43caa4aa4bde336",
+        "provider": "openai",
+        "model": "gpt-6-astra",
+        "sessionId": "01a1ab07-3690-7b73-8e01-0564cdf98a60",
+        "reportPath": "reviews/third-party-prompt-audits/delegated-gpt-prompt-audit-baa5f8da-c3a0-4e7c-87d8-b0aef10cb2aa.provider.json",
+        "reportSha256": "bb86f8a04be6d285c005921df5153feab8cddfac88f7ec59d09c3b4d3ba08a04",
+        "contextMode": "isolated_prompt_bundle",
+        "reviewedAt": "2026-11-05T09:26:34.916Z"
+      }
+    },
+    "note": "Human approved one submission of node v-xwk3WpGpTv, fingerprint 1615af10ad2b0b06e14c1ce5a4a0cabf8a2d13603574408f0957bf2d4b531809; exact package displayed in chat, historical failures preserved, no automatic retry. Evidence: planning/g06-source1to1-v1/platform-g06/single-node-human-authorization.json",
+    "executor": "libtv",
+    "libtvProjectUuid": "289c6df924ff4e0390010ba2399b58ac",
+    "nodeName": "EPD90-G06-source1to1-v1-16s-20261105",
+    "maxPaidAttempts": 1,
+    "executionControlEvidence": {
+      "kind": "execution_control_not_required",
+      "strategy": "single_take",
+      "fingerprintSha256": "1615af10ad2b0b06e14c1ce5a4a0cabf8a2d13603574408f0957bf2d4b531809",
+      "sha256": "9c41662211b8f8d06f6c9fb757080da80b608b23a6a18bfb6769e771831de868"
+    },
+    "consumedByRunId": "libtv-video-066fe4ec-49de-49d7-81e5-0852442476b1",
+    "consumedAt": "2026-11-05T09:41:47.158Z",
+    "createdAt": "2026-11-05T09:41:26.942Z",
+    "preparedNodeKey": "v-xwk3WpGpTv",
+    "canvasPreparationRunId": "libtv-canvas-prep-78e4efa7-489e-4e88-9f97-00771513d86d",
+    "preparedNodeBoundAt": "2026-11-05T09:41:35.829Z",
+    "preparedNodeBindingEvidence": {
+      "commands": [
+        {
+          "executable": "libtv",
+          "args": [
+            "node",
+            "v-xwk3WpGpTv",
+            "-p",
+            "289c6df924ff4e0390010ba2399b58ac"
+          ],
+          "exitCode": 0
+        },
+        {
+          "executable": "libtv",
+          "args": [
+            "node",
+            "i-V0J4Xa6K6B",
+            "-p",
+            "289c6df924ff4e0390010ba2399b58ac"
+          ],
+          "exitCode": 0
+        },
+        {
+          "executable": "libtv",
+          "args": [
+            "node",
+            "i-vyjuKOs5qY",
+            "-p",
+            "289c6df924ff4e0390010ba2399b58ac"
+          ],
+          "exitCode": 0
+        },
+        {
+          "executable": "libtv",
+          "args": [
+            "node",
+            "i-i3BCoWqDuS",
+            "-p",
+            "289c6df924ff4e0390010ba2399b58ac"
+          ],
+          "exitCode": 0
+        },
+        {
+          "executable": "libtv",
+          "args": [
+            "node",
+            "i-V0J4Xa6K6B",
+            "-p",
+            "289c6df924ff4e0390010ba2399b58ac"
+          ],
+          "exitCode": 0
+        },
+        {
+          "executable": "libtv",
+          "args": [
+            "node",
+            "i-vyjuKOs5qY",
+            "-p",
+            "289c6df924ff4e0390010ba2399b58ac"
+          ],
+          "exitCode": 0
+        },
+        {
+          "executable": "libtv",
+          "args": [
+            "node",
+            "i-i3BCoWqDuS",
+            "-p",
+            "289c6df924ff4e0390010ba2399b58ac"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "snapshot": {
+        "model": "Seedance 2.5",
+        "modeType": "mixed2video",
+        "imageListOrder": [
+          "i-V0J4Xa6K6B",
+          "i-vyjuKOs5qY",
+          "i-i3BCoWqDuS"
+        ],
+        "settings": {
+          "ratio": "9:16",
+          "ratio_auto": "9:16",
+          "resolution": "480p",
+          "duration": 16,
+          "duration_auto": 16,
+          "enableSound": "on",
+          "count": 1,
+          "extendPrompt": null,
+          "multi_shots": false
+        },
+        "mixedList": [
+          {
+            "label": "i1-1615af10ad",
+            "mediaType": "image",
+            "nodeId": "i-V0J4Xa6K6B"
+          },
+          {
+            "label": "i2-1615af10ad",
+            "mediaType": "image",
+            "nodeId": "i-vyjuKOs5qY"
+          },
+          {
+            "label": "i3-1615af10ad",
+            "mediaType": "image",
+            "nodeId": "i-i3BCoWqDuS"
+          }
+        ]
+      },
+      "previousApprovalPath": "reviews/.node-binding-history/review-4910e9c6-b7ee-4c78-8a1c-416e09eaf685-1e5901d4-b2ac-4300-a2ff-578cc6006204.json"
+    }
+  },
+  "diagnostic": {
+    "kind": "libtv_cli_failure_diagnostics_v1",
+    "command": "node",
+    "exitCode": 1,
+    "stdout": "",
+    "stderr": "API 请求失败: POST https://api.liblib.tv/api/third_asset/create logId=345dcb99-9498-4134-84e6-bd0f9cc8c648 TypeError: fetch failed\n    at node:internal/deps/undici/undici:15141:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async requestJson (/snapshot/temp/libtv-pkg-runtime.js:5287:11)\n    at async createThirdAssetCli (/snapshot/temp/libtv-pkg-runtime.js:7600:15)\n    at async Promise.all (index 1)\n    at async runSeedanceComplianceCheckCli (/snapshot/temp/libtv-pkg-runtime.js:7679:25)\n    at async runGenerationNode (/snapshot/temp/libtv-pkg-runtime.js:10280:26)\n    at async executeCanvasNodeRunFromDetail (/snapshot/temp/libtv-pkg-runtime.js:15752:20)\n    at async refetchCanvasAndRunNode (/snapshot/temp/libtv-pkg-runtime.js:19317:3)\n    at async executeNodeDefaultSubcommand (/snapshot/temp/libtv-pkg-runtime.js:20366:5) {\n  [cause]: Error: read ECONNRESET\n      at TLSWrap.onStreamRead (node:internal/stream_base_commons:216:20) {\n    errno: -54,\n    code: 'ECONNRESET',\n    syscall: 'read'\n  }\n}\nAPI 请求失败: POST https://api.liblib.tv/api/third_asset/check logId=d74bfd6c-c50c-43b4-9254-5ec50b5c00c9 TypeError: fetch failed\n    at node:internal/deps/undici/undici:15141:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async requestJson (/snapshot/temp/libtv-pkg-runtime.js:5287:11)\n    at async checkThirdAssetsCli (/snapshot/temp/libtv-pkg-runtime.js:7614:15)\n    at async pollComplianceUntilDoneCli (/snapshot/temp/libtv-pkg-runtime.js:7630:22)\n    at async runSeedanceComplianceCheckCli (/snapshot/temp/libtv-pkg-runtime.js:7705:23)\n    at async runGenerationNode (/snapshot/temp/libtv-pkg-runtime.js:10280:26)\n    at async executeCanvasNodeRunFromDetail (/snapshot/temp/libtv-pkg-runtime.js:15752:20)\n    at async refetchCanvasAndRunNode (/snapshot/temp/libtv-pkg-runtime.js:19317:3)\n    at async executeNodeDefaultSubcommand (/snapshot/temp/libtv-pkg-runtime.js:20366:5) {\n  [cause]: Error: read ECONNRESET\n      at TLSWrap.onStreamRead (node:internal/stream_base_commons:216:20) {\n    errno: -54,\n    code: 'ECONNRESET',\n    syscall: 'read'\n  }\n}\n校验失败:\n  - 您有图片未通过Seedance的合规检测，若为真人图片，请前往角色库进行真人资产录入后再使用\n  - 未通过合规的节点：i2-1615af10ad（i-vyjuKOs5qY）、i1-1615af10ad（i-V0J4Xa6K6B）、i3-1615af10ad（i-i3BCoWqDuS）\n",
+    "failureClassification": {
+      "category": "ASSET_REGISTRATION_NETWORK_FAILURE",
+      "contentRejectionConfirmed": false,
+      "taskCreationConfirmed": false
+    },
+    "stdoutBytes": 0,
+    "stderrBytes": 2438,
+    "capturedAt": "2026-11-05T09:42:01.499Z",
+    "redaction": "known secrets plus full credential-bearing lines; max8192characters per stream",
+    "runId": "libtv-video-066fe4ec-49de-49d7-81e5-0852442476b1",
+    "fingerprintSha256": "1615af10ad2b0b06e14c1ce5a4a0cabf8a2d13603574408f0957bf2d4b531809"
+  },
+  "proof": {
+    "kind": "official_cli_offline_control_flow_evidence",
+    "reviewer": "/root/g06_recovery_evidence_review",
+    "checkedAt": "2026-11-05T09:55:00.453Z",
+    "runId": "libtv-video-066fe4ec-49de-49d7-81e5-0852442476b1",
+    "nodeKey": "v-xwk3WpGpTv",
+    "binarySha256": "9ef5e5d1a9958922db93e4e4fc90b5e141ec47f56baf409334351eaec8463b67",
+    "binarySourceExcerptSha256": "4bbb1ddae65f6eb3b6e69d18444b6a2efd0e3485382eebebfa42b410ec2008f0",
+    "originalDiagnosticSha256": "381a32e0f06e970d567ddf0d9bfe05fe82eb3dec103e207610d3bf597d00318a",
+    "diagnosticMatchesExactValidateBranch": true,
+    "errorLiteralOccurrences": 1,
+    "networkCallsDuringCheck": 0,
+    "generationRunsDuringCheck": 0,
+    "fullCallerChainExecuted": true,
+    "realRequestJsonAndComplianceHelpersExecuted": true,
+    "offlineChecks": [
+      {
+        "scenario": "exact-g06-create-and-check-reset",
+        "complianceAllPassed": false,
+        "createFunctionCalls": 0,
+        "registrationRequestStubCalls": 3,
+        "complianceCheckStubCalls": 1,
+        "batchWriteStubCalls": 0,
+        "result": {
+          "ok": false,
+          "step": "validate",
+          "errors": [
+            "您有图片未通过Seedance的合规检测，若为真人图片，请前往角色库进行真人资产录入后再使用",
+            "未通过合规的节点：i2-1615af10ad（i-vyjuKOs5qY）、i1-1615af10ad（i-V0J4Xa6K6B）、i3-1615af10ad（i-i3BCoWqDuS）"
+          ]
+        },
+        "callerExitCode": 1
+      },
+      {
+        "scenario": "all-pass-positive-control",
+        "complianceAllPassed": true,
+        "createFunctionCalls": 1,
+        "registrationRequestStubCalls": 3,
+        "complianceCheckStubCalls": 1,
+        "batchWriteStubCalls": 1,
+        "result": {
+          "ok": false,
+          "step": "submit",
+          "code": -1,
+          "msg": "offline positive control stops at create request stub",
+          "time": "0ms"
+        },
+        "callerExitCode": 1
+      }
+    ],
+    "adversarialCounterexamples": [
+      {
+        "scenario": "all-create-reset",
+        "complianceAllPassed": false,
+        "createFunctionCalls": 0,
+        "registrationRequestStubCalls": 3,
+        "complianceCheckStubCalls": 0,
+        "batchWriteStubCalls": 0,
+        "result": {
+          "ok": false,
+          "step": "validate",
+          "errors": [
+            "您有图片未通过Seedance的合规检测，若为真人图片，请前往角色库进行真人资产录入后再使用",
+            "未通过合规的节点：i1-1615af10ad（i-V0J4Xa6K6B）、i2-1615af10ad（i-vyjuKOs5qY）、i3-1615af10ad（i-i3BCoWqDuS）"
+          ]
+        },
+        "callerExitCode": 1
+      },
+      {
+        "scenario": "check-reset",
+        "complianceAllPassed": false,
+        "createFunctionCalls": 0,
+        "registrationRequestStubCalls": 3,
+        "complianceCheckStubCalls": 1,
+        "batchWriteStubCalls": 0,
+        "result": {
+          "ok": false,
+          "step": "validate",
+          "errors": [
+            "您有图片未通过Seedance的合规检测，若为真人图片，请前往角色库进行真人资产录入后再使用",
+            "未通过合规的节点：i1-1615af10ad（i-V0J4Xa6K6B）、i2-1615af10ad（i-vyjuKOs5qY）、i3-1615af10ad（i-i3BCoWqDuS）"
+          ]
+        },
+        "callerExitCode": 1
+      },
+      {
+        "scenario": "content-rejection-counterexample",
+        "complianceAllPassed": false,
+        "createFunctionCalls": 0,
+        "registrationRequestStubCalls": 3,
+        "complianceCheckStubCalls": 1,
+        "batchWriteStubCalls": 0,
+        "result": {
+          "ok": false,
+          "step": "validate",
+          "errors": [
+            "您有图片未通过Seedance的合规检测，若为真人图片，请前往角色库进行真人资产录入后再使用",
+            "未通过合规的节点：i1-1615af10ad（i-V0J4Xa6K6B）、i2-1615af10ad（i-vyjuKOs5qY）、i3-1615af10ad（i-i3BCoWqDuS）"
+          ]
+        },
+        "callerExitCode": 1
+      }
+    ],
+    "scope": "Exact current official CLI source executed in isolated VMs with offline fetch, canvas, schema and parsing stubs. Exact G06 network failure and generic content-rejection counterexample both exit before task creation. Positive control calls one offline task-create stub. No network, reconciliation, state change or paid generation."
+  },
+  "independent": {
+    "kind": "official_cli_control_flow_independent_review_v1",
+    "verdict": "PASS",
+    "reviewer": "/root/g06_recovery_evidence_review",
+    "reviewedAt": "2026-11-05T09:55:28.402Z",
+    "scope": "Only the exact original G06 failed official CLI invocation exited before task generation/create. This is not a reconciliation execution, retry permission, billing finding, content acceptance, platform-wide task-history assertion or output acceptance.",
+    "run": {
+      "path": "runs/libtv-video-066fe4ec-49de-49d7-81e5-0852442476b1.json",
+      "sha256": "a60be8a3a74e7e58809b3017785f3b4f89fb06c3b761ce6bef803d65a73ae076",
+      "nodeKey": "v-xwk3WpGpTv",
+      "statusObserved": "UNCERTAIN",
+      "taskIdObserved": null,
+      "outputCountObserved": 0,
+      "officialRunInvocationCount": 1
+    },
+    "diagnostic": {
+      "path": "runs/.libtv-diagnostics/libtv-video-066fe4ec-49de-49d7-81e5-0852442476b1/cli-failure-9.json",
+      "sha256": "381a32e0f06e970d567ddf0d9bfe05fe82eb3dec103e207610d3bf597d00318a",
+      "stderrSha256": "95b554148f040737fd1426e6e80a01c4bdb8fca91fef49b596d2fe25d13b7f8f",
+      "stderrBytes": 2438,
+      "stdoutBytes": 0,
+      "contentRejectionConfirmed": false
+    },
+    "binary": {
+      "path": "/Users/wangfan/.libtv/libtv",
+      "sha256": "9ef5e5d1a9958922db93e4e4fc90b5e141ec47f56baf409334351eaec8463b67",
+      "mtimeMs": 1793326763882.8914,
+      "ctimeMs": 1793326772042.1409,
+      "provenancePredatesInvocation": true
+    },
+    "suppliedSource": {
+      "path": "planning/g06-source1to1-v1/platform-g06/retry-recovery/runGenerationNode.txt",
+      "sha256": "4bbb1ddae65f6eb3b6e69d18444b6a2efd0e3485382eebebfa42b410ec2008f0",
+      "byteMatchInCurrentBinary": true
+    },
+    "proof": {
+      "path": "planning/g06-source1to1-v1/platform-g06/retry-recovery/offline-proof.independent.json",
+      "sha256": "aa4d134cb0a644b92f15bdb962801d19831a967149d15aafe57f0943c7244dcc",
+      "canonicalCheckCount": 2,
+      "counterexampleCount": 3,
+      "networkCalls": 0,
+      "paidGenerations": 0
+    },
+    "sourceBindings": {
+      "path": "planning/g06-source1to1-v1/platform-g06/retry-recovery/source-bindings.independent.json",
+      "sha256": "44db6a7723fee4ec853e070d8630887f678d4ac4c16c6d6b17528f84f8359257",
+      "sourceCount": 16
+    },
+    "checks": [
+      {
+        "name": "strict_before_submit",
+        "pass": true,
+        "evidence": "Current binary contains one createGenerationTaskCli call in runGenerationNode; exact failed compliance branch returns validate before that call. Exact G06 create+check reset VM produced original ordered errors and 0 task-create calls. All-pass control reached exactly one task-create stub."
+      },
+      {
+        "name": "compliance_is_not_generation",
+        "pass": true,
+        "evidence": "createThirdAssetCli targets /api/third_asset/create; checkThirdAssetsCli targets /api/third_asset/check; createGenerationTaskCli alone targets /api/task/generation/create. Registration may have side effects; account billing is unverified."
+      },
+      {
+        "name": "caller_format_exit_and_retry",
+        "pass": true,
+        "evidence": "Executed exact default --run caller, refetch, dispatch, video handler, failure printer and runGenerationNode in isolated VM. Caller invokes handler once then returns on !ok with exitCode 1. Exact original validation error tail reproduced. No caller retry."
+      },
+      {
+        "name": "transport_retry",
+        "pass": true,
+        "evidence": "Exact libtvRequest wrapper and requestJson each make one fetch per request; failed fetch returns failEnvelope with no automatic retry. Offline execution used stub fetch only."
+      },
+      {
+        "name": "content_rejection_counterexample",
+        "pass": true,
+        "evidence": "An explicit rejected-status stub can produce the same generic validation hint. Original ECONNRESET logs support transport failure; generic hint alone cannot establish content rejection."
+      },
+      {
+        "name": "source_provenance",
+        "pass": true,
+        "evidence": "16 source excerpts are exact byte matches in current official CLI binary; hash 9ef5e5d1a9958922db93e4e4fc90b5e141ec47f56baf409334351eaec8463b67; mtime and ctime precede G06."
+      }
+    ],
+    "recoveryBoundary": {
+      "noTaskReadbackAloneSufficient": false,
+      "originalApprovalRemainsConsumed": true,
+      "humanConfirmationRequiredForHumanReconciliation": true,
+      "userRetryInstructionIsNotHumanPlatformNoTaskConfirmation": true,
+      "currentSystemAllowlistHasG06ProfileAtInitialReview": false,
+      "currentSupportedReconciliationCanBeExecutedWithoutSourceChange": false,
+      "candidateRecovery": "A narrow exact G06 incident profile can preserve all existing binary/run/node/stderr/length/errors, proof, transaction and consumed-approval checks. This is an engineering recovery extension to the incident allowlist, not a generic transport-error exception. Main agent must complete authorized implementation and tests before using default system verifier.",
+      "forbiddenWorkarounds": [
+        "Do not inject a replacement verifier into live operation",
+        "Do not write actor human based solely on agent source analysis",
+        "Do not hand-edit run/project state",
+        "Do not replay consumed approval",
+        "Do not treat this report as proof of zero billing"
+      ]
+    },
+    "limitations": [
+      "The VM stubs canvas/schema/parser results at the observed path; it demonstrates client control flow, not the remote server implementation.",
+      "Unknown whether registration requests had remote side effects or billing; no statement about separate manual submissions or other processes.",
+      "No official network call, generation, reconciliation, project-state/source/rule change was made by this review."
+    ],
+    "artifactsWrittenOnlyUnder": "planning/g06-source1to1-v1/platform-g06/retry-recovery/"
+  }
+}

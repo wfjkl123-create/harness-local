@@ -1,0 +1,14 @@
+[
+  {
+    "path": "AGENTS.md",
+    "sha256": "9cb301177499f87cdb8e181df2675c51c180671b7389358a024333c4d5f43898"
+  },
+  {
+    "path": "src/cli.js",
+    "sha256": "d322afefc85a7602f394a3f74d77d3881a548acd77a413342c34d7961fa151cd"
+  },
+  {
+    "path": "src/services/video-intake-service.js",
+    "sha256": "812a8b869ab7c9aba24b3182c798a8bd8bf204507444790648d631bb001a956d"
+  }
+]

@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "kind": "historical_review_calibration",
+  "createdDate": "2026-09-18",
+  "readOnly": true,
+  "isApproval": false,
+  "cases": [
+    {
+      "id": "minimizer-approved-target-state-f195",
+      "projectId": "minimizer-ab-20260914-001",
+      "topic": "目标画面状态与参考图权威范围",
+      "decisionStatus": "accepted",
+      "claimScope": "仅接受此静态图作为目标外观程度参考；非身份/姿态/背景权威，不是生成视频或产品真实功效验收。",
+      "sources": [
+        {
+          "path": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/minimizer-ab-20260914-001/assets/user-reference/flat-f195-user.png",
+          "sha256": "0607ea822c6dd300e09c11fd95da0634371354e53a061bca4617b4e064cb1e0e",
+          "role": "exact_reviewed_media"
+        },
+        {
+          "path": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/minimizer-ab-20260914-001/reviews/review-4f7842df-be56-40a3-b693-539f98cbe223.json",
+          "sha256": "3aa9421868830266f04b6fd3dc92e67ab890fc53c00fdb194bb87959fdd9096a",
+          "role": "recorded_human_review_with_scope_not_raw_conversation"
+        },
+        {
+          "path": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/minimizer-ab-20260914-001/project-state.json",
+          "sha256": "5caf8c3d13e821b22fb2e9c0099d83010a3b40d1d2f0071ec733ed89307c851b",
+          "role": "registry_and_current_invalidation_status"
+        },
+        {
+          "path": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/minimizer-ab-20260914-001/preparation/A1-endpoint-references-v4/manifest.json",
+          "sha256": "77a70858f0b8c4377c2c6b6118b16c02800ca0a82b2cbb6070223eefbf181328",
+          "role": "frame195_time6.5_mapping_with_matching_media_sha"
+        }
+      ],
+      "timeWindows": [],
+      "observableLesson": "对同一图只能继承用户接受的外观维度；输出审查优先看核心目标状态，不能把图中其他属性一起升级成权威。",
+      "limitations": [
+        "接受来自本地actor=human审核记录，本轮未重读原始对话正文。",
+        "静态单帧没有动作过程、口型或整段真实性验收。",
+        "当前查看是下采样预览，精细像素仍以原文件为准。"
+      ],
+      "reviewId": "review-4f7842df-be56-40a3-b693-539f98cbe223",
+      "reviewedAt": "2026-09-14T09:57:14.838Z",
+      "sourceQuote": "用户提供图片节点5.png称已经改好，明确指定该平胸效果，随后要求继续后面的图片资产。仅确认其作为平胸程度参考；其他源帧身份/姿态/背景仍依原片，非全批资产验收。"
+    },
+    {
+      "id": "minimizer-approved-existing-sheet-a1",
+      "projectId": "minimizer-ab-20260914-001",
+      "topic": "已有素材复用与小瑕疵容忍度",
+      "decisionStatus": "accepted",
+      "claimScope": "仅接受该SHA压缩单板用于后续静态分镜参考，缺图不补、小动作不作为既定范围阻断；非平台规格永久认可、非动态效果通过。",
+      "sources": [
+        {
+          "path": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/minimizer-ab-20260914-001/assets/storyboard-sheets/A1-upload-20mb.jpg",
+          "sha256": "cbad5dc698f0207d317333287b8953b65e310b148035cf34efe7c8b8ffc642c6",
+          "role": "exact_reviewed_media"
+        },
+        {
+          "path": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/minimizer-ab-20260914-001/reviews/review-91cf2adf-ff85-4946-b0c5-5358a8e0f762.json",
+          "sha256": "718b9c6dc81d82f1ec3be1a7f7d43644c66e1ca3ba929460916f84df59087ff4",
+          "role": "recorded_human_review_with_scope_not_raw_conversation"
+        },
+        {
+          "path": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/minimizer-ab-20260914-001/project-state.json",
+          "sha256": "5caf8c3d13e821b22fb2e9c0099d83010a3b40d1d2f0071ec733ed89307c851b",
+          "role": "registry_and_current_invalidation_status"
+        },
+        {
+          "path": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-09-15-storyboard-remake/复盘.md",
+          "sha256": "0c89e6c735307616eb29072eafcfc5009abd2e69735d78d661f7e999d529d884",
+          "role": "lines16_26_31_user_accepted_missing_frames_and_small_action_tolerance"
+        }
+      ],
+      "timeWindows": [],
+      "observableLesson": "先核对核心状态和正确时间区间，再依项目内已接受的容忍度处理细小动作差异；不要把这些差异扩为全套资产返工。",
+      "limitations": [
+        "本轮只验证媒体SHA与人审记录，不复做整张大拼图视觉验收。",
+        "此接受不替代后续平台宽高限制，不能从20MB命名推断尺寸合规。",
+        "本项目的缺图/小动作容忍不适用于其他项目。"
+      ],
+      "reviewId": "review-91cf2adf-ff85-4946-b0c5-5358a8e0f762",
+      "reviewedAt": "2026-09-15T06:02:44.129Z",
+      "sourceQuote": "依据用户本对话接受现有图片用于后续、缺图不补并明确批准压缩单板。此SHA是已批准压缩上传图；独立像素审查只对静态拼图参考可读性PASS，细微动作不作为用户既定范围的阻断。"
+    },
+    {
+      "id": "runwei-br003-historical-control-now-invalidated",
+      "projectId": "runwei-6air-first10-allface-redaction-001",
+      "topic": "匿名控制片不是成片，历史批准会因范围变更失效",
+      "decisionStatus": "mixed",
+      "claimScope": "2026-09-08仅批准作为匿名B-roll输入控制片；当前registry已以direction-revision-2失效。仅作历史边界反例，不得恢复为当前素材/生成授权。",
+      "sources": [
+        {
+          "path": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/runwei-6air-first10-allface-redaction-001/assets/segments/segment-005/anonymous-broll-control-br003-r2-frame221-285.mp4",
+          "sha256": "ae9ed3e4060fdd2540f4ea5cea2ab683956ec6be9d80cb48b66240153f849ffb",
+          "role": "exact_reviewed_media"
+        },
+        {
+          "path": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/runwei-6air-first10-allface-redaction-001/reviews/review-992198e1-dc72-4d5b-94fc-67c476c5e2f7.json",
+          "sha256": "3c294c1192cf624cda82f1c6d3da28f0b499c8ce7c874122dc19d0eccc56689e",
+          "role": "recorded_human_review_with_scope_not_raw_conversation"
+        },
+        {
+          "path": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/runwei-6air-first10-allface-redaction-001/project-state.json",
+          "sha256": "6e8469cf8c475185a6c28aea286be3428ce0eebc22d372bdabda913600b85b66",
+          "role": "registry_and_current_invalidation_status"
+        },
+        {
+          "path": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/runwei-6air-first10-allface-redaction-001/planning/story-plans/story-plan-v4.2-broll-full-replacement-r6.json",
+          "sha256": "c1eec1a8982912c860945541ddabdbbd78a43cf710c348990157b41c0c2b90c2",
+          "role": "historical_approved_shot_and_source_window_7.366667_to_9.533333"
+        }
+      ],
+      "timeWindows": [
+        {
+          "sourcePath": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/runwei-6air-first10-allface-redaction-001/assets/segments/segment-005/anonymous-broll-control-br003-r2-frame221-285.mp4",
+          "startSec": 0,
+          "endSec": 2.166667,
+          "basis": "ffprobe: 65 frames at 30 fps; historical control, not final output"
+        }
+      ],
+      "observableLesson": "三列并置与时间节奏等控制输入可以获得历史批准，但其中匿名模糊、旧身份/产品和文字不是输出目标；新范围明确只换脸后，旧B-roll全替换路线及其输入即不能继续使用。",
+      "limitations": [
+        "mixed表示历史接受后范围失效，不表示成片视觉质量褒贬混合。",
+        "本轮核验SHA/帧数/时长，不进行完整视频视觉验收。",
+        "人审记录是Gate3资产批准，未找到该媒体对应Gate5生成成片接受。"
+      ],
+      "reviewId": "review-992198e1-dc72-4d5b-94fc-67c476c5e2f7",
+      "reviewedAt": "2026-09-08T08:57:42.684Z",
+      "sourceQuote": "用户于 Gate 3 批准共享脸卡、米色产品三视图和 BR001–BR004 匿名 B-roll 控制片；仅允许继续编译提示词并准备 4 个 Seedance Mini 节点，不授权生成、付费或发布。",
+      "invalidatedByScopeRevisionId": "direction-revision-2",
+      "invalidationReason": "用户明确纠正：只替换所有可见人物的人脸；原片非脸像素与完整原始 AAC 必须保留；禁止再提交任何付费视频生成。"
+    },
+    {
+      "id": "minimizer-opening-rejection-output-unbound",
+      "projectId": "minimizer-ab-20260914-001",
+      "topic": "核心变化与开场失败：尚缺精确视频标签",
+      "decisionStatus": "unverified",
+      "claimScope": "复盘记录用户否定生成稿开场与状态，但不能把该否定绑定到本地任意video-1至video-5；现存v5图和提示词只是可追溯草稿。",
+      "sources": [
+        {
+          "path": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-09-15-storyboard-remake/复盘.md",
+          "sha256": "0c89e6c735307616eb29072eafcfc5009abd2e69735d78d661f7e999d529d884",
+          "role": "lines17_25_29_32_reports_opening_rejection_but_no_exact_generated_video_binding"
+        },
+        {
+          "path": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/minimizer-ab-20260914-001/preparation/A1-enlarged-opening-v5/source.txt",
+          "sha256": "04606bba65833a8e40696e04d58fd3b02a9889ff99337aee5892e6522c39e28a",
+          "role": "historical_draft_planned_transition_0.733_to_1.733_not_generated_output"
+        },
+        {
+          "path": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/minimizer-ab-20260914-001/preparation/A1-enlarged-opening-v5/opening-large-storyboard.jpg",
+          "sha256": "869845d77061ff67c57bb85bfb92c96d127b85491704012c13d8e3747554e502",
+          "role": "existing_draft_storyboard_not_reviewed_final_video"
+        },
+        {
+          "path": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/minimizer-ab-20260914-001/preparation/A1-enlarged-opening-v5/manifest.json",
+          "sha256": "f8f954d16190db9b22faa736710dc883510acbc023cc607fe760ed7f204deb82",
+          "role": "draft_storyboard_file_binding"
+        }
+      ],
+      "timeWindows": [],
+      "observableLesson": "核查起态—变化过程—终态是否同时被输入支持；没有媒体版本与明确拒绝时码的连接，不能把一份草稿或相似视频当作已标注负例。",
+      "limitations": [
+        "没有准确绑定用户拒绝的生成视频SHA和失败时码，不能作为视觉质量评分金标准。",
+        "0.733–1.733是提示词计划区间，不是本轮观察的生成失败时间。",
+        "不将复盘的批量否定自动赋给所有五条历史候选。"
+      ]
+    }
+  ],
+  "coverage": {
+    "projectsRead": 3,
+    "cases": 4,
+    "acceptedStaticAssetCases": 2,
+    "historicalControlInvalidatedCases": 1,
+    "unboundFailureCandidates": 1,
+    "acceptedGeneratedFinalVideoCases": 0
+  },
+  "globalLimitations": [
+    "静态资产接受不等于生成效果或现实产品功效通过。",
+    "审核记录中的actor=human只陈述本地记录来源，本轮未鉴证原始会话。",
+    "索引用于定向读取和校准讨论，不执行自动评分、不提供新批准。"
+  ]
+}

@@ -1,0 +1,78 @@
+async function requestJson(method, urlInput, data, reqConfig) {
+  const started = Date.now();
+  const resolvedUrl = resolveLibtvRequestUrl(urlInput);
+  const logId = (0, import_node_crypto.randomUUID)();
+  const headers = buildLibtvRequestHeaders({ ...reqConfig?.headers, "X-Log-ID": logId });
+  const timeoutMs = reqConfig?.timeoutMs ?? LIBTV_REQUEST_TIMEOUT_MS;
+  let finalUrl = resolvedUrl;
+  if (method === "GET" && reqConfig && "params" in reqConfig && reqConfig.params) {
+    const u = new URL(resolvedUrl);
+    appendSearchParams(u, reqConfig.params);
+    finalUrl = u.toString();
+  }
+  const init = {
+    method,
+    headers: method === "POST" ? { ...headers, "Content-Type": "application/json" } : headers,
+    signal: AbortSignal.timeout(timeoutMs)
+  };
+  if (method === "POST" && data !== void 0) {
+    init.body = JSON.stringify(data);
+  }
+  libtvDebug("request", `${method} ${finalUrl} logId=${logId} timeout=${timeoutMs}ms`);
+  libtvDebug("request", "body:", init.body);
+  let res;
+  try {
+    res = await fetch(finalUrl, init);
+  } catch (error) {
+    const elapsed2 = Date.now() - started;
+    const timedOut = error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError");
+    if (timedOut) {
+      console.error(`API \u8BF7\u6C42\u8D85\u65F6\uFF08${timeoutMs}ms\uFF09: ${method} ${finalUrl} logId=${logId}`);
+      return failEnvelope(elapsed2, `request fail: timeout ${timeoutMs}ms`, logId);
+    }
+    console.error(`API \u8BF7\u6C42\u5931\u8D25: ${method} ${finalUrl} logId=${logId}`, error);
+    return failEnvelope(elapsed2, "request fail", logId);
+  }
+  const elapsed = Date.now() - started;
+  const timeStr = `${elapsed}ms`;
+  if (res.status !== 200) {
+    const msg = res.status === 401 ? "request fail: 401" : `request fail: ${res.status}`;
+    const body = {
+      ...failEnvelope(elapsed, msg, logId),
+      traceId: res.headers.get("tlogtraceid") ?? void 0
+    };
+    console.error(
+      `API HTTP ${res.status}: ${method} ${finalUrl} traceId=${body.traceId ?? "-"} logId=${logId} ${timeStr}`
+    );
+    if (isLibtvUnauthorizedResponse(body)) {
+      unauthorizedHandler?.();
+    }
+    return body;
+  }
+  let json;
+  try {
+    json = await res.json();
+  } catch {
+    const body = failEnvelope(elapsed, "request fail: no data", logId);
+    console.error(`API \u54CD\u5E94\u4E0D\u662F\u5408\u6CD5 JSON: ${method} ${finalUrl} logId=${logId} ${timeStr}`);
+    return body;
+  }
+  if (typeof json !== "object" || json === null) {
+    const body = failEnvelope(elapsed, "request fail: no data", logId);
+    console.error(`API \u54CD\u5E94\u4F53\u4E3A\u7A7A: ${method} ${finalUrl} logId=${logId} ${timeStr}`);
+    return body;
+  }
+  const traceId = res.headers.get("tlogtraceid") ?? void 0;
+  const merged = { ...json, time: timeStr, traceId, logId };
+  const response = merged;
+  libtvDebug("response", `code=${response.code} traceId=${traceId ?? "-"} logId=${logId} ${timeStr}`, json);
+  if (response.code !== 0) {
+    console.error(
+      `API \u4E1A\u52A1\u5931\u8D25 [${response.code}]: ${response.msg ?? "\u8BF7\u6C42\u5931\u8D25"} \u2014 ${method} ${finalUrl} traceId=${traceId ?? "-"} logId=${logId} ${timeStr}`
+    );
+  }
+  if (isLibtvUnauthorizedResponse(response)) {
+    unauthorizedHandler?.();
+  }
+  return merged;
+}

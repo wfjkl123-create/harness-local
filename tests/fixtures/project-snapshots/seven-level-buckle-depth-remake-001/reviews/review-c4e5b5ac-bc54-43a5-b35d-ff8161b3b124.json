@@ -1,0 +1,11 @@
+{
+  "id": "review-c4e5b5ac-bc54-43a5-b35d-ff8161b3b124",
+  "artifactId": "identity-lead-mother-v2",
+  "decision": "approved",
+  "note": "用户在当前对话选择A，批准Gate 3 v3的33项最终资产；不授权视频生成、上传、付费、自动重试、发布或投放",
+  "correction": null,
+  "createdAt": "2026-08-18T01:14:49.278Z",
+  "actor": "human",
+  "submittedArtifactSha256": "443fdc1bf344d76ec4159798a6c0e3051acf03a9dc297f7a323ee636b7ec1746",
+  "artifactSha256": "443fdc1bf344d76ec4159798a6c0e3051acf03a9dc297f7a323ee636b7ec1746"
+}

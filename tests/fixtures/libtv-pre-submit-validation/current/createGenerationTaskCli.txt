@@ -1,0 +1,3 @@
+async function createGenerationTaskCli(body) {
+  return libtvRequest.post(GENERATION_CREATE_PATH, body);
+}

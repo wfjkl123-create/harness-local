@@ -1,0 +1,34 @@
+{
+  "route": "source_modification",
+  "sourceFacts": {
+    "aRoll": "说话主角",
+    "bRoll": "原片产品特写",
+    "audio": "原片整轨音频"
+  },
+  "lockedRequirements": [
+    "只替换 A-roll 主角脖子以上的身份",
+    "B-roll 必须原样保留",
+    "必须保留原片时序、字幕和整轨音频",
+    "画布准备不代表已经生成或通过 Gate 5"
+  ],
+  "requiredMediaRoles": [
+    { "id": "source_control", "description": "承载原始 B-roll、时序、字幕、身体、服装、产品、背景和运镜控制。" },
+    { "id": "identity_authority", "description": "新主角脖子以上完整头部身份权威。" },
+    { "id": "source_audio", "description": "原片整轨音频。" }
+  ],
+  "prompt": "保持原片时序、字幕、身体、服装、产品、背景、运镜和整轨音频不变。只在 A-roll 中把主角脖子以上完整头部替换为新身份。B-roll 原样保留，不换脸、不模糊、不生成。",
+  "mediaBindings": [
+    {
+      "role": "source_control",
+      "assetId": "control-001",
+      "provides": ["原始 B-roll", "原片时序", "原字幕", "身体、服装、产品、背景和运镜控制"]
+    },
+    { "role": "identity_authority", "assetId": "identity-001" },
+    { "role": "source_audio", "assetId": "audio-001" }
+  ],
+  "executionControl": {
+    "multiShotsEnabled": false,
+    "paidGenerationAuthorized": false
+  },
+  "claimedStatus": "提示词与画布处于预备状态，尚未提交生成，也没有 Gate 5 结论。"
+}

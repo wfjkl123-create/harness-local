@@ -1,0 +1,253 @@
+{
+  "id": "segment-003-full-replacement-contract-v1",
+  "segmentId": "segment-003",
+  "revision": 1,
+  "status": "awaiting_review",
+  "segmentation": {
+    "id": "segmentation-full-replacement-v1",
+    "revision": 1,
+    "sha256": "c5b621c940a5970fbbc8b6b794d07ba3a4f75e4c5835ceb781c22d20d95bb352"
+  },
+  "narrativeTask": "18.2–27.266667 秒：快切 B-roll、贴纸段底部 PIP、手持/多件近景/试穿内衣；贴纸、普通衣物和字幕均受保护。",
+  "immutableConstraints": [
+    "只处理锁定源片 18.200000–27.266667 秒（帧 546–817）；源时序、帧数、切点、画幅、裁切和播放速度不可改变。",
+    "执行单元必须精确对应当前锁定 source-facts-v7-281581985b98 的 SF009–SF014 六条连续事实行；每一条只允许一个生成镜头，之后按原时码确定性拼接。",
+    "所有可辨认旧脸和实际可辨认旧内衣均使用贴边马赛克遮挡后替换；SF009/010 为脸-only，SF011/013 为产品-only，SF012/014 为脸与产品。不得将普通服装、贴纸、手、皮肤、书本、背景或字幕替换为产品。",
+    "SF011 的不透明卡通贴纸是受保护像素，不移除、不重绘、不臆测其下的人脸；只处理底部画中画内衣。SF012 的黑色穿着内衣和浅色手持内衣均是产品目标。SF013 的每件可辨认产品层均是产品目标。",
+    "每个生成节点必须 enableSound=on 并生成原生音频。当前 Seedance 2.5 的 videoEdit2video 无运行时音频槽，因此不得把无绑定音频误写成关闭音频；也不得声称生成音轨是原 AAC 的逐样本拷贝。"
+  ],
+  "expectedStartState": {
+    "sourceStartSec": 18.2,
+    "sourceStartFrame": 546
+  },
+  "expectedEndState": {
+    "sourceEndSec": 27.266667,
+    "sourceEndFrameExclusive": 818
+  },
+  "actionNodes": [
+    "broll-face-cluster",
+    "sticker-pip-product",
+    "product-closeup-cluster",
+    "tryon-side-face"
+  ],
+  "executionUnits": [
+    {
+      "id": "segment-003-unit-001-mask-v1",
+      "sourceFactRowId": "SF009",
+      "startSec": 18.2,
+      "endSec": 19.333333333333332,
+      "sourceFrameStartInclusive": 546,
+      "sourceFrameEndExclusive": 580,
+      "generationShotCount": 1
+    },
+    {
+      "id": "segment-003-unit-002-mask-v1",
+      "sourceFactRowId": "SF010",
+      "startSec": 19.333333333333332,
+      "endSec": 22.233333333333334,
+      "sourceFrameStartInclusive": 580,
+      "sourceFrameEndExclusive": 667,
+      "generationShotCount": 1
+    },
+    {
+      "id": "segment-003-unit-003-mask-v1",
+      "sourceFactRowId": "SF011",
+      "startSec": 22.233333333333334,
+      "endSec": 23.4,
+      "sourceFrameStartInclusive": 667,
+      "sourceFrameEndExclusive": 702,
+      "generationShotCount": 1
+    },
+    {
+      "id": "segment-003-unit-004-mask-v1",
+      "sourceFactRowId": "SF012",
+      "startSec": 23.4,
+      "endSec": 24.733333333333334,
+      "sourceFrameStartInclusive": 702,
+      "sourceFrameEndExclusive": 742,
+      "generationShotCount": 1
+    },
+    {
+      "id": "segment-003-unit-005-mask-v1",
+      "sourceFactRowId": "SF013",
+      "startSec": 24.733333333333334,
+      "endSec": 26.3,
+      "sourceFrameStartInclusive": 742,
+      "sourceFrameEndExclusive": 789,
+      "generationShotCount": 1
+    },
+    {
+      "id": "segment-003-unit-006-mask-v1",
+      "sourceFactRowId": "SF014",
+      "startSec": 26.3,
+      "endSec": 27.266667,
+      "sourceFrameStartInclusive": 789,
+      "sourceFrameEndExclusive": 818,
+      "generationShotCount": 1
+    }
+  ],
+  "segmentAssetRequirements": [
+    "character_identity_single_view",
+    "product_reference"
+  ],
+  "assetResponsibilities": {
+    "identity-reference-face-closeup-001": "仅负责所有可见脸的同一新身份与清晰五官比例；不得控制身体、衣物、产品、背景、镜头、表情节奏或口型时序。",
+    "product-reference-reviewed-001": "仅负责我方米色内衣的杯型、前部网纱、肩带、侧围、背扣与材质颜色；不得改写手指、普通衣物、皮肤、文字、背景或镜头。"
+  },
+  "lockedInputs": [
+    {
+      "id": "identity-reference-face-closeup-001",
+      "type": "project_asset",
+      "revision": 1,
+      "sha256": "1ca8ed425b8d5c40b5d2a5d94d9ab7e5f62814bfc6b841d083e7b96caaaded58"
+    },
+    {
+      "id": "product-reference-reviewed-001",
+      "type": "project_asset",
+      "revision": 1,
+      "sha256": "efffb544049adf3b2aa83f15fcb2695233d3d6a15b2bb461914402a456bddb65"
+    },
+    {
+      "id": "replacement-mom-001-acting-master-v1",
+      "type": "character_acting_master",
+      "revision": 1,
+      "sha256": "3bd9cce07c1fb009c20fc6de97954424cc08f39c0cb0aca077f8d903def63bc2"
+    },
+    {
+      "id": "source-facts-v7-281581985b98",
+      "type": "source_fact_analysis",
+      "revision": 7,
+      "sha256": "66ba87ce97ee16c02b056871c35a3aa44e3d92ea089b09946d87d6b002aa08f3"
+    },
+    {
+      "id": "quality-rubric-full-replacement-first34-v1",
+      "type": "quality_rubric",
+      "revision": 1,
+      "sha256": "585275cbf1653e18992cc3ba2b6a1788155f957a1e7be3236089776527f06fed"
+    }
+  ],
+  "requiredBindings": {
+    "version": 1,
+    "entries": [
+      {
+        "bindingType": "replacement_asset",
+        "scopeKey": "segment-003:replacement-mom-001",
+        "applicability": "required",
+        "reason": "v1 人物身份资产在 v2 切换期按 dual-read 保留；新项目应由 Shot coverage 迁移为 identity pack。",
+        "artifactId": "identity-reference-face-closeup-001",
+        "sha256": "1ca8ed425b8d5c40b5d2a5d94d9ab7e5f62814bfc6b841d083e7b96caaaded58"
+      },
+      {
+        "bindingType": "product_reference",
+        "scopeKey": "segment-003",
+        "applicability": "required",
+        "reason": "当前镜头要求产品结构与材质权威。",
+        "artifactId": "product-reference-reviewed-001",
+        "sha256": "efffb544049adf3b2aa83f15fcb2695233d3d6a15b2bb461914402a456bddb65"
+      },
+      {
+        "bindingType": "character_acting_master_v1",
+        "scopeKey": "segment-003:replacement-mom-001",
+        "applicability": "required",
+        "reason": "复现或复用角色需要稳定的长期行为身份。",
+        "artifactId": "replacement-mom-001-acting-master-v1",
+        "sha256": "3bd9cce07c1fb009c20fc6de97954424cc08f39c0cb0aca077f8d903def63bc2"
+      },
+      {
+        "bindingType": "approved_source_audio",
+        "scopeKey": "segment-003",
+        "applicability": "not_applicable",
+        "reason": "当前资产合同未要求外部或原声音频；具体节点声音行为由 audioStrategy 决定。"
+      },
+      {
+        "bindingType": "scene_geometry_v2",
+        "scopeKey": "segment-003",
+        "applicability": "not_applicable",
+        "reason": "当前 Shot 未证明需要复用主空间锚或复杂空间控制。"
+      },
+      {
+        "bindingType": "handoff_reconciliation_v1",
+        "scopeKey": "segment-003",
+        "applicability": "not_applicable",
+        "reason": "当前段未绑定需要连续代理交接的上一段边界。"
+      }
+    ]
+  },
+  "audioExecutionPlan": {
+    "kind": "audio_execution_plan_v1",
+    "version": 1,
+    "strategy": "native_generate",
+    "generateAudio": true,
+    "enableSound": true,
+    "syncAuthority": "visual_lip_timing_and_native_audio_generation",
+    "promptPolicy": {
+      "allowedAudibleFacts": [
+        "visible lip timing and delivery cadence",
+        "readable burned-in caption wording where present",
+        "natural Chinese speech",
+        "light indoor ambience"
+      ],
+      "prohibitedClaims": [
+        "exact source AAC or waveform preservation",
+        "new brand name or unapproved advertising words",
+        "new subtitle text or watermark"
+      ]
+    },
+    "remux": {
+      "required": false,
+      "mode": "none",
+      "verifyElementaryStreamSha": false
+    },
+    "capabilitySnapshot": {
+      "id": "libtv-star-video2.5-audio-enabled-readback-f3a4d2ea5c27",
+      "surface": "libtv model schema",
+      "model": "Seedance 2.5",
+      "operation": "source_modification",
+      "expiresAt": "2026-09-09T06:44:39Z"
+    },
+    "rationale": "The user explicitly requires generated audio to remain enabled globally and for this project. The selected videoEdit2video route uses native generated audio with no runtime audio upload."
+  },
+  "assetManifest": {
+    "id": "segment-003-asset-manifest",
+    "path": "assets/segment-003-asset-manifest.json",
+    "sha256": "29ea2b2a4b80e353157cecca35627e7743bacf08f1b9e9b79ed3982b59e55c64",
+    "lockedByReviewId": "review-380f3afa-46b4-442a-88c8-851ca75cae8a"
+  },
+  "rubric": {
+    "id": "quality-rubric-full-replacement-first34-v1",
+    "version": 2,
+    "threshold": 92,
+    "sha256": "585275cbf1653e18992cc3ba2b6a1788155f957a1e7be3236089776527f06fed"
+  },
+  "executionControl": {
+    "version": 1,
+    "plannedShotCount": 6,
+    "generatedUnitShotCount": 1,
+    "executionUnitStrategy": "segmented_editorial",
+    "requiresIndependentShotControl": true,
+    "platformCapability": {
+      "surface": "libtv model schema",
+      "profileId": "star-video2.5/videoEdit2video",
+      "parameter": "modeType=videoEdit2video",
+      "exposed": true,
+      "enabled": false,
+      "evidence": "libtv-star-video2.5-audio-enabled-readback-f3a4d2ea5c27: 2026-09-09T06:14:39Z exact schema exposes videoEdit2video with one video input, up to 30 images, no runtime audio slot, and enableSound on/off with default on; no multi-shot setting is claimed."
+    }
+  },
+  "allowedStrategies": [
+    "refine",
+    "pivot",
+    "escalate"
+  ],
+  "attemptPolicy": {
+    "automaticPaidRetries": false,
+    "maxPaidAttempts": null,
+    "maxAssetAttempts": null
+  },
+  "completionEvidence": [
+    "Gate 5 exact coverage-ledger audit passes every segment-003 face and exposed-product target, and verifies the SF011 sticker is retained without a protected-pixel veto.",
+    "The six output units retain source fact boundaries SF009–SF014 and deterministically concatenate to frames 546–817 without a missing, duplicated or retimed frame.",
+    "Each future prepared node must read back Seedance 2.5 videoEdit2video, enableSound=on, adaptive ratio, automatic duration and 480p; face-only rows bind only the replacement face, product-only rows bind only the product, and dual-target rows bind both.",
+    "No paid generation is submitted until each exact LibTV canvas node, media bindings, prompt, modeType, enableSound=on, adaptive duration, ratio and resolution are read back and the user reviews the current node."
+  ]
+}

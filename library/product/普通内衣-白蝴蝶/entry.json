@@ -1,0 +1,47 @@
+{
+  "kind": "product",
+  "kindLabel": "产品",
+  "name": "普通内衣-白蝴蝶",
+  "files": [
+    {
+      "file": "第一款 白蝴蝶  正面.png",
+      "sha256": "9d066b932fbd5bbd2a9c782213f4615cb4c0a436849c65ad7673e54850a5e128",
+      "source": "C:\\Users\\wangfan\\AppData\\Local\\Temp\\vmware-wangfan\\VMwareDnD\\279d6fd7\\产品\\第一款 白蝴蝶  正面.png",
+      "project": null,
+      "addedAt": "2026-11-19T10:28:42.567Z"
+    },
+    {
+      "file": "第一款 白蝴蝶  侧面.png",
+      "sha256": "5c251a534025863a9f3c03aa94ffefffa19d7e6577634896b3126b5a98a50c96",
+      "source": "C:\\Users\\wangfan\\AppData\\Local\\Temp\\vmware-wangfan\\VMwareDnD\\279d6fd7\\产品\\第一款 白蝴蝶  侧面.png",
+      "project": null,
+      "addedAt": "2026-11-19T10:28:42.579Z"
+    },
+    {
+      "file": "第一款 白蝴蝶  背面.png",
+      "sha256": "01240d180a4aca3f98089926055d2a680979fe0dda61454c4365b7caf8610275",
+      "source": "C:\\Users\\wangfan\\AppData\\Local\\Temp\\vmware-wangfan\\VMwareDnD\\279d6fd7\\产品\\第一款 白蝴蝶  背面.png",
+      "project": null,
+      "addedAt": "2026-11-19T10:28:42.594Z"
+    },
+    {
+      "file": "白蝴蝶白-三视图.jpg",
+      "sha256": "b71c0733cc0ef519d72f6f8a66cb0dc3a0d6295c2106eb4628b91ca9bba81f07",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\普通内衣13-17-三项替换-20261112\\assets\\product\\白蝴蝶白-三视图.jpg",
+      "project": null,
+      "addedAt": "2026-11-19T10:28:42.598Z"
+    }
+  ],
+  "notes": [
+    {
+      "note": "用户提供的产品图（正/侧/背）+ 普通内衣13-17 项目用的三视图",
+      "project": null,
+      "at": "2026-11-19T10:28:42.598Z"
+    }
+  ],
+  "tags": [
+    "普通内衣",
+    "文胸",
+    "TikTok"
+  ]
+}

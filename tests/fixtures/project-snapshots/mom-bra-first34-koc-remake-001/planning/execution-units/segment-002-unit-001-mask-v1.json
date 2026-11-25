@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "id": "segment-002-unit-001-mask-v1",
+  "projectId": "mom-bra-first34-koc-remake-001",
+  "segmentId": "segment-002",
+  "sourceFactRowId": "SF005",
+  "model": "Seedance 2.5",
+  "operation": "source_modification",
+  "generationContract": {
+    "modeType": "videoEdit2video",
+    "ratio_auto": "adaptive",
+    "duration_auto": 0,
+    "resolution": "480p",
+    "enableSound": true,
+    "paidGenerationSubmitted": false
+  },
+  "targets": {
+    "face": true,
+    "product": true
+  },
+  "sourceVideo": {
+    "id": "segment-002-SF005-face-product-mask-reference-v2",
+    "path": "execution-media/segment-002/SF005-face-product-mask-v2.mp4",
+    "sha256": "600397c610205cb599ac17effbb6df06a4458dcfe652289e2aabcac60f70a809",
+    "derivedFromArtifactId": "source-001-first34-full-replacement-scope-v3",
+    "canvasNodeName": "s002-005-control-mask-v2"
+  },
+  "images": [
+    {
+      "id": "identity-reference-face-closeup-001",
+      "role": "identity",
+      "path": "assets/project/uploads/identity-reference-001-a7f6487a4437.png",
+      "sha256": "1ca8ed425b8d5c40b5d2a5d94d9ab7e5f62814bfc6b841d083e7b96caaaded58"
+    },
+    {
+      "id": "product-reference-reviewed-001",
+      "role": "product",
+      "path": "assets/project/uploads/product-reference-001-6f53acabeb1e.png",
+      "sha256": "efffb544049adf3b2aa83f15fcb2695233d3d6a15b2bb461914402a456bddb65"
+    }
+  ],
+  "prompt": {
+    "path": "prompts/segment-002-unit-001-mask-v1/source-prompt.txt",
+    "sha256": "4d75dd2f7d45d7051b21b1ef0467586b6e1a59ad31d0d1aa002cde13b54211cd"
+  },
+  "sourceFactAnalysis": {
+    "id": "source-facts-v6-32701b365a74",
+    "sha256": "e7d83815c81b8c5b651dca1a2aac485634acab5c6af563927152e4e439dbc76f"
+  },
+  "segmentContract": {
+    "id": "segment-002-full-replacement-contract-v1",
+    "sha256": "6dddce1b23c5f0090b49d02f934e24b723b204738ecc652a5557eacf24c872f2"
+  },
+  "audioPlan": {
+    "strategy": "native_generate",
+    "runtimeUpload": false,
+    "generateAudio": true,
+    "enableSound": true
+  },
+  "outputCore": {
+    "sourceFrameStartInclusive": 234,
+    "sourceFrameEndExclusive": 264,
+    "transportFrameStartInclusive": 0,
+    "transportFrameEndExclusive": 30
+  },
+  "mediaResponsibilities": {
+    "segment-002-SF005-face-product-mask-reference-v2": {
+      "controls": [
+        "source frame order",
+        "composition",
+        "camera",
+        "body action",
+        "hands and contact timing",
+        "existing captions"
+      ],
+      "mustNotControl": [
+        "old facial identity",
+        "old bra structure",
+        "old product material",
+        "new brand text",
+        "generated audio identity"
+      ]
+    },
+    "identity-reference-face-closeup-001": {
+      "controls": [
+        "replacement facial identity",
+        "facial proportions",
+        "skin appearance"
+      ],
+      "mustNotControl": [
+        "hair",
+        "body",
+        "clothes",
+        "product",
+        "background",
+        "timing",
+        "audio"
+      ]
+    },
+    "product-reference-reviewed-001": {
+      "controls": [
+        "replacement bra structure",
+        "beige material",
+        "mesh neckline",
+        "seven-level adjustment closure"
+      ],
+      "mustNotControl": [
+        "hands",
+        "skin",
+        "ordinary clothes",
+        "captions",
+        "background",
+        "white product-photo background",
+        "audio"
+      ]
+    }
+  },
+  "executionControlContract": {
+    "version": 1,
+    "plannedShotCount": 4,
+    "generatedUnitShotCount": 1,
+    "executionUnitStrategy": "segmented_editorial",
+    "requiresIndependentShotControl": true,
+    "platformCapability": {
+      "surface": "libtv model schema",
+      "profileId": "star-video2.5/videoEdit2video",
+      "parameter": "modeType=videoEdit2video",
+      "exposed": true,
+      "enabled": false,
+      "evidence": "libtv-star-video2.5-audio-enabled-readback-f3a4d2ea5c27: 2026-09-09T06:14:39Z exact schema exposes videoEdit2video with one video input, up to 30 images, no runtime audio slot, and enableSound on/off with default on; no multi-shot setting is claimed."
+    }
+  }
+}

@@ -1,0 +1,10 @@
+function formatApiErrorTraceSuffix(res) {
+  const parts = [];
+  if (res.traceId !== void 0 && res.traceId !== "") {
+    parts.push(`traceId=${res.traceId}`);
+  }
+  if (res.logId !== void 0 && res.logId !== "") {
+    parts.push(`logId=${res.logId}`);
+  }
+  return parts.length > 0 ? ` (${parts.join(" ")})` : "";
+}

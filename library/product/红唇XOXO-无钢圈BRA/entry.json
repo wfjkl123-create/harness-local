@@ -1,0 +1,76 @@
+{
+  "kind": "product",
+  "kindLabel": "产品",
+  "name": "红唇XOXO-无钢圈BRA",
+  "files": [
+    {
+      "file": "红唇XOXO-产品卡-三视图.jpg",
+      "sha256": "f8119634f81978f5e538e0b1c591fa1cb15c5ae4ec0c956c2bd4476364f12027",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\断货逼单爆款-复刻-20261122\\work\\assets\\红唇XOXO-产品卡-三视图.jpg",
+      "project": "projects/断货逼单爆款-复刻-20261122",
+      "addedAt": "2026-11-23T08:50:49.132Z"
+    },
+    {
+      "file": "红唇XOXO-产品卡-正面.png",
+      "sha256": "3b6446d560c9b790e04db4c754c4a8673864d88ff04e9101d7618676aa6d1541",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\断货逼单爆款-复刻-20261122\\work\\assets\\红唇XOXO-产品卡-正面.png",
+      "project": "projects/断货逼单爆款-复刻-20261122",
+      "addedAt": "2026-11-23T08:50:49.147Z"
+    },
+    {
+      "file": "红唇XOXO-产品卡-侧面.png",
+      "sha256": "634443ba97cae1c7619a3db0701ce5933a00e4e51e28ef5a3f6f0c590f2ebc45",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\断货逼单爆款-复刻-20261122\\work\\assets\\红唇XOXO-产品卡-侧面.png",
+      "project": "projects/断货逼单爆款-复刻-20261122",
+      "addedAt": "2026-11-23T08:50:49.161Z"
+    },
+    {
+      "file": "红唇XOXO-产品卡-背面.png",
+      "sha256": "0cc39ff3792b938cbaec219a92fb20cb8a77e39fc08738b407de4d29ca75818c",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\断货逼单爆款-复刻-20261122\\work\\assets\\红唇XOXO-产品卡-背面.png",
+      "project": "projects/断货逼单爆款-复刻-20261122",
+      "addedAt": "2026-11-23T08:50:49.175Z"
+    },
+    {
+      "file": "红唇.jpg",
+      "sha256": "74f14bf16d9936b41e9865c1758c3f52304bd6948af44b5a9e13ad0257e8ada9",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\断货逼单爆款-复刻-20261122\\inputs\\原图\\红唇.jpg",
+      "project": "projects/断货逼单爆款-复刻-20261122",
+      "addedAt": "2026-11-23T08:50:49.179Z"
+    },
+    {
+      "file": "红唇2.jpg",
+      "sha256": "0cce1199ec06ec57d88f9c0ac750e62daa7f09fbad07b4ced8ac57a77253f370",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\断货逼单爆款-复刻-20261122\\inputs\\原图\\红唇2.jpg",
+      "project": "projects/断货逼单爆款-复刻-20261122",
+      "addedAt": "2026-11-23T08:50:49.183Z"
+    },
+    {
+      "file": "产品-实拍平铺正面-图5.jpg",
+      "sha256": "6e577bd480dec010a0bf245cb0e727a0a429cdfb25639796de330434e929e9b0",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\红唇XOXO文胸-卧室自拍试穿-20261110\\brief\\user-inputs\\产品-实拍平铺正面-图5.jpg",
+      "project": "projects/断货逼单爆款-复刻-20261122",
+      "addedAt": "2026-11-23T08:50:49.184Z"
+    },
+    {
+      "file": "产品-实拍平铺背面-图6.jpg",
+      "sha256": "44fc6bd49b261122b4f7007cce0ed6eccf5d02b3132be5d2f1c26a02cc5236c4",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\红唇XOXO文胸-卧室自拍试穿-20261110\\brief\\user-inputs\\产品-实拍平铺背面-图6.jpg",
+      "project": "projects/断货逼单爆款-复刻-20261122",
+      "addedAt": "2026-11-23T08:50:49.185Z"
+    }
+  ],
+  "notes": [
+    {
+      "note": "红唇XOXO产品卡（复刻#2 2026-11-23）：黑底红唇+白色手写 MUAH/XOXO/love/kiss，无钢圈模压杯，鸡心底小V口，黑色可调肩带（黑色调节扣+小环），低U背翼，三排扣。正/侧/背由 Seedream 5.5 按实物重生成（参考：人台正背面原图、library 普通内衣-红唇 侧面、老项目 卧室自拍试穿 的平铺正背面），白底隐形人台。背面生成图把罩杯内侧也画出来了，背面镜头以实物背面图 红唇2.jpg 为准。与 library 普通内衣-红唇 是同一件。复刻#2、#3、#5 共用。",
+      "project": "projects/断货逼单爆款-复刻-20261122",
+      "at": "2026-11-23T08:50:49.185Z"
+    }
+  ],
+  "tags": [
+    "XOXO",
+    "红唇",
+    "无钢圈",
+    "产品卡"
+  ]
+}

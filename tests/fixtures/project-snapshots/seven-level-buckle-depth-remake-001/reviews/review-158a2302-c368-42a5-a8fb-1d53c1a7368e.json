@@ -1,0 +1,12 @@
+{
+  "id": "review-158a2302-c368-42a5-a8fb-1d53c1a7368e",
+  "artifactId": "prompt-seedance20-standard15-030-045-v8-package",
+  "decision": "approved",
+  "note": "auto-locked: v8 package exact source, no BGM, generated dialogue and depth-only visual control verified",
+  "correction": null,
+  "createdAt": "2026-08-21T09:11:46.067Z",
+  "actor": "system",
+  "autoLocked": true,
+  "submittedArtifactSha256": "3b7e1b75f19f76d9b66bca3cbea5108a39ca876bb538a43a9f60c052d0538c77",
+  "artifactSha256": "3b7e1b75f19f76d9b66bca3cbea5108a39ca876bb538a43a9f60c052d0538c77"
+}

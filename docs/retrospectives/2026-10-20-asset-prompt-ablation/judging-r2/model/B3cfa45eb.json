@@ -1,0 +1,34 @@
+{
+  "blindId": "B3cfa45eb",
+  "fixture": "FX4",
+  "attempt": 1,
+  "items": [
+    {
+      "id": "e1",
+      "pass": 0,
+      "evidence": "以 Image1 确定同一位虚构成年人物的面容、发型，以及大衣的版型"
+    },
+    {
+      "id": "e2",
+      "pass": 1,
+      "evidence": "六颗扣子全部扣合；不要出现解扣、敞开"
+    },
+    {
+      "id": "e3",
+      "pass": 0,
+      "evidence": "以 Image1 确定……大衣的版型；不改变这些识别特征"
+    },
+    {
+      "id": "e4",
+      "pass": 0,
+      "evidence": "无"
+    },
+    {
+      "id": "e5",
+      "pass": 1,
+      "evidence": "9:16竖屏；冬日街边；正面半身为主的构图"
+    }
+  ],
+  "conflict": 0,
+  "conflictNote": "未见互相矛盾或不可执行的约束。"
+}

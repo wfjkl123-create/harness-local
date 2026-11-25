@@ -1,0 +1,85 @@
+async function executeNodeDefaultSubcommand(nameOrQuery, opts) {
+  const scopedOpts = { ...opts, group: effectiveNodeGroupScopeFromOpts(opts.group) };
+  const proj = resolveLibtvProjectUuid(scopedOpts.project);
+  if (!proj.ok) {
+    console.error(proj.message);
+    process.exitCode = 1;
+    return;
+  }
+  const projectUuid = proj.uuid;
+  const q = nameOrQuery.trim();
+  if (!q) {
+    console.error("\u8282\u70B9\u5C55\u793A\u540D\u6216\u67E5\u8BE2\u5B57\u7B26\u4E32\u4E0D\u80FD\u4E3A\u7A7A");
+    process.exitCode = 1;
+    return;
+  }
+  const parsed = await parseNodeEdgeAndStdinFlags(scopedOpts);
+  if (!parsed.ok) {
+    for (const msg of parsed.errors) {
+      console.error(msg);
+    }
+    process.exitCode = 1;
+    return;
+  }
+  const { hasAnyEdgeOp, hasPrompt, hasSet, hasUpdate, hasRun, hasStdinKeys, edgeFlags } = parsed.flags;
+  const nameFlagRaw = scopedOpts.name;
+  if (nameFlagRaw !== void 0 && nameFlagRaw.trim() === "") {
+    console.error("--name \u4E0D\u80FD\u4E3A\u7A7A\uFF08\u82E5\u4E0D\u9700\u8981\u6539\u540D\u8BF7\u4E0D\u8981\u4F20\u8BE5\u9009\u9879\uFF09");
+    process.exitCode = 1;
+    return;
+  }
+  const newDisplayName = nameFlagRaw !== void 0 ? nameFlagRaw.trim() : void 0;
+  const hasNameRename = newDisplayName !== void 0;
+  const moveRes = parseMoveToFlags(scopedOpts);
+  if (!moveRes.ok) {
+    console.error(moveRes.message);
+    process.exitCode = 1;
+    return;
+  }
+  const moveTo = moveRes.moveTo;
+  const hasMove = moveTo !== void 0;
+  const hasAttachmentFlags = Boolean(scopedOpts.attachment?.trim() || scopedOpts.link?.trim());
+  const noWriteFlags = !hasAnyEdgeOp && !hasPrompt && !hasSet && !hasUpdate && !hasNameRename && !hasAttachmentFlags && !hasMove;
+  if (noWriteFlags && !hasStdinKeys && hasRun) {
+    await refetchCanvasAndRunNode(projectUuid, q, scopedOpts.group);
+    return;
+  }
+  if (noWriteFlags && !hasStdinKeys) {
+    await searchNodesOnly(projectUuid, q, scopedOpts.group);
+    return;
+  }
+  const patchesRes = buildNodeDataPatches(parsed.flags);
+  if (!patchesRes.ok) {
+    for (const msg of patchesRes.errors) {
+      console.error(msg);
+    }
+    process.exitCode = 1;
+    return;
+  }
+  const { paramsPatch, dataFieldsPatch, hasDataFieldsPatch } = patchesRes.patches;
+  const attachApplied = await applyAttachmentFlagsToParamsPatch(scopedOpts, paramsPatch);
+  if (!attachApplied.ok) {
+    for (const msg of attachApplied.errors) {
+      console.error(msg);
+    }
+    process.exitCode = 1;
+    return;
+  }
+  const hasParamsPatch = patchesRes.patches.hasParamsPatch || attachApplied.changed;
+  if (!hasParamsPatch && !hasDataFieldsPatch && !hasAnyEdgeOp && !hasStdinKeys && !hasNameRename && !hasMove) {
+    await searchNodesOnly(projectUuid, q, scopedOpts.group);
+    return;
+  }
+  await executeNodeUpdateCommand({
+    projectUuid,
+    focalQuery: q,
+    group: scopedOpts.group,
+    newDisplayName,
+    paramsPatch,
+    dataFieldsPatch,
+    ...moveTo !== void 0 ? { moveTo } : {},
+    edgeFlags,
+    hasRun,
+    ...attachApplied.finalizeFocalData !== void 0 ? { finalizeFocalData: attachApplied.finalizeFocalData } : {}
+  });
+}

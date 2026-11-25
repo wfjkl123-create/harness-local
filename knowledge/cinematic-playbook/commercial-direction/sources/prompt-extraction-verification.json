@@ -1,0 +1,9 @@
+{
+  "count": 24,
+  "allExact": true,
+  "method": "Recursively locate __prompt values in source tree in order; byte-equivalent UTF-8 text matches each numbered prompt file.",
+  "incompletePublishedPromptCandidates": [
+    18,
+    24
+  ]
+}

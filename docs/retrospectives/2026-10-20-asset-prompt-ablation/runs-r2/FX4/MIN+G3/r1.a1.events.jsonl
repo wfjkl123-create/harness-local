@@ -1,0 +1,5 @@
+{"type":"thread.started","thread_id":"01a15c7c-5e0a-71e3-bd6d-9f7b3f471bd2"}
+{"type":"item.completed","item":{"id":"item_0","type":"error","message":"Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/wangfan/.codex/config.toml."}}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"生成一张用于服装短视频第一帧的 9:16 竖屏开场状态图，单幅画面。以本次输入的 Image1 为人物身份、发型和大衣款式依据，保持同一位虚构成年人物的面部特征、发型，以及大衣的颜色、版型、领口、口袋和六颗扣子的位置与样式。人物站在冬日街边，正面朝向镜头，双手自然插入大衣口袋；大衣处于完整穿着状态，六颗扣子全部扣合，门襟平整，不能出现解扣或敞开的迹象。采用正面半身构图，画面从头部延伸至足以完整展示六颗扣子和双手插袋的位置，人物居中，面部与大衣清晰，冬日街景作为自然背景。写实摄影质感，光线与姿态自然，无文字、标识、拼图或额外人物。"}}
+{"type":"turn.completed","usage":{"input_tokens":29859,"cached_input_tokens":29056,"cache_write_input_tokens":0,"output_tokens":390,"reasoning_output_tokens":159}}

@@ -1,0 +1,12 @@
+{
+  "id": "review-cb6259d7-2f34-4faa-bb26-81a68fc329b6",
+  "artifactId": "segment-002-full-replacement-contract-v1",
+  "decision": "approved",
+  "note": "system: source-aligned four-unit face/product replacement contract with generated sound enabled",
+  "correction": null,
+  "createdAt": "2026-09-09T12:21:58.626Z",
+  "actor": "system",
+  "autoLocked": true,
+  "submittedArtifactSha256": "6dddce1b23c5f0090b49d02f934e24b723b204738ecc652a5557eacf24c872f2",
+  "artifactSha256": "6dddce1b23c5f0090b49d02f934e24b723b204738ecc652a5557eacf24c872f2"
+}

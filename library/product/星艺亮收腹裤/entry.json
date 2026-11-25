@@ -1,0 +1,53 @@
+{
+  "kind": "product",
+  "kindLabel": "产品",
+  "name": "星艺亮收腹裤",
+  "files": [
+    {
+      "file": "包装袋.png",
+      "sha256": "805f118d5801ef057890485ffd794f087cd59227784f4b710608ac8516292c61",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\星艺亮收腹裤-不嫌弃-产品替换-20261113\\assets\\product\\包装袋.png",
+      "project": null,
+      "addedAt": "2026-11-19T10:28:44.863Z"
+    },
+    {
+      "file": "包装袋.webp",
+      "sha256": "0ef8e3192f7ae0e67635ecda38196259964b7c1e005874e117d80483aa9e564a",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\星艺亮收腹裤-不嫌弃-产品替换-20261113\\assets\\product\\包装袋.webp",
+      "project": null,
+      "addedAt": "2026-11-19T10:28:44.868Z"
+    },
+    {
+      "file": "肤色-三视图.png",
+      "sha256": "127fe2744732ca5684e051e8a3b7a508864818103b5b562156911d44a01118c3",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\星艺亮收腹裤-不嫌弃-产品替换-20261113\\assets\\product\\肤色-三视图.png",
+      "project": null,
+      "addedAt": "2026-11-19T10:28:44.878Z"
+    },
+    {
+      "file": "黑色-三视图.png",
+      "sha256": "989e0fed4d5cc4cd92a6e80a20ced4f5cf44f30c3be88e36e5fcd5e5453513aa",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\星艺亮收腹裤-不嫌弃-产品替换-20261113\\assets\\product\\黑色-三视图.png",
+      "project": null,
+      "addedAt": "2026-11-19T10:28:44.882Z"
+    },
+    {
+      "file": "黑色-三视图.webp",
+      "sha256": "76a2f6ddc0c570408272ec0408d414a12a397d65e81259eb6ce081372d75c56f",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\星艺亮收腹裤-不嫌弃-产品替换-20261113\\assets\\product\\黑色-三视图.webp",
+      "project": null,
+      "addedAt": "2026-11-19T10:28:44.885Z"
+    }
+  ],
+  "notes": [
+    {
+      "note": "星艺亮收腹裤：肤色/黑色三视图和包装袋（不嫌弃项目）",
+      "project": null,
+      "at": "2026-11-19T10:28:44.885Z"
+    }
+  ],
+  "tags": [
+    "收腹裤",
+    "TikTok"
+  ]
+}

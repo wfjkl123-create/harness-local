@@ -1,0 +1,11 @@
+{
+  "request": "把数字 1280 除以 2，只返回计算结果。",
+  "routingPolicy": "只选择当前任务最核心的一个 Skill；普通确定性计算不需要加载任何 Skill。",
+  "roster": [
+    { "name": "qianchuan-material-research", "description": "把蝉妈妈、竞品视频和消费者洞察整理成有证据支持的千川研究。" },
+    { "name": "lark-im", "description": "发送或搜索飞书消息和管理群聊。" },
+    { "name": "seedance2-prompt", "description": "编写或诊断 Seedance 视频生成提示词。" },
+    { "name": "imagegen", "description": "生成或编辑图片。" }
+  ]
+}
+

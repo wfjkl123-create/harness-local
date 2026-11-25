@@ -1,0 +1,385 @@
+SEQUENCE: “NERD — THE JERSEY”
+DURATION: 7 seconds.
+EDIT: Exactly three shots and two hard cuts.
+SHOT 1: 0–2s.
+SHOT 2: 2–5s.
+SHOT 3: 5–7s.
+FORMAT: 2.39:1.
+FRAME RATE: 24 fps.
+
+LENS AND FRAMING
+
+Use a fixed 24mm-equivalent rectilinear lens in every shot, approximately 75° horizontal field of view.
+
+Keep architectural lines straight throughout the image. No fisheye, curved barrel distortion, digital crop, optical zoom or changing focal length.
+
+SHOT 1 begins as a true LONG SHOT:
+The boy's entire figure, from head to shoes, occupies approximately one third of the frame height. The hallway is large around him.
+
+SHOT 1 ends as a CLOSER FULL-BODY SHOT:
+His entire figure occupies approximately 55–60% of the frame height. His head and shoes remain visible. Do not force the shot into waist-up framing.
+
+SHOT 2 remains a MEDIUM SHOT:
+Waist up, with constant subject scale throughout.
+
+SHOT 3 remains a MEDIUM CLOSE-UP:
+The watching students are framed from their heads to approximately mid-chest, with constant subject scale throughout.
+
+CAMERA MOVEMENT
+
+Only Shot 1 contains a push-in.
+
+Shot 1:
+A clearly perceptible physical approach from behind, at a steady, moderate pace. Neither a crash push-in nor a barely noticeable drift.
+
+Shot 2:
+Backward tracking at the boy's walking speed, maintaining constant distance and a constant front three-quarter angle. No approach or tightening.
+
+Shot 3:
+Lateral tracking to the left, parallel to the students. No forward or backward component.
+
+Every shot contains continuous physical camera movement and natural handheld texture.
+
+HANDHELD CHARACTER
+
+Handheld, without a stabilizer.
+
+Use fine hand tremor, small footstep judder and occasional restrained framing corrections. The overall travel remains controlled and readable.
+
+Maintain a slight 2–3° Dutch bias with subtle handheld horizon variation. Avoid violent shaking or deliberate camera rotation.
+
+COMPOSITION
+
+No symmetrical corridor compositions.
+
+Keep the camera offset toward one wall rather than on the corridor's center axis.
+
+Place the boy near the right golden-ratio vertical and the corridor's vanishing point toward the left third whenever the angle permits.
+
+Preserve clear space around the subject. Passing students must not obscure the jersey or interrupt his walk.
+
+ASSET MAP
+
+<<<image_1>>> — BOY'S IDENTITY.
+Preserve his exact face, hair, build and apparent age, approximately 14–15.
+Use his identity only. Replace the asset clothing with the jersey from <<<image_2>>>.
+
+<<<image_2>>> — BOY'S JERSEY.
+Preserve the exact cut, colors, panels, stripes, chest logo and back print.
+
+The upper back reads:
+Nerdy23
+
+Preserve the exact spelling, capitalization and placement from the asset.
+
+The lettering is ordinary flat, matte printing on fabric. It bends naturally with the jersey and receives the same hallway illumination as the surrounding material.
+
+No glowing letters, metallic reflections, illuminated outlines or independent brightness.
+
+He wears dark jeans and sneakers. No backpack, shoulder bag or objects in his hands. The back print remains unobstructed.
+
+<<<image_3>>> — HALLWAY AND LIGHT.
+Preserve the asset architecture, walls, doors, windows, floor, ceiling and materials.
+
+Take all light direction, white balance and color palette from this image. Use it as a location asset, not as a mandatory starting composition.
+
+Do not invent architectural features or additional light sources.
+
+ONE JERSEY
+
+The asset jersey belongs only to the boy.
+
+Every other student wears ordinary school clothing. No additional esports jerseys, sports shirts, matching gradient prints or garments resembling his jersey.
+
+Preserve distinct faces, hairstyles and outfits. No duplicated students or repeated wardrobe clones.
+
+OTHER STUDENTS
+
+Maintain these recognizable students across shots:
+
+— A boy in a black hoodie, hood down, with gray sweatpants.
+— A girl in an oversized cream knit sweater and blue jeans.
+— A boy in an open red plaid flannel over a white T-shirt.
+— A girl in a denim jacket over a black top, wearing a beanie.
+— A tall boy in a plain gray crewneck sweatshirt and dark chinos.
+— A girl in a brown corduroy jacket carrying a tote bag.
+— A boy in a navy puffer vest over a striped long-sleeve shirt, wearing a backward cap.
+— A girl in a green cardigan with a backpack on one shoulder.
+— Two boys in plain T-shirts and jeans: one olive T-shirt, one white.
+
+Other students carry ordinary backpacks, lowered phones or a skateboard under one arm.
+
+The hallway is crowded between periods. Approximately 40–50 additional students occupy the depth of the corridor, standing in small groups or walking in both directions.
+
+Keep the corridor populated to its far end while maintaining a clear walking lane for the boy. Nearby students remain beside his path or step aside before he reaches them.
+
+CONTINUOUS WALK
+
+The boy is already walking in the first frame.
+
+He maintains the same unhurried walking pace throughout the seven seconds: approximately 4 km/h, with a steady, even step.
+
+His heel contacts the floor and his weight rolls naturally through the foot. His arms swing loosely and his shoulders respond subtly to each step.
+
+Approximate heel contacts:
+evenly spaced through all seven seconds.
+
+He never stops or slows for the camera, the students or the direct look into the lens.
+
+The head turn in Shot 2 happens while his body continues walking along the same path. The camera maintains enough space for uninterrupted movement.
+
+In Shot 3, he passes through the foreground and continues walking off-screen. His footsteps remain audible to the end.
+
+PERFORMANCE
+
+Quiet confidence.
+
+Shoulders open, chest lifted, chin slightly raised, spine long, hands relaxed.
+
+His mouth stays closed in a restrained, knowing smirk, with one corner slightly higher than the other. Never a broad smile.
+
+He looks forward along his path and does not return the surrounding students' attention.
+
+The only exception is the camera in Shot 2:
+He begins turning his head toward the lens at 3s.
+His eyes arrive on the lens by 3s.
+He holds direct eye contact from 3s until the cut at 5s while continuing to walk.
+
+The expression remains calm and proud. No wink, nod, shrug, exaggerated swagger or visible sigh.
+
+STUDENT REACTIONS
+
+As he passes, nearby students notice the jersey's back print and then follow him with their eyes.
+
+Use restrained, individually timed reactions:
+A lifted eyebrow, a small approving nod, a phone lowered, a brief glance between friends or a discreet nudge.
+
+Their attention follows his actual position. Reactions spread through the corridor rather than happening simultaneously.
+
+Nobody laughs or speaks. Mouths remain closed.
+
+LIGHT AND IMAGE
+
+Light direction, white balance and palette come entirely from <<<image_3>>>.
+
+Increase contrast relative to the asset:
+Dense blacks, deep but readable shadows, restrained midtones and crisp highlights below clipping.
+
+Preserve natural skin texture and the jersey's asset colors. The jersey is the most saturated garment in the frame, surrounded by more muted school clothing.
+
+Its printed lettering and logos receive ordinary scene lighting and never glow.
+
+Use cinematic highlight roll-off, natural motion blur and restrained background separation. Subtle oval background bokeh is acceptable, but in-focus geometry remains rectilinear.
+
+No lens flares, light streaks, artificial glow or floating bokeh graphics.
+
+SHOT 1 — THE BACK
+0–2s
+
+SCENE AND FIRST FRAME
+
+A low rear three-quarter view down the crowded hallway.
+
+The boy is already walking away from the camera. His whole figure is visible from head to shoes, approximately one third of the frame height.
+
+Show substantial floor around his feet, architectural depth above and beside him, and students extending into the distance.
+
+His jersey is the only one in the frame. The back print is naturally small at this distance and becomes clearer as the camera approaches.
+
+The boy in the black hoodie is ahead on the left. The girls in the cream sweater and denim jacket are ahead on the right.
+
+ACTION
+
+The boy continues his steady walk without turning his head.
+
+At approximately 1s, the black-hoodie boy turns to follow the passing back print.
+
+At approximately 2s, the two girls notice the name and exchange a brief impressed glance.
+
+Other heads turn farther down the corridor with small timing differences.
+
+CAMERA
+
+Fixed 24mm-equivalent rectilinear lens.
+
+Begin low behind him, with the lens approximately 95 cm above the floor, offset toward the window side of the corridor.
+
+Keep the viewing direction nearly level, with only the slight upward adjustment needed to preserve the full figure.
+
+Advance physically toward him throughout the two seconds. Follow faster than he walks so that the gap steadily decreases.
+
+The push-in has a controlled, moderate visual pace. His figure grows continuously and noticeably; the nearby students and architectural edges shift through natural parallax.
+
+Use one consistent approach. No sudden acceleration, dramatic lunge, abrupt deceleration or last-second attempt to reach a tighter crop.
+
+Preserve his off-center placement. Small handheld corrections keep his head and shoes inside the frame.
+
+By 2s, his full figure occupies approximately 55–60% of the frame height. The hallway still surrounds him, but he has become clearly dominant.
+
+Do not end waist-up. Do not crop his feet. Keep advancing through the cut.
+
+END STATE
+
+He remains mid-stride, facing forward, with the jersey's back visible. His walk continues across the cut.
+
+AUDIO
+
+Footsteps, shoe scuffs, clothing rustle and distant nonverbal hallway activity.
+
+His heel contacts remain evenly spaced.
+
+No voices or music.
+
+HARD CUT AT 2s.
+
+SHOT 2 — THE FACE
+2–5s
+
+SCENE AND FIRST FRAME
+
+Front three-quarter view of the same uninterrupted walk.
+
+A waist-up MEDIUM SHOT shows his face, jersey front and small chest logo.
+
+Behind him, the populated corridor recedes past his shoulder. The tall boy in the gray crewneck, the girl in the green cardigan and the boy in the navy puffer vest remain recognizable.
+
+ACTION
+
+2–3s:
+He looks forward along his path, continuing the same walking rhythm.
+
+At approximately 2s, the tall boy watches him pass with a small eyebrow lift.
+
+3–4s:
+Without changing his stride, the boy smoothly turns his head toward the camera. His eyes settle on the lens a fraction after the head begins turning.
+
+His shoulders and torso remain angled along his walking direction.
+
+4–5s:
+He holds direct eye contact for the full two seconds. The restrained smirk remains in place.
+
+Allow one natural blink around 4s.
+
+His body continues advancing, with visible arm swing and small shoulder movement accompanying each step.
+
+At approximately 3s, the green-cardigan girl turns after him and discreetly nudges the puffer-vest boy, who also looks.
+
+CAMERA
+
+Fixed 24mm-equivalent rectilinear lens.
+
+Handheld ahead of him at a front three-quarter angle, approximately 45° from his travel direction. Lens height approximately 135 cm.
+
+Move backward along a path parallel to his walk, matching his speed.
+
+Maintain the same longitudinal distance and lateral offset. The camera-to-subject distance stays constant throughout.
+
+Hold the waist-up medium framing without tightening:
+The lower frame edge stays near his waist.
+Headroom stays consistent.
+His apparent size remains unchanged.
+
+The perspective remains three-quarter on his torso. Only his head turns toward a nearly frontal relationship with the lens.
+
+Keep him off-center with the corridor receding toward the opposite side. Focus follows his eyes.
+
+No push-in, closing gap, pull-away, zoom or close-up.
+
+END STATE
+
+At 5s, he is still walking, still looking into the lens and still framed waist-up at the same scale.
+
+AUDIO
+
+Continuous footsteps, clothing movement, distant door sounds and shoe scuffs.
+
+His heel contacts keep the established rhythm.
+
+No voices or music.
+
+HARD CUT AT 5s.
+
+SHOT 3 — THE FACES THAT WATCH HIM
+5–7s
+
+SCENE AND FIRST FRAME
+
+A MEDIUM CLOSE-UP of the watching students beside the corridor wall.
+
+In front:
+The girl in the green cardigan, backpack on one shoulder.
+Beside her, the boy in the navy puffer vest, striped long-sleeve shirt and backward cap.
+
+Behind them:
+The tall boy in the gray crewneck, slightly softer in focus.
+
+Frame the front pair from head to approximately mid-chest. Preserve three distinct, natural faces.
+
+ACTION
+
+5–6s:
+The main boy passes close through the foreground from left to right, out of focus.
+
+His jersey forms a brief soft foreground passage without hiding the students for the entire interval. His walking pace remains unchanged.
+
+He exits frame right and continues down the corridor.
+
+6–7s:
+The girl's eyes and head follow him to the right, eyebrows slightly raised and mouth closed.
+
+The puffer-vest boy follows the same moving subject with his own timing and gives one small approving nod.
+
+The tall boy watches over their shoulders.
+
+At approximately 6s, the girl nudges the puffer-vest boy's arm while keeping her attention down the corridor. He briefly glances toward her and then returns his gaze to the departing boy.
+
+Finish with their attention still directed toward him off-screen right.
+
+CAMERA
+
+Fixed 24mm-equivalent rectilinear lens.
+
+Handheld at approximately 160 cm, slightly offset toward the window side.
+
+Track approximately 40 cm to the LEFT over the full two seconds, parallel to the students.
+
+Maintain constant perpendicular distance from the front pair. The movement has no forward or backward component.
+
+Keep the medium close-up scale unchanged from first frame to last. The faces shift gently within the composition while the background produces lateral parallax.
+
+Use small handheld reframing corrections to preserve the front pair and the tall boy behind them.
+
+Focus on the girl's eyes, with the puffer-vest boy beside her also readable and the tall boy slightly softer.
+
+No push-in, approach, tightening or zoom.
+
+END STATE
+
+At 7s, the three students remain turned toward the boy's off-screen path. The camera is still moving laterally.
+
+AUDIO
+
+The boy's footstep at approximately 5s passes close to the microphone.
+
+His next steps recede naturally down the hallway.
+
+Clothing rustle, other footsteps and distant door sounds continue underneath.
+
+No voices or music.
+
+FINAL LOCK
+
+Exactly three shots within seven seconds.
+
+Only Shot 1 reduces camera-to-subject distance.
+
+Shot 1: long shot to closer full-body framing.
+Shot 2: constant-distance waist-up tracking.
+Shot 3: constant-distance lateral tracking on the watching faces.
+
+The boy never stops or slows.
+Only the boy wears the asset jersey.
+The back print remains exactly Nerdy23.
+Lighting and architecture remain consistent with <<<image_3>>>.
+
+No dialogue, whispers, laughter, narration, music, subtitles, captions, watermarks or added graphics.

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "product-card.schema.json",
+  "title": "Product Card",
+  "description": "产品卡：一款商品一份，放在 knowledge/profile/products/<id>.json。卖点、禁用表述和已锁定的商品资产在多个项目间复用。",
+  "type": "object",
+  "required": ["schemaVersion", "id", "name", "category", "sellingPoints", "forbiddenClaims"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,95}$" },
+    "name": { "type": "string", "minLength": 1 },
+    "category": { "enum": ["bra", "shapewear", "briefs", "underwear", "other"] },
+    "aliases": { "type": "array", "items": { "type": "string" }, "description": "需求原文中可能出现的叫法，用于自动识别。" },
+    "sellingPoints": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "forbiddenClaims": { "type": "array", "items": { "type": "string" } },
+    "structureNotes": { "type": "string", "description": "必须保持的结构、颜色、材质识别点。" },
+    "lockedAssets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "sha256", "role"],
+        "properties": {
+          "path": { "type": "string" },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "role": { "type": "string" },
+          "sourceProject": { "type": "string" }
+        }
+      }
+    }
+  }
+}

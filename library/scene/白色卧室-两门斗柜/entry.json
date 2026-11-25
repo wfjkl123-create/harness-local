@@ -1,0 +1,22 @@
+{
+  "kind": "scene",
+  "kindLabel": "场景",
+  "name": "白色卧室-两门斗柜",
+  "files": [
+    {
+      "file": "image (5).png",
+      "sha256": "ce65d2c03fe5bfffc60428beba60519148a05f831e8f1649dbbe40ac833c1fa2",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\无线聚拢塑形BRA-复刻-20261122\\inputs\\原图\\image (5).png",
+      "project": null,
+      "addedAt": "2026-11-23T07:04:32.188Z"
+    }
+  ],
+  "notes": [
+    {
+      "note": "用户给的背景原图（1086×1448，清晰、无状态栏，480p 够用，未超分）。复刻#1 用。",
+      "project": null,
+      "at": "2026-11-23T07:04:32.188Z"
+    }
+  ],
+  "tags": []
+}

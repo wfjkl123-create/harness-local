@@ -1,0 +1,65 @@
+{
+  "date": "2026-10-01",
+  "purpose": "source evidence only; not installed or executed",
+  "files": [
+    {
+      "name": "story-bible-builder.zip",
+      "sourcePath": "/Users/wangfan/Downloads/story-bible-builder.zip",
+      "snapshotPath": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/sources/story-bible-builder.zip",
+      "sha256": "da19558be45c8adb3776fa75553512df66ceea7d7f6d2af3c109d08aed104b62",
+      "bytes": 15441
+    },
+    {
+      "name": "motiondojo-v1-SKILL.md",
+      "sourcePath": "/Users/wangfan/Downloads/motiondojo-v1-SKILL.md",
+      "snapshotPath": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/sources/motiondojo-v1-SKILL.md",
+      "sha256": "769e5672ba95ba544f495222925f19cfb34e66494b0b5fdcb56bdccbb5c19c20",
+      "bytes": 36931
+    },
+    {
+      "name": "scenecraft-v1-SKILL.md",
+      "sourcePath": "/Users/wangfan/Downloads/scenecraft-v1-SKILL.md",
+      "snapshotPath": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/sources/scenecraft-v1-SKILL.md",
+      "sha256": "78b43c660883a80d07c77f921049e15312cd53fd9b1e901bee7aa0316e8ef57b",
+      "bytes": 30918
+    },
+    {
+      "name": "castkit-v1-SKILL.md",
+      "sourcePath": "/Users/wangfan/Downloads/castkit-v1-SKILL.md",
+      "snapshotPath": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/sources/castkit-v1-SKILL.md",
+      "sha256": "1f3baec1f908f7a8e015160f4f70bc89b52dffedd72f9ee6f8ce80cc08fc14e9",
+      "bytes": 41115
+    },
+    {
+      "name": "shotcaller-v1-SKILL.md",
+      "sourcePath": "/Users/wangfan/Downloads/shotcaller-v1-SKILL.md",
+      "snapshotPath": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/sources/shotcaller-v1-SKILL.md",
+      "sha256": "890ed4de49d2c169380de78363f7080b95a688719820bc2da7c7979bb1af4eec",
+      "bytes": 54066
+    },
+    {
+      "name": "story-bible-builder/SKILL.md",
+      "snapshotPath": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/sources/story-bible-builder/SKILL.md",
+      "sha256": "c3f44e2d8e890da070fb1b41bd498cd9bfb71d3550048f1c74d4bea5e00f8145",
+      "bytes": 14978
+    },
+    {
+      "name": "story-bible-builder/character-interview.md",
+      "snapshotPath": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/sources/story-bible-builder/character-interview.md",
+      "sha256": "84bae39ff58e9a0e1ad5422faabd340ecf428cb14e12b3dd138ccf625a46a327",
+      "bytes": 7092
+    },
+    {
+      "name": "story-bible-builder/character-section-format.md",
+      "snapshotPath": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/sources/story-bible-builder/character-section-format.md",
+      "sha256": "7478dc7d14fdcc204101c98f5eb5c9320f9cb4ee142916c636194ae9fe674c90",
+      "bytes": 3267
+    },
+    {
+      "name": "story-bible-builder/example-bible-excerpts.md",
+      "snapshotPath": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/sources/story-bible-builder/example-bible-excerpts.md",
+      "sha256": "80aeaaaefd7dace7749fe99b4dd42ed3ef8b2e82403df0614e0b0f9fcfd6d43f",
+      "bytes": 7351
+    }
+  ]
+}

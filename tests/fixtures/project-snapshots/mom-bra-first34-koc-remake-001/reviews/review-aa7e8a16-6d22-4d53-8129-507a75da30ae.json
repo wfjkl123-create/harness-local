@@ -1,0 +1,12 @@
+{
+  "id": "review-aa7e8a16-6d22-4d53-8129-507a75da30ae",
+  "artifactId": "segment-003-full-replacement-contract-v1",
+  "decision": "approved",
+  "note": "system: segment-003 full face and product replacement contract, source-facts-v7 and audio enabled",
+  "correction": null,
+  "createdAt": "2026-09-09T12:44:36.619Z",
+  "actor": "system",
+  "autoLocked": true,
+  "submittedArtifactSha256": "3865b2a856ecbdf5557e0fcda7d9ccc7b068a18cc47c0f8e05c3f9e4f670c1f6",
+  "artifactSha256": "3865b2a856ecbdf5557e0fcda7d9ccc7b068a18cc47c0f8e05c3f9e4f670c1f6"
+}

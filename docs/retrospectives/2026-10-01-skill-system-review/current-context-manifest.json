@@ -1,0 +1,100 @@
+{
+  "status": "frozen_for_text_experiment_only",
+  "files": [
+    {
+      "originalPath": "/Users/wangfan/.codex/skills/seedance2-prompt-skill/SKILL.md",
+      "snapshotPath": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/current-context/seedance2-prompt-skill/SKILL.md",
+      "sha256": "e32ba397115052c1ccf4028ee064524ce8b0a3cdaca9657850470cc24c322c73"
+    },
+    {
+      "originalPath": "/Users/wangfan/.codex/skills/seedance2-prompt-skill/references/27_Seedance20_v67全量融合与冲突路由.md",
+      "snapshotPath": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/current-context/seedance2-prompt-skill/references/27_Seedance20_v67全量融合与冲突路由.md",
+      "sha256": "7af59164aa6e9c8ad58ef0f2e14e7bfc50fca8d206a4d86c5daba54247eb7501"
+    },
+    {
+      "originalPath": "/Users/wangfan/.codex/skills/seedance2-prompt-skill/references/28_融合后的活人感与表演系统.md",
+      "snapshotPath": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/current-context/seedance2-prompt-skill/references/28_融合后的活人感与表演系统.md",
+      "sha256": "3839e53e42cb16d38cd4a464cf84e0a67f7e10cb05b76b6e472fc2d55818fcc7"
+    },
+    {
+      "originalPath": "/Users/wangfan/.codex/skills/seedance2-prompt-skill/references/39_叙事表演语义硬门.md",
+      "snapshotPath": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/current-context/seedance2-prompt-skill/references/39_叙事表演语义硬门.md",
+      "sha256": "8df69d3ed356aada9321e0f4f98313f778398ad586863b6907836627186c985c"
+    },
+    {
+      "originalPath": "/Users/wangfan/.codex/skills/seedance2-prompt-skill/references/44_真人感权威资产与场景适配.md",
+      "snapshotPath": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/current-context/seedance2-prompt-skill/references/44_真人感权威资产与场景适配.md",
+      "sha256": "5e92309c0253ada7d37582a3a8ecbf494c829825d809cc4163d789b264e20857"
+    },
+    {
+      "originalPath": "/Users/wangfan/.codex/skills/short-video-ad-asset-setup/SKILL.md",
+      "snapshotPath": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/current-context/short-video-ad-asset-setup/SKILL.md",
+      "sha256": "6e6a0fb6cb46c3732a88726e28d9d991a07a2ec803ee44432bd560d376703c54"
+    },
+    {
+      "originalPath": "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md",
+      "snapshotPath": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/current-context/gpt-image-2-style-library/SKILL.md",
+      "sha256": "53c957ff2fd59cbe687769524d07adfbcc6e2c53eb6f2e12790cfcd24dbbfc43"
+    },
+    {
+      "originalPath": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/AGENTS.md",
+      "snapshotPath": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/current-context/harness/AGENTS.md",
+      "sha256": "6ac0c24fe8412054935d2ebfe9bb886f19993b3d3c5a47471252259cbeaf1c8f"
+    },
+    {
+      "originalPath": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/production-readiness-and-current-state.md",
+      "snapshotPath": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/current-context/harness/docs/production-readiness-and-current-state.md",
+      "sha256": "15e81f0635d511cfed5614defbbf005246b00fb21a5c51161209d5e4685263a6"
+    },
+    {
+      "originalPath": "/Users/wangfan/.codex/skills/seedance2-prompt-skill/references/33_融合后的声音对白音乐与同步系统.md",
+      "snapshotPath": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/current-context/seedance2-prompt-skill/references/33_融合后的声音对白音乐与同步系统.md",
+      "sha256": "3458d9d5142edce3cdf7502195e4a5913de6de81548ac8cee66288dc3f24d1ad"
+    },
+    {
+      "originalPath": "/Users/wangfan/.codex/skills/seedance2-prompt-skill/references/29_融合后的需求访谈与提示词编译系统.md",
+      "snapshotPath": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/current-context/seedance2-prompt-skill/references/29_融合后的需求访谈与提示词编译系统.md",
+      "sha256": "4b275d5bee628c6a6f97159f6f1fc071f1002c71bb1882e19b3b49009ba4fe90"
+    },
+    {
+      "originalPath": "/Users/wangfan/.codex/skills/seedance2-prompt-skill/references/35_融合后的多段连续性延长与分镜系统.md",
+      "snapshotPath": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/current-context/seedance2-prompt-skill/references/35_融合后的多段连续性延长与分镜系统.md",
+      "sha256": "9413f0ff8ff07fff8780dfd131698f811394439cc6f6f0dcbb89c302da1ec12c"
+    },
+    {
+      "originalPath": "/Users/wangfan/.codex/skills/seedance2-prompt-skill/references/30_融合后的导演预演与故事系统.md",
+      "snapshotPath": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/current-context/seedance2-prompt-skill/references/30_融合后的导演预演与故事系统.md",
+      "sha256": "a599d7edd5492824962a3733ac99f8e8705d88a08623608f157168a9198f13e9"
+    },
+    {
+      "originalPath": "/Users/wangfan/.codex/skills/seedance2-prompt-skill/references/34_融合后的素材权威角色身份与多模态系统.md",
+      "snapshotPath": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/current-context/seedance2-prompt-skill/references/34_融合后的素材权威角色身份与多模态系统.md",
+      "sha256": "e5f058c91b4ce7cb1dc21aa3133f42e4feb3f3aee9c1f0b59d0efea5a5be020d"
+    },
+    {
+      "originalPath": "/Users/wangfan/.codex/skills/seedance2-prompt-skill/references/42_机位物理化与首帧调度.md",
+      "snapshotPath": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/current-context/seedance2-prompt-skill/references/42_机位物理化与首帧调度.md",
+      "sha256": "3418fd8768e2261bf6d12ccf50c88caf7d1d7ce695c8dda6e673f4a0f089273f"
+    },
+    {
+      "originalPath": "/Users/wangfan/.codex/skills/seedance2-prompt-skill/references/32_融合后的动作物理产品与特效系统.md",
+      "snapshotPath": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/current-context/seedance2-prompt-skill/references/32_融合后的动作物理产品与特效系统.md",
+      "sha256": "eb1da8b1a19d44a94e0ec715f29768a9beaf7969f1a6d89112cc366eae1f01ae"
+    },
+    {
+      "originalPath": "/Users/wangfan/.codex/skills/seedance2-prompt-skill/references/31_融合后的摄影光影色彩与风格系统.md",
+      "snapshotPath": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/current-context/seedance2-prompt-skill/references/31_融合后的摄影光影色彩与风格系统.md",
+      "sha256": "de74daa0b6cba9215798928112c6a0bb5c2226a8bbd40b5b5dc243a675912388"
+    },
+    {
+      "originalPath": "/Users/wangfan/.codex/skills/seedance2-prompt-skill/references/41_镜头任务_FOV_可读性矩阵.md",
+      "snapshotPath": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/current-context/seedance2-prompt-skill/references/41_镜头任务_FOV_可读性矩阵.md",
+      "sha256": "bb8000f48ecaad8f2d6f6842a4f7174ab41591d8a91d46959dcd4f2e82b481c8"
+    },
+    {
+      "originalPath": "/Users/wangfan/.codex/skills/seedance2-prompt-skill/references/40_Higgsfield空间光学可行性路由.md",
+      "snapshotPath": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/docs/retrospectives/2026-10-01-skill-system-review/current-context/seedance2-prompt-skill/references/40_Higgsfield空间光学可行性路由.md",
+      "sha256": "37c9ab1f4068041c1d8394368bc0e77436c41d9a28c416ae7044ea8c5198b633"
+    }
+  ]
+}

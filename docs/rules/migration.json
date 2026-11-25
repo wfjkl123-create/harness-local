@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "source": "docs/rules/archive/2026-10-19/AGENTS.md.txt",
+  "sourceSha256": "8dddb857c84511b7afc2ccb3e3b0c07f9212874f76b4697825d5db842785def1",
+  "claudeSource": "docs/rules/archive/2026-10-19/CLAUDE.md.txt",
+  "claudeSha256": "8dddb857c84511b7afc2ccb3e3b0c07f9212874f76b4697825d5db842785def1",
+  "sections": [
+    {
+      "id": "P01",
+      "title": "Lavish 审核页默认在 Codex 侧边栏打开（2026-10-13 用户要求）",
+      "target": "docs/rules/production/P01.md",
+      "sha256": "36b3084fd10bd71c8d4f8d008692b321e5736b5732c27a27455052b8eb6b193c",
+      "sourceStart": 25,
+      "sourceEnd": 676
+    },
+    {
+      "id": "P02",
+      "title": "参考视频输入边界（从全局规则迁入）",
+      "target": "docs/rules/production/P02.md",
+      "sha256": "33ff3ff33093f8f4fed629a5abcb1cb58cb84916779cd56a7bddea1b5c89ac7d",
+      "sourceStart": 676,
+      "sourceEnd": 947
+    },
+    {
+      "id": "P03",
+      "title": "视频制作共同要求（2026-10-14，从全局规则迁入）",
+      "target": "docs/rules/production/P03.md",
+      "sha256": "5dbae9dfe4a9b0b26fd29d02d589025a04e3a81404878d79ee10420360f3de3a",
+      "sourceStart": 947,
+      "sourceEnd": 1276
+    },
+    {
+      "id": "P04",
+      "title": "项目级视频分辨率总规则（2026-10-01 用户明确要求）",
+      "target": "docs/rules/production/P04.md",
+      "sha256": "443aeb2807cdf800f85ccc6f0ddfd892d6cc3069337216fb2c64b3a812a0c1b1",
+      "sourceStart": 1276,
+      "sourceEnd": 1793
+    },
+    {
+      "id": "P05",
+      "title": "视频内容必须经视频模型生成（2026-10-13 用户明确要求）",
+      "target": "docs/rules/production/P05.md",
+      "sha256": "044fae3ea76da55b26b23a70a7fe1c1ee417afdb895c9900065a19810d3d331b",
+      "sourceStart": 1793,
+      "sourceEnd": 2296
+    },
+    {
+      "id": "P06",
+      "title": "最小规格交接与按需复盘（2026-10-02）",
+      "target": "docs/rules/production/P06.md",
+      "sha256": "cc0de0bae75a08e978ab1d18aa8619f274e1a10c18f6c15f6de29df2400cdaba",
+      "sourceStart": 2296,
+      "sourceEnd": 2916
+    },
+    {
+      "id": "P07",
+      "title": "本轮执行精简（2026-10-14）",
+      "target": "docs/rules/production/P07.md",
+      "sha256": "ab98d1469258485779275cdbc599d717f123783b83266d0726915f48789fd66c",
+      "sourceStart": 2916,
+      "sourceEnd": 3463
+    },
+    {
+      "id": "P08",
+      "title": "视频任务统一入口",
+      "target": "docs/rules/production/P08.md",
+      "sha256": "f96673f58438b4b88ac9153e695191848df25580a8375600dc2add8ad8b252b9",
+      "sourceStart": 3463,
+      "sourceEnd": 5263
+    },
+    {
+      "id": "P09",
+      "title": "视觉控制方式默认选择",
+      "target": "docs/rules/production/P09.md",
+      "sha256": "e130f6fc72bf2e7dc18c15ccbfd66092d8639b47f84b3eef7c146111c9e8d37c",
+      "sourceStart": 5263,
+      "sourceEnd": 6537
+    },
+    {
+      "id": "P10",
+      "title": "⚡ 行为合约（每次对话首先读这里）",
+      "target": "docs/rules/production/P10.md",
+      "sha256": "6afa90881b3abe892d196a4f96d832f48e15a2db59f8f3f3ea16539ca3d68e22",
+      "sourceStart": 6537,
+      "sourceEnd": 13548
+    },
+    {
+      "id": "P11",
+      "title": "5 道门（唯一停车点）",
+      "target": "docs/rules/production/P11.md",
+      "sha256": "79c6f050f7cda3799562370b0d25b2d13979789218d6f3646ab5796518c562b8",
+      "sourceStart": 13548,
+      "sourceEnd": 15178
+    },
+    {
+      "id": "P12",
+      "title": "执行模式与并行",
+      "target": "docs/rules/production/P12.md",
+      "sha256": "2dd5328a3bb24b0105048fd36ddd47a059b613da7b80ce9984575ff2dc2fd1ae",
+      "sourceStart": 15178,
+      "sourceEnd": 15546
+    },
+    {
+      "id": "P13",
+      "title": "资产提示词首轮上下文契约",
+      "target": "docs/rules/production/P13.md",
+      "sha256": "10f417b778edeb0d2226f4bf4979478f900a1eef74e432a8f092ba52fa9484b1",
+      "sourceStart": 15546,
+      "sourceEnd": 18444
+    },
+    {
+      "id": "P14",
+      "title": "项目参考（按需查阅，不每轮加载）",
+      "target": "docs/rules/production/P14.md",
+      "sha256": "d30a5367a25c1b5a7514a800c32be688bd237317ae160ead60a6dda02362b5e7",
+      "sourceStart": 18444,
+      "sourceEnd": 31960
+    }
+  ],
+  "authorizedRevisions": {
+    "docs/rules/production/P10.md": {
+      "date": "2026-11-04",
+      "authorization": "用户授权解决创作误拦、重复确认和流程死锁；实质放宽历史泛化限制，保留来源、费用和精确节点授权",
+      "previousPath": "docs/rules/archive/2026-11-04-multi-shot-removal/docs/rules/production/P10.md",
+      "sha256": "d2650cfe1cb233d6b9e960bc2ebcbc19933fe723b1a110d6592626642f89c760"
+    },
+    "docs/rules/production/P14.md": {
+      "date": "2026-11-17",
+      "authorization": "用户授权解决创作误拦、重复确认和流程死锁；实质放宽历史泛化限制，保留来源、费用和精确节点授权；用户 2026-11-17“先统一真相源，默认都用wan3.0prime”：默认模型改为引用一页需求表；写死的 Mac 路径改为 ~ 主目录写法或仓库相对命令",
+      "previousPath": "docs/rules/archive/2026-11-04-multi-shot-removal/docs/rules/production/P14.md",
+      "sha256": "6066fe300dfae2f7cc6f8a56f54f13f0bfbeb39e52ebe38edd17a11406a171ea"
+    },
+    "docs/rules/production/P11.md": {
+      "date": "2026-11-04",
+      "authorization": "用户授权解决创作误拦、重复确认和流程死锁；实质放宽历史泛化限制，保留来源、费用和精确节点授权",
+      "previousPath": "docs/rules/archive/2026-11-04-rule-deadlock-repair/docs/rules/production/P11.md",
+      "sha256": "965b1a363c9c64155ad70f2a34f13e553080e8add4b760fa86b97f0c632c1356"
+    },
+    "docs/rules/production/P12.md": {
+      "date": "2026-11-04",
+      "authorization": "用户授权解决创作误拦、重复确认和流程死锁；实质放宽历史泛化限制，保留来源、费用和精确节点授权",
+      "previousPath": "docs/rules/archive/2026-11-04-rule-deadlock-repair/docs/rules/production/P12.md",
+      "sha256": "7dfae8bbca8da0fe73b4e15c36849510973dfb13ef9981d2d4c92ff823a3bc28"
+    },
+    "docs/rules/production/P03.md": {
+      "date": "2026-11-17",
+      "authorization": "用户 2026-11-17“先统一真相源，默认都用wan3.0prime”：默认模型改为引用一页需求表；写死的 Mac 路径改为 ~ 主目录写法或仓库相对命令",
+      "previousPath": "docs/rules/archive/2026-11-17-defaults-unify/docs/rules/production/P03.md",
+      "sha256": "28aa054dace8a27923d8b9731bc8a42630cee3b372bb0734f03f00f6b3dc7767"
+    },
+    "docs/rules/production/P13.md": {
+      "date": "2026-11-22",
+      "authorization": "用户 2026-11-17“先统一真相源，默认都用wan3.0prime”：默认模型改为引用一页需求表；写死的 Mac 路径改为 ~ 主目录写法或仓库相对命令；用户 2026-11-22“人物图和产品图默认直接用这套方式……场景图大部分时候都不需要先定材质”：人物图、产品图默认走分层真实感，空场景默认七段式，路由表加入对应模板",
+      "previousPath": "docs/rules/archive/2026-11-17-defaults-unify/docs/rules/production/P13.md",
+      "sha256": "550ebd804d3862b0cc21651564de758c59daf3c427d7e320f744297976ff3261"
+    }
+  }
+}

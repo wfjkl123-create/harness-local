@@ -1,0 +1,13 @@
+--- asset-setup before
++++ /Users/wangfan/.codex/skills/short-video-ad-asset-setup/SKILL.md
+@@ -10,6 +10,10 @@
+ ## Scope
+ 
+ Use this workflow when the task requires creating or continuing a traceable asset project. Pure discussion, explanation, read-only diagnosis, or review of an existing prompt does not initialize a project or create workflow state. If the repository already owns intake and project state, use that canonical entrypoint; do not create a parallel scaffold. Within the approved project scope, continue through the applicable preparation and checks until the requested deliverable or an actual authorization boundary.
++
++## Existing edited storyboard route
++
++When a user supplies edited storyboard images to reconstruct a source video, read [edited-storyboard-remake.md](references/edited-storyboard-remake.md) before selecting assets, segmenting, or handing off prompts. It covers visual authority, shared timing, input limits, and minimum rework; reuse the repository workflow rather than adding a scaffold.
+ 
+ ## Start from current evidence
+ 

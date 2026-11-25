@@ -1,0 +1,17 @@
+{
+  "name": "typesafe-desktop-control",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "typesafe-desktop-control": "src/cli.js",
+    "typesafe-desktop-control-mcp": "src/mcp-server.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/cli.js && node --check src/mcp-server.js && node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

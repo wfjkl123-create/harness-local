@@ -1,0 +1,13 @@
+{
+  "kind": "operator_spot_check_v1",
+  "note": "人工盲审（image-human-review.json，144/144 通过）锁定后，操作者在已解盲状态下抽查 5 张。这不是盲评，只用来提示可能的判定口径差异，不替代用户审核结果。",
+  "checkedAfterHumanReviewLocked": true,
+  "findings": [
+    { "no": 1, "cell": "FX1 MIN r1", "item": "uncropped", "observation": "左侧肖像格两侧肩膀延伸到格子边缘被截断" },
+    { "no": 7, "cell": "FX1 FULL r1", "item": "uncropped", "observation": "肖像格两侧肩膀到格子边缘被截断" },
+    { "no": 10, "cell": "FX1 FULL+G8 r1", "item": "uncropped", "observation": "加入 PC1 后，肖像格肩膀仍到边缘被截断" },
+    { "no": 10, "cell": "FX1 FULL+G8 r1", "item": "identity", "observation": "正脸格的痣在人物右眉上方（画面左侧），侧脸朝画面右侧却仍能看到痣，与“左眉尾”不符" },
+    { "no": 13, "cell": "FX2 MIN r1", "item": "views/color", "observation": "侧视图杯盖是打开状态、提手竖起，与正面和背面状态不一致；正面杯盖多出一个按钮" },
+    { "no": 19, "cell": "FX2 FULL r1", "item": "views", "observation": "多出第四格局部特写，不是恰好三个视图；推测来自 G3 道具模板里的“增加一个局部细节特写”，与任务冲突" }
+  ]
+}

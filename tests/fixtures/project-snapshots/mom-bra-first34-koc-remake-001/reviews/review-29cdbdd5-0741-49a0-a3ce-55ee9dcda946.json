@@ -1,0 +1,11 @@
+{
+  "id": "review-29cdbdd5-0741-49a0-a3ce-55ee9dcda946",
+  "artifactId": "product-reference-reviewed-001",
+  "decision": "approved",
+  "note": "Gate 3 approved by user: lock the exact reviewed three-view product successor only for visible product structure, color, material, adjustment ladder, mesh panel, and closure; retain all stated exclusions and Gate 5 frame-level coverage verification.",
+  "correction": null,
+  "createdAt": "2026-09-09T02:53:53.584Z",
+  "actor": "human",
+  "submittedArtifactSha256": "efffb544049adf3b2aa83f15fcb2695233d3d6a15b2bb461914402a456bddb65",
+  "artifactSha256": "efffb544049adf3b2aa83f15fcb2695233d3d6a15b2bb461914402a456bddb65"
+}

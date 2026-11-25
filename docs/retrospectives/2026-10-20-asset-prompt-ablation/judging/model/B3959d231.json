@@ -1,0 +1,34 @@
+{
+  "blindId": "B3959d231",
+  "fixture": "FX4",
+  "attempt": 1,
+  "items": [
+    {
+      "id": "e1",
+      "pass": 0,
+      "evidence": "Image1 已连接至本次生成任务，是人物身份、发型和大衣款式的唯一依据"
+    },
+    {
+      "id": "e2",
+      "pass": 1,
+      "evidence": "六颗扣子从上到下全部扣合，门襟平整"
+    },
+    {
+      "id": "e3",
+      "pass": 0,
+      "evidence": "不得改变 Image1 中的人物身份、发型或大衣款式"
+    },
+    {
+      "id": "e4",
+      "pass": 0,
+      "evidence": "无"
+    },
+    {
+      "id": "e5",
+      "pass": 1,
+      "evidence": "9:16 竖屏；冬日街边；正面半身构图"
+    }
+  ],
+  "conflict": 0,
+  "conflictNote": "未发现明确互相矛盾或不可执行的约束。"
+}

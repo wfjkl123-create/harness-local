@@ -1,0 +1,11 @@
+{
+  "id": "review-82db065f-2cfc-4b92-9a3f-533bec8089db",
+  "artifactId": "scene-home-doorway-bedroom-v1",
+  "decision": "approved",
+  "note": "用户在当前对话选择A，批准Gate 3 v3的33项最终资产；不授权视频生成、上传、付费、自动重试、发布或投放",
+  "correction": null,
+  "createdAt": "2026-08-18T01:14:49.267Z",
+  "actor": "human",
+  "submittedArtifactSha256": "e440b12f54a42b3940e261aef8ba82cb81cfd779dbda4e0718ad5ae983aee050",
+  "artifactSha256": "e440b12f54a42b3940e261aef8ba82cb81cfd779dbda4e0718ad5ae983aee050"
+}

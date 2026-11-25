@@ -1,0 +1,26 @@
+{
+  "22": [
+    {
+      "no": 22,
+      "fixture": "FX2",
+      "variant": "MIN+G2",
+      "sample": 1,
+      "promptSha256": "54a8b0302084170c5e1e12f526aa1ebd3d6844d584711b042296e65f27a0e67d",
+      "started": "2026-10-21T04:23:44.225Z",
+      "exitCode": 0,
+      "status": "failed",
+      "file": null,
+      "fileSha256": null,
+      "sourcePath": [],
+      "rollout": "/Users/wangfan/.codex/sessions/2026/10/21/rollout-2026-10-21T00-23-49-01a15cb3-7d46-7653-a8ee-999f31afd797.jsonl",
+      "imageToolCallsInRollout": 0,
+      "promptVerbatim": null,
+      "itemTypes": {
+        "error": 1,
+        "agent_message": 2
+      },
+      "lastMessage": "图片生成调用长时间未返回结果，已终止；未重试。",
+      "stderrTail": " codex_models_manager::manager: failed to refresh available models: request timed out\n2026-10-21T04:52:18.759482Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out\n2026-10-21T04:54:25.487047Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out\n2026-10-21T04:55:54.348335Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out\n2026-10-21T04:56:32.196573Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out\n2026-10-21T04:58:38.938796Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out\n2026-10-21T04:58:44.614864Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out\n"
+    }
+  ]
+}

@@ -1,0 +1,697 @@
+{
+  "id": "libtv-canvas-prep-b00aa268-768f-4969-89de-c2c08e5d7113",
+  "kind": "libtv_canvas_preparation",
+  "status": "READY_FOR_USER_CANVAS_GENERATION",
+  "segmentId": "segment-001-seedance25-20s-v1",
+  "projectUuid": "72d93543931947a2971ff4f663c16f53",
+  "nodeName": "seg1-20s-seven-shot-v17-seedance25",
+  "model": "Seedance 2.5",
+  "fingerprint": {
+    "executionUnitId": "segment-001-seedance25-20s-v1",
+    "segmentId": "segment-001-seedance25-20s-v1",
+    "generationContract": {
+      "executionRequirements": {
+        "projectId": "airport-posture-overseas-42s-20261101",
+        "scopeId": "segment-001-seedance25-20s-v1",
+        "executionRequirementOverrides": {}
+      },
+      "provider": "libtv",
+      "transport": "official_cli",
+      "projectUuid": "72d93543931947a2971ff4f663c16f53",
+      "nodeName": "seg1-20s-seven-shot-v17-seedance25",
+      "model": "Seedance 2.5",
+      "modeType": "mixed2video",
+      "request": {
+        "duration": 20,
+        "ratio": "9:16",
+        "resolution": "480p",
+        "enableSound": true,
+        "count": 1,
+        "searchEnabled": 0,
+        "autoCompliance": true
+      }
+    },
+    "executionControlContract": {
+      "version": 1,
+      "plannedShotCount": 7,
+      "generatedUnitShotCount": 7,
+      "executionUnitStrategy": "prompt_multi_shot",
+      "requiresIndependentShotControl": false,
+      "platformCapability": {
+        "surface": "LibTV official CLI",
+        "profileId": "star-video2.5-standard",
+        "parameter": "multi_shots",
+        "exposed": false,
+        "enabled": false,
+        "evidence": "Current Seedance 2.5 model schema does not expose multi_shots; seven shots and six cuts are directed in the prompt. Snapshot: planning/director-sheet-seg1-20s/recovery-proposal/seedance25-current.json"
+      }
+    },
+    "packagePath": "prompts/segment-001-seedance25-20s-v1/seedance25-standard-package.json",
+    "packageSha256": "adce1c17dda1c833e418d004366481f45a41604d215b09d88689cd3af1258e7d",
+    "sourcePromptPath": "prompts/segment-001/canonical-source-v17.txt",
+    "sourcePromptSha256": "84a113395c4afb317ccd128e4d9fdf50e12b5b8a15366de2ba9775adfbf86b2f",
+    "executionPromptPath": "prompts/segment-001-seedance25-20s-v1/execution-prompt.txt",
+    "executionPromptSha256": "7b10e3e1018c9773d65aab4a3efcff3c5c4b5fb656427085e645586b80b94eae",
+    "dualSourceVerification": {
+      "path": "planning/director-sheet-seg1-20s/production/dual-source-v17.json",
+      "sha256": "888d5b8b562df3b3e983058b70cf3ffa479e91ea0c49cb9423b8d2715fb16c88"
+    },
+    "inputMedia": {
+      "images": [
+        {
+          "id": "claire-face-r8-cropfix",
+          "path": "assets/claire-accepted-r8-cropfix/claire-face-r8-cropfix.png",
+          "sha256": "b5fff9b4823b8911715930133a1f907804fcf9a30b268a775111c3371df6a033"
+        },
+        {
+          "id": "ethan-face-single-r6",
+          "path": "assets/three-view-r6/ethan-face-single-r6/ethan-face-single-r6.png",
+          "sha256": "5f2b9bec23455914a4da0c4df6edc25da79e26dab9ee72e827f740d671b7aded"
+        },
+        {
+          "id": "ethan-front-single-r6",
+          "path": "assets/three-view-r6/ethan-front-single-r6/ethan-front-single-r6.png",
+          "sha256": "c7177842087b3bfd7819de4a3051857feb9fe8dad5692debed0732cf945fdd97"
+        },
+        {
+          "id": "sophie-front-single-r6",
+          "path": "assets/three-view-r6/sophie-front-single-r6/sophie-front-single-r6.png",
+          "sha256": "a777f4d97abff42911c600778bdb1796e5522452215d9793955b95c21346fec7"
+        },
+        {
+          "id": "claire-front-r8-cropfix",
+          "path": "assets/claire-accepted-r8-cropfix/claire-front-r8-cropfix.png",
+          "sha256": "d676e46e54a1c9e5a9e2e0e37cbb219f8e84b80c7f1d76eabb077b6cd5e5852d"
+        },
+        {
+          "id": "sophie-back-single-r6",
+          "path": "assets/three-view-r6/sophie-back-single-r6/sophie-back-single-r6.png",
+          "sha256": "a9cf127aed174e947bd34646e88d10b58fbd8ba04ef8680f38308d64f0d17d8e"
+        },
+        {
+          "id": "airport-gate-r5",
+          "path": "assets/standalone-r5/airport-gate-r5/airport-gate-r5.png",
+          "sha256": "ad8362f9fc4fdfc40a9841d8d561addca632a3c3015b075ef72bf3f3df723316"
+        },
+        {
+          "id": "baby-visible-appearance-v1",
+          "path": "assets/batch2/baby-stroller-v1/baby-stroller-v1.png",
+          "sha256": "91f2e2643130cd216c99d287d87f0a8a75806d906c3d1abbc8e7532a8c19e690"
+        }
+      ],
+      "videos": [],
+      "audio": []
+    },
+    "sha256": "e88b3718f1b11483b9571a73d44cc4e841ea27674e382f813ceecfe2f0dbcee4",
+    "promptSha256": "7b10e3e1018c9773d65aab4a3efcff3c5c4b5fb656427085e645586b80b94eae",
+    "promptPath": "prompts/segment-001-seedance25-20s-v1/execution-prompt.txt",
+    "thirdPartyPromptAudit": {
+      "id": "third-party-prompt-audit-segment-001-seedance25-20s-v1-v1-d54da2783366",
+      "revision": 1,
+      "auditSha256": "a9e5adade23e9f301a454347167615f0b5645b18513578b0ccf2c342124654e5",
+      "provider": "openai",
+      "model": "gpt-6",
+      "sessionId": "/root/compiled_v17_purity_audit",
+      "reportPath": "reviews/third-party-prompt-audits/delegated-gpt-prompt-audit-9035d3b4-e653-4fed-82a3-479a33fc049b.provider.json",
+      "reportSha256": "263813d9938d76400621de9c084e1a98cc3f776a7d84739a7be4937f35dd8072",
+      "contextMode": "isolated_prompt_bundle",
+      "reviewedAt": "2026-11-05T06:08:41.153Z"
+    }
+  },
+  "transportDerivations": [],
+  "commands": [
+    {
+      "executable": "libtv",
+      "args": [
+        "node",
+        "i1-e88b3718f1",
+        "-p",
+        "72d93543931947a2971ff4f663c16f53"
+      ],
+      "exitCode": 0
+    },
+    {
+      "executable": "libtv",
+      "args": [
+        "upload",
+        "i1-e88b3718f1",
+        "-p",
+        "72d93543931947a2971ff4f663c16f53",
+        "-t",
+        "image",
+        "--resource",
+        "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/airport-posture-overseas-42s-20261101/assets/claire-accepted-r8-cropfix/claire-face-r8-cropfix.png"
+      ],
+      "exitCode": 0
+    },
+    {
+      "executable": "libtv",
+      "args": [
+        "node",
+        "i2-e88b3718f1",
+        "-p",
+        "72d93543931947a2971ff4f663c16f53"
+      ],
+      "exitCode": 0
+    },
+    {
+      "executable": "libtv",
+      "args": [
+        "upload",
+        "i2-e88b3718f1",
+        "-p",
+        "72d93543931947a2971ff4f663c16f53",
+        "-t",
+        "image",
+        "--resource",
+        "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/airport-posture-overseas-42s-20261101/assets/three-view-r6/ethan-face-single-r6/ethan-face-single-r6.png"
+      ],
+      "exitCode": 1,
+      "failureClassification": "NETWORK_FAILURE"
+    },
+    {
+      "executable": "libtv",
+      "args": [
+        "node",
+        "i2-e88b3718f1",
+        "-p",
+        "72d93543931947a2971ff4f663c16f53"
+      ],
+      "exitCode": 0,
+      "retryDelayMs": 1000
+    },
+    {
+      "executable": "libtv",
+      "args": [
+        "upload",
+        "i2-e88b3718f1",
+        "-p",
+        "72d93543931947a2971ff4f663c16f53",
+        "-t",
+        "image",
+        "--resource",
+        "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/airport-posture-overseas-42s-20261101/assets/three-view-r6/ethan-face-single-r6/ethan-face-single-r6.png"
+      ],
+      "exitCode": 0
+    },
+    {
+      "executable": "libtv",
+      "args": [
+        "node",
+        "i3-e88b3718f1",
+        "-p",
+        "72d93543931947a2971ff4f663c16f53"
+      ],
+      "exitCode": 0
+    },
+    {
+      "executable": "libtv",
+      "args": [
+        "upload",
+        "i3-e88b3718f1",
+        "-p",
+        "72d93543931947a2971ff4f663c16f53",
+        "-t",
+        "image",
+        "--resource",
+        "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/airport-posture-overseas-42s-20261101/assets/three-view-r6/ethan-front-single-r6/ethan-front-single-r6.png"
+      ],
+      "exitCode": 0
+    },
+    {
+      "executable": "libtv",
+      "args": [
+        "node",
+        "i4-e88b3718f1",
+        "-p",
+        "72d93543931947a2971ff4f663c16f53"
+      ],
+      "exitCode": 0
+    },
+    {
+      "executable": "libtv",
+      "args": [
+        "upload",
+        "i4-e88b3718f1",
+        "-p",
+        "72d93543931947a2971ff4f663c16f53",
+        "-t",
+        "image",
+        "--resource",
+        "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/airport-posture-overseas-42s-20261101/assets/three-view-r6/sophie-front-single-r6/sophie-front-single-r6.png"
+      ],
+      "exitCode": 0
+    },
+    {
+      "executable": "libtv",
+      "args": [
+        "node",
+        "i5-e88b3718f1",
+        "-p",
+        "72d93543931947a2971ff4f663c16f53"
+      ],
+      "exitCode": 0
+    },
+    {
+      "executable": "libtv",
+      "args": [
+        "upload",
+        "i5-e88b3718f1",
+        "-p",
+        "72d93543931947a2971ff4f663c16f53",
+        "-t",
+        "image",
+        "--resource",
+        "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/airport-posture-overseas-42s-20261101/assets/claire-accepted-r8-cropfix/claire-front-r8-cropfix.png"
+      ],
+      "exitCode": 0
+    },
+    {
+      "executable": "libtv",
+      "args": [
+        "node",
+        "i6-e88b3718f1",
+        "-p",
+        "72d93543931947a2971ff4f663c16f53"
+      ],
+      "exitCode": 1,
+      "failureClassification": "NETWORK_FAILURE",
+      "retryDelayMs": 1000
+    },
+    {
+      "executable": "libtv",
+      "args": [
+        "node",
+        "i6-e88b3718f1",
+        "-p",
+        "72d93543931947a2971ff4f663c16f53"
+      ],
+      "exitCode": 0
+    },
+    {
+      "executable": "libtv",
+      "args": [
+        "upload",
+        "i6-e88b3718f1",
+        "-p",
+        "72d93543931947a2971ff4f663c16f53",
+        "-t",
+        "image",
+        "--resource",
+        "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/airport-posture-overseas-42s-20261101/assets/three-view-r6/sophie-back-single-r6/sophie-back-single-r6.png"
+      ],
+      "exitCode": 0
+    },
+    {
+      "executable": "libtv",
+      "args": [
+        "node",
+        "i7-e88b3718f1",
+        "-p",
+        "72d93543931947a2971ff4f663c16f53"
+      ],
+      "exitCode": 0
+    },
+    {
+      "executable": "libtv",
+      "args": [
+        "upload",
+        "i7-e88b3718f1",
+        "-p",
+        "72d93543931947a2971ff4f663c16f53",
+        "-t",
+        "image",
+        "--resource",
+        "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/airport-posture-overseas-42s-20261101/assets/standalone-r5/airport-gate-r5/airport-gate-r5.png"
+      ],
+      "exitCode": 1,
+      "failureClassification": "NETWORK_FAILURE"
+    },
+    {
+      "executable": "libtv",
+      "args": [
+        "node",
+        "i7-e88b3718f1",
+        "-p",
+        "72d93543931947a2971ff4f663c16f53"
+      ],
+      "exitCode": 0,
+      "retryDelayMs": 1000
+    },
+    {
+      "executable": "libtv",
+      "args": [
+        "upload",
+        "i7-e88b3718f1",
+        "-p",
+        "72d93543931947a2971ff4f663c16f53",
+        "-t",
+        "image",
+        "--resource",
+        "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/airport-posture-overseas-42s-20261101/assets/standalone-r5/airport-gate-r5/airport-gate-r5.png"
+      ],
+      "exitCode": 1,
+      "failureClassification": "NETWORK_FAILURE"
+    },
+    {
+      "executable": "libtv",
+      "args": [
+        "node",
+        "i7-e88b3718f1",
+        "-p",
+        "72d93543931947a2971ff4f663c16f53"
+      ],
+      "exitCode": 0,
+      "retryDelayMs": 2500
+    },
+    {
+      "executable": "libtv",
+      "args": [
+        "upload",
+        "i7-e88b3718f1",
+        "-p",
+        "72d93543931947a2971ff4f663c16f53",
+        "-t",
+        "image",
+        "--resource",
+        "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/airport-posture-overseas-42s-20261101/assets/standalone-r5/airport-gate-r5/airport-gate-r5.png"
+      ],
+      "exitCode": 0
+    },
+    {
+      "executable": "libtv",
+      "args": [
+        "node",
+        "i8-e88b3718f1",
+        "-p",
+        "72d93543931947a2971ff4f663c16f53"
+      ],
+      "exitCode": 0
+    },
+    {
+      "executable": "libtv",
+      "args": [
+        "upload",
+        "i8-e88b3718f1",
+        "-p",
+        "72d93543931947a2971ff4f663c16f53",
+        "-t",
+        "image",
+        "--resource",
+        "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/airport-posture-overseas-42s-20261101/assets/batch2/baby-stroller-v1/baby-stroller-v1.png"
+      ],
+      "exitCode": 0
+    },
+    {
+      "executable": "libtv",
+      "args": [
+        "node",
+        "-p",
+        "72d93543931947a2971ff4f663c16f53",
+        "create",
+        "seg1-20s-seven-shot-v17-seedance25",
+        "-t",
+        "video",
+        "-s",
+        "model=Seedance 2.5",
+        "-s",
+        "modeType=mixed2video",
+        "-s",
+        "count=1",
+        "-s",
+        "ratio=9:16",
+        "-s",
+        "duration=20",
+        "-s",
+        "enableSound=on",
+        "-s",
+        "resolution=480p",
+        "-s",
+        "search_enabled=0",
+        "-s",
+        "autoCompliance=1",
+        "--prompt",
+        "真实摄影的竖屏家庭生活短剧，20秒，七个镜头、六次硬切。机场候机时，Claire满心都在怀里的孩子身上，丈夫Ethan却渐渐把注意力留给路过的Sophie。她看见了，把委屈咽回去，仍轻轻哄孩子。开场的温柔是真实的，末尾的失落由眼前这件事造成。ARRI Alexa的自然肤色与Kodak Vision3 250D的克制日光色彩，保持同一场白天戏的色调。\n\n素材分工\n{{Node \"i1-e88b3718f1\"}}只负责Claire的脸与低马尾；{{Node \"i5-e88b3718f1\"}}负责她的米白短袖针织上衣、黑裤、白鞋、胸部自然下垂轮廓、腹部体量和放松的肩背，托抱时保留这副身体的重量。\n{{Node \"i2-e88b3718f1\"}}只负责Ethan的脸与头发；{{Node \"i3-e88b3718f1\"}}负责灰西装、白衬衫、体型与衣着。\n{{Node \"i4-e88b3718f1\"}}负责Sophie的身份、披肩卷发、红裙、身材与米色高跟鞋；{{Node \"i6-e88b3718f1\"}}只补充同一人物的背面发型与红裙结构。\n{{Node \"i7-e88b3718f1\"}}只负责玻璃候机厅、蓝灰座椅、金属扶手、地面材质与白天窗光，摄影和座位关系按下文重排，不照搬空场照片的远机位。\n{{Node \"i8-e88b3718f1\"}}只负责宝宝可见外貌与米白衣服。本片宝宝横抱在母亲怀里，参考图中的推车、安全带和车内坐姿不迁入。人物参考中的定妆站姿、看镜头和定妆微笑不迁入表演。\n\n场景地图\n同一排相邻三个座位，从通道正面看，左席起初空着，中席Ethan，右席Claire抱娃。座排前方是横向通道，大窗在座排左后侧。全部机位在座排前方的通道侧，切镜不换座、不越到椅背后。Sophie沿通道从画面右向左正常向前走，胸口和脚尖朝左，右侧身体朝着夫妻，夫妻看见的是她经过时的侧身。她走过左席外沿半步，把跟在身后的银色登机箱拉到座排最左外侧停稳，再转身坐进左席。通道与座面前方留出转身、屈膝的空处。她左手一直拿着自己的手机，右手拉箱。Ethan左手持自己的手机，右拇指划屏。\n\n人物此刻\nClaire已经抱了很久，肩臂发沉，仍想把刚有点闹的孩子哄好。她自然地围护宝宝，温柔来自与孩子的交流；她没有在等丈夫关心她。受伤后仍继续照料，因为孩子比当场争辩更要紧。\nEthan外表体面，候机时只想不受打扰地刷手机，把照料留给妻子。他第一眼只是被走过的人打断，低头以后才认出刚才看见了什么，第二眼才主动去确认。确认之后，手机不再吸引他。他没有想到妻子，也没有坏笑或夸张色相。\nSophie走了一路，找个座位歇息，随后处理自己的消息。她高挑、从容，有距离感，注意力在自己的旅途里。她不知道丈夫在看她，也不讨好、挑逗或回应他的目光。\n\n光线和质感\n大窗的柔和日光从左后侧落在头发、肩背和椅沿上，厅内反射光让正脸仍清楚，窗外保留层次。皮肤有轻微肤色差和正常细纹，不磨成蜡面。Claire发际有松散细发，针织上衣在托抱和腹部受压处形成真实褶皱；Ethan转头时西装领肩略受牵动；Sophie红裙的行走褶皱在落座后变为坐压褶皱。接触后的衣料、座垫和身体重量互相回应。\n\n镜头一，0.0至4.5秒。夫妻中景，坐姿眼睛高度，在座排侧正前方近距离固定，视野自然，不把人物缩进候机厅远景。\nClaire在画面右侧为主，从头顶取到大腿，孩子和托抱关系清楚；左缘仅保留Ethan靠近Claire的一部分脸、灰西装肩，以及拿手机的手。身后是原座椅背，左后远处透入窗光。\n开镜Claire已经低头哄孩子，脸上有只对孩子的柔和笑意。宝宝横靠怀里，头在画面右、臀腿在左，她自己的左前臂托住头颈与上背，大腿承托臀腿，宝宝口鼻露出。孩子轻轻扭动，她顺着动静小幅摇哄，右手轻拍侧背，很轻地唱：“Twinkle, twinkle, little star...” 随后顺着曲调轻哼。没有被宝宝遮住的胸腹仍保留参考里的下垂与松软体量。她以自然节奏眨眼，视线留在孩子脸上。Ethan舒舒服服靠着椅背，左手拿手机，右拇指划屏，继续看自己的内容。\n\n镜头二，4.5至6.5秒。硬切低机位局部近景，相机在通道外缘固定，取Sophie腰臀以下至鞋底与地面，头和上胸始终在画外。\nSophie侧身从画面右向左走过近前景，胸口和脚尖朝向行进方向，摄影机看见她左侧的裙缝与腰臀轮廓。高跟鞋交替落地，红裙随步子牵动。右手拉着箱杆，小箱沿地面跟在身后，左手拿着手机。较远处的夫妻仍在原席，Claire继续哄娃，Ethan原本仍在划屏。经过的人影在镜尾才进入他的余光。她继续向左席走，动作跨切镜延续。\n\n镜头三，6.5至11.0秒。硬切Ethan中近景，坐姿眼睛高度，在座排前方固定。他的脸、低于胸口的手机和右拇指同框，身后为中席椅背，画面左侧留出视线空间。\n本镜开始的0.7秒：人影掠过近前方，他划屏的手还没停，只随意抬眼朝左前方看一下，头几乎没动。这一眼只是看看谁经过。\n接下来的1.8秒：他确实把目光放回手机，接着读内容，右拇指划过一条，随后才停住。刚才看见的女人像是这时才在脑中对上。\n本镜最后的2.0秒：他再次抬头，这次是主动确认，头随眼睛转向左席前的Sophie，找到她的脸以后目光留下，拿手机的手放低，右拇指离开屏幕。他保持平常神情，以自然节奏眨眼，眼神始终有近处的人作落点。\n这段时间Sophie在画外继续走过左席外沿，把箱子拉到座排最左外侧停稳，转身背向座面，准备坐下。脚步与箱轮声随她走远，到停箱时结束。Claire在原席的轻哼和托抱持续。\n\n镜头四，11.0至13.5秒。硬切Sophie中景，在左席斜前方固定，画框按她坐稳后的头顶至大腿安排，保留座垫前缘与接触处；站立时头部暂在上沿外，随坐下进入画面。身后为左席椅背，外侧可见停好的箱杆。\n她已经对准座面，右手松开箱杆，双脚承重，屈髋屈膝坐下。臀部接触座垫后才把重量交给椅背，红裙在臀腿处压出褶皱，肩颈随着歇下来而松开。两膝自然略偏向通道，一侧前臂搭在外侧扶手，左手的手机暂放膝上。她舒服地进入自己的休息状态，身体有自然的不对称。Ethan在画外随她坐下稍降目光，仍看近旁的她；Claire的轻哼继续。\n\n镜头五，13.5至15.0秒。硬切Sophie胸上近景，座排前方固定，压简背景，身后仍是左席椅背和侧后窗光。\n她的左手仍把手机稳在左膝上，眼睛落向画外的屏幕，嘴角极轻地动了一下，像看到一条有趣的私人消息。头颈放松，披肩卷发自然贴着肩。她仍忙自己的事，没有朝任何人投来笑容。Claire的轻哼作为画外声连续。\n\n镜头六，15.0至16.5秒。硬切三人关系全景，摄影机在座排正前方的通道侧固定，以三把相邻座椅的总宽安排竖屏构图，上下允许露出地面和少量上方空间。优先读清左Sophie、中Ethan、右Claire抱娃，以及丈夫转向Sophie的关系。这个关系镜只持续1.5秒，其他镜头继续贴近人物。\n左席Sophie靠着椅背看手机；中席Ethan头偏向她，自己的手机闲在腿上方；右席Claire仍低头轻拍宝宝、顺着曲调哼歌。三个身体各在自己的座面内，各有具体的注意对象。宝宝慢慢安稳下来，Claire的摇哄幅度随之减小。画面让观众看清丈夫的脸朝向Sophie，窗户只在后方。\n\n镜头七，16.5至20.0秒。硬切Claire为主的双人中近景，摄影机移到座排前左侧的通道内，向右斜拍，保留足够正面角度，让Ethan不挡住Claire的脸。固定镜头。\nClaire占画面右侧，脸、宝宝和托抱的左臂清楚；左缘带Ethan的部分侧前脸与灰西装肩。Sophie朝通道侧的膝部红裙进入左下近层，只露少量红色和手机所在方向，不遮人物脸。背后仍可辨右席椅背。重点是读清妻子的反应，不强求极浅景深。\n本镜开始的0.8秒：孩子安稳了，她轻拍的手渐渐停成贴护，轻哼仍在。她顺势抬眼，先看左前下方刚坐下女人膝上的手机和红裙。\n接下来的1.3秒：她抬眼移到更近的Ethan侧脸，发现他的脸一直朝着Sophie。这个确认使哼声断在乐句中间，嘴角哄孩子的笑意慢慢收掉。他没有察觉。她以自然节奏眨眼，短暂停在他的脸上，难堪留在自己这里，托抱的手臂始终稳。\n本镜最后的1.4秒：她把目光放回孩子脸上，轻柔地贴护，又小声接上一句：“...how I wonder...” 声音比开头低，仍是唱给孩子听。结束时她低头照料，Ethan仍望着近旁Sophie，Sophie继续自己的手机。\n\n声音\n原生生成同一个候机厅的低声底噪，跨六次切镜连续。只由Claire一人发出温柔、带气声的英语摇篮曲与轻哼，其他人不跟唱、不对口型。从开场到末镜看清丈夫以前是同一条持续的哼唱，切到别人时作为画外声延续；发现后截停，回到宝宝时更小声续上。鞋跟、箱轮、停箱与落座衣料声随实际接触发生，音量不压过轻哼。没有其他对白、旁白、背景配乐、可辨识广播、字幕或可读屏幕文字。\n\n全局补充\n仅在4.5、6.5、11.0、13.5、15.0、16.5秒硬切，切镜不重演已完成动作。左席Sophie、中席Ethan、右席Claire抱娃。宝宝始终头右腿左，左前臂托头颈上背，大腿承臀腿，右手轻拍后贴护；不换抱姿，不悬空。Ethan左手手机，Sophie左手另一部手机。箱子停在左席最外侧。人物身体、宝宝、座垫、扶手、手机各自占有空间，坐下先接触再卸重，手在接触表面停住，不穿过人或家具。",
+        "--left",
+        "i1-e88b3718f1",
+        "--left",
+        "i2-e88b3718f1",
+        "--left",
+        "i3-e88b3718f1",
+        "--left",
+        "i4-e88b3718f1",
+        "--left",
+        "i5-e88b3718f1",
+        "--left",
+        "i6-e88b3718f1",
+        "--left",
+        "i7-e88b3718f1",
+        "--left",
+        "i8-e88b3718f1"
+      ],
+      "exitCode": 0
+    },
+    {
+      "executable": "libtv",
+      "args": [
+        "node",
+        "v-K8ewanqqRt",
+        "-p",
+        "72d93543931947a2971ff4f663c16f53"
+      ],
+      "exitCode": 0
+    },
+    {
+      "executable": "libtv",
+      "args": [
+        "node",
+        "i-JeR5zGWic3",
+        "-p",
+        "72d93543931947a2971ff4f663c16f53"
+      ],
+      "exitCode": 0
+    },
+    {
+      "executable": "libtv",
+      "args": [
+        "node",
+        "i-rgWVGRK3eH",
+        "-p",
+        "72d93543931947a2971ff4f663c16f53"
+      ],
+      "exitCode": 0
+    },
+    {
+      "executable": "libtv",
+      "args": [
+        "node",
+        "i-ETmLD0heqD",
+        "-p",
+        "72d93543931947a2971ff4f663c16f53"
+      ],
+      "exitCode": 0
+    },
+    {
+      "executable": "libtv",
+      "args": [
+        "node",
+        "i-Y5qrAGztK1",
+        "-p",
+        "72d93543931947a2971ff4f663c16f53"
+      ],
+      "exitCode": 1,
+      "failureClassification": "NETWORK_FAILURE",
+      "retryDelayMs": 1000
+    },
+    {
+      "executable": "libtv",
+      "args": [
+        "node",
+        "i-Y5qrAGztK1",
+        "-p",
+        "72d93543931947a2971ff4f663c16f53"
+      ],
+      "exitCode": 0
+    },
+    {
+      "executable": "libtv",
+      "args": [
+        "node",
+        "i-3YOPmkEaCs",
+        "-p",
+        "72d93543931947a2971ff4f663c16f53"
+      ],
+      "exitCode": 0
+    },
+    {
+      "executable": "libtv",
+      "args": [
+        "node",
+        "i-pf8gWbzzMa",
+        "-p",
+        "72d93543931947a2971ff4f663c16f53"
+      ],
+      "exitCode": 0
+    },
+    {
+      "executable": "libtv",
+      "args": [
+        "node",
+        "i-KWxDqKEHQU",
+        "-p",
+        "72d93543931947a2971ff4f663c16f53"
+      ],
+      "exitCode": 0
+    },
+    {
+      "executable": "libtv",
+      "args": [
+        "node",
+        "i-vQVnmdK4X8",
+        "-p",
+        "72d93543931947a2971ff4f663c16f53"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "sceneCheck": {
+    "promptScenes": [
+      "车内"
+    ],
+    "mediaDeclarations": [
+      {
+        "id": "claire-face-r8-cropfix",
+        "kind": "image",
+        "controlsScene": false,
+        "sceneHints": []
+      },
+      {
+        "id": "ethan-face-single-r6",
+        "kind": "image",
+        "controlsScene": false,
+        "sceneHints": []
+      },
+      {
+        "id": "ethan-front-single-r6",
+        "kind": "image",
+        "controlsScene": false,
+        "sceneHints": []
+      },
+      {
+        "id": "sophie-front-single-r6",
+        "kind": "image",
+        "controlsScene": false,
+        "sceneHints": []
+      },
+      {
+        "id": "claire-front-r8-cropfix",
+        "kind": "image",
+        "controlsScene": false,
+        "sceneHints": []
+      },
+      {
+        "id": "sophie-back-single-r6",
+        "kind": "image",
+        "controlsScene": false,
+        "sceneHints": []
+      },
+      {
+        "id": "airport-gate-r5",
+        "kind": "image",
+        "controlsScene": false,
+        "sceneHints": []
+      },
+      {
+        "id": "baby-visible-appearance-v1",
+        "kind": "image",
+        "controlsScene": false,
+        "sceneHints": []
+      }
+    ],
+    "sceneControllingMedia": [],
+    "warnings": [],
+    "lexicon": "transparent-keyword-v1"
+  },
+  "nodeKey": "v-K8ewanqqRt",
+  "taskId": null,
+  "paidGenerationTriggered": false,
+  "createdAt": "2026-11-05T06:09:00.437Z",
+  "updatedAt": "2026-11-05T06:11:06.961Z",
+  "verification": {
+    "checkedAt": "2026-11-05T06:11:06.961Z",
+    "diffs": [],
+    "snapshot": {
+      "model": "Seedance 2.5",
+      "modeType": "mixed2video",
+      "imageListOrder": [
+        "i-JeR5zGWic3",
+        "i-rgWVGRK3eH",
+        "i-ETmLD0heqD",
+        "i-Y5qrAGztK1",
+        "i-3YOPmkEaCs",
+        "i-pf8gWbzzMa",
+        "i-KWxDqKEHQU",
+        "i-vQVnmdK4X8"
+      ],
+      "settings": {
+        "ratio": "9:16",
+        "ratio_auto": "9:16",
+        "resolution": "480p",
+        "duration": 20,
+        "duration_auto": 20,
+        "enableSound": "on",
+        "count": 1,
+        "extendPrompt": null,
+        "multi_shots": false
+      },
+      "mixedList": [
+        {
+          "label": "i1-e88b3718f1",
+          "mediaType": "image",
+          "nodeId": "i-JeR5zGWic3"
+        },
+        {
+          "label": "i2-e88b3718f1",
+          "mediaType": "image",
+          "nodeId": "i-rgWVGRK3eH"
+        },
+        {
+          "label": "i3-e88b3718f1",
+          "mediaType": "image",
+          "nodeId": "i-ETmLD0heqD"
+        },
+        {
+          "label": "i4-e88b3718f1",
+          "mediaType": "image",
+          "nodeId": "i-Y5qrAGztK1"
+        },
+        {
+          "label": "i5-e88b3718f1",
+          "mediaType": "image",
+          "nodeId": "i-3YOPmkEaCs"
+        },
+        {
+          "label": "i6-e88b3718f1",
+          "mediaType": "image",
+          "nodeId": "i-pf8gWbzzMa"
+        },
+        {
+          "label": "i7-e88b3718f1",
+          "mediaType": "image",
+          "nodeId": "i-KWxDqKEHQU"
+        },
+        {
+          "label": "i8-e88b3718f1",
+          "mediaType": "image",
+          "nodeId": "i-vQVnmdK4X8"
+        }
+      ]
+    },
+    "referenceRegistration": {
+      "status": "NOT_APPLICABLE",
+      "pending": [],
+      "contentRejectionConfirmed": false
+    }
+  },
+  "completedAt": "2026-11-05T06:11:06.961Z"
+}

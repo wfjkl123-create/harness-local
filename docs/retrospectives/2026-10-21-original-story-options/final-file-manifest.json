@@ -1,0 +1,77 @@
+[
+  {
+    "path": "AGENTS.md",
+    "sha256": "2941e4b875d33fcf30e2986dcb81cd2233baea1474411e0dd84fbbf0dde124cf",
+    "bytes": 6297
+  },
+  {
+    "path": "src/cli.js",
+    "sha256": "d0e46fd37fe281ed0fa7053e8cebcb060a4f831f20d0e2d1ace417d817d797c8",
+    "bytes": 18152
+  },
+  {
+    "path": "src/services/video-intake-service.js",
+    "sha256": "5c9f4d03404a5e9ad8c74d97f5f00ef8f1512205c0b6ef8dce04353e0640100c",
+    "bytes": 20026
+  },
+  {
+    "path": "src/domain/original-story-options.js",
+    "sha256": "f049efad2d7529eb383705fb3915da07a30bfade3aad19b63fec565288f1fff1",
+    "bytes": 3749
+  },
+  {
+    "path": "src/commands/original-story-options.js",
+    "sha256": "8842a34b8f0f0f4b9f78b65a6246a6df9b7c92584fbda3210d42afed56c1495c",
+    "bytes": 1713
+  },
+  {
+    "path": "knowledge/original-story/README.md",
+    "sha256": "bbb16a1bfda707185d7b07b043764e636e2b8175ddd8d7ed09186996e43528ed",
+    "bytes": 5159
+  },
+  {
+    "path": "knowledge/original-story/character-realism.md",
+    "sha256": "d9b00630b3377cf9658b7db794fa44b35e71fe8fb0ddc7d0520cbc4cf4523606",
+    "bytes": 3852
+  },
+  {
+    "path": "knowledge/original-story/scene-realism.md",
+    "sha256": "fe92691d7049d12c5dd8f9375da1988763015f92a084207a9d7a38e9900b1137",
+    "bytes": 2395
+  },
+  {
+    "path": "knowledge/original-story/segment-continuity.md",
+    "sha256": "4a87d6c399ec712fd721939c62afc94061d956f4c74621b36b812ae4d39a4117",
+    "bytes": 3508
+  },
+  {
+    "path": "templates/original-story/selection.json",
+    "sha256": "4c5908ae9abff24ba7ed49e025632fa06730d130bb0525651974e8384b023314",
+    "bytes": 112
+  },
+  {
+    "path": "templates/original-story/character-asset-card.json",
+    "sha256": "3da9a66bf6a98a53c4daa6a386746ea2a35ca02e2262e214c9f2d075ede7943a",
+    "bytes": 767
+  },
+  {
+    "path": "templates/original-story/scene-asset-card.json",
+    "sha256": "55603d059863a5ac48ef7066e9b673694412935f7fc9ec4318c37e08e05e4673",
+    "bytes": 501
+  },
+  {
+    "path": "templates/original-story/continuity-card.json",
+    "sha256": "3548487ec1406dafa333c2aed75c8480cb069ad1a614894f3fcbea1299506026",
+    "bytes": 520
+  },
+  {
+    "path": "tests/domain/original-story-options.test.js",
+    "sha256": "d62e70fa2798419e56b89e5352f734c10d1c3812a3ac443f5e4ecb4586b7906b",
+    "bytes": 4334
+  },
+  {
+    "path": "tests/commands/original-story-options.test.js",
+    "sha256": "ebf550ceb1ac02f96c2f6667545a7fea43c145009c06429920aa713b111168a2",
+    "bytes": 3860
+  }
+]

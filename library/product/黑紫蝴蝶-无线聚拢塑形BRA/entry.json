@@ -1,0 +1,57 @@
+{
+  "kind": "product",
+  "kindLabel": "产品",
+  "name": "黑紫蝴蝶-无线聚拢塑形BRA",
+  "files": [
+    {
+      "file": "黑紫蝴蝶-产品卡-三视图.jpg",
+      "sha256": "15243fbf3d98474fc267ad9d5de99e0ef6416201bd4a83546aec9f6ae67fd4eb",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\无线聚拢塑形BRA-复刻-20261122\\work\\assets\\黑紫蝴蝶-产品卡-三视图.jpg",
+      "project": null,
+      "addedAt": "2026-11-23T07:04:25.482Z"
+    },
+    {
+      "file": "黑紫蝴蝶-front.png",
+      "sha256": "4fe9fc83c920042bd167ac1253fb30e30f0668c8dec7d4d9cab6f71148b91b08",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\无线聚拢塑形BRA-复刻-20261122\\work\\assets\\黑紫蝴蝶-front.png",
+      "project": null,
+      "addedAt": "2026-11-23T07:04:25.502Z"
+    },
+    {
+      "file": "黑紫蝴蝶-side.png",
+      "sha256": "5c97c0c128a21a34a68fd3b3bfd14e6775b85bc6ffb42e661f8ba9d3db50bed6",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\无线聚拢塑形BRA-复刻-20261122\\work\\assets\\黑紫蝴蝶-side.png",
+      "project": null,
+      "addedAt": "2026-11-23T07:04:25.516Z"
+    },
+    {
+      "file": "黑紫蝴蝶-back.png",
+      "sha256": "9c1cb2e45bc22627f4375dbcf8d891fbf55004d58b459c4031920a1a2277cac0",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\无线聚拢塑形BRA-复刻-20261122\\work\\assets\\黑紫蝴蝶-back.png",
+      "project": null,
+      "addedAt": "2026-11-23T07:04:25.531Z"
+    },
+    {
+      "file": "image (6).png",
+      "sha256": "b9de0fdd5c7e0960171bebd3a91bd7cb263e07a13165dc72604f3fecb28a1115",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\无线聚拢塑形BRA-复刻-20261122\\inputs\\原图\\image (6).png",
+      "project": null,
+      "addedAt": "2026-11-23T07:04:25.541Z"
+    },
+    {
+      "file": "image (7).png",
+      "sha256": "02b1ab6593c0151cd039df16345e146ec54e06e5867921ab543fb68d9df51952",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\无线聚拢塑形BRA-复刻-20261122\\inputs\\原图\\image (7).png",
+      "project": null,
+      "addedAt": "2026-11-23T07:04:25.549Z"
+    }
+  ],
+  "notes": [
+    {
+      "note": "黑底紫蝴蝶+粉花薄荷叶+白点+淡紫蝴蝶结，无钢圈模压杯深V，背后三排扣（钩扣细节核对过，和实物一致）。三视图由 Nano Banana Pro 按用户实物图重生成（2026-11-22，复刻#1）；侧面形状参考 library 普通内衣-紫蝴蝶（同版型、印花不同，那款是白花）。注意：生成的背面翼片比实物略高，实物背翼是低U形——背面镜头以实物背面图(image 7)为准。复刻#1、#4 共用。",
+      "project": null,
+      "at": "2026-11-23T07:04:25.549Z"
+    }
+  ],
+  "tags": []
+}

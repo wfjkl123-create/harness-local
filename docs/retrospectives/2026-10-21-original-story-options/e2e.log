@@ -1,0 +1,58 @@
+
+> test:e2e
+> node --test tests/e2e/*.test.js
+
+✔ failure replay: missing project asset stops manifest compilation (1.884833ms)
+✔ failure replay: rejected segment asset never becomes a downstream input (0.234166ms)
+✔ failure replay: RunningHub authentication failure is classified and preserved (15.77475ms)
+✔ failure replay: bounded polling exhaustion stops instead of looping forever (1.5055ms)
+✔ failure replay: submitted taskId is durable and resume never submits a second task (599.556875ms)
+✔ provider observation preserves download failure and does not make optional extraction a business failure (1035.928709ms)
+✔ failure replay: paid approval becomes invalid when an approved input changes (340.2395ms)
+✔ failure replay: standard model entitlement is checked before consuming paid approval (300.217292ms)
+✔ failure replay: LibTV dry-run persists the exact official-CLI contract used by its plan (322.466ms)
+✔ failure replay: LibTV batch approval and external audit derive only the same canvas-bound fingerprint (391.865ms)
+✔ failure replay: explicit human GPT fallback binds the exact LibTV fingerprint and never grants retries (318.447083ms)
+✔ failure replay: paid approval ignores exFAT AppleDouble run metadata (241.318125ms)
+✔ failure replay: concurrent live calls share one submit owner and submit exactly once (452.761209ms)
+✔ failure replay: paid claim journal recovers a crash between run and approval writes without a second owner (257.992458ms)
+✔ failure replay: uncertain submit is never retried and human reconcile attaches the verified taskId (494.720667ms)
+✔ failure replay: explicit RunningHub FAILED is terminal while timeout remains resumable (311.804084ms)
+✔ failure replay: a new paid approval is blocked until human confirms the uncertain run was not submitted (374.62475ms)
+✔ failure replay: resume refuses terminal generation runs (287.840583ms)
+✔ failure replay: an unapproved video cannot produce handoff evidence (17.752875ms)
+✔ failure replay: candidate rule cannot become hard without verified repair review (10.480667ms)
+✔ operator contract exposes exact e2e verification scripts and runnable gates (1.367833ms)
+✔ failure replay: LibTV live refuses to regenerate a manifest with no pending targets (1.208375ms)
+✔ failure replay: LibTV live rejects a forged manifest review binding (63.611791ms)
+✔ failure replay: asset manifest review journal rolls forward after each cross-file crash (183.66425ms)
+✔ failure replay: LibTV live rejects a source changed after manifest approval (117.86625ms)
+✔ failure replay: LibTV live rejects a prompt changed after manifest approval (83.906833ms)
+✔ failure replay: concurrent LibTV live calls have one owner and one remote create (99.06775ms)
+✔ failure replay: LibTV failure evidence and thrown errors never retain stderr secrets or URLs (182.67975ms)
+✔ failure replay: a crash after LibTV ownership claim blocks replay until human reconciliation (85.128792ms)
+✔ failure replay: LibTV dry-run rejects an escaping prompt id before reading outside the project (37.7915ms)
+✔ completes the two-segment pilot dry-run through every human gate (2384.15425ms)
+✔ LibTV live bridge uses only official CLI argument arrays and preserves run evidence (34.29425ms)
+✔ public CLI persists intake and segmentation and performs a network-free video preflight (4559.578334ms)
+✔ human-reviewed requirements manifest generates only pending segment assets and recompiles locked results (81.571542ms)
+✔ public CLI prepares both plans before one human checkpoint and never grants paid approval (4150.943792ms)
+✔ Studio shows both planning versions and one approval locks the pair without video submission (2712.558208ms)
+✔ Studio artifact edit HTTP contract enforces read/save/preview/apply and CSRF (513.486959ms)
+✔ Studio mechanical endpoint cuts, compiles, and stops before paid LibTV generation (1540.200333ms)
+✔ Studio first intake enters lightweight creation with no extra profile or story interview (586.227917ms)
+✔ Studio team links isolate projects, bind CSRF to sessions, and preserve owner visibility (615.025459ms)
+✔ Studio serves layered video acceptance evidence for a video segment artifact (968.788833ms)
+✔ Studio rejects old video payment and resume routes without consuming approvals or queueing provider work (460.479375ms)
+✔ Studio exposes workflow routes, switches to simple_remake, and skips hand-written source facts (611.169042ms)
+✔ simple_remake auto Gate 2 supports long projects by splitting fixed source-aligned windows (5821.047167ms)
+✔ lost intake response can replay the staged source without duplicating references (561.248ms)
+✔ Studio change requests bind project and current preview without implicit execution (415.318042ms)
+ℹ tests 46
+ℹ suites 0
+ℹ pass 46
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7534.78425

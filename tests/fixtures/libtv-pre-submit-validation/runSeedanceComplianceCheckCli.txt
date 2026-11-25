@@ -1,0 +1,50 @@
+async function runSeedanceComplianceCheckCli(items) {
+  if (items.length === 0) {
+    return { allPassed: true, assetIdMap: /* @__PURE__ */ new Map(), exemptNodeIds: /* @__PURE__ */ new Set() };
+  }
+  const createResults = await Promise.all(
+    items.map((item) => createThirdAssetCli({ assetUrl: item.url, assetType: item.assetType }).catch(() => void 0))
+  );
+  const pendingMap = /* @__PURE__ */ new Map();
+  const pendingTypeMap = /* @__PURE__ */ new Map();
+  const failedNodeIds = /* @__PURE__ */ new Set();
+  for (let i2 = 0; i2 < items.length; i2++) {
+    const created = createResults[i2];
+    if (created?.uuid) {
+      pendingMap.set(created.uuid, items[i2].nodeId);
+      pendingTypeMap.set(created.uuid, items[i2].assetType);
+    } else {
+      failedNodeIds.add(items[i2].nodeId);
+    }
+  }
+  if (pendingMap.size === 0) {
+    return { allPassed: false, assetIdMap: /* @__PURE__ */ new Map(), exemptNodeIds: /* @__PURE__ */ new Set() };
+  }
+  const pollResults = await pollComplianceUntilDoneCli([...pendingMap.keys()]);
+  const assetIdMap = /* @__PURE__ */ new Map();
+  const exemptNodeIds = /* @__PURE__ */ new Set();
+  for (const [uuid, result] of pollResults) {
+    const nodeId = pendingMap.get(uuid);
+    if (!nodeId) {
+      continue;
+    }
+    if (result.status === 1 && result.assetId) {
+      assetIdMap.set(nodeId, result.assetId);
+    } else if (result.status === 1 && result.exempt && pendingTypeMap.get(uuid) === "image") {
+      exemptNodeIds.add(nodeId);
+    } else {
+      failedNodeIds.add(nodeId);
+    }
+  }
+  for (const [uuid, nodeId] of pendingMap) {
+    if (!pollResults.has(uuid)) {
+      failedNodeIds.add(nodeId);
+    }
+  }
+  const batchHasFailure = failedNodeIds.size > 0;
+  return {
+    allPassed: !batchHasFailure,
+    assetIdMap,
+    exemptNodeIds: batchHasFailure ? /* @__PURE__ */ new Set() : exemptNodeIds
+  };
+}

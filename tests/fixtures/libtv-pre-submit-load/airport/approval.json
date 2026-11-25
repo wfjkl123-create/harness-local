@@ -1,0 +1,380 @@
+{
+  "id": "review-7f1a3f9e-ab62-4144-84c9-4ef57aa322b3",
+  "kind": "paid_generation_approval",
+  "actor": "human",
+  "operatorId": null,
+  "decision": "approved",
+  "segmentId": "segment-001-seedance25-20s-v1",
+  "preflightId": "preflight-61ca7b88-b108-47f1-96fb-8c0eb9ae4257",
+  "fingerprint": {
+    "executionUnitId": "segment-001-seedance25-20s-v1",
+    "segmentId": "segment-001-seedance25-20s-v1",
+    "generationContract": {
+      "executionRequirements": {
+        "projectId": "airport-posture-overseas-42s-20261101",
+        "scopeId": "segment-001-seedance25-20s-v1",
+        "executionRequirementOverrides": {}
+      },
+      "provider": "libtv",
+      "transport": "official_cli",
+      "projectUuid": "72d93543931947a2971ff4f663c16f53",
+      "nodeName": "seg1-20s-seven-shot-v17-seedance25",
+      "model": "Seedance 2.5",
+      "modeType": "mixed2video",
+      "request": {
+        "duration": 20,
+        "ratio": "9:16",
+        "resolution": "480p",
+        "enableSound": true,
+        "count": 1,
+        "searchEnabled": 0,
+        "autoCompliance": true
+      }
+    },
+    "executionControlContract": {
+      "version": 1,
+      "plannedShotCount": 7,
+      "generatedUnitShotCount": 7,
+      "executionUnitStrategy": "prompt_multi_shot",
+      "requiresIndependentShotControl": false,
+      "platformCapability": {
+        "surface": "LibTV official CLI",
+        "profileId": "star-video2.5-standard",
+        "parameter": "multi_shots",
+        "exposed": false,
+        "enabled": false,
+        "evidence": "Current Seedance 2.5 model schema does not expose multi_shots; seven shots and six cuts are directed in the prompt. Snapshot: planning/director-sheet-seg1-20s/recovery-proposal/seedance25-current.json"
+      }
+    },
+    "packagePath": "prompts/segment-001-seedance25-20s-v1/seedance25-standard-package.json",
+    "packageSha256": "adce1c17dda1c833e418d004366481f45a41604d215b09d88689cd3af1258e7d",
+    "sourcePromptPath": "prompts/segment-001/canonical-source-v17.txt",
+    "sourcePromptSha256": "84a113395c4afb317ccd128e4d9fdf50e12b5b8a15366de2ba9775adfbf86b2f",
+    "executionPromptPath": "prompts/segment-001-seedance25-20s-v1/execution-prompt.txt",
+    "executionPromptSha256": "7b10e3e1018c9773d65aab4a3efcff3c5c4b5fb656427085e645586b80b94eae",
+    "dualSourceVerification": {
+      "path": "planning/director-sheet-seg1-20s/production/dual-source-v17.json",
+      "sha256": "888d5b8b562df3b3e983058b70cf3ffa479e91ea0c49cb9423b8d2715fb16c88"
+    },
+    "inputMedia": {
+      "images": [
+        {
+          "id": "claire-face-r8-cropfix",
+          "path": "assets/claire-accepted-r8-cropfix/claire-face-r8-cropfix.png",
+          "sha256": "b5fff9b4823b8911715930133a1f907804fcf9a30b268a775111c3371df6a033"
+        },
+        {
+          "id": "ethan-face-single-r6",
+          "path": "assets/three-view-r6/ethan-face-single-r6/ethan-face-single-r6.png",
+          "sha256": "5f2b9bec23455914a4da0c4df6edc25da79e26dab9ee72e827f740d671b7aded"
+        },
+        {
+          "id": "ethan-front-single-r6",
+          "path": "assets/three-view-r6/ethan-front-single-r6/ethan-front-single-r6.png",
+          "sha256": "c7177842087b3bfd7819de4a3051857feb9fe8dad5692debed0732cf945fdd97"
+        },
+        {
+          "id": "sophie-front-single-r6",
+          "path": "assets/three-view-r6/sophie-front-single-r6/sophie-front-single-r6.png",
+          "sha256": "a777f4d97abff42911c600778bdb1796e5522452215d9793955b95c21346fec7"
+        },
+        {
+          "id": "claire-front-r8-cropfix",
+          "path": "assets/claire-accepted-r8-cropfix/claire-front-r8-cropfix.png",
+          "sha256": "d676e46e54a1c9e5a9e2e0e37cbb219f8e84b80c7f1d76eabb077b6cd5e5852d"
+        },
+        {
+          "id": "sophie-back-single-r6",
+          "path": "assets/three-view-r6/sophie-back-single-r6/sophie-back-single-r6.png",
+          "sha256": "a9cf127aed174e947bd34646e88d10b58fbd8ba04ef8680f38308d64f0d17d8e"
+        },
+        {
+          "id": "airport-gate-r5",
+          "path": "assets/standalone-r5/airport-gate-r5/airport-gate-r5.png",
+          "sha256": "ad8362f9fc4fdfc40a9841d8d561addca632a3c3015b075ef72bf3f3df723316"
+        },
+        {
+          "id": "baby-visible-appearance-v1",
+          "path": "assets/batch2/baby-stroller-v1/baby-stroller-v1.png",
+          "sha256": "91f2e2643130cd216c99d287d87f0a8a75806d906c3d1abbc8e7532a8c19e690"
+        }
+      ],
+      "videos": [],
+      "audio": []
+    },
+    "sha256": "e88b3718f1b11483b9571a73d44cc4e841ea27674e382f813ceecfe2f0dbcee4",
+    "promptSha256": "7b10e3e1018c9773d65aab4a3efcff3c5c4b5fb656427085e645586b80b94eae",
+    "promptPath": "prompts/segment-001-seedance25-20s-v1/execution-prompt.txt",
+    "thirdPartyPromptAudit": {
+      "id": "third-party-prompt-audit-segment-001-seedance25-20s-v1-v1-d54da2783366",
+      "revision": 1,
+      "auditSha256": "a9e5adade23e9f301a454347167615f0b5645b18513578b0ccf2c342124654e5",
+      "provider": "openai",
+      "model": "gpt-6",
+      "sessionId": "/root/compiled_v17_purity_audit",
+      "reportPath": "reviews/third-party-prompt-audits/delegated-gpt-prompt-audit-9035d3b4-e653-4fed-82a3-479a33fc049b.provider.json",
+      "reportSha256": "263813d9938d76400621de9c084e1a98cc3f776a7d84739a7be4937f35dd8072",
+      "contextMode": "isolated_prompt_bundle",
+      "reviewedAt": "2026-11-05T06:08:41.153Z"
+    }
+  },
+  "note": "用户在已展示并批准的同一节点上要求“再继续做呀！我靠，我不要搞得说一个连接问题，你自己重试呀！”。仅重试节点 v-K8ewanqqRt，指纹 e88b3718f1b11483b9571a73d44cc4e841ea27674e382f813ceecfe2f0dbcee4 一次。此前 libtv-video-037d307b-e5c1-4ffc-9702-686c9ec8a72a 已经原始诊断及独立控制流证据确认为提交前失败，旧批准保持消耗。证据：planning/director-sheet-seg1-20s/production/submission-v17-failure-evidence/retry-human-authorization.json。不改变素材、提示词或参数，不自动付费重试。",
+  "executor": "libtv",
+  "libtvProjectUuid": "72d93543931947a2971ff4f663c16f53",
+  "nodeName": "seg1-20s-seven-shot-v17-seedance25",
+  "maxPaidAttempts": 1,
+  "executionControlEvidence": {
+    "kind": "execution_control_not_required",
+    "strategy": "prompt_multi_shot",
+    "fingerprintSha256": "e88b3718f1b11483b9571a73d44cc4e841ea27674e382f813ceecfe2f0dbcee4",
+    "sha256": "ab5b98b24e0abfbd87e290068ae8ef9cc82a6813cc5e4a2cd4064f106a13b423"
+  },
+  "consumedByRunId": "libtv-video-cfde7cd0-ebe5-4f86-85d6-0d3977d84563",
+  "consumedAt": "2026-11-05T06:56:18.690Z",
+  "createdAt": "2026-11-05T06:49:24.809Z",
+  "preparedNodeKey": "v-K8ewanqqRt",
+  "canvasPreparationRunId": "libtv-canvas-prep-b00aa268-768f-4969-89de-c2c08e5d7113",
+  "preparedNodeBoundAt": "2026-11-05T06:55:36.308Z",
+  "preparedNodeBindingEvidence": {
+    "commands": [
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "v-K8ewanqqRt",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-JeR5zGWic3",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-rgWVGRK3eH",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-ETmLD0heqD",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-Y5qrAGztK1",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-3YOPmkEaCs",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-pf8gWbzzMa",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-KWxDqKEHQU",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-vQVnmdK4X8",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-JeR5zGWic3",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-rgWVGRK3eH",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-ETmLD0heqD",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-Y5qrAGztK1",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-3YOPmkEaCs",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-pf8gWbzzMa",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-KWxDqKEHQU",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      },
+      {
+        "executable": "libtv",
+        "args": [
+          "node",
+          "i-vQVnmdK4X8",
+          "-p",
+          "72d93543931947a2971ff4f663c16f53"
+        ],
+        "exitCode": 0
+      }
+    ],
+    "snapshot": {
+      "model": "Seedance 2.5",
+      "modeType": "mixed2video",
+      "imageListOrder": [
+        "i-JeR5zGWic3",
+        "i-rgWVGRK3eH",
+        "i-ETmLD0heqD",
+        "i-Y5qrAGztK1",
+        "i-3YOPmkEaCs",
+        "i-pf8gWbzzMa",
+        "i-KWxDqKEHQU",
+        "i-vQVnmdK4X8"
+      ],
+      "settings": {
+        "ratio": "9:16",
+        "ratio_auto": "9:16",
+        "resolution": "480p",
+        "duration": 20,
+        "duration_auto": 20,
+        "enableSound": "on",
+        "count": 1,
+        "extendPrompt": null,
+        "multi_shots": false
+      },
+      "mixedList": [
+        {
+          "label": "i1-e88b3718f1",
+          "mediaType": "image",
+          "nodeId": "i-JeR5zGWic3"
+        },
+        {
+          "label": "i2-e88b3718f1",
+          "mediaType": "image",
+          "nodeId": "i-rgWVGRK3eH"
+        },
+        {
+          "label": "i3-e88b3718f1",
+          "mediaType": "image",
+          "nodeId": "i-ETmLD0heqD"
+        },
+        {
+          "label": "i4-e88b3718f1",
+          "mediaType": "image",
+          "nodeId": "i-Y5qrAGztK1"
+        },
+        {
+          "label": "i5-e88b3718f1",
+          "mediaType": "image",
+          "nodeId": "i-3YOPmkEaCs"
+        },
+        {
+          "label": "i6-e88b3718f1",
+          "mediaType": "image",
+          "nodeId": "i-pf8gWbzzMa"
+        },
+        {
+          "label": "i7-e88b3718f1",
+          "mediaType": "image",
+          "nodeId": "i-KWxDqKEHQU"
+        },
+        {
+          "label": "i8-e88b3718f1",
+          "mediaType": "image",
+          "nodeId": "i-vQVnmdK4X8"
+        }
+      ]
+    },
+    "previousApprovalPath": "reviews/.node-binding-history/review-7f1a3f9e-ab62-4144-84c9-4ef57aa322b3-6a13baf7-c50d-4b55-9d58-6a37ecf695a8.json"
+  }
+}

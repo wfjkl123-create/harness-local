@@ -1,0 +1,34 @@
+{
+  "kind": "product",
+  "kindLabel": "产品",
+  "name": "蝴蝶印花无钢圈BRA",
+  "files": [
+    {
+      "file": "image (22).png",
+      "sha256": "b9de0fdd5c7e0960171bebd3a91bd7cb263e07a13165dc72604f3fecb28a1115",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\1117蝴蝶款-复刻-20261122\\inputs\\image (22).png",
+      "project": null,
+      "addedAt": "2026-11-23T07:09:43.822Z"
+    },
+    {
+      "file": "image (23).png",
+      "sha256": "02b1ab6593c0151cd039df16345e146ec54e06e5867921ab543fb68d9df51952",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\1117蝴蝶款-复刻-20261122\\inputs\\image (23).png",
+      "project": null,
+      "addedAt": "2026-11-23T07:09:44.222Z"
+    }
+  ],
+  "notes": [
+    {
+      "note": "黑底紫蝴蝶小花印花，无钢圈，三排扣；正面人台图；用户给复刻#1/#4 的产品图",
+      "project": null,
+      "at": "2026-11-23T07:09:43.822Z"
+    },
+    {
+      "note": "背面人台图（三排扣）",
+      "project": null,
+      "at": "2026-11-23T07:09:44.222Z"
+    }
+  ],
+  "tags": []
+}

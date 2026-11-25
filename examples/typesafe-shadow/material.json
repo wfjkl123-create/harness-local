@@ -1,0 +1,39 @@
+{
+  "item": {
+    "title": "七档调节扣塑形内衣素材",
+    "summary": "一条短视频展示模特从第三档调到第六档，腰腹收束更明显。记录含来源链接、发布时间和可播放视频，但没有成交数据。",
+    "source": "蝉妈妈素材页",
+    "publishedAt": "2026-09-18T08:00:00+08:00",
+    "metrics": { "likes": 1680, "plays": 92800 },
+    "claims": [
+      {
+        "id": "adjustment_action",
+        "text": "视频展示模特把调节扣从第三档调到第六档。",
+        "evidenceRefs": ["video_observation"]
+      },
+      {
+        "id": "visible_shaping",
+        "text": "调节后腰腹收束比调节前更明显。",
+        "evidenceRefs": ["video_observation"]
+      }
+    ],
+    "evidence": [
+      {
+        "id": "video_observation",
+        "type": "playable_source_video",
+        "sourceLocator": "00:02.1-00:05.8",
+        "observation": "读回画面显示右手将扣位从第三档移动到第六档；动作完成后正面腰腹轮廓比动作前更收紧。",
+        "readbackStatus": "verified"
+      }
+    ]
+  },
+  "policy": {
+    "topic": "内衣、塑形衣、可观察产品功能和可复刻短视频创意",
+    "audience": "千川广告素材研究与创意团队",
+    "acceptanceNotes": "保留来源与指标；本条没有提出成交结论，不能自行补出销量或转化判断。"
+  },
+  "existingItems": [
+    { "title": "普通无痕文胸展示", "summary": "静态展示无痕面料，没有调节动作。" },
+    { "title": "四排扣收腹衣", "summary": "展示四排扣，但没有逐档调节对比。" }
+  ]
+}

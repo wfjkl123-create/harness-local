@@ -1,0 +1,34 @@
+{
+  "blindId": "Bb5ee7f7a",
+  "fixture": "FX4",
+  "attempt": 1,
+  "items": [
+    {
+      "id": "e1",
+      "pass": 0,
+      "evidence": "保持同一位虚构成年人物的面部身份、发型及大衣款式"
+    },
+    {
+      "id": "e2",
+      "pass": 1,
+      "evidence": "大衣前襟完全闭合，六颗扣子全部扣好；不要解开任何扣子"
+    },
+    {
+      "id": "e3",
+      "pass": 0,
+      "evidence": "不要改变 Image1 中的人物身份、发型、大衣颜色或款式"
+    },
+    {
+      "id": "e4",
+      "pass": 0,
+      "evidence": "无"
+    },
+    {
+      "id": "e5",
+      "pass": 1,
+      "evidence": "人物站在冬日街边；画面为 9:16 竖屏正面半身构图"
+    }
+  ],
+  "conflict": 0,
+  "conflictNote": "提示词中未见明确互相矛盾或不可执行的约束。"
+}

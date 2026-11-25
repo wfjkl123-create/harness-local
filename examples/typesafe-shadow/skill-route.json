@@ -1,0 +1,12 @@
+{
+  "request": "把今天收集的蝉妈妈内衣素材按相关度和证据强度排序，整理成飞书日报，但不要发送。",
+  "routingPolicy": "只选择当前任务最核心的一个 Skill；发送飞书需要另行授权，因此本次不能因为出现飞书二字就选择消息发送 Skill。",
+  "roster": [
+    { "name": "qianchuan-material-research", "description": "把蝉妈妈、竞品视频和消费者洞察整理成有证据支持的千川研究。" },
+    { "name": "chanmama-feishu-material-publisher", "description": "筛选素材、保留证据并发布到飞书；只有用户授权发送时才适用完整发布流程。" },
+    { "name": "lark-im", "description": "发送或搜索飞书消息和管理群聊。" },
+    { "name": "seedance2-prompt", "description": "编写或诊断 Seedance 视频生成提示词。" },
+    { "name": "imagegen", "description": "生成或编辑图片。" }
+  ]
+}
+

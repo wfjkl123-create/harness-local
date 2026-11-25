@@ -1,0 +1,11 @@
+{
+  "id": "review-63999b84-2ec3-4841-8c8f-45fc4b0cc4b3",
+  "artifactId": "scene-garment-factory-v1",
+  "decision": "approved",
+  "note": "用户在当前对话选择A，批准Gate 3 v3的33项最终资产；不授权视频生成、上传、付费、自动重试、发布或投放",
+  "correction": null,
+  "createdAt": "2026-08-18T01:14:49.266Z",
+  "actor": "human",
+  "submittedArtifactSha256": "7bc96137fe7c6b4d0e90a83bc17d937ee3c2ef602bb186d2ed639b7581928be6",
+  "artifactSha256": "7bc96137fe7c6b4d0e90a83bc17d937ee3c2ef602bb186d2ed639b7581928be6"
+}

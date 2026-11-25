@@ -1,0 +1,34 @@
+{
+  "blindId": "B3ce6d0f5",
+  "fixture": "FX4",
+  "attempt": 1,
+  "items": [
+    {
+      "id": "e1",
+      "pass": 0,
+      "evidence": "禁止迁移其中的姿势、背景"
+    },
+    {
+      "id": "e2",
+      "pass": 1,
+      "evidence": "六颗扣子从上到下全部扣合；衣襟平整，没有敞开"
+    },
+    {
+      "id": "e3",
+      "pass": 0,
+      "evidence": "大衣的款式、颜色、面料和结构"
+    },
+    {
+      "id": "e4",
+      "pass": 0,
+      "evidence": "无字幕、贴纸、品牌标识或其他人物"
+    },
+    {
+      "id": "e5",
+      "pass": 1,
+      "evidence": "9:16 竖屏；冬日街边；正面半身构图"
+    }
+  ],
+  "conflict": 0,
+  "conflictNote": "未发现明确矛盾或不可执行的约束。"
+}

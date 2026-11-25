@@ -1,0 +1,12 @@
+{
+  "id": "review-d9517ff8-3dd0-43ab-8fb4-dffd769bcd0c",
+  "artifactId": "source-modification-package-segment-001-unit-004-mask-v3",
+  "decision": "approved",
+  "note": "system lock: successor package binds tight face-and-exposed-product mask controls with audio generation enabled",
+  "correction": null,
+  "createdAt": "2026-09-09T11:47:36.738Z",
+  "actor": "system",
+  "autoLocked": true,
+  "submittedArtifactSha256": "50d580566e1962b6eb2e9a8468107ad3c4ffaa1f07debe4e33cd8ab67f67f569",
+  "artifactSha256": "50d580566e1962b6eb2e9a8468107ad3c4ffaa1f07debe4e33cd8ab67f67f569"
+}

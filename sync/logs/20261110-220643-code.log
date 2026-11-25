@@ -1,0 +1,303 @@
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, November 10, 2026 10:06:43 PM
+   Source : Z:\-harness\src\
+     Dest : C:\Users\wangfan\harness-local\src\
+
+    Files : *.*
+	    
+Exc Files : .DS_Store
+	    ._*
+	    
+  Options : *.* /NDL /S /E /DCOPY:DA /COPY:DAT /NP /XO /R:5 /W:3 
+
+------------------------------------------------------------------------------
+
+2026/11/10 22:06:43 ERROR 267 (0x0000010B) Accessing Source Directory Z:\-harness\src\
+The directory name is invalid.
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, November 10, 2026 10:06:43 PM
+   Source : Z:\-harness\schemas\
+     Dest : C:\Users\wangfan\harness-local\schemas\
+
+    Files : *.*
+	    
+Exc Files : .DS_Store
+	    ._*
+	    
+  Options : *.* /NDL /S /E /DCOPY:DA /COPY:DAT /NP /XO /R:5 /W:3 
+
+------------------------------------------------------------------------------
+
+2026/11/10 22:06:43 ERROR 267 (0x0000010B) Accessing Source Directory Z:\-harness\schemas\
+The directory name is invalid.
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, November 10, 2026 10:06:43 PM
+   Source : Z:\-harness\templates\
+     Dest : C:\Users\wangfan\harness-local\templates\
+
+    Files : *.*
+	    
+Exc Files : .DS_Store
+	    ._*
+	    
+  Options : *.* /NDL /S /E /DCOPY:DA /COPY:DAT /NP /XO /R:5 /W:3 
+
+------------------------------------------------------------------------------
+
+2026/11/10 22:06:43 ERROR 267 (0x0000010B) Accessing Source Directory Z:\-harness\templates\
+The directory name is invalid.
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, November 10, 2026 10:06:43 PM
+   Source : Z:\-harness\docs\
+     Dest : C:\Users\wangfan\harness-local\docs\
+
+    Files : *.*
+	    
+Exc Files : .DS_Store
+	    ._*
+	    
+  Options : *.* /NDL /S /E /DCOPY:DA /COPY:DAT /NP /XO /R:5 /W:3 
+
+------------------------------------------------------------------------------
+
+2026/11/10 22:06:43 ERROR 267 (0x0000010B) Accessing Source Directory Z:\-harness\docs\
+The directory name is invalid.
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, November 10, 2026 10:06:43 PM
+   Source : Z:\-harness\knowledge\
+     Dest : C:\Users\wangfan\harness-local\knowledge\
+
+    Files : *.*
+	    
+Exc Files : .DS_Store
+	    ._*
+	    
+  Options : *.* /NDL /S /E /DCOPY:DA /COPY:DAT /NP /XO /R:5 /W:3 
+
+------------------------------------------------------------------------------
+
+2026/11/10 22:06:43 ERROR 267 (0x0000010B) Accessing Source Directory Z:\-harness\knowledge\
+The directory name is invalid.
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, November 10, 2026 10:06:44 PM
+   Source : Z:\-harness\scripts\
+     Dest : C:\Users\wangfan\harness-local\scripts\
+
+    Files : *.*
+	    
+Exc Files : .DS_Store
+	    ._*
+	    
+  Options : *.* /NDL /S /E /DCOPY:DA /COPY:DAT /NP /XO /R:5 /W:3 
+
+------------------------------------------------------------------------------
+
+2026/11/10 22:06:44 ERROR 267 (0x0000010B) Accessing Source Directory Z:\-harness\scripts\
+The directory name is invalid.
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, November 10, 2026 10:06:44 PM
+   Source : Z:\-harness\tests\
+     Dest : C:\Users\wangfan\harness-local\tests\
+
+    Files : *.*
+	    
+Exc Files : .DS_Store
+	    ._*
+	    
+  Options : *.* /NDL /S /E /DCOPY:DA /COPY:DAT /NP /XO /R:5 /W:3 
+
+------------------------------------------------------------------------------
+
+2026/11/10 22:06:44 ERROR 267 (0x0000010B) Accessing Source Directory Z:\-harness\tests\
+The directory name is invalid.
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, November 10, 2026 10:06:44 PM
+   Source : Z:\-harness\tools\
+     Dest : C:\Users\wangfan\harness-local\tools\
+
+    Files : *.*
+	    
+Exc Files : .DS_Store
+	    ._*
+	    
+  Options : *.* /NDL /S /E /DCOPY:DA /COPY:DAT /NP /XO /R:5 /W:3 
+
+------------------------------------------------------------------------------
+
+2026/11/10 22:06:44 ERROR 267 (0x0000010B) Accessing Source Directory Z:\-harness\tools\
+The directory name is invalid.
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, November 10, 2026 10:06:44 PM
+   Source : Z:\-harness\apps\
+     Dest : C:\Users\wangfan\harness-local\apps\
+
+    Files : *.*
+	    
+Exc Files : .DS_Store
+	    ._*
+	    
+  Options : *.* /NDL /S /E /DCOPY:DA /COPY:DAT /NP /XO /R:5 /W:3 
+
+------------------------------------------------------------------------------
+
+2026/11/10 22:06:44 ERROR 267 (0x0000010B) Accessing Source Directory Z:\-harness\apps\
+The directory name is invalid.
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, November 10, 2026 10:06:44 PM
+   Source : Z:\-harness\.agents\
+     Dest : C:\Users\wangfan\harness-local\.agents\
+
+    Files : *.*
+	    
+Exc Files : .DS_Store
+	    ._*
+	    
+  Options : *.* /NDL /S /E /DCOPY:DA /COPY:DAT /NP /XO /R:5 /W:3 
+
+------------------------------------------------------------------------------
+
+2026/11/10 22:06:44 ERROR 267 (0x0000010B) Accessing Source Directory Z:\-harness\.agents\
+The directory name is invalid.
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, November 10, 2026 10:06:44 PM
+   Source : Z:\-harness\.claude\
+     Dest : C:\Users\wangfan\harness-local\.claude\
+
+    Files : *.*
+	    
+Exc Files : .DS_Store
+	    ._*
+	    
+  Options : *.* /NDL /S /E /DCOPY:DA /COPY:DAT /NP /XO /R:5 /W:3 
+
+------------------------------------------------------------------------------
+
+2026/11/10 22:06:44 ERROR 267 (0x0000010B) Accessing Source Directory Z:\-harness\.claude\
+The directory name is invalid.
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, November 10, 2026 10:06:44 PM
+   Source : Z:\-harness\.codex\
+     Dest : C:\Users\wangfan\harness-local\.codex\
+
+    Files : *.*
+	    
+Exc Files : .DS_Store
+	    ._*
+	    
+  Options : *.* /NDL /S /E /DCOPY:DA /COPY:DAT /NP /XO /R:5 /W:3 
+
+------------------------------------------------------------------------------
+
+2026/11/10 22:06:44 ERROR 267 (0x0000010B) Accessing Source Directory Z:\-harness\.codex\
+The directory name is invalid.
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, November 10, 2026 10:06:44 PM
+   Source : Z:\-harness\examples\
+     Dest : C:\Users\wangfan\harness-local\examples\
+
+    Files : *.*
+	    
+Exc Files : .DS_Store
+	    ._*
+	    
+  Options : *.* /NDL /S /E /DCOPY:DA /COPY:DAT /NP /XO /R:5 /W:3 
+
+------------------------------------------------------------------------------
+
+2026/11/10 22:06:44 ERROR 267 (0x0000010B) Accessing Source Directory Z:\-harness\examples\
+The directory name is invalid.
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, November 10, 2026 10:06:44 PM
+   Source : Z:\-harness\prompts\
+     Dest : C:\Users\wangfan\harness-local\prompts\
+
+    Files : *.*
+	    
+Exc Files : .DS_Store
+	    ._*
+	    
+  Options : *.* /NDL /S /E /DCOPY:DA /COPY:DAT /NP /XO /R:5 /W:3 
+
+------------------------------------------------------------------------------
+
+2026/11/10 22:06:44 ERROR 267 (0x0000010B) Accessing Source Directory Z:\-harness\prompts\
+The directory name is invalid.
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, November 10, 2026 10:06:44 PM
+   Source : Z:\-harness\
+     Dest : C:\Users\wangfan\harness-local\
+
+    Files : AGENTS.md
+	    CLAUDE.md
+	    package.json
+	    README.md
+	    skills-lock.json
+	    .gitignore
+	    .env.example
+	    
+  Options : /DCOPY:DA /COPY:DAT /NP /XO /R:5 /W:3 
+
+------------------------------------------------------------------------------
+
+2026/11/10 22:06:44 ERROR 267 (0x0000010B) Accessing Source Directory Z:\-harness\
+The directory name is invalid.

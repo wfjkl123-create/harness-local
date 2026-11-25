@@ -1,0 +1,12 @@
+{
+  "id": "review-c8b0856e-4ecd-4de9-8e95-bb2d6421eb01",
+  "artifactId": "prompt-seedance25-standard30-030-060-v3-package",
+  "decision": "approved",
+  "note": "v3 fixes the one-speaker ambiguity; source, director, and delivery preflight passed for the exact 30-second package.",
+  "correction": null,
+  "createdAt": "2026-08-21T05:48:36.227Z",
+  "actor": "system",
+  "autoLocked": true,
+  "submittedArtifactSha256": "05c6524f2a60ad19758928014593db4e18bcc32396b68a90b8247e349d70170c",
+  "artifactSha256": "05c6524f2a60ad19758928014593db4e18bcc32396b68a90b8247e349d70170c"
+}

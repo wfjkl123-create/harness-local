@@ -1,0 +1,9 @@
+{
+  "htmlStructure": "PASS",
+  "scriptSyntax": "PASS",
+  "httpArtifact": 200,
+  "originalSession": "http://127.0.0.1:4387/session/4b7739db308ae941",
+  "sidePanelOpenResult": "queued",
+  "actualSidePanelNewContentVerified": false,
+  "limitation": "existing IAB snapshot showed prior content; subsequent reload/navigation/focus commands timed out; no app restart or unrelated browser substitution"
+}

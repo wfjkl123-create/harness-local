@@ -1,0 +1,7 @@
+var CONFIG6 = {
+  allowedReactFlowTypes: ["video"],
+  dataType: "video",
+  supportModality: "video",
+  generatorTaskType: "video",
+  resultKind: "video"
+};

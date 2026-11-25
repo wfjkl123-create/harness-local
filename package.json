@@ -1,0 +1,26 @@
+{
+  "name": "ai-video-production-harness",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "harness": "src/cli.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "studio": "node apps/harness-studio/server.js",
+    "studio:lan": "HARNESS_STUDIO_HOST=0.0.0.0 node apps/harness-studio/server.js",
+    "test": "node scripts/run-local-tests.mjs",
+    "test:workflow-regression": "node --test tests/services/human-review-wait-observation.test.js tests/services/review-calibration-service.test.js tests/services/review-service.test.js tests/services/quality-review-service.test.js tests/domain/quality-review.test.js tests/services/skill-routing-audit-service.test.js tests/services/libtv-video-generation-service.test.js tests/services/authoritative-trace-observation-service.test.js tests/services/execution-observation-derivation-service.test.js tests/services/resume-context-service.test.js tests/services/segment-context-service.test.js tests/services/director-interview-service.test.js tests/services/video-intake-service.test.js tests/services/next-action-service.test.js tests/services/task-checkpoint-service.test.js tests/domain/task-checkpoint.test.js tests/domain/current-artifact.test.js tests/services/gate5-segment-summary.test.js tests/services/segment-summary-service.test.js tests/services/mechanical-asset-prompt-service.test.js tests/services/generation-failure-service.test.js tests/services/recipe-service.test.js tests/services/merged-review-workflow.test.js",
+    "test:e2e": "node --test tests/e2e/*.test.js",
+    "test:governance": "node --test tests/domain/quality-review.test.js tests/services/quality-review-service.test.js tests/services/doctor-service.test.js tests/services/next-action-service.test.js tests/services/segment-contract-service.test.js tests/commands/governance-commands.test.js",
+    "audit:project-readiness": "node src/commands/audit-project-readiness.js",
+    "video:diff-check": "node src/commands/video-diff-check.js",
+    "video:versions-reel": "node src/commands/video-versions-reel.js",
+    "reconcile:project-phase": "node src/commands/reconcile-project-phase.js",
+    "check": "node --check src/cli.js && node scripts/run-local-tests.mjs",
+    "verify": "node --check src/cli.js && node scripts/run-local-tests.mjs",
+    "audit:rule-friction": "node scripts/audit-rule-friction.mjs"
+  }
+}

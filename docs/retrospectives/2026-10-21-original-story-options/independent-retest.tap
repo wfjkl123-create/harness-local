@@ -1,0 +1,20 @@
+✔ read-only command preserves state bytes and outputs selected module resources (10.658959ms)
+✔ selection file cannot override a persisted remake route (4.530041ms)
+✔ choice symlink cannot read outside the project (4.399ms)
+✔ stale original route cannot override a changed remake request or missing direction evidence (3.122666ms)
+✔ original intake offers a choice, with every option unselected and no blocking (2.538084ms)
+✔ inspiration remains original but source authority, unresolved, mechanical and bypass do not receive the kit (2.075417ms)
+✔ explicit subset loads only chosen resources; recommendation does not become selection (2.306833ms)
+✔ invalid ids, duplicate selections and conflicting source roles cannot enable the kit (0.265083ms)
+✔ every offered resource and optional draft card is reachable, without ready-to-submit claims (1.622625ms)
+✔ original rule sections remain byte-for-byte accounted for and reachable (7.863834ms)
+✔ every historical rule has explicit disposition and existing evidence (5.079ms)
+✔ asset publication cannot revert to unconditional hard links (1.089292ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 113.967625

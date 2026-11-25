@@ -1,0 +1,5 @@
+{"type":"thread.started","thread_id":"01a15c91-dc6d-7d71-bee1-8c52f6ebbad8"}
+{"type":"item.completed","item":{"id":"item_0","type":"error","message":"Under-development features enabled: chronicle. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/wangfan/.codex/config.toml."}}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"done"}}
+{"type":"turn.completed","usage":{"input_tokens":66003,"cached_input_tokens":44288,"cache_write_input_tokens":0,"output_tokens":416,"reasoning_output_tokens":60}}

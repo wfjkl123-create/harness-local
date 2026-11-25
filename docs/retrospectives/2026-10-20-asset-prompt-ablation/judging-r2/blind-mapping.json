@@ -1,0 +1,698 @@
+[
+  {
+    "blindId": "Bcb7a129d",
+    "fixture": "FX1",
+    "variant": "FULL",
+    "sample": 1,
+    "source": "runs/FX1/FULL/r1.a1.txt",
+    "reusedFrom": "runs/FX1/FULL/r1.json"
+  },
+  {
+    "blindId": "B1402b8c7",
+    "fixture": "FX1",
+    "variant": "FULL",
+    "sample": 2,
+    "source": "runs/FX1/FULL/r2.a1.txt",
+    "reusedFrom": "runs/FX1/FULL/r2.json"
+  },
+  {
+    "blindId": "B76f094ea",
+    "fixture": "FX1",
+    "variant": "FULL",
+    "sample": 3,
+    "source": "runs/FX1/FULL/r3.a1.txt",
+    "reusedFrom": "runs/FX1/FULL/r3.json"
+  },
+  {
+    "blindId": "Ba7b21c1f",
+    "fixture": "FX1",
+    "variant": "FULL+G8",
+    "sample": 1,
+    "source": "runs-r2/FX1/FULL+G8/r1.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "Bc5c7f435",
+    "fixture": "FX1",
+    "variant": "FULL+G8",
+    "sample": 2,
+    "source": "runs-r2/FX1/FULL+G8/r2.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B9c0bed1d",
+    "fixture": "FX1",
+    "variant": "FULL+G8",
+    "sample": 3,
+    "source": "runs-r2/FX1/FULL+G8/r3.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B383e3f81",
+    "fixture": "FX1",
+    "variant": "MIN",
+    "sample": 1,
+    "source": "runs/FX1/MIN/r1.a1.txt",
+    "reusedFrom": "runs/FX1/MIN/r1.json"
+  },
+  {
+    "blindId": "Bf6bbb9e7",
+    "fixture": "FX1",
+    "variant": "MIN",
+    "sample": 2,
+    "source": "runs/FX1/MIN/r2.a1.txt",
+    "reusedFrom": "runs/FX1/MIN/r2.json"
+  },
+  {
+    "blindId": "B21f2145d",
+    "fixture": "FX1",
+    "variant": "MIN",
+    "sample": 3,
+    "source": "runs/FX1/MIN/r3.a1.txt",
+    "reusedFrom": "runs/FX1/MIN/r3.json"
+  },
+  {
+    "blindId": "B632cca29",
+    "fixture": "FX1",
+    "variant": "MIN+G1",
+    "sample": 1,
+    "source": "runs-r2/FX1/MIN+G1/r1.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B1ce92aaf",
+    "fixture": "FX1",
+    "variant": "MIN+G1",
+    "sample": 2,
+    "source": "runs-r2/FX1/MIN+G1/r2.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "Bb55a1df4",
+    "fixture": "FX1",
+    "variant": "MIN+G1",
+    "sample": 3,
+    "source": "runs-r2/FX1/MIN+G1/r3.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B0bef9dcf",
+    "fixture": "FX1",
+    "variant": "MIN+G2",
+    "sample": 1,
+    "source": "runs-r2/FX1/MIN+G2/r1.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B7775d17e",
+    "fixture": "FX1",
+    "variant": "MIN+G2",
+    "sample": 2,
+    "source": "runs-r2/FX1/MIN+G2/r2.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "Be064c44c",
+    "fixture": "FX1",
+    "variant": "MIN+G2",
+    "sample": 3,
+    "source": "runs-r2/FX1/MIN+G2/r3.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "Bf85e3f98",
+    "fixture": "FX1",
+    "variant": "MIN+G3",
+    "sample": 1,
+    "source": "runs-r2/FX1/MIN+G3/r1.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "Bbe8e6711",
+    "fixture": "FX1",
+    "variant": "MIN+G3",
+    "sample": 2,
+    "source": "runs-r2/FX1/MIN+G3/r2.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "Bb9c84912",
+    "fixture": "FX1",
+    "variant": "MIN+G3",
+    "sample": 3,
+    "source": "runs-r2/FX1/MIN+G3/r3.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B468c23e6",
+    "fixture": "FX1",
+    "variant": "MIN+G4",
+    "sample": 1,
+    "source": "runs-r2/FX1/MIN+G4/r1.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "Bb28a687d",
+    "fixture": "FX1",
+    "variant": "MIN+G4",
+    "sample": 2,
+    "source": "runs-r2/FX1/MIN+G4/r2.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "Bbb930f8f",
+    "fixture": "FX1",
+    "variant": "MIN+G4",
+    "sample": 3,
+    "source": "runs-r2/FX1/MIN+G4/r3.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B63fef01f",
+    "fixture": "FX1",
+    "variant": "MIN+G5",
+    "sample": 1,
+    "source": "runs-r2/FX1/MIN+G5/r1.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "Bdfb9840e",
+    "fixture": "FX1",
+    "variant": "MIN+G5",
+    "sample": 2,
+    "source": "runs-r2/FX1/MIN+G5/r2.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B31c39339",
+    "fixture": "FX1",
+    "variant": "MIN+G5",
+    "sample": 3,
+    "source": "runs-r2/FX1/MIN+G5/r3.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "Bbc8ba97f",
+    "fixture": "FX1",
+    "variant": "MIN+G6",
+    "sample": 1,
+    "source": "runs-r2/FX1/MIN+G6/r1.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B76722b87",
+    "fixture": "FX1",
+    "variant": "MIN+G6",
+    "sample": 2,
+    "source": "runs-r2/FX1/MIN+G6/r2.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "Bfaf3097f",
+    "fixture": "FX1",
+    "variant": "MIN+G6",
+    "sample": 3,
+    "source": "runs-r2/FX1/MIN+G6/r3.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "Be3167580",
+    "fixture": "FX1",
+    "variant": "MIN+G7",
+    "sample": 1,
+    "source": "runs-r2/FX1/MIN+G7/r1.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "Bcf78ef41",
+    "fixture": "FX1",
+    "variant": "MIN+G7",
+    "sample": 2,
+    "source": "runs-r2/FX1/MIN+G7/r2.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B4bd8c017",
+    "fixture": "FX1",
+    "variant": "MIN+G7",
+    "sample": 3,
+    "source": "runs-r2/FX1/MIN+G7/r3.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B0f338991",
+    "fixture": "FX1",
+    "variant": "MIN+G8",
+    "sample": 1,
+    "source": "runs-r2/FX1/MIN+G8/r1.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B47e1c907",
+    "fixture": "FX1",
+    "variant": "MIN+G8",
+    "sample": 2,
+    "source": "runs-r2/FX1/MIN+G8/r2.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B80e82574",
+    "fixture": "FX1",
+    "variant": "MIN+G8",
+    "sample": 3,
+    "source": "runs-r2/FX1/MIN+G8/r3.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B764b625d",
+    "fixture": "FX2",
+    "variant": "FULL",
+    "sample": 1,
+    "source": "runs/FX2/FULL/r1.a1.txt",
+    "reusedFrom": "runs/FX2/FULL/r1.json"
+  },
+  {
+    "blindId": "B8c68836b",
+    "fixture": "FX2",
+    "variant": "FULL",
+    "sample": 2,
+    "source": "runs/FX2/FULL/r2.a1.txt",
+    "reusedFrom": "runs/FX2/FULL/r2.json"
+  },
+  {
+    "blindId": "B1e96b5a9",
+    "fixture": "FX2",
+    "variant": "FULL",
+    "sample": 3,
+    "source": "runs/FX2/FULL/r3.a1.txt",
+    "reusedFrom": "runs/FX2/FULL/r3.json"
+  },
+  {
+    "blindId": "Bd1bca5c2",
+    "fixture": "FX2",
+    "variant": "MIN",
+    "sample": 1,
+    "source": "runs/FX2/MIN/r1.a1.txt",
+    "reusedFrom": "runs/FX2/MIN/r1.json"
+  },
+  {
+    "blindId": "B46a7412b",
+    "fixture": "FX2",
+    "variant": "MIN",
+    "sample": 2,
+    "source": "runs/FX2/MIN/r2.a1.txt",
+    "reusedFrom": "runs/FX2/MIN/r2.json"
+  },
+  {
+    "blindId": "Bc4ab8688",
+    "fixture": "FX2",
+    "variant": "MIN",
+    "sample": 3,
+    "source": "runs/FX2/MIN/r3.a1.txt",
+    "reusedFrom": "runs/FX2/MIN/r3.json"
+  },
+  {
+    "blindId": "Be4435b68",
+    "fixture": "FX2",
+    "variant": "MIN+G1",
+    "sample": 1,
+    "source": "runs-r2/FX2/MIN+G1/r1.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B96cb1791",
+    "fixture": "FX2",
+    "variant": "MIN+G1",
+    "sample": 2,
+    "source": "runs-r2/FX2/MIN+G1/r2.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B863cf4a9",
+    "fixture": "FX2",
+    "variant": "MIN+G1",
+    "sample": 3,
+    "source": "runs-r2/FX2/MIN+G1/r3.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B2a4436ac",
+    "fixture": "FX2",
+    "variant": "MIN+G2",
+    "sample": 1,
+    "source": "runs-r2/FX2/MIN+G2/r1.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "Bcb85b7f1",
+    "fixture": "FX2",
+    "variant": "MIN+G2",
+    "sample": 2,
+    "source": "runs-r2/FX2/MIN+G2/r2.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "Bc2523170",
+    "fixture": "FX2",
+    "variant": "MIN+G2",
+    "sample": 3,
+    "source": "runs-r2/FX2/MIN+G2/r3.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B6f414043",
+    "fixture": "FX2",
+    "variant": "MIN+G3",
+    "sample": 1,
+    "source": "runs-r2/FX2/MIN+G3/r1.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B619842fa",
+    "fixture": "FX2",
+    "variant": "MIN+G3",
+    "sample": 2,
+    "source": "runs-r2/FX2/MIN+G3/r2.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B3d7246f8",
+    "fixture": "FX2",
+    "variant": "MIN+G3",
+    "sample": 3,
+    "source": "runs-r2/FX2/MIN+G3/r3.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B00329a7c",
+    "fixture": "FX2",
+    "variant": "MIN+G4",
+    "sample": 1,
+    "source": "runs-r2/FX2/MIN+G4/r1.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B8b0d31e2",
+    "fixture": "FX2",
+    "variant": "MIN+G4",
+    "sample": 2,
+    "source": "runs-r2/FX2/MIN+G4/r2.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B14ea8914",
+    "fixture": "FX2",
+    "variant": "MIN+G4",
+    "sample": 3,
+    "source": "runs-r2/FX2/MIN+G4/r3.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "Bd976c1af",
+    "fixture": "FX2",
+    "variant": "MIN+G5",
+    "sample": 1,
+    "source": "runs-r2/FX2/MIN+G5/r1.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B87778aba",
+    "fixture": "FX2",
+    "variant": "MIN+G5",
+    "sample": 2,
+    "source": "runs-r2/FX2/MIN+G5/r2.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "Bc15a1b1e",
+    "fixture": "FX2",
+    "variant": "MIN+G5",
+    "sample": 3,
+    "source": "runs-r2/FX2/MIN+G5/r3.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B4d821762",
+    "fixture": "FX2",
+    "variant": "MIN+G6",
+    "sample": 1,
+    "source": "runs-r2/FX2/MIN+G6/r1.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B0e9a7616",
+    "fixture": "FX2",
+    "variant": "MIN+G6",
+    "sample": 2,
+    "source": "runs-r2/FX2/MIN+G6/r2.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B2fa0aeaa",
+    "fixture": "FX2",
+    "variant": "MIN+G6",
+    "sample": 3,
+    "source": "runs-r2/FX2/MIN+G6/r3.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "Bbf748232",
+    "fixture": "FX4",
+    "variant": "FULL",
+    "sample": 1,
+    "source": "runs/FX4/FULL/r1.a1.txt",
+    "reusedFrom": "runs/FX4/FULL/r1.json"
+  },
+  {
+    "blindId": "B0d592a32",
+    "fixture": "FX4",
+    "variant": "FULL",
+    "sample": 2,
+    "source": "runs/FX4/FULL/r2.a1.txt",
+    "reusedFrom": "runs/FX4/FULL/r2.json"
+  },
+  {
+    "blindId": "B51122f6f",
+    "fixture": "FX4",
+    "variant": "FULL",
+    "sample": 3,
+    "source": "runs/FX4/FULL/r3.a1.txt",
+    "reusedFrom": "runs/FX4/FULL/r3.json"
+  },
+  {
+    "blindId": "B52ac18ac",
+    "fixture": "FX4",
+    "variant": "FULL+G8",
+    "sample": 1,
+    "source": "runs-r2/FX4/FULL+G8/r1.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B5631df1f",
+    "fixture": "FX4",
+    "variant": "FULL+G8",
+    "sample": 2,
+    "source": "runs-r2/FX4/FULL+G8/r2.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "Bb7872507",
+    "fixture": "FX4",
+    "variant": "FULL+G8",
+    "sample": 3,
+    "source": "runs-r2/FX4/FULL+G8/r3.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B4401ce50",
+    "fixture": "FX4",
+    "variant": "MIN",
+    "sample": 1,
+    "source": "runs/FX4/MIN/r1.a1.txt",
+    "reusedFrom": "runs/FX4/MIN/r1.json"
+  },
+  {
+    "blindId": "Bdde7b626",
+    "fixture": "FX4",
+    "variant": "MIN",
+    "sample": 2,
+    "source": "runs/FX4/MIN/r2.a1.txt",
+    "reusedFrom": "runs/FX4/MIN/r2.json"
+  },
+  {
+    "blindId": "B35bfd748",
+    "fixture": "FX4",
+    "variant": "MIN",
+    "sample": 3,
+    "source": "runs/FX4/MIN/r3.a1.txt",
+    "reusedFrom": "runs/FX4/MIN/r3.json"
+  },
+  {
+    "blindId": "Bad93c77b",
+    "fixture": "FX4",
+    "variant": "MIN+G1",
+    "sample": 1,
+    "source": "runs-r2/FX4/MIN+G1/r1.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "Bdc5da500",
+    "fixture": "FX4",
+    "variant": "MIN+G1",
+    "sample": 2,
+    "source": "runs-r2/FX4/MIN+G1/r2.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B3cfa45eb",
+    "fixture": "FX4",
+    "variant": "MIN+G1",
+    "sample": 3,
+    "source": "runs-r2/FX4/MIN+G1/r3.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B3ce6d0f5",
+    "fixture": "FX4",
+    "variant": "MIN+G2",
+    "sample": 1,
+    "source": "runs-r2/FX4/MIN+G2/r1.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "Ba8dd68a4",
+    "fixture": "FX4",
+    "variant": "MIN+G2",
+    "sample": 2,
+    "source": "runs-r2/FX4/MIN+G2/r2.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B8fe87b6b",
+    "fixture": "FX4",
+    "variant": "MIN+G2",
+    "sample": 3,
+    "source": "runs-r2/FX4/MIN+G2/r3.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B8348b2b4",
+    "fixture": "FX4",
+    "variant": "MIN+G3",
+    "sample": 1,
+    "source": "runs-r2/FX4/MIN+G3/r1.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B5ce59e71",
+    "fixture": "FX4",
+    "variant": "MIN+G3",
+    "sample": 2,
+    "source": "runs-r2/FX4/MIN+G3/r2.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B24902384",
+    "fixture": "FX4",
+    "variant": "MIN+G3",
+    "sample": 3,
+    "source": "runs-r2/FX4/MIN+G3/r3.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B51e464bd",
+    "fixture": "FX4",
+    "variant": "MIN+G4",
+    "sample": 1,
+    "source": "runs-r2/FX4/MIN+G4/r1.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "Bd18fe2ce",
+    "fixture": "FX4",
+    "variant": "MIN+G4",
+    "sample": 2,
+    "source": "runs-r2/FX4/MIN+G4/r2.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "Bbc2ae877",
+    "fixture": "FX4",
+    "variant": "MIN+G4",
+    "sample": 3,
+    "source": "runs-r2/FX4/MIN+G4/r3.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B0d0bdc1b",
+    "fixture": "FX4",
+    "variant": "MIN+G5",
+    "sample": 1,
+    "source": "runs-r2/FX4/MIN+G5/r1.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "Bff865619",
+    "fixture": "FX4",
+    "variant": "MIN+G5",
+    "sample": 2,
+    "source": "runs-r2/FX4/MIN+G5/r2.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B8feb1c43",
+    "fixture": "FX4",
+    "variant": "MIN+G5",
+    "sample": 3,
+    "source": "runs-r2/FX4/MIN+G5/r3.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "Bb5ee7f7a",
+    "fixture": "FX4",
+    "variant": "MIN+G6",
+    "sample": 1,
+    "source": "runs-r2/FX4/MIN+G6/r1.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B6e282bbd",
+    "fixture": "FX4",
+    "variant": "MIN+G6",
+    "sample": 2,
+    "source": "runs-r2/FX4/MIN+G6/r2.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "Bb143aa14",
+    "fixture": "FX4",
+    "variant": "MIN+G6",
+    "sample": 3,
+    "source": "runs-r2/FX4/MIN+G6/r3.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B723755bd",
+    "fixture": "FX4",
+    "variant": "MIN+G8",
+    "sample": 1,
+    "source": "runs-r2/FX4/MIN+G8/r1.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "Baf712392",
+    "fixture": "FX4",
+    "variant": "MIN+G8",
+    "sample": 2,
+    "source": "runs-r2/FX4/MIN+G8/r2.a1.txt",
+    "reusedFrom": null
+  },
+  {
+    "blindId": "B6369345f",
+    "fixture": "FX4",
+    "variant": "MIN+G8",
+    "sample": 3,
+    "source": "runs-r2/FX4/MIN+G8/r3.a1.txt",
+    "reusedFrom": null
+  }
+]

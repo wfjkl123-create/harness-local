@@ -1,0 +1,438 @@
+{
+  "finalStatus": "VERIFIED_FAIL",
+  "verifiedAt": "2026-08-21T11:54:30.360988+08:00",
+  "operation": "standard30",
+  "mode": "standard",
+  "duration": 30.0,
+  "prompt": {
+    "path": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/projects/seven-level-buckle-depth-remake-001/prompts/seedance25-standard30-030-060-v1-source.txt",
+    "sha256": "a655ba9d256933126800381facd2cbd8edf3dae0834a6bad856f0d336d9b3354"
+  },
+  "checks": {
+    "结构硬门": "PASS",
+    "十四字段合同": "PASS",
+    "在线官方一致性": "PASS",
+    "Word源文件完整性": "PASS",
+    "Word文字交叉": "CORROBORATED",
+    "剧情语义": "PASS",
+    "证据文件指纹": "PASS",
+    "无输出保证": "PASS",
+    "无官方长提示词复制": "PASS"
+  },
+  "structural": {
+    "pass": true,
+    "mode": "standard",
+    "duration": 30.0,
+    "timelineRanges": [
+      [
+        0.0,
+        1.33
+      ],
+      [
+        1.33,
+        5.93
+      ],
+      [
+        5.93,
+        10.43
+      ],
+      [
+        10.43,
+        12.7
+      ],
+      [
+        12.7,
+        15.27
+      ],
+      [
+        15.27,
+        17.07
+      ],
+      [
+        17.07,
+        18.87
+      ],
+      [
+        18.87,
+        21.33
+      ],
+      [
+        21.33,
+        23.2
+      ],
+      [
+        23.2,
+        25.5
+      ],
+      [
+        25.5,
+        27.5
+      ],
+      [
+        27.5,
+        29.5
+      ],
+      [
+        29.5,
+        30.0
+      ]
+    ],
+    "findings": []
+  },
+  "contract": {
+    "anchor": "STANDARD30",
+    "missingFacets": []
+  },
+  "online": {
+    "snapshotDate": "2026-08-07",
+    "outlineCount": 33,
+    "blockCount": 1338,
+    "outlineIds": [
+      "Y2q4dEGEhoxbf5xXmnGc1CS4n0d",
+      "Pj4zdZT8woN7bVx2pQGcs45sn9g"
+    ],
+    "outlineTitles": [
+      "（3）30秒长视频怎么写？",
+      "🎯时间戳文本控制"
+    ],
+    "freshnessDays": 14,
+    "freshnessStatus": "STALE",
+    "blocksSha256": "c37b1ffc8540643fc3e3a69c7128ad75b1ed4ffff7f19dfdd31c545b1e5a43d4",
+    "outlineSha256": "311c119d0a2c5b16bba07631b5d9821cb516e5ab93f3032cb1d857d75a7fd170",
+    "catalogCounts": {
+      "prompt": 72,
+      "image": 220,
+      "video": 142
+    },
+    "commentsExcluded": true
+  },
+  "word": {
+    "path": "/Users/wangfan/Downloads/【即梦】Seedance 2.5 使用手册.docx",
+    "expectedSha256": "76b500ff1212d8a5ba5c6899c081b851a751dd153a20aade62cce90138b9c665",
+    "actualSha256": "76b500ff1212d8a5ba5c6899c081b851a751dd153a20aade62cce90138b9c665",
+    "matchedTerms": [
+      "30秒长视频",
+      "时间戳"
+    ],
+    "crosscheckStatus": "CORROBORATED",
+    "dynamicEvidenceStatus": "NOT_PROVABLE_FROM_WORD",
+    "sourceOrderRows": 246,
+    "tableRows": 73,
+    "embeddedVideo": 0,
+    "embeddedAudio": 0,
+    "cjkRenderVerified": false,
+    "evidence": [
+      {
+        "file": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/workbench/seedance25-skill-build/word-audit/reports/document-source-order.tsv",
+        "matchedTerms": [
+          "时间戳"
+        ],
+        "sourceIndex": "10",
+        "type": "table",
+        "tableIndex": "4",
+        "cellRef": null,
+        "textSha256": "bf8d43ce22a69f53c98278a3d21614a51e3a85a79f3fc2c6049104b4adbac439"
+      },
+      {
+        "file": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/workbench/seedance25-skill-build/word-audit/reports/document-source-order.tsv",
+        "matchedTerms": [
+          "时间戳"
+        ],
+        "sourceIndex": "31",
+        "type": "table",
+        "tableIndex": "11",
+        "cellRef": null,
+        "textSha256": "d8c190c5d1d65e8aa7a328647da7066b7db2969c294b401aee4a278ffe250f74"
+      },
+      {
+        "file": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/workbench/seedance25-skill-build/word-audit/reports/document-source-order.tsv",
+        "matchedTerms": [
+          "30秒长视频"
+        ],
+        "sourceIndex": "45",
+        "type": "paragraph",
+        "tableIndex": null,
+        "cellRef": null,
+        "textSha256": "4128a1cfc1007513869ad71d10868d0567f0a59219f41136dd450716e0b36a2b"
+      },
+      {
+        "file": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/workbench/seedance25-skill-build/word-audit/reports/document-source-order.tsv",
+        "matchedTerms": [
+          "30秒长视频",
+          "时间戳"
+        ],
+        "sourceIndex": "46",
+        "type": "table",
+        "tableIndex": "17",
+        "cellRef": null,
+        "textSha256": "826fef9d362b8b3871eda297bc95394ff2656dc2e3e0fc638b54900f69dd1d6c"
+      },
+      {
+        "file": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/workbench/seedance25-skill-build/word-audit/reports/document-source-order.tsv",
+        "matchedTerms": [
+          "30秒长视频",
+          "时间戳"
+        ],
+        "sourceIndex": "48",
+        "type": "table",
+        "tableIndex": "18",
+        "cellRef": null,
+        "textSha256": "fefca7789b2d1a03f1f4e4bf96039370b7d05afa464627ca75b7e2d4bd60eaae"
+      }
+    ]
+  },
+  "cases": {
+    "success": [
+      {
+        "nodeId": "v001",
+        "chapter": null,
+        "durationSeconds": 8.08,
+        "hasAudio": true,
+        "success": "逐秒样本与真实末帧均可见，主要动作/场景变化可按页面案例意图追踪。",
+        "risk": "联系表未见决定性失败；口型、声音、快速手部与亚秒级物理仍需播放级复核。",
+        "reusableRule": "长时任务必须用分段时码、固定角色/环境锚点，并对真实末帧单独验收；长度本身不等于叙事完整。",
+        "sha256": "7a07ae2bfc0756b4461cb940d517e67e3547c0909d31a20870a70eb079186e4c"
+      },
+      {
+        "nodeId": "v002",
+        "chapter": null,
+        "durationSeconds": 29.024943,
+        "hasAudio": true,
+        "success": "逐秒样本与真实末帧均可见，主要动作/场景变化可按页面案例意图追踪。",
+        "risk": "联系表未见决定性失败；口型、声音、快速手部与亚秒级物理仍需播放级复核。",
+        "reusableRule": "长时任务必须用分段时码、固定角色/环境锚点，并对真实末帧单独验收；长度本身不等于叙事完整。",
+        "sha256": "cafe94927fbf5ebb98434e475d27a339e41c919a91ed82499a80f74fcebc6d70"
+      },
+      {
+        "nodeId": "v003",
+        "chapter": null,
+        "durationSeconds": 30.022993,
+        "hasAudio": true,
+        "success": "逐秒样本与真实末帧均可见，主要动作/场景变化可按页面案例意图追踪。",
+        "risk": "联系表未见决定性失败；口型、声音、快速手部与亚秒级物理仍需播放级复核。",
+        "reusableRule": "长时任务必须用分段时码、固定角色/环境锚点，并对真实末帧单独验收；长度本身不等于叙事完整。",
+        "sha256": "b2be2a39dac86e840465bb34930d39d684335d5a80cf25ce90c6c53563d23608"
+      }
+    ],
+    "risk": [
+      {
+        "nodeId": "v006",
+        "chapter": null,
+        "durationSeconds": 30.022993,
+        "hasAudio": true,
+        "success": "逐秒样本与真实末帧均可见，主要动作/场景变化可按页面案例意图追踪。",
+        "risk": "末段目标实体语义不稳定，沉船更像大型生物遗骸；这是明确的实体遵循失败。",
+        "reusableRule": "长时任务必须用分段时码、固定角色/环境锚点，并对真实末帧单独验收；长度本身不等于叙事完整。",
+        "sha256": "50397cbf6a287de1ef70d28b28c16ee534564b654c01d2471157502704f1041c"
+      },
+      {
+        "nodeId": "v008",
+        "chapter": null,
+        "durationSeconds": 75.07,
+        "hasAudio": true,
+        "success": "逐秒样本与真实末帧均可见，主要动作/场景变化可按页面案例意图追踪。",
+        "risk": "约 75 秒末尾出现大面积白闪/空白，长时结尾稳定性不足。",
+        "reusableRule": "长时任务必须用分段时码、固定角色/环境锚点，并对真实末帧单独验收；长度本身不等于叙事完整。",
+        "sha256": "9ee9e806193628ee838e3fc20b10f04826eb8d9b350b167a516883419921921e"
+      },
+      {
+        "nodeId": "v010",
+        "chapter": null,
+        "durationSeconds": 60.1,
+        "hasAudio": true,
+        "success": "逐秒样本与真实末帧均可见，主要动作/场景变化可按页面案例意图追踪。",
+        "risk": "一分钟内变化极少，适合作静态氛围但不适合需要叙事推进的任务。",
+        "reusableRule": "长时任务必须用分段时码、固定角色/环境锚点，并对真实末帧单独验收；长度本身不等于叙事完整。",
+        "sha256": "5fcc2fcf286d7a20993d9fcdb7515fffe994365656fef191025308c5d148e19f"
+      }
+    ]
+  },
+  "semantic": {
+    "status": "PASS",
+    "note": "导演语义自检：30秒内的困扰、研发、揭晓与结构展示顺序完整；逐句说话人、反应、切场重锚与产品无受力边界已写入。"
+  },
+  "claims": [
+    {
+      "claimId": "C01",
+      "claimOrigin": "official_capability",
+      "claimType": "capability",
+      "modality": "dynamic_timing",
+      "statementStrength": "fact",
+      "freshnessClass": "volatile",
+      "promptSpan": {
+        "start": 5,
+        "end": 8,
+        "sha256": "d33b9570946590f4b0e749d4e2044c62e301ff082689873159b89b34dbccd5ba",
+        "preview": "30秒"
+      },
+      "onlineStatus": "MATCH",
+      "onlineEvidence": [
+        {
+          "outlineId": "Y2q4dEGEhoxbf5xXmnGc1CS4n0d",
+          "recordId": "HoQVdHt33oM4ijx1KM9c9mHQnUg",
+          "sourceOrder": 261,
+          "sectionPath": [
+            "【即梦】Seedance 2.5 使用手册",
+            "二、怎样更好地使用 即梦 Seedance 2.5 ？",
+            "3.提示词建议",
+            "（3）30秒长视频怎么写？"
+          ],
+          "blockType": "text",
+          "textSha256": "880c3784b8fc9b7f106b89360ecf046988575c8b02b4ffc0e660b1b98d4dc6ae"
+        },
+        {
+          "outlineId": "Y2q4dEGEhoxbf5xXmnGc1CS4n0d",
+          "recordId": "Yr1OdCmFDoFld1xv51xcrWXRnxd",
+          "sourceOrder": 298,
+          "sectionPath": [
+            "【即梦】Seedance 2.5 使用手册",
+            "二、怎样更好地使用 即梦 Seedance 2.5 ？",
+            "3.提示词建议",
+            "（3）30秒长视频怎么写？"
+          ],
+          "blockType": "code",
+          "textSha256": "887da715526e0b5632a944ba387e4ccc40ca85b577b49bc55d1024fee3a266d7"
+        },
+        {
+          "outlineId": "Pj4zdZT8woN7bVx2pQGcs45sn9g",
+          "recordId": "YPgYdC6xjoH2Pjx49sWcwM68nHP",
+          "sourceOrder": 724,
+          "sectionPath": [
+            "【即梦】Seedance 2.5 使用手册",
+            "三、即梦 Seedance 2.5 亮点预览",
+            "🎯时间戳文本控制"
+          ],
+          "blockType": "text",
+          "textSha256": "8e025c8d38be8679fe238654dc3e46a2e99c90f4121b03dc835ed57cdb6b1af6"
+        },
+        {
+          "outlineId": "Pj4zdZT8woN7bVx2pQGcs45sn9g",
+          "recordId": "ZS8odUybQokoUgxgyoucAc6qnOd",
+          "sourceOrder": 727,
+          "sectionPath": [
+            "【即梦】Seedance 2.5 使用手册",
+            "三、即梦 Seedance 2.5 亮点预览",
+            "🎯时间戳文本控制"
+          ],
+          "blockType": "text",
+          "textSha256": "4d094fcb942e3274f63c6c0a0a09a19904e48fd4e3bdad2a9aa80aeb82d71e1d"
+        }
+      ],
+      "wordStatus": "CORROBORATED",
+      "wordEvidence": [
+        {
+          "file": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/workbench/seedance25-skill-build/word-audit/reports/document-source-order.tsv",
+          "matchedTerms": [
+            "时间戳"
+          ],
+          "sourceIndex": "10",
+          "type": "table",
+          "tableIndex": "4",
+          "cellRef": null,
+          "textSha256": "bf8d43ce22a69f53c98278a3d21614a51e3a85a79f3fc2c6049104b4adbac439"
+        },
+        {
+          "file": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/workbench/seedance25-skill-build/word-audit/reports/document-source-order.tsv",
+          "matchedTerms": [
+            "时间戳"
+          ],
+          "sourceIndex": "31",
+          "type": "table",
+          "tableIndex": "11",
+          "cellRef": null,
+          "textSha256": "d8c190c5d1d65e8aa7a328647da7066b7db2969c294b401aee4a278ffe250f74"
+        },
+        {
+          "file": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/workbench/seedance25-skill-build/word-audit/reports/document-source-order.tsv",
+          "matchedTerms": [
+            "30秒长视频"
+          ],
+          "sourceIndex": "45",
+          "type": "paragraph",
+          "tableIndex": null,
+          "cellRef": null,
+          "textSha256": "4128a1cfc1007513869ad71d10868d0567f0a59219f41136dd450716e0b36a2b"
+        },
+        {
+          "file": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/workbench/seedance25-skill-build/word-audit/reports/document-source-order.tsv",
+          "matchedTerms": [
+            "30秒长视频",
+            "时间戳"
+          ],
+          "sourceIndex": "46",
+          "type": "table",
+          "tableIndex": "17",
+          "cellRef": null,
+          "textSha256": "826fef9d362b8b3871eda297bc95394ff2656dc2e3e0fc638b54900f69dd1d6c"
+        },
+        {
+          "file": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/workbench/seedance25-skill-build/word-audit/reports/document-source-order.tsv",
+          "matchedTerms": [
+            "30秒长视频",
+            "时间戳"
+          ],
+          "sourceIndex": "48",
+          "type": "table",
+          "tableIndex": "18",
+          "cellRef": null,
+          "textSha256": "fefca7789b2d1a03f1f4e4bf96039370b7d05afa464627ca75b7e2d4bd60eaae"
+        }
+      ],
+      "resolution": "AGREE",
+      "limitations": [
+        "Word cannot prove dynamic timing or generated motion"
+      ],
+      "postGenerationAcceptance": [
+        "verify actual duration",
+        "verify timeline beats",
+        "inspect final frame",
+        "listen to dialogue and lip sync"
+      ],
+      "decision": "PASS"
+    },
+    {
+      "claimId": "C02",
+      "claimOrigin": "creative_choice",
+      "claimType": "creative",
+      "modality": "text",
+      "statementStrength": "target",
+      "freshnessClass": "stable",
+      "promptSpan": null,
+      "onlineStatus": "NOT_APPLICABLE",
+      "onlineEvidence": [],
+      "wordStatus": "NOT_APPLICABLE",
+      "wordEvidence": [],
+      "resolution": "NOT_APPLICABLE",
+      "limitations": [
+        "Creative plot is validated against the user brief and semantic audit, not the manuals"
+      ],
+      "postGenerationAcceptance": [
+        "verify conflict, relationship change and ending reversal"
+      ],
+      "decision": "PASS"
+    }
+  ],
+  "guaranteeHits": [],
+  "longOfficialCopyHits": [],
+  "sourceIntegrity": {
+    "onlineBlocks": true,
+    "onlineOutline": true,
+    "promptCatalog": true,
+    "imageCatalog": true,
+    "videoCatalog": true,
+    "wordAuditReport": true,
+    "wordFullText": true,
+    "wordSourceOrder": true,
+    "wordTables": true
+  },
+  "mandatoryLimitations": {
+    "wordCannotProveVideo": true,
+    "wordCannotProveAudio": true,
+    "wordCannotProveDynamicBehavior": true,
+    "wordCannotProveChineseRendering": true
+  },
+  "errors": [
+    "online snapshot stale: 14 days"
+  ],
+  "notes": []
+}

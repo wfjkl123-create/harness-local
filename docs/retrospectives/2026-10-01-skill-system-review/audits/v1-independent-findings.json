@@ -1,0 +1,38 @@
+{
+  "reviewedFingerprints": {
+    "拆解与优化路线.md": "2299a5fae8e20f7f0aef2c376655b58c9f4a9f7d7676ed8611b7fe6d9d428cc4",
+    "test-prompts.json": "922bc7f36119fc5c96596aff8521a3c678a069bca0020b26ff0d4d0a96937461",
+    "source-manifest.json": "c3adb89de3ebfc537fd4cdaaa950987211e450c24db0da5629d09b9b87bd6bfc"
+  },
+  "reviews": [
+    {
+      "path": "source_fidelity",
+      "result": "FAIL",
+      "issues": [
+        "案例计数口径不一致"
+      ],
+      "revision": "删除8个案例的无必要数量表述，保留可核查案例表"
+    },
+    {
+      "path": "directing",
+      "result": "FAIL",
+      "issues": [
+        "候选未冻结",
+        "需两道不提示方法的区分题",
+        "scene-02几何未知不能奖励编造",
+        "软布变形与结构拓扑变化应区分"
+      ],
+      "revision": "增加冻结候选/当前快照/执行fixture，补两道中性题，修改空间与软布预期"
+    },
+    {
+      "path": "delivery_boundaries",
+      "result": "FAIL",
+      "issues": [
+        "公平实验合同缺同模型/预算/匿名/期望隔离",
+        "停止需准确skill链接"
+      ],
+      "revision": "增加experiment-contract，report与最终交付准确链接和引用darwin Phase0.5"
+    }
+  ],
+  "scope": "static review only; no effect scores"
+}

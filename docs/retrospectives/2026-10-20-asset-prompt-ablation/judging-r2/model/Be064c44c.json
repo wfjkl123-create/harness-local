@@ -1,0 +1,34 @@
+{
+  "blindId": "Be064c44c",
+  "fixture": "FX1",
+  "attempt": 1,
+  "items": [
+    {
+      "id": "e1",
+      "pass": 0,
+      "evidence": "头顶到鞋底完整入画"
+    },
+    {
+      "id": "e2",
+      "pass": 0,
+      "evidence": "面容自然、有符合年龄的细纹"
+    },
+    {
+      "id": "e3",
+      "pass": 0,
+      "evidence": "保持脸型、年龄特征、发型、眼镜和服装完全一致"
+    },
+    {
+      "id": "e4",
+      "pass": 1,
+      "evidence": "从左到右依次是：正脸近景；90 度纯侧脸近景；正面全身照"
+    },
+    {
+      "id": "e5",
+      "pass": 0,
+      "evidence": "不要文字、字幕、标注、边框、品牌标志或水印"
+    }
+  ],
+  "conflict": 0,
+  "conflictNote": "未发现互相矛盾或不可执行的约束。"
+}

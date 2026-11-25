@@ -1,0 +1,18 @@
+- [Seedance 2.5 default for source edits](seedance-25-default-source-edit.md) — swap jobs use videoEdit2video, identity from user sheet (model now Flash, see below)
+- [LibTV video hd upscale](libtv-video-hd-upscale.md) — `libtv video hd`, submits immediately, paid
+- [No post audio replacement](no-post-audio-replacement.md) — sound only from generation (bind original audio as reference); never backfill/replace audio in post
+- [LibTV audio must be mp3/wav](libtv-audio-format-mp3-wav.md) — m4a rejected; CLI misreports it as compliance failure
+- [Story videos need character boards](story-video-character-boards.md) — 4-panel board per character (face front/side, headless front, full back) + scene + product before video nodes
+- [分镜法 = keyframe swap](storyboard-keyframe-method.md) — extract source keyframes, swap person/bg/product per frame, then generate video from them; not a drawn storyboard
+- [Video prompt skill routing + adversarial review](video-prompt-skill-routing-and-review.md) — read method card/ref00/ref49/METHOD; full skeleton; always adversarial-review after writing
+- [Segment continuity position frame](segment-continuity-position-frame.md) — bind a frame grab (or drawn blocking image) from the previous segment to the next
+- [Default video model: Seedance 2.5 Flash](default-seedance-25-flash.md) — user: "全都默认使用flash"; model change voids authorization
+- [Quick intake by job type](quick-intake-job-types.md) — classify A/B/C/D, one-page form + confirmation sheet, defaults not re-asked; whole-video one-shot authorization allowed; own footage swaps edit on source by default
+- [Show canvas content in chat](show-canvas-in-chat.md) — media, full prompt, params inline; canvas link only on moderation error or unretrievable result
+- [Wan 3.0 for simple segments, 720p](wan30-simple-segments-720p.md) — simple-action segments on wanx3.0 720P; hard ones stay Seedance Flash 480p
+- [Source video primary, storyboard aux](source-video-primary-storyboard-aux.md) — A-type: bind original cut first, frames only for complex segs; self-check anatomy (head twist) before showing
+- [Wan + depth keeps original voice](wan-depth-keeps-original-voice.md) — Wan 3.0 + depth video + original mp3 = voice corr 0.99; Seedance always re-voices
+- [LibTV depth capture via web click](libtv-depth-capture-web-permission.md) — user allows clicking canvas "深度动作捕捉" for depth videos in all projects; rest stays CLI
+- [Default model: Wan 3.0 Prime](default-wan30-prime.md) — user 2026-11-14 "默认都用wan3.0prime"; supersedes Flash/Wan 3.0 defaults
+- [Report short, show images](report-short-show-images.md) — stitch & send results in chat; 1 line per item + the decision
+- [Consistency over everything: chain frames](consistency-over-everything-chain-frames.md) — prev segment's last frame = next first frame; one method per video; no face/hair/bg drift, no jumps, no seams

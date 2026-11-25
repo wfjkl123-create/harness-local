@@ -1,0 +1,34 @@
+{
+  "blindId": "B4895fed2",
+  "fixture": "FX4",
+  "attempt": 1,
+  "items": [
+    {
+      "id": "e1",
+      "pass": 1,
+      "evidence": "只负责同一位虚构成年人物的面部身份、发型和大衣款式；禁止迁移其中的背景、姿势、构图"
+    },
+    {
+      "id": "e2",
+      "pass": 1,
+      "evidence": "六颗扣子全部扣入对应扣眼；不得出现松开的扣子、敞开的门襟"
+    },
+    {
+      "id": "e3",
+      "pass": 0,
+      "evidence": "无"
+    },
+    {
+      "id": "e4",
+      "pass": 0,
+      "evidence": "无"
+    },
+    {
+      "id": "e5",
+      "pass": 1,
+      "evidence": "9:16竖屏；冬日城市街边；正面半身构图"
+    }
+  ],
+  "conflict": 0,
+  "conflictNote": "未发现互相矛盾或不可执行的约束。"
+}

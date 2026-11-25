@@ -1,0 +1,19 @@
+{
+  "scope": "original_story_only",
+  "draftOnly": true,
+  "previousApprovedVideo": null,
+  "observedTimestamps": [],
+  "cameraAndPeople": null,
+  "holderAndHands": null,
+  "ageExpressionWardrobeState": null,
+  "actionCompletion": null,
+  "changeTrigger": null,
+  "plannedVsObservedDifference": null,
+  "chosenControlReferences": [],
+  "identityProductSceneAnchors": [],
+  "speakerAndVoiceReference": null,
+  "pictureWatched": false,
+  "nativeAudioHeard": false,
+  "adjacentSegmentsWatched": false,
+  "unverified": []
+}

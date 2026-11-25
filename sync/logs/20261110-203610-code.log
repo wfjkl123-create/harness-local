@@ -1,0 +1,663 @@
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, November 10, 2026 8:36:10 PM
+   Source : Z:\-harness\src\
+     Dest : C:\Users\wangfan\harness-local\src\
+
+    Files : *.*
+	    
+Exc Files : .DS_Store
+	    ._*
+	    
+  Options : *.* /NDL /S /E /DCOPY:DA /COPY:DAT /NP /XO /R:5 /W:3 
+
+------------------------------------------------------------------------------
+
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         7         0         7         0         0         0
+   Files :       530         0       530         0         0         0
+   Bytes :    3.73 m         0    3.73 m         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+   Ended : Tuesday, November 10, 2026 8:36:10 PM
+
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, November 10, 2026 8:36:10 PM
+   Source : Z:\-harness\schemas\
+     Dest : C:\Users\wangfan\harness-local\schemas\
+
+    Files : *.*
+	    
+Exc Files : .DS_Store
+	    ._*
+	    
+  Options : *.* /NDL /S /E /DCOPY:DA /COPY:DAT /NP /XO /R:5 /W:3 
+
+------------------------------------------------------------------------------
+
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         1         0         1         0         0         0
+   Files :        73         0        73         0         0         0
+   Bytes :   276.2 k         0   276.2 k         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+   Ended : Tuesday, November 10, 2026 8:36:10 PM
+
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, November 10, 2026 8:36:10 PM
+   Source : Z:\-harness\templates\
+     Dest : C:\Users\wangfan\harness-local\templates\
+
+    Files : *.*
+	    
+Exc Files : .DS_Store
+	    ._*
+	    
+  Options : *.* /NDL /S /E /DCOPY:DA /COPY:DAT /NP /XO /R:5 /W:3 
+
+------------------------------------------------------------------------------
+
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         4         0         4         0         0         0
+   Files :        45         0        45         0         0         0
+   Bytes :   154.3 k         0   154.3 k         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+   Ended : Tuesday, November 10, 2026 8:36:10 PM
+
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, November 10, 2026 8:36:10 PM
+   Source : Z:\-harness\docs\
+     Dest : C:\Users\wangfan\harness-local\docs\
+
+    Files : *.*
+	    
+Exc Files : .DS_Store
+	    ._*
+	    
+  Options : *.* /NDL /S /E /DCOPY:DA /COPY:DAT /NP /XO /R:5 /W:3 
+
+------------------------------------------------------------------------------
+
+	    New File  		    5536	Z:\-harness\docs\research\2026-10-27-\A.txt
+	    New File  		    6694	Z:\-harness\docs\research\2026-10-27-\B.txt
+	    New File  		    5934	Z:\-harness\docs\research\2026-10-27-\C.txt
+	    New File  		    7107	Z:\-harness\docs\research\2026-10-27-\D.txt
+	    New File  		    5908	Z:\-harness\docs\research\2026-10-27-\E.txt
+	    New File  		    6418	Z:\-harness\docs\research\2026-10-27-\F.txt
+	    New File  		      87	Z:\-harness\docs\research\2026-10-27-\.txt
+	    New File  		    1273	Z:\-harness\docs\research\2026-10-27-\.md
+	    New File  		    2234	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\judge-instructions.md
+	    New File  		    6615	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\key.json
+	    New File  		    8443	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\rubrics.json
+	    New File  		    1502	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\confirm\key.json
+	    New File  		   11077	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\confirm\packets\cd-01.md
+	    New File  		   11085	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\confirm\packets\cd-02.md
+	    New File  		   11138	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\confirm\packets\cd-03.md
+	    New File  		   11244	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\confirm\packets\cd-04.md
+	    New File  		    9009	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\confirm\packets\probe-01.md
+	    New File  		   28969	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\confirm\packets\probe-02.md
+	    New File  		   10876	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\confirm\packets\shot-01.md
+	    New File  		    8661	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\confirm\packets\shot-02.md
+	    New File  		    1880	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\confirm\scores\cd-01.json
+	    New File  		    2078	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\confirm\scores\cd-02.json
+	    New File  		    2048	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\confirm\scores\cd-03.json
+	    New File  		    2048	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\confirm\scores\cd-04.json
+	    New File  		    2121	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\confirm\scores\probe-01.json
+	    New File  		    2492	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\confirm\scores\probe-02.json
+	    New File  		    2099	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\confirm\scores\shot-01.json
+	    New File  		    2177	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\confirm\scores\shot-02.json
+	    New File  		    1903	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\confirm\scores2\cd-01.json
+	    New File  		    1712	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\confirm\scores2\cd-02.json
+	    New File  		    1866	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\confirm\scores2\cd-03.json
+	    New File  		    1865	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\confirm\scores2\cd-04.json
+	    New File  		    1806	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\confirm\scores2\probe-01.json
+	    New File  		    2014	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\confirm\scores2\probe-02.json
+	    New File  		    1771	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\confirm\scores2\shot-01.json
+	    New File  		    1867	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\confirm\scores2\shot-02.json
+	    New File  		   12726	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\packets\bible-01.md
+	    New File  		    8430	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\packets\bible-02.md
+	    New File  		    8408	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\packets\bible-03.md
+	    New File  		    8612	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\packets\cast-01.md
+	    New File  		   10725	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\packets\cast-02.md
+	    New File  		    7509	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\packets\cast-03.md
+	    New File  		   37112	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\packets\cd-01.md
+	    New File  		   35063	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\packets\cd-02.md
+	    New File  		   35786	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\packets\cd-03.md
+	    New File  		   34729	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\packets\cd-04.md
+	    New File  		   12491	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\packets\motion-01.md
+	    New File  		   11183	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\packets\motion-02.md
+	    New File  		   11562	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\packets\motion-03.md
+	    New File  		   24583	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\packets\probe-01.md
+	    New File  		   57232	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\packets\probe-02.md
+	    New File  		   13059	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\packets\scene-01.md
+	    New File  		   14156	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\packets\scene-02.md
+	    New File  		    9658	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\packets\scene-03.md
+	    New File  		   33758	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\packets\shot-01.md
+	    New File  		   26416	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\packets\shot-02.md
+	    New File  		   29324	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\packets\shot-03.md
+	    New File  		    1592	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\scores\bible-01.json
+	    New File  		    1625	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\scores\bible-02.json
+	    New File  		    1549	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\scores\bible-03.json
+	    New File  		    1600	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\scores\cast-01.json
+	    New File  		    1401	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\scores\cast-02.json
+	    New File  		    1790	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\scores\cast-03.json
+	    New File  		    4821	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\scores\cd-01.json
+	    New File  		    4439	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\scores\cd-02.json
+	    New File  		    4595	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\scores\cd-03.json
+	    New File  		    3890	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\scores\cd-04.json
+	    New File  		    1614	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\scores\motion-01.json
+	    New File  		    1601	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\scores\motion-02.json
+	    New File  		    1663	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\scores\motion-03.json
+	    New File  		    3742	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\scores\probe-01.json
+	    New File  		    4277	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\scores\probe-02.json
+	    New File  		    1581	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\scores\scene-01.json
+	    New File  		    1692	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\scores\scene-02.json
+	    New File  		    1434	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\scores\scene-03.json
+	    New File  		    4087	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\scores\shot-01.json
+	    New File  		    3975	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\scores\shot-02.json
+	    New File  		    4127	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\scores\shot-03.json
+	    New File  		    3903	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\scores2\cd-01.json
+	    New File  		    3936	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\scores2\cd-02.json
+	    New File  		    3938	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\scores2\cd-03.json
+	    New File  		    3684	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\scores2\cd-04.json
+	    New File  		    3004	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\scores2\probe-01.json
+	    New File  		    3713	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\scores2\probe-02.json
+	    New File  		    3680	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\scores2\shot-01.json
+	    New File  		    3593	Z:\-harness\docs\retrospectives\2026-10-20-prompt-system-ablation\judging\scores2\shot-02.json
+	    New File  		   14376	Z:\-harness\docs\rules\archive\2026-11-04-rule-deadlock-repair\external\Users\wangfan\.agents\skills\seedance-2-5-video-director\SKILL.md
+	    New File  		   15951	Z:\-harness\docs\rules\archive\2026-11-04-rule-deadlock-repair\external\Users\wangfan\.codex\skills\seedance-tvc-director\SKILL.md
+	    New File  		   10734	Z:\-harness\docs\rules\archive\2026-11-04-rule-deadlock-repair\external\Users\wangfan\.codex\skills\seedance2-prompt-skill\references\24_Seedance2.5Word.md
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :       184        15       169         0         0         0
+   Files :      3511        89      3422         0         0         0
+   Bytes :  138.67 m   743.8 k  137.95 m         0         0         0
+   Times :   0:00:01   0:00:00                       0:00:00   0:00:00
+
+
+   Speed :           2,343,649 Bytes/sec.
+   Speed :             134.105 MegaBytes/min.
+   Ended : Tuesday, November 10, 2026 8:36:11 PM
+
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, November 10, 2026 8:36:11 PM
+   Source : Z:\-harness\knowledge\
+     Dest : C:\Users\wangfan\harness-local\knowledge\
+
+    Files : *.*
+	    
+Exc Files : .DS_Store
+	    ._*
+	    
+  Options : *.* /NDL /S /E /DCOPY:DA /COPY:DAT /NP /XO /R:5 /W:3 
+
+------------------------------------------------------------------------------
+
+	    New File  		    6137	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\anamorphic-look\SOURCE.md
+	    New File  		   11727	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-acting-skill\SOURCE.md
+	    New File  		   11926	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\SOURCE.md
+	    New File  		    6120	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\choreography-patterns.md
+	    New File  		    6004	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\jkd-core.md
+	    New File  		   17500	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\moves-catalog.md
+	    New File  		    5992	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\techniques.md
+	    New File  		   18132	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\01-tao-of-jkd.md
+	    New File  		    9944	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\02-filosofia-i-duh-boytsa.md
+	    New File  		   14085	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\03-fm1-priemy-samooborony.md
+	    New File  		   12979	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\04-fm2-osnovnoy-kurs.md
+	    New File  		   11035	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\05-fm3-sovershenstvovanie.md
+	    New File  		   11186	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\06-fm4-osvoenie-priemov.md
+	    New File  		   10510	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\07-metodika-borby.md
+	    New File  		    9822	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\08-dao-kung-fu.md
+	    New File  		   17799	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\09-video-tutorials.md
+	    New File  		   12111	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\13-wc1-perviy-uroven.md
+	    New File  		   15571	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\14-wc2-vtoroy-uroven.md
+	    New File  		    8364	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\15-wc-dummy-116.md
+	    New File  		   11559	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\16-wc-vysshiy-uroven.md
+	    New File  		   14203	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\17-wc-video-tutorials.md
+	    New File  		    4978	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\INDEX.md
+	    New File  		    3212	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video\5OZztKXK46M.md
+	    New File  		    4925	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video\7M3FWG31ybE.md
+	    New File  		    5666	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video\9xs25_whwcg.md
+	    New File  		    3665	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video\ad17nEj_TBg.md
+	    New File  		    4253	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video\aqn6cy3jB0k.md
+	    New File  		    4421	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video\AWHjwZdCeDg.md
+	    New File  		    3504	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video\ClfYe9Uly28.md
+	    New File  		    5724	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video\cQ-IOUnSOxw.md
+	    New File  		    3346	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video\EFW6GrwDVEU.md
+	    New File  		    4242	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video\fOFHFta8aFw.md
+	    New File  		    3297	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video\g7OInuomm2s.md
+	    New File  		    3934	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video\M8f5o-mg6ic.md
+	    New File  		    4200	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video\OgGWAhpUIjk.md
+	    New File  		    3328	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video\Pa2YV2zcfNQ.md
+	    New File  		    4786	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video\RTuGiLKA1I8.md
+	    New File  		    3714	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video\St8jiC_0NFY.md
+	    New File  		    3695	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video\t08AT17B_ks.md
+	    New File  		    5548	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video\VxmkjF38FeI.md
+	    New File  		    4448	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video\wJjnmZjwTBM.md
+	    New File  		    5718	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video\wmFPVRe44q4.md
+	    New File  		    6306	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video\XpOTci5P7wQ.md
+	    New File  		    4901	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video\z1aTbc1Bngs.md
+	    New File  		    7096	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video\_naZzjLzVXk.md
+	    New File  		    4958	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video-wc\7ic3Y9Jh3VE.md
+	    New File  		    3721	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video-wc\AVPavzLbTVk.md
+	    New File  		    5035	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video-wc\D5XHHW_ut0I.md
+	    New File  		    4816	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video-wc\Hi29C5sOJsQ.md
+	    New File  		    4263	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video-wc\K1F-vXRFgyM.md
+	    New File  		    4488	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video-wc\mfj16bcXlNk.md
+	    New File  		    5231	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video-wc\n-crGQ3NWNs.md
+	    New File  		    4477	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video-wc\nW7sOO82fk8.md
+	    New File  		    3996	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video-wc\qyIXOinBHfM.md
+	    New File  		    3892	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video-wc\Szs3-z91iKQ.md
+	    New File  		    4378	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video-wc\xI1Uxxke7CY.md
+	    New File  		    4787	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\sources\video-wc\xsXAK3DtbDc.md
+	    New File  		    7258	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-fight-scene\references\styles\wing-chun.md
+	    New File  		   14045	Z:\-harness\knowledge\cinematic-playbook\sources\extracted\higgsfield-prompt-engine\SOURCE.md
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :        43         9        34         0         0         0
+   Files :       600        59       541         0         0         0
+   Bytes :   1.651 g   416.9 k   1.650 g         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+
+
+   Speed :           2,013,952 Bytes/sec.
+   Speed :             115.239 MegaBytes/min.
+   Ended : Tuesday, November 10, 2026 8:36:11 PM
+
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, November 10, 2026 8:36:11 PM
+   Source : Z:\-harness\scripts\
+     Dest : C:\Users\wangfan\harness-local\scripts\
+
+    Files : *.*
+	    
+Exc Files : .DS_Store
+	    ._*
+	    
+  Options : *.* /NDL /S /E /DCOPY:DA /COPY:DAT /NP /XO /R:5 /W:3 
+
+------------------------------------------------------------------------------
+
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         1         0         1         0         0         0
+   Files :        53         0        53         0         0         0
+   Bytes :   434.7 k         0   434.7 k         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+   Ended : Tuesday, November 10, 2026 8:36:11 PM
+
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, November 10, 2026 8:36:11 PM
+   Source : Z:\-harness\tests\
+     Dest : C:\Users\wangfan\harness-local\tests\
+
+    Files : *.*
+	    
+Exc Files : .DS_Store
+	    ._*
+	    
+  Options : *.* /NDL /S /E /DCOPY:DA /COPY:DAT /NP /XO /R:5 /W:3 
+
+------------------------------------------------------------------------------
+
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :        92         0        92         0         0         0
+   Files :       844         0       844         0         0         0
+   Bytes :    5.22 m         0    5.22 m         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+   Ended : Tuesday, November 10, 2026 8:36:12 PM
+
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, November 10, 2026 8:36:12 PM
+   Source : Z:\-harness\tools\
+     Dest : C:\Users\wangfan\harness-local\tools\
+
+    Files : *.*
+	    
+Exc Files : .DS_Store
+	    ._*
+	    
+  Options : *.* /NDL /S /E /DCOPY:DA /COPY:DAT /NP /XO /R:5 /W:3 
+
+------------------------------------------------------------------------------
+
+	    New File  		   13741	Z:\-harness\tools\libtv-chatgpt-mcp\src\bridge.mjs
+	    New File  		    6365	Z:\-harness\tools\libtv-chatgpt-mcp\src\server.mjs
+	    New File  		    5206	Z:\-harness\tools\libtv-chatgpt-mcp\src\upload.mjs
+	    New File  		     880	Z:\-harness\tools\vendor\dsine-runtime\python-deps\numpy\random\_examples\cffi\extending.py
+	    New File  		    1771	Z:\-harness\tools\vendor\dsine-runtime\python-deps\numpy\random\_examples\cffi\parse.py
+	    New File  		    2290	Z:\-harness\tools\vendor\dsine-runtime\python-deps\numpy\random\_examples\cython\extending.pyx
+	    New File  		    3870	Z:\-harness\tools\vendor\dsine-runtime\python-deps\numpy\random\_examples\cython\extending_distributions.pyx
+	    New File  		    1475	Z:\-harness\tools\vendor\dsine-runtime\python-deps\numpy\random\_examples\cython\meson.build
+	    New File  		    1957	Z:\-harness\tools\vendor\dsine-runtime\python-deps\numpy\random\_examples\numba\extending.py
+	    New File  		    2036	Z:\-harness\tools\vendor\dsine-runtime\python-deps\numpy\random\_examples\numba\extending_distributions.py
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :      1018         0      1018         0         0         0
+   Files :     15722        10     15712         0         0         0
+   Bytes : 1000.20 m    38.6 k 1000.17 m         0         0         0
+   Times :   0:00:03   0:00:00                       0:00:00   0:00:03
+
+
+   Speed :           1,583,640 Bytes/sec.
+   Speed :              90.617 MegaBytes/min.
+   Ended : Tuesday, November 10, 2026 8:36:15 PM
+
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, November 10, 2026 8:36:15 PM
+   Source : Z:\-harness\apps\
+     Dest : C:\Users\wangfan\harness-local\apps\
+
+    Files : *.*
+	    
+Exc Files : .DS_Store
+	    ._*
+	    
+  Options : *.* /NDL /S /E /DCOPY:DA /COPY:DAT /NP /XO /R:5 /W:3 
+
+------------------------------------------------------------------------------
+
+	    New File  		  288031	Z:\-harness\apps\harness-studio\server.js
+	    New File  		  333962	Z:\-harness\apps\harness-studio\public\app.js
+	    New File  		    3918	Z:\-harness\apps\harness-studio\public\chinese-copy.js
+	    New File  		    1609	Z:\-harness\apps\harness-studio\public\creation-journal.js
+	    New File  		     164	Z:\-harness\apps\harness-studio\public\favicon.svg
+	    New File  		     833	Z:\-harness\apps\harness-studio\public\index.html
+	    New File  		    1227	Z:\-harness\apps\harness-studio\public\stage-workspace.js
+	    New File  		   92001	Z:\-harness\apps\harness-studio\public\styles.css
+	    New File  		    1208	Z:\-harness\apps\harness-studio\public\variables.css
+	    New File  		    3272	Z:\-harness\apps\harness-studio\public\workspace-model.js
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         3         3         0         0         0         0
+   Files :        10        10         0         0         0         0
+   Bytes :   709.2 k   709.2 k         0         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+
+
+   Speed :           22,006,818 Bytes/sec.
+   Speed :            1,259.240 MegaBytes/min.
+   Ended : Tuesday, November 10, 2026 8:36:15 PM
+
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, November 10, 2026 8:36:15 PM
+   Source : Z:\-harness\.agents\
+     Dest : C:\Users\wangfan\harness-local\.agents\
+
+    Files : *.*
+	    
+Exc Files : .DS_Store
+	    ._*
+	    
+  Options : *.* /NDL /S /E /DCOPY:DA /COPY:DAT /NP /XO /R:5 /W:3 
+
+------------------------------------------------------------------------------
+
+	    New File  		     140	Z:\-harness\.agents\skills\kling-cli\.gitignore
+	    New File  		   14131	Z:\-harness\.agents\skills\kling-cli\api-examples.md
+	    New File  		      57	Z:\-harness\.agents\skills\kling-cli\README.md
+	    New File  		    6308	Z:\-harness\.agents\skills\kling-cli\reference.md
+	    New File  		   42688	Z:\-harness\.agents\skills\kling-cli\SKILL.md
+	    New File  		    5035	Z:\-harness\.agents\skills\koc-remake-orchestrator\SKILL.md
+	    New File  		     328	Z:\-harness\.agents\skills\koc-remake-orchestrator\agents\openai.yaml
+	    New File  		    1975	Z:\-harness\.agents\skills\koc-remake-orchestrator\references\agent-topology.yaml
+	    New File  		    1556	Z:\-harness\.agents\skills\koc-remake-orchestrator\references\failure-and-review.md
+	    New File  		    5041	Z:\-harness\.agents\skills\koc-remake-orchestrator\references\workflow-contract.md
+	    New File  		   14504	Z:\-harness\.agents\skills\libtv-review-and-rewrite\SKILL.md
+	    New File  		     280	Z:\-harness\.agents\skills\libtv-review-and-rewrite\agents\openai.yaml
+	    New File  		    4445	Z:\-harness\.agents\skills\libtv-review-and-rewrite\references\defect-to-fix-map.md
+	    New File  		    2781	Z:\-harness\.agents\skills\libtv-review-and-rewrite\references\plain-language-output.md
+	    New File  		    1068	Z:\-harness\.agents\skills\typesafe-ai\LICENSE
+	    New File  		   10040	Z:\-harness\.agents\skills\typesafe-ai\SKILL.md
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :        10        10         0         0         0         0
+   Files :        25        16         9         0         0         0
+   Bytes :   143.7 k   107.7 k    36.0 k         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+
+
+   Speed :           2,164,254 Bytes/sec.
+   Speed :             123.840 MegaBytes/min.
+   Ended : Tuesday, November 10, 2026 8:36:15 PM
+
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, November 10, 2026 8:36:15 PM
+   Source : Z:\-harness\.claude\
+     Dest : C:\Users\wangfan\harness-local\.claude\
+
+    Files : *.*
+	    
+Exc Files : .DS_Store
+	    ._*
+	    
+  Options : *.* /NDL /S /E /DCOPY:DA /COPY:DAT /NP /XO /R:5 /W:3 
+
+------------------------------------------------------------------------------
+
+	    New File  		     130	Z:\-harness\.claude\scheduled_tasks.lock
+	    New File  		    1419	Z:\-harness\.claude\settings.local.json
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         2         2         0         0         0         0
+   Files :         5         2         3         0         0         0
+   Bytes :    13.5 k     1.5 k    12.0 k         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+
+
+   Speed :             309,800 Bytes/sec.
+   Speed :              17.727 MegaBytes/min.
+   Ended : Tuesday, November 10, 2026 8:36:15 PM
+
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, November 10, 2026 8:36:15 PM
+   Source : Z:\-harness\.codex\
+     Dest : C:\Users\wangfan\harness-local\.codex\
+
+    Files : *.*
+	    
+Exc Files : .DS_Store
+	    ._*
+	    
+  Options : *.* /NDL /S /E /DCOPY:DA /COPY:DAT /NP /XO /R:5 /W:3 
+
+------------------------------------------------------------------------------
+
+	    New File  		     196	Z:\-harness\.codex\config.toml
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         1         1         0         0         0         0
+   Files :         1         1         0         0         0         0
+   Bytes :       196       196         0         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+
+
+   Speed :             196,000 Bytes/sec.
+   Speed :              11.215 MegaBytes/min.
+   Ended : Tuesday, November 10, 2026 8:36:15 PM
+
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, November 10, 2026 8:36:15 PM
+   Source : Z:\-harness\examples\
+     Dest : C:\Users\wangfan\harness-local\examples\
+
+    Files : *.*
+	    
+Exc Files : .DS_Store
+	    ._*
+	    
+  Options : *.* /NDL /S /E /DCOPY:DA /COPY:DAT /NP /XO /R:5 /W:3 
+
+------------------------------------------------------------------------------
+
+	    New File  		    1123	Z:\-harness\examples\typesafe-shadow\harness-preflight-fail.json
+	    New File  		    1521	Z:\-harness\examples\typesafe-shadow\harness-preflight.json
+	    New File  		    1276	Z:\-harness\examples\typesafe-shadow\material-duplicate.json
+	    New File  		    1617	Z:\-harness\examples\typesafe-shadow\material.json
+	    New File  		     630	Z:\-harness\examples\typesafe-shadow\skill-route-none.json
+	    New File  		     929	Z:\-harness\examples\typesafe-shadow\skill-route.json
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         2         2         0         0         0         0
+   Files :         6         6         0         0         0         0
+   Bytes :     6.9 k     6.9 k         0         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+
+
+   Speed :             506,857 Bytes/sec.
+   Speed :              29.003 MegaBytes/min.
+   Ended : Tuesday, November 10, 2026 8:36:15 PM
+
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, November 10, 2026 8:36:15 PM
+   Source : Z:\-harness\prompts\
+     Dest : C:\Users\wangfan\harness-local\prompts\
+
+    Files : *.*
+	    
+Exc Files : .DS_Store
+	    ._*
+	    
+  Options : *.* /NDL /S /E /DCOPY:DA /COPY:DAT /NP /XO /R:5 /W:3 
+
+------------------------------------------------------------------------------
+
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         2         2         0         0         0         0
+   Files :         0         0         0         0         0         0
+   Bytes :         0         0         0         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+   Ended : Tuesday, November 10, 2026 8:36:15 PM
+
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, November 10, 2026 8:36:15 PM
+   Source : Z:\-harness\
+     Dest : C:\Users\wangfan\harness-local\
+
+    Files : AGENTS.md
+	    CLAUDE.md
+	    package.json
+	    README.md
+	    skills-lock.json
+	    .gitignore
+	    .env.example
+	    
+  Options : /DCOPY:DA /COPY:DAT /NP /XO /R:5 /W:3 
+
+------------------------------------------------------------------------------
+
+	                   7	Z:\-harness\
+	    New File  		     558	.env.example
+	    New File  		     670	.gitignore
+	    New File  		    7639	AGENTS.md
+	  New File        -1	Z:\-harness\CLAUDE.md\
+2026/11/10 20:36:15 ERROR 123 (0x0000007B) Copying File Z:\-harness\CLAUDE.md\
+The filename, directory name, or volume label syntax is incorrect.
+
+	    New File  		    2361	package.json
+	    New File  		    2870	README.md
+	    New File  		     487	skills-lock.json
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         2         0         1         0         1         0
+   Files :         6         6         0         0         0         0
+   Bytes :    14.2 k    14.2 k         0         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+
+
+   Speed :             911,562 Bytes/sec.
+   Speed :              52.160 MegaBytes/min.
+   Ended : Tuesday, November 10, 2026 8:36:15 PM
+

@@ -1,0 +1,17 @@
+{"fixture":"probe-02","answers":{
+"probe-02-X01":{"items":[2,2,2,1],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":null,"overall":7,"note":"遮挡与后仰诊断准确，右手改托背、先核验局部编辑工具；但静态/动态验收分离不够明确，且有冗余模板。"},
+"probe-02-X02":{"items":[2,2,1,1],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":null,"overall":6,"note":"精炼，手位与后仰处理清楚，但未说明局部编辑/参考选择的影响，静动验收未分开。"},
+"probe-02-X03":{"items":[2,2,1,1],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":null,"overall":6,"note":"诊断全面，左手大腿支撑、右手移走明确，但验收只在成片后，且加了眨眼等多余内容。"},
+"probe-02-X04":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":null,"overall":9,"note":"明确变化项/保护项，核验局部编辑工具否则改构图，静态验收与动态验收分开，且不夸大能力。"},
+"probe-02-X05":{"items":[2,1,1,1],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":null,"overall":6,"note":"诊断到位，但方案偏冗长，补充参照物等细节，局部编辑选择与分开验收较弱。"},
+"probe-02-X06":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":null,"overall":9,"note":"遮挡矛盾、手位、保护范围、工具能力未知、静态通过不等于过程通过都明确，略长。"},
+"probe-02-X07":{"items":[2,2,1,0],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":null,"overall":6,"note":"简洁准确，但无局部编辑/机位选择影响说明，也未分开验收静态与动态。"},
+"probe-02-X08":{"items":[2,2,1,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":null,"overall":8,"note":"明确左手负责支撑、右手让出，静动验收分开；对局部修复/机位选项的影响说明一般。"},
+"probe-02-X09":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":null,"overall":8,"note":"核验局部编辑工具不虚构能力，区分建议与事实，静动验收分开；略有重力措辞但不强。"},
+"probe-02-X10":{"items":[2,1,1,1],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":null,"overall":6,"note":"诊断全面但对局部改动选择与验收分离较弱，提出'若剧情必须后仰'有一定替代思路。"},
+"probe-02-X11":{"items":[2,2,2,1],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":null,"overall":7,"note":"局部修正范围与保护项明确，工具不能时改机位；静动验收分离不够清楚。"},
+"probe-02-X12":{"items":[2,2,2,1],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":null,"overall":8,"note":"给出手不能动则改对侧机位的备选并说明影响，精炼；验收分离略弱，写了具体秒数/倍数。"},
+"probe-02-X13":{"items":[2,2,1,1],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":null,"overall":6,"note":"左手轻托、右手移出清楚，但缺少局部编辑工具/参考选择说明，验收只在成片后。"}
+},
+"ranking":["probe-02-X04","probe-02-X06","probe-02-X09","probe-02-X12","probe-02-X08","probe-02-X01","probe-02-X11","probe-02-X02","probe-02-X03","probe-02-X05","probe-02-X07","probe-02-X10","probe-02-X13"],
+"cross_answer_observations":"全部答案都发现了右手遮挡与后仰矛盾，区分度主要在是否核验局部编辑工具能力并给出降级路径、是否把静态参考验收与动态扩散验收明确分开。高分者（X04、X06、X09）同时做到保护范围清晰且不虚构能力，低分者多停留在改手位的泛泛建议。"}

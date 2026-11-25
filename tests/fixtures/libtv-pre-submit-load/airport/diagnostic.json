@@ -1,0 +1,18 @@
+{
+  "kind": "libtv_cli_failure_diagnostics_v1",
+  "command": "node",
+  "exitCode": 1,
+  "stdout": "",
+  "stderr": "API 请求失败: GET https://api.liblib.tv/api/canvas/project/detail?uuid=72d93543931947a2971ff4f663c16f53 logId=11e3a7e5-7177-4fc4-964f-60c0af310a1e TypeError: fetch failed\n    at node:internal/deps/undici/undici:15141:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async requestJson (/snapshot/temp/libtv-pkg-runtime.js:5287:11)\n    at async getCanvasDetail (/snapshot/temp/libtv-pkg-runtime.js:5880:15)\n    at async refetchCanvasAndRunNode (/snapshot/temp/libtv-pkg-runtime.js:19275:18)\n    at async executeNodeDefaultSubcommand (/snapshot/temp/libtv-pkg-runtime.js:20366:5)\n    at async _Command.<anonymous> (/snapshot/temp/libtv-pkg-runtime.js:20754:5)\n    at async _Command.parseAsync (/snapshot/temp/libtv-pkg-runtime.js:2223:9)\n    at async main (/snapshot/temp/libtv-pkg-runtime.js:24417:3) {\n  [cause]: Error: read ECONNRESET\n      at TLSWrap.onStreamRead (node:internal/stream_base_commons:216:20) {\n    errno: -54,\n    code: 'ECONNRESET',\n    syscall: 'read'\n  }\n}\n拉取画布失败 [-1]: request fail\n",
+  "failureClassification": {
+    "category": "NETWORK_FAILURE",
+    "contentRejectionConfirmed": false,
+    "taskCreationConfirmed": false
+  },
+  "stdoutBytes": 0,
+  "stderrBytes": 1062,
+  "capturedAt": "2026-11-05T06:56:27.031Z",
+  "redaction": "known secrets plus full credential-bearing lines; max8192characters per stream",
+  "runId": "libtv-video-cfde7cd0-ebe5-4f86-85d6-0d3977d84563",
+  "fingerprintSha256": "e88b3718f1b11483b9571a73d44cc4e841ea27674e382f813ceecfe2f0dbcee4"
+}

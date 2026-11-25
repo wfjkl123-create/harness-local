@@ -1,0 +1,9 @@
+async function checkThirdAssetsCli(uuids) {
+  const res = await libtvRequest.post("/api/third_asset/check", {
+    uuids
+  });
+  if (res.code !== 0) {
+    throw new Error(res.msg || "\u7D20\u6750\u5BA1\u6838\u68C0\u67E5\u5931\u8D25");
+  }
+  return res.data?.list ?? [];
+}

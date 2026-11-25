@@ -1,0 +1,59 @@
+async function runSeedanceComplianceCheckCli(items) {
+  if (items.length === 0) {
+    return emptyResult(true);
+  }
+  const createResults = await Promise.all(
+    items.map(
+      (item) => createThirdAssetCli({
+        assetUrl: item.url,
+        assetType: item.assetType,
+        force: hasComplianceCertificate(item)
+      }).catch(() => ({ ok: false }))
+    )
+  );
+  const pendingMap = /* @__PURE__ */ new Map();
+  const failedNodeIds = /* @__PURE__ */ new Set();
+  const serviceErrors = /* @__PURE__ */ new Set();
+  for (let i2 = 0; i2 < items.length; i2++) {
+    const created = createResults[i2];
+    if (created.ok) {
+      const nodeIds = pendingMap.get(created.asset.uuid) ?? /* @__PURE__ */ new Set();
+      nodeIds.add(items[i2].nodeId);
+      pendingMap.set(created.asset.uuid, nodeIds);
+    } else {
+      failedNodeIds.add(items[i2].nodeId);
+      if (created.serviceError) serviceErrors.add(created.serviceError);
+    }
+  }
+  if (pendingMap.size === 0) {
+    return { ...emptyResult(false), failedNodeIds, serviceErrors: [...serviceErrors] };
+  }
+  const pollResults = await pollComplianceUntilDoneCli([...pendingMap.keys()]);
+  const assetIdMap = /* @__PURE__ */ new Map();
+  const exemptNodeIds = /* @__PURE__ */ new Set();
+  const checkedAtMsMap = /* @__PURE__ */ new Map();
+  for (const [uuid, nodeIds] of pendingMap) {
+    const result = pollResults.get(uuid);
+    for (const nodeId of nodeIds) {
+      if (result?.status === 1 && result.assetId) {
+        assetIdMap.set(nodeId, result.assetId);
+        checkedAtMsMap.set(nodeId, result.checkedAtMs ?? Date.now());
+      } else if (result?.status === 1 && result.exempt) {
+        exemptNodeIds.add(nodeId);
+        checkedAtMsMap.set(nodeId, result.checkedAtMs ?? Date.now());
+      } else {
+        failedNodeIds.add(nodeId);
+      }
+    }
+  }
+  const batchHasFailure = failedNodeIds.size > 0;
+  return {
+    allPassed: !batchHasFailure,
+    assetIdMap,
+    // 批次失败时不把免检节点视为通过，调用方据此跳过写入免检标记
+    exemptNodeIds: batchHasFailure ? /* @__PURE__ */ new Set() : exemptNodeIds,
+    checkedAtMsMap,
+    failedNodeIds,
+    serviceErrors: [...serviceErrors]
+  };
+}

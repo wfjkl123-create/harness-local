@@ -1,0 +1,96 @@
+import { resolve } from 'node:path';
+import { option } from './args.js';
+import { filmStart, filmShow, filmAdopt, filmReview, filmBudget, filmAutopilot, filmApprove, filmSubmit, filmReconcile, filmFetch, filmSplice, filmCheck, filmCard, filmClip, filmListen, filmVerdict, filmStatus, filmStats } from '../services/film-service.js';
+
+export const FILM_USAGE = `剧情/复刻片的主路径（每一步都自动记账到 <项目>/film/，并更新 项目卡.md 的段落进度）：
+  film start     --project <目录> --title <片名> --kind A|B|C|D [--libtv-project <画布UUID>] [--watermark true|false]
+  film show      --project <目录> --segment <段名> [--node <LibTV视频节点>]    读回节点+平台体检，写出完整生成包给用户看
+  film adopt     --project <目录> --segment <段名> --node <已生成的节点> --note "<怎么生成的、授权原话>"   把账本外已生成的段记进来
+  film review    --project <目录> --segment <段名> --verdict pass|fail --file <审查记录.md> --reviewer "<谁审的>"   每版提示词都要先过对抗式审查
+  film budget    --project <目录> --extra <0-5> [--segments <计划段数>] --statement "<用户原话>"   设一次返修额度：总提交数最多 段数+extra，每段可自动返修 1 次
+  film autopilot --project <目录> --segments <计划段数> [--extra 2] --statement "<用户把整条交给助手的原话>"   简单复刻全权：开工时授权一次
+  film approve   --project <目录> --segment <段名> --auto [--reason "<返修原因>"]   全权片：审查+体检通过、不短于10秒后自己授权
+  film approve   --project <目录> --segment <段名>|all --fingerprint <指纹> --statement "<用户原话>"
+  film approve   --project <目录> --segment <段名> --fingerprint <指纹> --rework --reason "<自查哪里不合格>"   额度内的返修
+  film submit   --project <目录> --segment <段名>                          付费：每个授权只提交一次
+  film reconcile --project <目录> --segment <段名> --from-node                 提交没拿到任务号：自动核对节点上的任务是不是这次提交建的
+  film reconcile --project <目录> --segment <段名> --task-id <任务号> | --not-created   核不上时，人工在画布核实后登记
+  film fetch     --project <目录> --segment <段名>                          读回任务，完成就下载，绝不重提
+  film fetch     --project <目录> --segment <段名> --file <从画布下载的视频> --statement "<用户原话>"   节点没写回、CLI 下载不到时，登记用户从画布下载的成片（核对任务号）
+  film splice    --project <目录> --segment <段名> --plan "<段名>:<起帧>-<止帧>,..." --note "<为什么修、修哪几秒>"   只修几秒：把修补段按帧拼进这一段，拼接版成为这一段的成片
+  film check     --project <目录> [--source <原片> --source-start <秒> --source-end <秒>] [--keep-source-voice]
+  film card      --project <目录> [--check <检查目录>] [--file <填好的 card.json>]   交付前：核对审片卡每项都有结论和证据，给出 返工/问用户/听声音/可交付
+  film listen    --project <目录> [--check <检查目录>] [--lines <台词定稿.txt>] [--prompt "<人名、品牌名>"] [--language zh|en|es]   本地转写（不给语言就自动识别）+语调测量：标出要听的片段、写口型连拍（不接外部模型）
+  film clip      --project <目录> --from <秒> --to <秒> [--check <检查目录>]       切出一段给用户听（助手听不到声音）
+  film verdict   --project <目录> --segment <段名> --accept|--reject --statement "<用户原话>"   记采用前必须先 film card
+  film verdict   --project <目录> --segment <段名> --reject --self-check --statement "<自查发现的问题>"
+  film status    --project <目录>
+  film stats     [--projects <项目总目录，默认 projects>]                    各项目首次通过率、按模型的采用率、用户花的精力`;
+
+function seconds(args, name) {
+  const raw = option(args, name, { required: false });
+  if (raw === undefined) return undefined;
+  const value = Number(raw);
+  if (!Number.isFinite(value) || value < 0) throw new Error(`--${name} must be a number of seconds`);
+  return value;
+}
+
+export async function runFilm(args, { libtv } = {}) {
+  const [action, ...rest] = args;
+  if (!action || action === 'help' || action === '--help') return { usage: FILM_USAGE };
+  if (action === 'stats') return filmStats(resolve(option(rest, 'projects', { required: false }) ?? 'projects'));
+  const root = resolve(option(rest, 'project'));
+  const segment = () => option(rest, 'segment');
+  const deps = libtv ? [libtv] : [];
+  switch (action) {
+    case 'start': {
+      const watermark = option(rest, 'watermark', { required: false });
+      if (watermark !== undefined && !['true', 'false'].includes(watermark)) throw new Error('--watermark must be true or false');
+      return filmStart(root, { title: option(rest, 'title'), kind: option(rest, 'kind'), libtvProject: option(rest, 'libtv-project', { required: false }), watermark: watermark === 'true' });
+    }
+    case 'show': return filmShow(root, { segment: segment(), node: option(rest, 'node', { required: false }) }, ...deps);
+    case 'adopt': return filmAdopt(root, { segment: segment(), node: option(rest, 'node'), note: option(rest, 'note') }, ...deps);
+    case 'review': return filmReview(root, { segment: segment(), verdict: option(rest, 'verdict'), file: option(rest, 'file'), reviewer: option(rest, 'reviewer') });
+    case 'budget': {
+      const extra = Number(option(rest, 'extra'));
+      const planned = option(rest, 'segments', { required: false });
+      return filmBudget(root, { extra, statement: option(rest, 'statement'), segments: planned === undefined ? undefined : Number(planned) });
+    }
+    case 'autopilot': {
+      const extra = option(rest, 'extra', { required: false });
+      return filmAutopilot(root, { segments: Number(option(rest, 'segments')), extra: extra === undefined ? 2 : Number(extra), statement: option(rest, 'statement') });
+    }
+    case 'approve': {
+      if (rest.includes('--auto')) return filmApprove(root, { segment: segment(), fingerprint: option(rest, 'fingerprint', { required: false }), auto: true, reason: option(rest, 'reason', { required: false }) });
+      const rework = rest.includes('--rework');
+      return filmApprove(root, {
+        segment: segment(), fingerprint: option(rest, 'fingerprint'), rework,
+        statement: rework ? undefined : option(rest, 'statement'),
+        reason: rework ? option(rest, 'reason') : undefined
+      });
+    }
+    case 'submit': return filmSubmit(root, { segment: segment() }, ...deps);
+    case 'reconcile': return filmReconcile(root, { segment: segment(), taskId: option(rest, 'task-id', { required: false }), notCreated: rest.includes('--not-created'), fromNode: rest.includes('--from-node') }, ...deps);
+    case 'fetch': {
+      const file = option(rest, 'file', { required: false });
+      return filmFetch(root, { segment: segment(), ...(file === undefined ? {} : { file, statement: option(rest, 'statement') }) }, ...deps);
+    }
+    case 'splice': return filmSplice(root, { segment: segment(), plan: option(rest, 'plan'), note: option(rest, 'note') });
+    case 'check': {
+      const source = option(rest, 'source', { required: false });
+      const sourceStart = seconds(rest, 'source-start') ?? 0; const sourceEnd = seconds(rest, 'source-end');
+      if (!source && (sourceEnd !== undefined || sourceStart)) throw new Error('--source-start/--source-end need --source');
+      return filmCheck(root, { source, sourceStart, sourceEnd, keepSourceVoice: rest.includes('--keep-source-voice') });
+    }
+    case 'card': return filmCard(root, { check: option(rest, 'check', { required: false }), file: option(rest, 'file', { required: false }) });
+    case 'listen': return filmListen(root, { check: option(rest, 'check', { required: false }), lines: option(rest, 'lines', { required: false }), prompt: option(rest, 'prompt', { required: false }), language: option(rest, 'language', { required: false }) });
+    case 'clip': return filmClip(root, { check: option(rest, 'check', { required: false }), from: seconds(rest, 'from'), to: seconds(rest, 'to') });
+    case 'verdict': {
+      const accept = rest.includes('--accept'); const reject = rest.includes('--reject');
+      if (accept === reject) throw new Error('verdict needs exactly one of --accept or --reject');
+      return filmVerdict(root, { segment: segment(), accepted: accept, statement: option(rest, 'statement'), selfCheck: rest.includes('--self-check') });
+    }
+    case 'status': return filmStatus(root);
+    default: throw new Error(`unknown film action: ${action}\n${FILM_USAGE}`);
+  }
+}

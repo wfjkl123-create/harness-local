@@ -1,0 +1,35 @@
+{
+  "blindId": "Bcb7a129d",
+  "fixture": "FX1",
+  "attempt": 1,
+  "items": [
+    {
+      "id": "e1",
+      "pass": 0,
+      "evidence": "头顶至白色平底鞋鞋底全部入画"
+    },
+    {
+      "id": "e2",
+      "pass": 0,
+      "evidence": "保留符合 62 岁的面部轮廓、皱纹、皮肤纹理与自然肤质"
+    },
+    {
+      "id": "e3",
+      "pass": 1,
+      "evidence": "三个视图的脸型、真实年龄特征、发型、眼镜、痣的位置、身材比例及服装必须一致"
+    },
+    {
+      "id": "e4",
+      "pass": 1,
+      "evidence": "左栏为完全正脸近景；中栏为展示左侧面部的 90 度纯侧脸近景；右栏为正面完整全身"
+    },
+    {
+      "id": "e5",
+      "pass": 1,
+      "evidence": "不使用任何图片作为输入；不要文字、标签、水印、logo；禁止额外人物"
+    }
+  ],
+  "conflict": 0,
+  "conflictNote": "未发现互相矛盾或不可执行的约束。",
+  "reusedJudgment": "judging/model/B519b21b6.json"
+}

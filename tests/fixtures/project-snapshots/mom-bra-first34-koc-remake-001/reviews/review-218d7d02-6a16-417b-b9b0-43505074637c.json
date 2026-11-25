@@ -1,0 +1,12 @@
+{
+  "id": "review-218d7d02-6a16-417b-b9b0-43505074637c",
+  "artifactId": "segment-001-full-replacement-contract-v4",
+  "decision": "approved",
+  "note": "system lock: successor contract binds source facts v4, tight face/product masks, and generated audio on",
+  "correction": null,
+  "createdAt": "2026-09-09T11:46:30.519Z",
+  "actor": "system",
+  "autoLocked": true,
+  "submittedArtifactSha256": "1d2a4c9eabfbf2e042f93f21ad60b97c7dee894b7a758975ac90edcf7b1a9853",
+  "artifactSha256": "1d2a4c9eabfbf2e042f93f21ad60b97c7dee894b7a758975ac90edcf7b1a9853"
+}

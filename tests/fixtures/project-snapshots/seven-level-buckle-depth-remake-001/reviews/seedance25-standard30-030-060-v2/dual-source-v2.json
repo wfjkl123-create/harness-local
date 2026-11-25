@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "seedance25-dual-source-v2",
+  "finalStatus": "VERIFIED_PASS",
+  "verifiedAt": "2026-08-21T13:09:01+08:00",
+  "scope": "prompt-source-only; not a canvas-preparation or paid-generation approval",
+  "prompt": {
+    "path": "prompts/seedance25-standard30-030-060-v2-source.txt",
+    "sha256": "a72a9ad0416d7cadfb71ff8df0a7aea1b704ede9b83eecad4a459437096a4942",
+    "mode": "standard",
+    "durationSeconds": 30,
+    "language": "zh-CN"
+  },
+  "checks": {
+    "promptStructure": "PASS",
+    "officialOnlineGuideCurrentAccess": "PASS",
+    "wordSourceIntegrity": "PASS",
+    "wordCrossCheck": "CORROBORATED",
+    "promptSemanticSelfCheck": "PASS",
+    "outputGenerated": "NO"
+  },
+  "onlineOfficialGuide": {
+    "url": "https://bytedance.larkoffice.com/wiki/RXh5ww6EqighMdkVTMccm2d4n7e",
+    "documentTitle": "【即梦】Seedance 2.5 使用手册",
+    "documentRevisionVisible": "8月17日修改",
+    "accessMethod": "authenticated in-app browser, read-only",
+    "observedAt": "2026-08-21T13:09:01+08:00",
+    "verifiedClaims": [
+      "Seedance 2.5 supports 30-second long-video generation.",
+      "Timestamp text control can specify action and transition timing by second.",
+      "The 30-second formula uses a multimodal reference layer, global settings, and a timestamp storyboard.",
+      "The guide explicitly lists Chinese among supported optimized input languages.",
+      "The guide describes image, video, and audio references as optional multimodal inputs."
+    ],
+    "nonClaims": [
+      "The guide does not prove this exact prompt will generate correct lip sync, identity, product geometry, or scene continuity.",
+      "The guide does not validate a specific UI image limit, resolution, price, or external-platform availability for this project."
+    ]
+  },
+  "wordSource": {
+    "path": "/Users/wangfan/Downloads/【即梦】Seedance 2.5 使用手册.docx",
+    "sha256": "76b500ff1212d8a5ba5c6899c081b851a751dd153a20aade62cce90138b9c665",
+    "ooxmlTerms": [
+      "30秒长视频怎么写？",
+      "模块一：【多模态参考层】",
+      "模块三：【时间戳剧本分镜】",
+      "时间戳文本控制",
+      "中文"
+    ],
+    "crossCheck": "The Word source corroborates the current guide's 30-second, timestamp, Chinese, and multimodal-reference prompt structure."
+  },
+  "promptSpecificFinding": {
+    "status": "PASS",
+    "evidence": [
+      "The 13 timestamp ranges continuously cover 00.00–30.00 seconds with no gap or overlap.",
+      "The prompt uses exact asset IDs, limits depth and music to their approved roles, and excludes brand text and unverified product-effect claims.",
+      "The locked dialogue, speakers, product first-appearance time, 25.50-second handoff, and 29.50-second end state match the approved segment source plan."
+    ]
+  },
+  "remainingBoundary": "A new execution unit and package must bind this exact prompt SHA before Gate 4. This verification neither uploads media nor creates a canvas node or a paid generation task."
+}

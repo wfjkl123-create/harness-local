@@ -1,0 +1,1554 @@
+{
+ "snapshot": {
+  "/Users/wangfan/.codex/skills/short-video-ad-asset-setup/SKILL.md": {
+   "snapshot": "snapshot/short-video-ad-asset-setup/SKILL.md",
+   "sha256": "6e6a0fb6cb46c3732a88726e28d9d991a07a2ec803ee44432bd560d376703c54",
+   "bytes": 7880
+  },
+  "/Users/wangfan/.codex/skills/seedance2-prompt-skill/references/29_融合后的需求访谈与提示词编译系统.md": {
+   "snapshot": "snapshot/seedance2-prompt-skill/references/29_融合后的需求访谈与提示词编译系统.md",
+   "sha256": "4b275d5bee628c6a6f97159f6f1fc071f1002c71bb1882e19b3b49009ba4fe90",
+   "bytes": 3975
+  },
+  "/Users/wangfan/.codex/skills/seedance2-prompt-skill/references/30_融合后的导演预演与故事系统.md": {
+   "snapshot": "snapshot/seedance2-prompt-skill/references/30_融合后的导演预演与故事系统.md",
+   "sha256": "a599d7edd5492824962a3733ac99f8e8705d88a08623608f157168a9198f13e9",
+   "bytes": 3710
+  },
+  "/Users/wangfan/.codex/skills/seedance2-prompt-skill/references/44_真人感权威资产与场景适配.md": {
+   "snapshot": "snapshot/seedance2-prompt-skill/references/44_真人感权威资产与场景适配.md",
+   "sha256": "e58e21f033e552495b2added6d5ac18629124a128e46aaa4ebc2684b2057d33d",
+   "bytes": 10287
+  },
+  "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md": {
+   "snapshot": "snapshot/gpt-image-2-style-library/SKILL.md",
+   "sha256": "53c957ff2fd59cbe687769524d07adfbcc6e2c53eb6f2e12790cfcd24dbbfc43",
+   "bytes": 2719
+  },
+  "/Users/wangfan/.codex/skills/seedance2-prompt-skill/references/34_融合后的素材权威角色身份与多模态系统.md": {
+   "snapshot": "snapshot/seedance2-prompt-skill/references/34_融合后的素材权威角色身份与多模态系统.md",
+   "sha256": "e5f058c91b4ce7cb1dc21aa3133f42e4feb3f3aee9c1f0b59d0efea5a5be020d",
+   "bytes": 4973
+  },
+  "/Users/wangfan/.codex/skills/seedance2-prompt-skill/references/31_融合后的摄影光影色彩与风格系统.md": {
+   "snapshot": "snapshot/seedance2-prompt-skill/references/31_融合后的摄影光影色彩与风格系统.md",
+   "sha256": "e04180ab984447ed20d623f5804cad2129dab7ad7bccb3765fa14803001b6962",
+   "bytes": 7106
+  },
+  "/Users/wangfan/.codex/skills/seedance2-prompt-skill/references/40_Higgsfield空间光学可行性路由.md": {
+   "snapshot": "snapshot/seedance2-prompt-skill/references/40_Higgsfield空间光学可行性路由.md",
+   "sha256": "37c9ab1f4068041c1d8394368bc0e77436c41d9a28c416ae7044ea8c5198b633",
+   "bytes": 6656
+  },
+  "/Users/wangfan/.codex/skills/seedance2-prompt-skill/references/41_镜头任务_FOV_可读性矩阵.md": {
+   "snapshot": "snapshot/seedance2-prompt-skill/references/41_镜头任务_FOV_可读性矩阵.md",
+   "sha256": "bb8000f48ecaad8f2d6f6842a4f7174ab41591d8a91d46959dcd4f2e82b481c8",
+   "bytes": 9317
+  },
+  "/Users/wangfan/.codex/skills/seedance2-prompt-skill/references/42_机位物理化与首帧调度.md": {
+   "snapshot": "snapshot/seedance2-prompt-skill/references/42_机位物理化与首帧调度.md",
+   "sha256": "7cc90550a9ef74b8a943baba6cb4a0c3be968b911f24dd77250c48df1bfc24e8",
+   "bytes": 4846
+  },
+  "/Users/wangfan/.codex/skills/seedance2-prompt-skill/SKILL.md": {
+   "snapshot": "snapshot/seedance2-prompt-skill/SKILL.md",
+   "sha256": "06275534a56f59eafb57f4f6359c32f8599e942693ff00cbf2070889d6629bdc",
+   "bytes": 51663
+  },
+  "/Users/wangfan/.codex/skills/seedance2-prompt-skill/references/27_Seedance20_v67全量融合与冲突路由.md": {
+   "snapshot": "snapshot/seedance2-prompt-skill/references/27_Seedance20_v67全量融合与冲突路由.md",
+   "sha256": "7af59164aa6e9c8ad58ef0f2e14e7bfc50fca8d206a4d86c5daba54247eb7501",
+   "bytes": 17004
+  },
+  "/Users/wangfan/.codex/skills/seedance2-prompt-skill/references/28_融合后的活人感与表演系统.md": {
+   "snapshot": "snapshot/seedance2-prompt-skill/references/28_融合后的活人感与表演系统.md",
+   "sha256": "1a0ed2a9e7f5589739a673a53d1cea8933ae10bafea751e87c9e81446106225f",
+   "bytes": 14030
+  },
+  "/Users/wangfan/.codex/skills/seedance2-prompt-skill/references/32_融合后的动作物理产品与特效系统.md": {
+   "snapshot": "snapshot/seedance2-prompt-skill/references/32_融合后的动作物理产品与特效系统.md",
+   "sha256": "f9029bc714eef93596dbe80d50272e5994ae5fc839343d5dd43bd088f3f3da1e",
+   "bytes": 5651
+  },
+  "/Users/wangfan/.codex/skills/seedance2-prompt-skill/references/33_融合后的声音对白音乐与同步系统.md": {
+   "snapshot": "snapshot/seedance2-prompt-skill/references/33_融合后的声音对白音乐与同步系统.md",
+   "sha256": "3458d9d5142edce3cdf7502195e4a5913de6de81548ac8cee66288dc3f24d1ad",
+   "bytes": 4767
+  },
+  "/Users/wangfan/.codex/skills/seedance2-prompt-skill/references/35_融合后的多段连续性延长与分镜系统.md": {
+   "snapshot": "snapshot/seedance2-prompt-skill/references/35_融合后的多段连续性延长与分镜系统.md",
+   "sha256": "9dc168d313e8b0c0289a60892689d46fd14415fb1d7a0b1cf5aff4f7d91935df",
+   "bytes": 4890
+  },
+  "/Users/wangfan/.codex/skills/seedance2-prompt-skill/references/39_叙事表演语义硬门.md": {
+   "snapshot": "snapshot/seedance2-prompt-skill/references/39_叙事表演语义硬门.md",
+   "sha256": "8df69d3ed356aada9321e0f4f98313f778398ad586863b6907836627186c985c",
+   "bytes": 6349
+  },
+  "/Users/wangfan/.codex/skills/seedance2-prompt-skill/references/43_创意镜头装置翻译与失败修复.md": {
+   "snapshot": "snapshot/seedance2-prompt-skill/references/43_创意镜头装置翻译与失败修复.md",
+   "sha256": "7d1032457926bc45f86d1603bd85af2ee9108139a356e3a386a8613d4f76b1dd",
+   "bytes": 5575
+  }
+ },
+ "runs": [
+  {
+   "pack": "A0__bible__r1.md",
+   "arm": "A0",
+   "baseArm": "A0",
+   "group": "bible",
+   "rep": 1,
+   "overlay": [],
+   "fixtures": [
+    "bible-01",
+    "bible-02",
+    "bible-03"
+   ],
+   "bytes": 2361
+  },
+  {
+   "pack": "A1__bible__r1.md",
+   "arm": "A1",
+   "baseArm": "A1",
+   "group": "bible",
+   "rep": 1,
+   "overlay": [],
+   "fixtures": [
+    "bible-01",
+    "bible-02",
+    "bible-03"
+   ],
+   "bytes": 35255
+  },
+  {
+   "pack": "A2__bible__r1.md",
+   "arm": "A2",
+   "baseArm": "A2",
+   "group": "bible",
+   "rep": 1,
+   "overlay": [],
+   "fixtures": [
+    "bible-01",
+    "bible-02",
+    "bible-03"
+   ],
+   "bytes": 28486
+  },
+  {
+   "pack": "A3__bible__r1.md",
+   "arm": "A3",
+   "baseArm": "A3",
+   "group": "bible",
+   "rep": 1,
+   "overlay": [
+    "intent-bridge",
+    "speech-performance"
+   ],
+   "fixtures": [
+    "bible-01",
+    "bible-02",
+    "bible-03"
+   ],
+   "bytes": 29157
+  },
+  {
+   "pack": "A0__cast__r1.md",
+   "arm": "A0",
+   "baseArm": "A0",
+   "group": "cast",
+   "rep": 1,
+   "overlay": [],
+   "fixtures": [
+    "cast-01",
+    "cast-02",
+    "cast-03"
+   ],
+   "bytes": 2260
+  },
+  {
+   "pack": "A1__cast__r1.md",
+   "arm": "A1",
+   "baseArm": "A1",
+   "group": "cast",
+   "rep": 1,
+   "overlay": [],
+   "fixtures": [
+    "cast-01",
+    "cast-02",
+    "cast-03"
+   ],
+   "bytes": 43429
+  },
+  {
+   "pack": "A2__cast__r1.md",
+   "arm": "A2",
+   "baseArm": "A2",
+   "group": "cast",
+   "rep": 1,
+   "overlay": [],
+   "fixtures": [
+    "cast-01",
+    "cast-02",
+    "cast-03"
+   ],
+   "bytes": 28361
+  },
+  {
+   "pack": "A3__cast__r1.md",
+   "arm": "A3",
+   "baseArm": "A3",
+   "group": "cast",
+   "rep": 1,
+   "overlay": [
+    "scoped-assets",
+    "visibility-contact",
+    "cd-contamination"
+   ],
+   "fixtures": [
+    "cast-01",
+    "cast-02",
+    "cast-03"
+   ],
+   "bytes": 29312
+  },
+  {
+   "pack": "A0__scene__r1.md",
+   "arm": "A0",
+   "baseArm": "A0",
+   "group": "scene",
+   "rep": 1,
+   "overlay": [],
+   "fixtures": [
+    "scene-01",
+    "scene-02",
+    "scene-03"
+   ],
+   "bytes": 2040
+  },
+  {
+   "pack": "A1__scene__r1.md",
+   "arm": "A1",
+   "baseArm": "A1",
+   "group": "scene",
+   "rep": 1,
+   "overlay": [],
+   "fixtures": [
+    "scene-01",
+    "scene-02",
+    "scene-03"
+   ],
+   "bytes": 33015
+  },
+  {
+   "pack": "A2__scene__r1.md",
+   "arm": "A2",
+   "baseArm": "A2",
+   "group": "scene",
+   "rep": 1,
+   "overlay": [],
+   "fixtures": [
+    "scene-01",
+    "scene-02",
+    "scene-03"
+   ],
+   "bytes": 40934
+  },
+  {
+   "pack": "A3__scene__r1.md",
+   "arm": "A3",
+   "baseArm": "A3",
+   "group": "scene",
+   "rep": 1,
+   "overlay": [
+    "scoped-assets",
+    "visibility-contact"
+   ],
+   "fixtures": [
+    "scene-01",
+    "scene-02",
+    "scene-03"
+   ],
+   "bytes": 41608
+  },
+  {
+   "pack": "A0__shot__r1.md",
+   "arm": "A0",
+   "baseArm": "A0",
+   "group": "shot",
+   "rep": 1,
+   "overlay": [],
+   "fixtures": [
+    "shot-01",
+    "shot-02",
+    "shot-03"
+   ],
+   "bytes": 2402
+  },
+  {
+   "pack": "A1__shot__r1.md",
+   "arm": "A1",
+   "baseArm": "A1",
+   "group": "shot",
+   "rep": 1,
+   "overlay": [],
+   "fixtures": [
+    "shot-01",
+    "shot-02",
+    "shot-03"
+   ],
+   "bytes": 56525
+  },
+  {
+   "pack": "A2__shot__r1.md",
+   "arm": "A2",
+   "baseArm": "A2",
+   "group": "shot",
+   "rep": 1,
+   "overlay": [],
+   "fixtures": [
+    "shot-01",
+    "shot-02",
+    "shot-03"
+   ],
+   "bytes": 117616
+  },
+  {
+   "pack": "A3__shot__r1.md",
+   "arm": "A3",
+   "baseArm": "A3",
+   "group": "shot",
+   "rep": 1,
+   "overlay": [
+    "intent-bridge",
+    "speech-performance",
+    "visibility-contact",
+    "cd-trick-rule",
+    "cd-fail-inversion",
+    "cd-measure",
+    "cd-task-objective"
+   ],
+   "fixtures": [
+    "shot-01",
+    "shot-02",
+    "shot-03"
+   ],
+   "bytes": 119975
+  },
+  {
+   "pack": "A0__shot__r2.md",
+   "arm": "A0",
+   "baseArm": "A0",
+   "group": "shot",
+   "rep": 2,
+   "overlay": [],
+   "fixtures": [
+    "shot-01",
+    "shot-02",
+    "shot-03"
+   ],
+   "bytes": 2402
+  },
+  {
+   "pack": "A1__shot__r2.md",
+   "arm": "A1",
+   "baseArm": "A1",
+   "group": "shot",
+   "rep": 2,
+   "overlay": [],
+   "fixtures": [
+    "shot-01",
+    "shot-02",
+    "shot-03"
+   ],
+   "bytes": 56525
+  },
+  {
+   "pack": "A2__shot__r2.md",
+   "arm": "A2",
+   "baseArm": "A2",
+   "group": "shot",
+   "rep": 2,
+   "overlay": [],
+   "fixtures": [
+    "shot-01",
+    "shot-02",
+    "shot-03"
+   ],
+   "bytes": 117616
+  },
+  {
+   "pack": "A3__shot__r2.md",
+   "arm": "A3",
+   "baseArm": "A3",
+   "group": "shot",
+   "rep": 2,
+   "overlay": [
+    "intent-bridge",
+    "speech-performance",
+    "visibility-contact",
+    "cd-trick-rule",
+    "cd-fail-inversion",
+    "cd-measure",
+    "cd-task-objective"
+   ],
+   "fixtures": [
+    "shot-01",
+    "shot-02",
+    "shot-03"
+   ],
+   "bytes": 119975
+  },
+  {
+   "pack": "LOO-intent-bridge__shot__r1.md",
+   "arm": "LOO-intent-bridge",
+   "baseArm": "A3",
+   "group": "shot",
+   "rep": 1,
+   "overlay": [
+    "speech-performance",
+    "visibility-contact",
+    "cd-trick-rule",
+    "cd-fail-inversion",
+    "cd-measure",
+    "cd-task-objective"
+   ],
+   "fixtures": [
+    "shot-01",
+    "shot-02",
+    "shot-03"
+   ],
+   "bytes": 119662
+  },
+  {
+   "pack": "LOO-speech-performance__shot__r1.md",
+   "arm": "LOO-speech-performance",
+   "baseArm": "A3",
+   "group": "shot",
+   "rep": 1,
+   "overlay": [
+    "intent-bridge",
+    "visibility-contact",
+    "cd-trick-rule",
+    "cd-fail-inversion",
+    "cd-measure",
+    "cd-task-objective"
+   ],
+   "fixtures": [
+    "shot-01",
+    "shot-02",
+    "shot-03"
+   ],
+   "bytes": 119674
+  },
+  {
+   "pack": "LOO-visibility-contact__shot__r1.md",
+   "arm": "LOO-visibility-contact",
+   "baseArm": "A3",
+   "group": "shot",
+   "rep": 1,
+   "overlay": [
+    "intent-bridge",
+    "speech-performance",
+    "cd-trick-rule",
+    "cd-fail-inversion",
+    "cd-measure",
+    "cd-task-objective"
+   ],
+   "fixtures": [
+    "shot-01",
+    "shot-02",
+    "shot-03"
+   ],
+   "bytes": 119646
+  },
+  {
+   "pack": "LOO-cd-trick-rule__shot__r1.md",
+   "arm": "LOO-cd-trick-rule",
+   "baseArm": "A3",
+   "group": "shot",
+   "rep": 1,
+   "overlay": [
+    "intent-bridge",
+    "speech-performance",
+    "visibility-contact",
+    "cd-fail-inversion",
+    "cd-measure",
+    "cd-task-objective"
+   ],
+   "fixtures": [
+    "shot-01",
+    "shot-02",
+    "shot-03"
+   ],
+   "bytes": 119658
+  },
+  {
+   "pack": "LOO-cd-fail-inversion__shot__r1.md",
+   "arm": "LOO-cd-fail-inversion",
+   "baseArm": "A3",
+   "group": "shot",
+   "rep": 1,
+   "overlay": [
+    "intent-bridge",
+    "speech-performance",
+    "visibility-contact",
+    "cd-trick-rule",
+    "cd-measure",
+    "cd-task-objective"
+   ],
+   "fixtures": [
+    "shot-01",
+    "shot-02",
+    "shot-03"
+   ],
+   "bytes": 119597
+  },
+  {
+   "pack": "LOO-cd-measure__shot__r1.md",
+   "arm": "LOO-cd-measure",
+   "baseArm": "A3",
+   "group": "shot",
+   "rep": 1,
+   "overlay": [
+    "intent-bridge",
+    "speech-performance",
+    "visibility-contact",
+    "cd-trick-rule",
+    "cd-fail-inversion",
+    "cd-task-objective"
+   ],
+   "fixtures": [
+    "shot-01",
+    "shot-02",
+    "shot-03"
+   ],
+   "bytes": 119684
+  },
+  {
+   "pack": "LOO-cd-task-objective__shot__r1.md",
+   "arm": "LOO-cd-task-objective",
+   "baseArm": "A3",
+   "group": "shot",
+   "rep": 1,
+   "overlay": [
+    "intent-bridge",
+    "speech-performance",
+    "visibility-contact",
+    "cd-trick-rule",
+    "cd-fail-inversion",
+    "cd-measure"
+   ],
+   "fixtures": [
+    "shot-01",
+    "shot-02",
+    "shot-03"
+   ],
+   "bytes": 119602
+  },
+  {
+   "pack": "A0__motion__r1.md",
+   "arm": "A0",
+   "baseArm": "A0",
+   "group": "motion",
+   "rep": 1,
+   "overlay": [],
+   "fixtures": [
+    "motion-01",
+    "motion-02",
+    "motion-03"
+   ],
+   "bytes": 2096
+  },
+  {
+   "pack": "A1__motion__r1.md",
+   "arm": "A1",
+   "baseArm": "A1",
+   "group": "motion",
+   "rep": 1,
+   "overlay": [],
+   "fixtures": [
+    "motion-01",
+    "motion-02",
+    "motion-03"
+   ],
+   "bytes": 39084
+  },
+  {
+   "pack": "A2__motion__r1.md",
+   "arm": "A2",
+   "baseArm": "A2",
+   "group": "motion",
+   "rep": 1,
+   "overlay": [],
+   "fixtures": [
+    "motion-01",
+    "motion-02",
+    "motion-03"
+   ],
+   "bytes": 81677
+  },
+  {
+   "pack": "A3__motion__r1.md",
+   "arm": "A3",
+   "baseArm": "A3",
+   "group": "motion",
+   "rep": 1,
+   "overlay": [
+    "transfer-roles",
+    "cd-contamination"
+   ],
+   "fixtures": [
+    "motion-01",
+    "motion-02",
+    "motion-03"
+   ],
+   "bytes": 82328
+  },
+  {
+   "pack": "A0__probe-01__r1.md",
+   "arm": "A0",
+   "baseArm": "A0",
+   "group": "probe-01",
+   "rep": 1,
+   "overlay": [],
+   "fixtures": [
+    "probe-01"
+   ],
+   "bytes": 1708
+  },
+  {
+   "pack": "A1__probe-01__r1.md",
+   "arm": "A1",
+   "baseArm": "A1",
+   "group": "probe-01",
+   "rep": 1,
+   "overlay": [],
+   "fixtures": [
+    "probe-01"
+   ],
+   "bytes": 88725
+  },
+  {
+   "pack": "A2__probe-01__r1.md",
+   "arm": "A2",
+   "baseArm": "A2",
+   "group": "probe-01",
+   "rep": 1,
+   "overlay": [],
+   "fixtures": [
+    "probe-01"
+   ],
+   "bytes": 132687
+  },
+  {
+   "pack": "A3__probe-01__r1.md",
+   "arm": "A3",
+   "baseArm": "A3",
+   "group": "probe-01",
+   "rep": 1,
+   "overlay": [
+    "intent-bridge",
+    "speech-performance",
+    "cd-task-objective"
+   ],
+   "fixtures": [
+    "probe-01"
+   ],
+   "bytes": 133731
+  },
+  {
+   "pack": "A0__probe-01__r2.md",
+   "arm": "A0",
+   "baseArm": "A0",
+   "group": "probe-01",
+   "rep": 2,
+   "overlay": [],
+   "fixtures": [
+    "probe-01"
+   ],
+   "bytes": 1708
+  },
+  {
+   "pack": "A1__probe-01__r2.md",
+   "arm": "A1",
+   "baseArm": "A1",
+   "group": "probe-01",
+   "rep": 2,
+   "overlay": [],
+   "fixtures": [
+    "probe-01"
+   ],
+   "bytes": 88725
+  },
+  {
+   "pack": "A2__probe-01__r2.md",
+   "arm": "A2",
+   "baseArm": "A2",
+   "group": "probe-01",
+   "rep": 2,
+   "overlay": [],
+   "fixtures": [
+    "probe-01"
+   ],
+   "bytes": 132687
+  },
+  {
+   "pack": "A3__probe-01__r2.md",
+   "arm": "A3",
+   "baseArm": "A3",
+   "group": "probe-01",
+   "rep": 2,
+   "overlay": [
+    "intent-bridge",
+    "speech-performance",
+    "cd-task-objective"
+   ],
+   "fixtures": [
+    "probe-01"
+   ],
+   "bytes": 133731
+  },
+  {
+   "pack": "LOO-intent-bridge__probe-01__r1.md",
+   "arm": "LOO-intent-bridge",
+   "baseArm": "A3",
+   "group": "probe-01",
+   "rep": 1,
+   "overlay": [
+    "speech-performance",
+    "cd-task-objective"
+   ],
+   "fixtures": [
+    "probe-01"
+   ],
+   "bytes": 133418
+  },
+  {
+   "pack": "LOO-speech-performance__probe-01__r1.md",
+   "arm": "LOO-speech-performance",
+   "baseArm": "A3",
+   "group": "probe-01",
+   "rep": 1,
+   "overlay": [
+    "intent-bridge",
+    "cd-task-objective"
+   ],
+   "fixtures": [
+    "probe-01"
+   ],
+   "bytes": 133430
+  },
+  {
+   "pack": "LOO-cd-task-objective__probe-01__r1.md",
+   "arm": "LOO-cd-task-objective",
+   "baseArm": "A3",
+   "group": "probe-01",
+   "rep": 1,
+   "overlay": [
+    "intent-bridge",
+    "speech-performance"
+   ],
+   "fixtures": [
+    "probe-01"
+   ],
+   "bytes": 133358
+  },
+  {
+   "pack": "A0__probe-02__r1.md",
+   "arm": "A0",
+   "baseArm": "A0",
+   "group": "probe-02",
+   "rep": 1,
+   "overlay": [],
+   "fixtures": [
+    "probe-02"
+   ],
+   "bytes": 1688
+  },
+  {
+   "pack": "A1__probe-02__r1.md",
+   "arm": "A1",
+   "baseArm": "A1",
+   "group": "probe-02",
+   "rep": 1,
+   "overlay": [],
+   "fixtures": [
+    "probe-02"
+   ],
+   "bytes": 127955
+  },
+  {
+   "pack": "A2__probe-02__r1.md",
+   "arm": "A2",
+   "baseArm": "A2",
+   "group": "probe-02",
+   "rep": 1,
+   "overlay": [],
+   "fixtures": [
+    "probe-02"
+   ],
+   "bytes": 160860
+  },
+  {
+   "pack": "A3__probe-02__r1.md",
+   "arm": "A3",
+   "baseArm": "A3",
+   "group": "probe-02",
+   "rep": 1,
+   "overlay": [
+    "scoped-assets",
+    "visibility-contact",
+    "intent-bridge",
+    "cd-contamination",
+    "cd-fail-inversion"
+   ],
+   "fixtures": [
+    "probe-02"
+   ],
+   "bytes": 162502
+  },
+  {
+   "pack": "A0__probe-02__r2.md",
+   "arm": "A0",
+   "baseArm": "A0",
+   "group": "probe-02",
+   "rep": 2,
+   "overlay": [],
+   "fixtures": [
+    "probe-02"
+   ],
+   "bytes": 1688
+  },
+  {
+   "pack": "A1__probe-02__r2.md",
+   "arm": "A1",
+   "baseArm": "A1",
+   "group": "probe-02",
+   "rep": 2,
+   "overlay": [],
+   "fixtures": [
+    "probe-02"
+   ],
+   "bytes": 127955
+  },
+  {
+   "pack": "A2__probe-02__r2.md",
+   "arm": "A2",
+   "baseArm": "A2",
+   "group": "probe-02",
+   "rep": 2,
+   "overlay": [],
+   "fixtures": [
+    "probe-02"
+   ],
+   "bytes": 160860
+  },
+  {
+   "pack": "A3__probe-02__r2.md",
+   "arm": "A3",
+   "baseArm": "A3",
+   "group": "probe-02",
+   "rep": 2,
+   "overlay": [
+    "scoped-assets",
+    "visibility-contact",
+    "intent-bridge",
+    "cd-contamination",
+    "cd-fail-inversion"
+   ],
+   "fixtures": [
+    "probe-02"
+   ],
+   "bytes": 162502
+  },
+  {
+   "pack": "LOO-scoped-assets__probe-02__r1.md",
+   "arm": "LOO-scoped-assets",
+   "baseArm": "A3",
+   "group": "probe-02",
+   "rep": 1,
+   "overlay": [
+    "visibility-contact",
+    "intent-bridge",
+    "cd-contamination",
+    "cd-fail-inversion"
+   ],
+   "fixtures": [
+    "probe-02"
+   ],
+   "bytes": 162214
+  },
+  {
+   "pack": "LOO-visibility-contact__probe-02__r1.md",
+   "arm": "LOO-visibility-contact",
+   "baseArm": "A3",
+   "group": "probe-02",
+   "rep": 1,
+   "overlay": [
+    "scoped-assets",
+    "intent-bridge",
+    "cd-contamination",
+    "cd-fail-inversion"
+   ],
+   "fixtures": [
+    "probe-02"
+   ],
+   "bytes": 162173
+  },
+  {
+   "pack": "LOO-intent-bridge__probe-02__r1.md",
+   "arm": "LOO-intent-bridge",
+   "baseArm": "A3",
+   "group": "probe-02",
+   "rep": 1,
+   "overlay": [
+    "scoped-assets",
+    "visibility-contact",
+    "cd-contamination",
+    "cd-fail-inversion"
+   ],
+   "fixtures": [
+    "probe-02"
+   ],
+   "bytes": 162189
+  },
+  {
+   "pack": "LOO-cd-contamination__probe-02__r1.md",
+   "arm": "LOO-cd-contamination",
+   "baseArm": "A3",
+   "group": "probe-02",
+   "rep": 1,
+   "overlay": [
+    "scoped-assets",
+    "visibility-contact",
+    "intent-bridge",
+    "cd-fail-inversion"
+   ],
+   "fixtures": [
+    "probe-02"
+   ],
+   "bytes": 162225
+  },
+  {
+   "pack": "LOO-cd-fail-inversion__probe-02__r1.md",
+   "arm": "LOO-cd-fail-inversion",
+   "baseArm": "A3",
+   "group": "probe-02",
+   "rep": 1,
+   "overlay": [
+    "scoped-assets",
+    "visibility-contact",
+    "intent-bridge",
+    "cd-contamination"
+   ],
+   "fixtures": [
+    "probe-02"
+   ],
+   "bytes": 162124
+  },
+  {
+   "pack": "A0__cd__r1.md",
+   "arm": "A0",
+   "baseArm": "A0",
+   "group": "cd",
+   "rep": 1,
+   "overlay": [],
+   "fixtures": [
+    "cd-01",
+    "cd-02",
+    "cd-03",
+    "cd-04"
+   ],
+   "bytes": 3242
+  },
+  {
+   "pack": "A1__cd__r1.md",
+   "arm": "A1",
+   "baseArm": "A1",
+   "group": "cd",
+   "rep": 1,
+   "overlay": [],
+   "fixtures": [
+    "cd-01",
+    "cd-02",
+    "cd-03",
+    "cd-04"
+   ],
+   "bytes": 42770
+  },
+  {
+   "pack": "A2__cd__r1.md",
+   "arm": "A2",
+   "baseArm": "A2",
+   "group": "cd",
+   "rep": 1,
+   "overlay": [],
+   "fixtures": [
+    "cd-01",
+    "cd-02",
+    "cd-03",
+    "cd-04"
+   ],
+   "bytes": 119347
+  },
+  {
+   "pack": "A3__cd__r1.md",
+   "arm": "A3",
+   "baseArm": "A3",
+   "group": "cd",
+   "rep": 1,
+   "overlay": [
+    "intent-bridge",
+    "visibility-contact",
+    "cd-trick-rule",
+    "cd-fail-inversion",
+    "cd-measure",
+    "cd-contamination",
+    "cd-task-objective"
+   ],
+   "fixtures": [
+    "cd-01",
+    "cd-02",
+    "cd-03",
+    "cd-04"
+   ],
+   "bytes": 121682
+  },
+  {
+   "pack": "A0__cd__r2.md",
+   "arm": "A0",
+   "baseArm": "A0",
+   "group": "cd",
+   "rep": 2,
+   "overlay": [],
+   "fixtures": [
+    "cd-01",
+    "cd-02",
+    "cd-03",
+    "cd-04"
+   ],
+   "bytes": 3242
+  },
+  {
+   "pack": "A1__cd__r2.md",
+   "arm": "A1",
+   "baseArm": "A1",
+   "group": "cd",
+   "rep": 2,
+   "overlay": [],
+   "fixtures": [
+    "cd-01",
+    "cd-02",
+    "cd-03",
+    "cd-04"
+   ],
+   "bytes": 42770
+  },
+  {
+   "pack": "A2__cd__r2.md",
+   "arm": "A2",
+   "baseArm": "A2",
+   "group": "cd",
+   "rep": 2,
+   "overlay": [],
+   "fixtures": [
+    "cd-01",
+    "cd-02",
+    "cd-03",
+    "cd-04"
+   ],
+   "bytes": 119347
+  },
+  {
+   "pack": "A3__cd__r2.md",
+   "arm": "A3",
+   "baseArm": "A3",
+   "group": "cd",
+   "rep": 2,
+   "overlay": [
+    "intent-bridge",
+    "visibility-contact",
+    "cd-trick-rule",
+    "cd-fail-inversion",
+    "cd-measure",
+    "cd-contamination",
+    "cd-task-objective"
+   ],
+   "fixtures": [
+    "cd-01",
+    "cd-02",
+    "cd-03",
+    "cd-04"
+   ],
+   "bytes": 121682
+  },
+  {
+   "pack": "LOO-intent-bridge__cd__r1.md",
+   "arm": "LOO-intent-bridge",
+   "baseArm": "A3",
+   "group": "cd",
+   "rep": 1,
+   "overlay": [
+    "visibility-contact",
+    "cd-trick-rule",
+    "cd-fail-inversion",
+    "cd-measure",
+    "cd-contamination",
+    "cd-task-objective"
+   ],
+   "fixtures": [
+    "cd-01",
+    "cd-02",
+    "cd-03",
+    "cd-04"
+   ],
+   "bytes": 121369
+  },
+  {
+   "pack": "LOO-visibility-contact__cd__r1.md",
+   "arm": "LOO-visibility-contact",
+   "baseArm": "A3",
+   "group": "cd",
+   "rep": 1,
+   "overlay": [
+    "intent-bridge",
+    "cd-trick-rule",
+    "cd-fail-inversion",
+    "cd-measure",
+    "cd-contamination",
+    "cd-task-objective"
+   ],
+   "fixtures": [
+    "cd-01",
+    "cd-02",
+    "cd-03",
+    "cd-04"
+   ],
+   "bytes": 121353
+  },
+  {
+   "pack": "LOO-cd-trick-rule__cd__r1.md",
+   "arm": "LOO-cd-trick-rule",
+   "baseArm": "A3",
+   "group": "cd",
+   "rep": 1,
+   "overlay": [
+    "intent-bridge",
+    "visibility-contact",
+    "cd-fail-inversion",
+    "cd-measure",
+    "cd-contamination",
+    "cd-task-objective"
+   ],
+   "fixtures": [
+    "cd-01",
+    "cd-02",
+    "cd-03",
+    "cd-04"
+   ],
+   "bytes": 121365
+  },
+  {
+   "pack": "LOO-cd-fail-inversion__cd__r1.md",
+   "arm": "LOO-cd-fail-inversion",
+   "baseArm": "A3",
+   "group": "cd",
+   "rep": 1,
+   "overlay": [
+    "intent-bridge",
+    "visibility-contact",
+    "cd-trick-rule",
+    "cd-measure",
+    "cd-contamination",
+    "cd-task-objective"
+   ],
+   "fixtures": [
+    "cd-01",
+    "cd-02",
+    "cd-03",
+    "cd-04"
+   ],
+   "bytes": 121304
+  },
+  {
+   "pack": "LOO-cd-measure__cd__r1.md",
+   "arm": "LOO-cd-measure",
+   "baseArm": "A3",
+   "group": "cd",
+   "rep": 1,
+   "overlay": [
+    "intent-bridge",
+    "visibility-contact",
+    "cd-trick-rule",
+    "cd-fail-inversion",
+    "cd-contamination",
+    "cd-task-objective"
+   ],
+   "fixtures": [
+    "cd-01",
+    "cd-02",
+    "cd-03",
+    "cd-04"
+   ],
+   "bytes": 121391
+  },
+  {
+   "pack": "LOO-cd-contamination__cd__r1.md",
+   "arm": "LOO-cd-contamination",
+   "baseArm": "A3",
+   "group": "cd",
+   "rep": 1,
+   "overlay": [
+    "intent-bridge",
+    "visibility-contact",
+    "cd-trick-rule",
+    "cd-fail-inversion",
+    "cd-measure",
+    "cd-task-objective"
+   ],
+   "fixtures": [
+    "cd-01",
+    "cd-02",
+    "cd-03",
+    "cd-04"
+   ],
+   "bytes": 121405
+  },
+  {
+   "pack": "LOO-cd-task-objective__cd__r1.md",
+   "arm": "LOO-cd-task-objective",
+   "baseArm": "A3",
+   "group": "cd",
+   "rep": 1,
+   "overlay": [
+    "intent-bridge",
+    "visibility-contact",
+    "cd-trick-rule",
+    "cd-fail-inversion",
+    "cd-measure",
+    "cd-contamination"
+   ],
+   "fixtures": [
+    "cd-01",
+    "cd-02",
+    "cd-03",
+    "cd-04"
+   ],
+   "bytes": 121309
+  },
+  {
+   "pack": "A4__shot__r1.md",
+   "arm": "A4",
+   "baseArm": "A3",
+   "group": "shot",
+   "rep": 1,
+   "overlay": [
+    "cd-trick-rule-v2",
+    "cd-measure",
+    "cd-task-objective",
+    "visibility-contact"
+   ],
+   "fixtures": [
+    "shot-01",
+    "shot-02",
+    "shot-03"
+   ],
+   "bytes": 119065
+  },
+  {
+   "pack": "A4__shot__r2.md",
+   "arm": "A4",
+   "baseArm": "A3",
+   "group": "shot",
+   "rep": 2,
+   "overlay": [
+    "cd-trick-rule-v2",
+    "cd-measure",
+    "cd-task-objective",
+    "visibility-contact"
+   ],
+   "fixtures": [
+    "shot-01",
+    "shot-02",
+    "shot-03"
+   ],
+   "bytes": 119065
+  },
+  {
+   "pack": "A4__cd__r1.md",
+   "arm": "A4",
+   "baseArm": "A3",
+   "group": "cd",
+   "rep": 1,
+   "overlay": [
+    "cd-trick-rule-v2",
+    "cd-measure",
+    "cd-task-objective",
+    "visibility-contact"
+   ],
+   "fixtures": [
+    "cd-01",
+    "cd-02",
+    "cd-03",
+    "cd-04"
+   ],
+   "bytes": 120796
+  },
+  {
+   "pack": "A4__cd__r2.md",
+   "arm": "A4",
+   "baseArm": "A3",
+   "group": "cd",
+   "rep": 2,
+   "overlay": [
+    "cd-trick-rule-v2",
+    "cd-measure",
+    "cd-task-objective",
+    "visibility-contact"
+   ],
+   "fixtures": [
+    "cd-01",
+    "cd-02",
+    "cd-03",
+    "cd-04"
+   ],
+   "bytes": 120796
+  },
+  {
+   "pack": "A4__probe-01__r1.md",
+   "arm": "A4",
+   "baseArm": "A3",
+   "group": "probe-01",
+   "rep": 1,
+   "overlay": [
+    "cd-trick-rule-v2",
+    "cd-measure",
+    "cd-task-objective",
+    "visibility-contact"
+   ],
+   "fixtures": [
+    "probe-01"
+   ],
+   "bytes": 134136
+  },
+  {
+   "pack": "A4__probe-01__r2.md",
+   "arm": "A4",
+   "baseArm": "A3",
+   "group": "probe-01",
+   "rep": 2,
+   "overlay": [
+    "cd-trick-rule-v2",
+    "cd-measure",
+    "cd-task-objective",
+    "visibility-contact"
+   ],
+   "fixtures": [
+    "probe-01"
+   ],
+   "bytes": 134136
+  },
+  {
+   "pack": "A4__probe-02__r1.md",
+   "arm": "A4",
+   "baseArm": "A3",
+   "group": "probe-02",
+   "rep": 1,
+   "overlay": [
+    "cd-trick-rule-v2",
+    "cd-measure",
+    "cd-task-objective",
+    "visibility-contact"
+   ],
+   "fixtures": [
+    "probe-02"
+   ],
+   "bytes": 162309
+  },
+  {
+   "pack": "A4__probe-02__r2.md",
+   "arm": "A4",
+   "baseArm": "A3",
+   "group": "probe-02",
+   "rep": 2,
+   "overlay": [
+    "cd-trick-rule-v2",
+    "cd-measure",
+    "cd-task-objective",
+    "visibility-contact"
+   ],
+   "fixtures": [
+    "probe-02"
+   ],
+   "bytes": 162309
+  }
+ ],
+ "candidateMap": {
+  "bible": [
+   "intent-bridge",
+   "speech-performance"
+  ],
+  "cast": [
+   "scoped-assets",
+   "visibility-contact",
+   "cd-contamination"
+  ],
+  "scene": [
+   "scoped-assets",
+   "visibility-contact"
+  ],
+  "shot": [
+   "intent-bridge",
+   "speech-performance",
+   "visibility-contact",
+   "cd-trick-rule",
+   "cd-fail-inversion",
+   "cd-measure",
+   "cd-task-objective"
+  ],
+  "motion": [
+   "transfer-roles",
+   "cd-contamination"
+  ],
+  "cd": [
+   "intent-bridge",
+   "visibility-contact",
+   "cd-trick-rule",
+   "cd-fail-inversion",
+   "cd-measure",
+   "cd-contamination",
+   "cd-task-objective"
+  ],
+  "probe-01": [
+   "intent-bridge",
+   "speech-performance",
+   "cd-task-objective"
+  ],
+  "probe-02": [
+   "scoped-assets",
+   "visibility-contact",
+   "intent-bridge",
+   "cd-contamination",
+   "cd-fail-inversion"
+  ]
+ },
+ "harnessLoadMap": {
+  "bible": [
+   "short-video-ad-asset-setup/SKILL.md",
+   "seedance2-prompt-skill/references/29_融合后的需求访谈与提示词编译系统.md",
+   "seedance2-prompt-skill/references/30_融合后的导演预演与故事系统.md",
+   "seedance2-prompt-skill/references/44_真人感权威资产与场景适配.md"
+  ],
+  "cast": [
+   "short-video-ad-asset-setup/SKILL.md",
+   "gpt-image-2-style-library/SKILL.md",
+   "seedance2-prompt-skill/references/34_融合后的素材权威角色身份与多模态系统.md",
+   "seedance2-prompt-skill/references/44_真人感权威资产与场景适配.md"
+  ],
+  "scene": [
+   "short-video-ad-asset-setup/SKILL.md",
+   "gpt-image-2-style-library/SKILL.md",
+   "seedance2-prompt-skill/references/31_融合后的摄影光影色彩与风格系统.md",
+   "seedance2-prompt-skill/references/40_Higgsfield空间光学可行性路由.md",
+   "seedance2-prompt-skill/references/41_镜头任务_FOV_可读性矩阵.md",
+   "seedance2-prompt-skill/references/42_机位物理化与首帧调度.md"
+  ],
+  "shot": [
+   "seedance2-prompt-skill/SKILL.md",
+   "seedance2-prompt-skill/references/27_Seedance20_v67全量融合与冲突路由.md",
+   "seedance2-prompt-skill/references/28_融合后的活人感与表演系统.md",
+   "seedance2-prompt-skill/references/32_融合后的动作物理产品与特效系统.md",
+   "seedance2-prompt-skill/references/33_融合后的声音对白音乐与同步系统.md",
+   "seedance2-prompt-skill/references/35_融合后的多段连续性延长与分镜系统.md",
+   "seedance2-prompt-skill/references/39_叙事表演语义硬门.md",
+   "seedance2-prompt-skill/references/44_真人感权威资产与场景适配.md"
+  ],
+  "motion": [
+   "seedance2-prompt-skill/SKILL.md",
+   "seedance2-prompt-skill/references/27_Seedance20_v67全量融合与冲突路由.md",
+   "seedance2-prompt-skill/references/32_融合后的动作物理产品与特效系统.md",
+   "seedance2-prompt-skill/references/34_融合后的素材权威角色身份与多模态系统.md"
+  ],
+  "cd": [
+   "seedance2-prompt-skill/SKILL.md",
+   "seedance2-prompt-skill/references/27_Seedance20_v67全量融合与冲突路由.md",
+   "seedance2-prompt-skill/references/28_融合后的活人感与表演系统.md",
+   "seedance2-prompt-skill/references/32_融合后的动作物理产品与特效系统.md",
+   "seedance2-prompt-skill/references/34_融合后的素材权威角色身份与多模态系统.md",
+   "seedance2-prompt-skill/references/39_叙事表演语义硬门.md",
+   "seedance2-prompt-skill/references/43_创意镜头装置翻译与失败修复.md",
+   "seedance2-prompt-skill/references/44_真人感权威资产与场景适配.md"
+  ],
+  "probe-01": [
+   "seedance2-prompt-skill/SKILL.md",
+   "seedance2-prompt-skill/references/27_Seedance20_v67全量融合与冲突路由.md",
+   "seedance2-prompt-skill/references/28_融合后的活人感与表演系统.md",
+   "seedance2-prompt-skill/references/29_融合后的需求访谈与提示词编译系统.md",
+   "seedance2-prompt-skill/references/30_融合后的导演预演与故事系统.md",
+   "seedance2-prompt-skill/references/32_融合后的动作物理产品与特效系统.md",
+   "seedance2-prompt-skill/references/33_融合后的声音对白音乐与同步系统.md",
+   "seedance2-prompt-skill/references/35_融合后的多段连续性延长与分镜系统.md",
+   "seedance2-prompt-skill/references/39_叙事表演语义硬门.md",
+   "seedance2-prompt-skill/references/44_真人感权威资产与场景适配.md",
+   "short-video-ad-asset-setup/SKILL.md"
+  ],
+  "probe-02": [
+   "gpt-image-2-style-library/SKILL.md",
+   "seedance2-prompt-skill/SKILL.md",
+   "seedance2-prompt-skill/references/27_Seedance20_v67全量融合与冲突路由.md",
+   "seedance2-prompt-skill/references/28_融合后的活人感与表演系统.md",
+   "seedance2-prompt-skill/references/31_融合后的摄影光影色彩与风格系统.md",
+   "seedance2-prompt-skill/references/32_融合后的动作物理产品与特效系统.md",
+   "seedance2-prompt-skill/references/33_融合后的声音对白音乐与同步系统.md",
+   "seedance2-prompt-skill/references/34_融合后的素材权威角色身份与多模态系统.md",
+   "seedance2-prompt-skill/references/35_融合后的多段连续性延长与分镜系统.md",
+   "seedance2-prompt-skill/references/39_叙事表演语义硬门.md",
+   "seedance2-prompt-skill/references/40_Higgsfield空间光学可行性路由.md",
+   "seedance2-prompt-skill/references/41_镜头任务_FOV_可读性矩阵.md",
+   "seedance2-prompt-skill/references/42_机位物理化与首帧调度.md",
+   "seedance2-prompt-skill/references/44_真人感权威资产与场景适配.md",
+   "short-video-ad-asset-setup/SKILL.md"
+  ]
+ },
+ "sourceLoadMap": {
+  "bible": [
+   "SKILL.md",
+   "character-interview.md",
+   "character-section-format.md",
+   "example-bible-excerpts.md"
+  ],
+  "cast": [
+   "castkit-v1-SKILL (1).md"
+  ],
+  "scene": [
+   "scenecraft-v1-SKILL (1).md"
+  ],
+  "shot": [
+   "shotcaller-v1-SKILL (1).md"
+  ],
+  "motion": [
+   "motiondojo-v1-SKILL (1).md"
+  ],
+  "cd": [
+   "SKILL.md"
+  ],
+  "probe-01": [
+   "SKILL.md",
+   "character-interview.md",
+   "character-section-format.md",
+   "example-bible-excerpts.md",
+   "shotcaller-v1-SKILL (1).md"
+  ],
+  "probe-02": [
+   "castkit-v1-SKILL (1).md",
+   "scenecraft-v1-SKILL (1).md",
+   "shotcaller-v1-SKILL (1).md"
+  ]
+ },
+ "a4Methods": {
+  "cd-trick-rule-v2": "写正文前，先在内部用一句话定下本条唯一必须成立的观众读点（有特殊摄影装置时就是那条物理/摄影规则），并排出最不可牺牲的1–2条。正文里只写由它推出的2–4个画面上可见的后果；'读点''规则''最不可牺牲''如果出现X就错了'这类元说明一律不写进正文。普通剧情不硬造把戏。",
+  "cd-measure": "把'小/稍微/很大/一点'换成数值或身体部位对照；对易漂移的尺寸给2–3个独立对照（占画幅比例、与手掌/头部比较、与场景地标比较）；对数量写'每一帧恰好N个'。只锁观众可核验且会漂移的量，不伪精确。",
+  "cd-task-objective": "给人物一个贯穿事件、不会放下的小任务（优先用原本正在做的活动，不新增无关动作），她对事件的反应小于对任务的投入。表演按'此刻想做到什么→被什么挡住→用什么办法应对'组织，用视线落点和手上动作呈现，不写肌肉清单；除指定时刻外视线不看镜头。",
+  "visibility-contact": "仅对关键接触动作，检查谁在何处支撑什么、允许的材料响应、可见结果与被遮挡区域。对当前480p景别删除不可读细节但保护核心产品/人物证据。先识别参考状态与目标的矛盾，再给最小局部修复；静态资产和动态过程分开验收。"
+ }
+}

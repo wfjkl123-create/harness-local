@@ -1,0 +1,44 @@
+async function getCanvasDetail(params) {
+  const projectUuid = params.projectUuid.trim();
+  if (!projectUuid) {
+    throw new Error("projectUuid \u4E0D\u80FD\u4E3A\u7A7A");
+  }
+  const res = await getProjectDetail({ projectUuid });
+  if (res.code !== 0) {
+    return {
+      ok: false,
+      code: res.code,
+      msg: res.msg,
+      traceId: res.traceId,
+      logId: res.logId,
+      time: res.time
+    };
+  }
+  const data = res.data;
+  const nodeList = asApiNodes(data?.nodeList);
+  const connectionList = asApiConnections(data?.connectionList);
+  const fromApi = detailApiToReactFlow(nodeList, connectionList);
+  const picked = pickInitialCanvasFromDetail({
+    fromApi,
+    nodeList,
+    projectDraft: data?.projectDraft
+  });
+  let canvasDataSource = "none";
+  if (fromApi.nodes.length > 0) {
+    canvasDataSource = "api";
+  } else if (picked.nodes.length > 0) {
+    canvasDataSource = "draft";
+  }
+  return {
+    ok: true,
+    code: 0,
+    projectUuid,
+    projectMeta: data?.projectMeta,
+    projectTemplateUuid: data?.projectTemplateUuid,
+    nodes: picked.nodes,
+    edges: picked.edges,
+    canvasDataSource,
+    syncVersion: picked.syncVersionToApply,
+    apiNodeList: nodeList
+  };
+}

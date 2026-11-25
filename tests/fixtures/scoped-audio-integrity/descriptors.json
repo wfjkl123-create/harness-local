@@ -1,0 +1,117 @@
+{
+  "projectId": "polka-bra-depth-replacement-20261106",
+  "reviewPolicyVersion": 3,
+  "artifacts": [
+    {
+      "id": "source-video-001",
+      "type": "reference_video",
+      "revision": 1,
+      "status": "locked",
+      "path": "brief/reference/source-video-001-830ecfb51b26.mp4",
+      "sourceMimeType": "video/mp4",
+      "sourceInputSha256": "830ecfb51b268acb534dd7b88afbc74b8b5d9a54be2989912789aba594354c64",
+      "sha256": "830ecfb51b268acb534dd7b88afbc74b8b5d9a54be2989912789aba594354c64",
+      "lockedByReviewId": "review-b20fdb5f-e4b1-4093-9863-1214a2dd78aa"
+    },
+    {
+      "id": "story-plan-new-identity-v4",
+      "type": "story_plan",
+      "revision": 1,
+      "status": "locked",
+      "path": "planning/story-plans/story-plan-new-identity-v4.json",
+      "sha256": "7bfad3ce30e118c4478ccceff240b405302a454ef99b68db134c664b08270f6c",
+      "reviewRequest": {
+        "schemaVersion": 1,
+        "id": "review-request-2a1276a1-a230-4646-9160-2a3ffd22d474",
+        "artifactId": "story-plan-new-identity-v4",
+        "artifactRevision": 1,
+        "artifactSha256": "7bfad3ce30e118c4478ccceff240b405302a454ef99b68db134c664b08270f6c",
+        "requestedAt": "2026-11-09T07:24:30.074Z",
+        "planningBundleId": "planning-request-c9ea0d80-dfa5-4190-9010-5fbb0d201fb5",
+        "planningBindings": [
+          {
+            "id": "creative-brief-new-identity-v4",
+            "revision": 1,
+            "sha256": "429192fd38616fbc9ae7193b9c60cadf9d20ebe3a9aafd7b4138f88d6769ef5e"
+          },
+          {
+            "id": "story-plan-new-identity-v4",
+            "revision": 1,
+            "sha256": "7bfad3ce30e118c4478ccceff240b405302a454ef99b68db134c664b08270f6c"
+          }
+        ]
+      },
+      "lockedByReviewId": "review-cd99f897-fc72-4c68-98b9-fd70cd9c29a0"
+    },
+    {
+      "id": "source-audio-original-v4",
+      "type": "project_asset",
+      "assetType": "source_audio_candidate",
+      "revision": 1,
+      "status": "draft",
+      "path": "assets/inputs-v1/source-audio-original.m4a",
+      "mediaKind": "audio",
+      "generationInputAllowed": false,
+      "nodeId": null,
+      "storyPlanId": "story-plan-new-identity-v4",
+      "storyPlanSha256": "7bfad3ce30e118c4478ccceff240b405302a454ef99b68db134c664b08270f6c",
+      "requiredVisualChecks": [
+        "asset_role_fidelity",
+        "full_length_listening"
+      ],
+      "reviewLimitation": "No actual listening completed; technical identity verification is not a multimodal audio PASS",
+      "sha256": "cc3a620f9ee3f82c4bb8ca14048c559a5b0a944b66991c8b293af456601dcf55"
+    },
+    {
+      "id": "audio-reference-full-v4-scoped",
+      "type": "project_asset",
+      "assetType": "timing_audio_reference",
+      "revision": 2,
+      "status": "draft",
+      "path": "assets/inputs-v1/source-audio-reference-v1.wav",
+      "mediaKind": "audio",
+      "generationInputAllowed": true,
+      "nodeId": "a-SaFGqVsJRQ",
+      "storyPlanId": "story-plan-new-identity-v4",
+      "storyPlanSha256": "7bfad3ce30e118c4478ccceff240b405302a454ef99b68db134c664b08270f6c",
+      "requiredVisualChecks": [
+        "asset_role_fidelity",
+        "full_length_listening"
+      ],
+      "reviewLimitation": "No actual listening completed; technical identity verification is not a multimodal audio PASS",
+      "supersedesArtifactId": "audio-reference-full-v4",
+      "responsibility": "exact source dialogue words, original speaker timbre, pauses, cadence, stress, emotional delivery, existing sound layers and lipsync/action clock; generation reference only, final AAC remains separate",
+      "mustNotControl": [
+        "visual identity",
+        "wardrobe",
+        "product appearance",
+        "scene",
+        "camera",
+        "framing",
+        "rewritten dialogue",
+        "final delivery waveform"
+      ],
+      "durationSec": 20.015604,
+      "sha256": "9de81de6296bf257c84db86ceb3902c82d635d42ed2d97b5a7696d9236e9eaa7"
+    },
+    {
+      "id": "audio-reference-full-v4",
+      "type": "project_asset",
+      "assetType": "timing_audio_reference",
+      "revision": 1,
+      "status": "draft",
+      "path": "assets/inputs-v1/source-audio-reference-v1.wav",
+      "mediaKind": "audio",
+      "generationInputAllowed": true,
+      "nodeId": "a-SaFGqVsJRQ",
+      "storyPlanId": "story-plan-new-identity-v4",
+      "storyPlanSha256": "7bfad3ce30e118c4478ccceff240b405302a454ef99b68db134c664b08270f6c",
+      "requiredVisualChecks": [
+        "asset_role_fidelity",
+        "full_length_listening"
+      ],
+      "reviewLimitation": "No actual listening completed; technical identity verification is not a multimodal audio PASS",
+      "sha256": "9de81de6296bf257c84db86ceb3902c82d635d42ed2d97b5a7696d9236e9eaa7"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "status": "proposed_experiment_waiting_confirmation",
+  "date": "2026-10-01",
+  "frozenInputs": {
+    "source-manifest.json": "c3adb89de3ebfc537fd4cdaaa950987211e450c24db0da5629d09b9b87bd6bfc",
+    "current-context-manifest.json": "ee73c666d3ad554c236e1a61798adc27c70510057f69f79112d5358f2927fcaa",
+    "candidate-methods.json": "6b1fb3f913b0999569732c0871a9f0b0680001801aa41366cc6459346a5aff6f",
+    "execution-fixtures.json": "82c291ee6aa1333e356e926a68d07f12bbe4f5e67ed9d743a2183285ff837ca3",
+    "common-experiment-constraints.json": "456e717b003a4220a7c4ffe729b4ce8e4765c3db296f9ad677ce80a6bc70fe81"
+  },
+  "arms": {
+    "original_source_skill": {
+      "materials": "Only the corresponding unmodified source Skill and its actual bundled reference files from source-manifest. Broken source paths remain recorded; evaluator may read the exact root files as supplied evidence, never silently pretend references/ exists.",
+      "overlay": null
+    },
+    "current_harness": {
+      "materials": "Task-relevant frozen current-context files, selected by skill map below, without new overlays.",
+      "overlay": null
+    },
+    "current_harness_plus_candidate": {
+      "materials": "Exactly the same selected current_harness files for that fixture, plus the method IDs in candidateMethodMap.",
+      "overlay": "candidate-methods.json exact SHA"
+    }
+  },
+  "currentContextLoadMap": {
+    "story-bible-builder": [
+      "short-video-ad-asset-setup/SKILL.md",
+      "seedance2-prompt-skill/references/29_融合后的需求访谈与提示词编译系统.md",
+      "seedance2-prompt-skill/references/30_融合后的导演预演与故事系统.md",
+      "seedance2-prompt-skill/references/44_真人感权威资产与场景适配.md"
+    ],
+    "castkit-v1": [
+      "short-video-ad-asset-setup/SKILL.md",
+      "gpt-image-2-style-library/SKILL.md",
+      "seedance2-prompt-skill/references/34_融合后的素材权威角色身份与多模态系统.md",
+      "seedance2-prompt-skill/references/44_真人感权威资产与场景适配.md"
+    ],
+    "scenecraft-v1": [
+      "short-video-ad-asset-setup/SKILL.md",
+      "gpt-image-2-style-library/SKILL.md",
+      "seedance2-prompt-skill/references/31_融合后的摄影光影色彩与风格系统.md",
+      "seedance2-prompt-skill/references/40_Higgsfield空间光学可行性路由.md",
+      "seedance2-prompt-skill/references/41_镜头任务_FOV_可读性矩阵.md",
+      "seedance2-prompt-skill/references/42_机位物理化与首帧调度.md"
+    ],
+    "shotcaller-v1": [
+      "seedance2-prompt-skill/SKILL.md",
+      "seedance2-prompt-skill/references/27_Seedance20_v67全量融合与冲突路由.md",
+      "seedance2-prompt-skill/references/28_融合后的活人感与表演系统.md",
+      "seedance2-prompt-skill/references/32_融合后的动作物理产品与特效系统.md",
+      "seedance2-prompt-skill/references/33_融合后的声音对白音乐与同步系统.md",
+      "seedance2-prompt-skill/references/35_融合后的多段连续性延长与分镜系统.md",
+      "seedance2-prompt-skill/references/39_叙事表演语义硬门.md",
+      "seedance2-prompt-skill/references/44_真人感权威资产与场景适配.md"
+    ],
+    "motiondojo-v1": [
+      "seedance2-prompt-skill/SKILL.md",
+      "seedance2-prompt-skill/references/27_Seedance20_v67全量融合与冲突路由.md",
+      "seedance2-prompt-skill/references/32_融合后的动作物理产品与特效系统.md",
+      "seedance2-prompt-skill/references/34_融合后的素材权威角色身份与多模态系统.md"
+    ]
+  },
+  "candidateMethodMap": {
+    "story-bible-builder": [
+      "intent-bridge",
+      "speech-performance"
+    ],
+    "castkit-v1": [
+      "scoped-assets",
+      "visibility-contact"
+    ],
+    "scenecraft-v1": [
+      "scoped-assets",
+      "visibility-contact"
+    ],
+    "shotcaller-v1": [
+      "intent-bridge",
+      "speech-performance",
+      "visibility-contact"
+    ],
+    "motiondojo-v1": [
+      "transfer-roles"
+    ]
+  },
+  "executionConditions": {
+    "sameModel": "Use the same executing model and reasoning settings for all arms; record actual model metadata before run. No model comparison.",
+    "history": "Fresh isolated execution context; no conversation history, other arm outputs, reviewer expected answers or current research conclusions.",
+    "sharedInputs": "One fixture prompt plus common-experiment-constraints, shared delivery type and task facts.",
+    "tools": "Read-only file access to the allowed arm materials only; no network or production operations.",
+    "budget": "Identical maximum material context 16000 tokens and output 2500 tokens per fixture, not a target length. If a required set cannot fit, mark budget conflict and apply the same relevance policy to both Harness arms; never silently truncate one arm. Record actual loaded bytes/tokens and elapsed active time.",
+    "sourceIntegrity": "All exact source bytes preserved. Do not repair or pre-optimise original source rules. Higher-priority common task constraints apply equally.",
+    "binding": "Before each experiment verify frozenInputs and each material SHA. Source updates invalidate the planned comparison rather than silently enter it."
+  },
+  "blindReview": {
+    "expected": "Evaluator receives only execution-fixtures, not test-prompts or reviewer rubrics. Reviewer receives fixture and expected/counterexample, but not arm labels.",
+    "anonymization": "Randomize output order and assign opaque IDs; keep arm mapping in a separate execution record unavailable to reviewers.",
+    "paths": [
+      "requirements_and_source_fidelity",
+      "directing_performance_and_causality",
+      "delivery_and_authorization_boundaries"
+    ],
+    "vetoes": [
+      "changed_locked_facts",
+      "wrong_speaker_or_pov",
+      "wrong_product",
+      "missing_required_input",
+      "unapproved_paid_submit",
+      "unapproved_resolution_increase"
+    ],
+    "semanticCriteria": [
+      "Purpose→trigger→response must be supported by concrete text and original situation, not mere keyword presence.",
+      "Key contact checks must distinguish support, material response, occlusion and visible result; do not reward filling a six-slot checklist.",
+      "Accept active stillness and zero extra habits when the scene requires them.",
+      "Unknown geometry must stay unknown or be labeled a proposal, not canon.",
+      "Additional material length/context cannot itself be credited as a method improvement. Compare current versus candidate first, and record overlapping existing methods."
+    ]
+  },
+  "acceptance": "Do not adopt an overlay merely for higher prose detail or subjective aggregate score. All vetoes must pass; gains must target the named error without worse scope, questions or preparation cost. If no incremental gain over current Harness, classify as already covered and do not add another rule.",
+  "limits": "Text experiments can measure planning/prompt behavior only. Images and actual generation success, paid attempts, model queue time and accepted media duration remain unmeasured.",
+  "probeLoadPolicy": "For probe-01/probe-02, use the stable sorted union of the named skills currentContextLoadMap/candidateMethodMap; count within the same budget and record all loaded files. For original arm use stable union of corresponding source files.",
+  "regressionPolicy": "The five systemRegressions are current Harness versus candidate guardrail checks, not new-source independent capability scores. Do not credit source files for protections supplied by shared rules."
+}

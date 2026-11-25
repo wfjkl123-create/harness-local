@@ -1,0 +1,8 @@
+var libtvRequest = {
+  async get(url, reqConfig) {
+    return requestJson("GET", url, void 0, reqConfig);
+  },
+  async post(url, body, reqConfig) {
+    return requestJson("POST", url, body, reqConfig);
+  }
+};

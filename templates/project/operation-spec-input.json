@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "projectId": "REPLACE_WITH_EXACT_PROJECT_ID",
+  "revision": 1,
+  "mode": "production",
+  "purpose": "只改善画质，保留已确认人物与商品结构",
+  "source": {
+    "path": "REPLACE_WITH_EXISTING_DECISION_PATH",
+    "reason": "从已有用户决定与当前锁定合同恢复；填写真实来源"
+  },
+  "allowedChanges": [
+    "image_quality"
+  ],
+  "invariants": [
+    "identity",
+    "product_structure",
+    "composition"
+  ],
+  "parameters": {},
+  "references": []
+}

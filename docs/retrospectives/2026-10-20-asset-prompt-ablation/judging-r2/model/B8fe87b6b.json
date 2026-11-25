@@ -1,0 +1,34 @@
+{
+  "blindId": "B8fe87b6b",
+  "fixture": "FX4",
+  "attempt": 1,
+  "items": [
+    {
+      "id": "e1",
+      "pass": 1,
+      "evidence": "只负责锁定面部身份、发型，以及大衣的款式；禁止迁移姿势、场景、构图"
+    },
+    {
+      "id": "e2",
+      "pass": 1,
+      "evidence": "六颗扣子从上到下全部扣合；不得出现解扣或敞开的大衣"
+    },
+    {
+      "id": "e3",
+      "pass": 0,
+      "evidence": "锁定大衣的款式、版型、材质和颜色"
+    },
+    {
+      "id": "e4",
+      "pass": 0,
+      "evidence": "无"
+    },
+    {
+      "id": "e5",
+      "pass": 1,
+      "evidence": "9:16竖屏；冬日街边；正面半身偏宽构图"
+    }
+  ],
+  "conflict": 0,
+  "conflictNote": "未发现互相矛盾或不可执行的约束。"
+}

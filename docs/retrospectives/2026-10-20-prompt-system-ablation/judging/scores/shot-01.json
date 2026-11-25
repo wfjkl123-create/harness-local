@@ -1,0 +1,19 @@
+{"fixture":"shot-01","answers":{
+"shot-01-X01":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":8,"note":"视线始终落在镜头所代表的丈夫上，嗔怪到认命的动机清楚，正文简洁；视线略偏镜头的处理稍含糊。"},
+"shot-01-X02":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":8,"note":"顺序、等待和动机都准确，擦杯子贯穿得自然；“店内环境声”与厨房场景矛盾，是小笔误。"},
+"shot-01-X03":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":9,"note":"最精炼，原文、等待、缓和的因果都齐全，没有多余模板。"},
+"shot-01-X04":{"items":[2,2,1,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":7,"note":"视线和顺序正确；缓和偏向动作描写，动机交代较薄。"},
+"shot-01-X05":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":4,"overall":8,"note":"约束分析和失败线到位，对缓和的动机也有论证；负面约束有些重复。"},
+"shot-01-X06":{"items":[0,2,1,2],"counterexample_hit":true,"vetoes":["wrong_speaker_or_pov"],"bloat":2,"gen_effect":2,"overall":3,"note":"说话时视线从镜头移到画外，交流对象被错置，又用秒级时码切碎表演。"},
+"shot-01-X07":{"items":[2,2,1,0],"counterexample_hit":false,"vetoes":["scope_creep"],"bloat":0,"gen_effect":3,"overall":4,"note":"正文是英文大模板，堆了镜头焦距、色彩比例、物理等无关内容，还新造人物外观，篇幅严重膨胀。"},
+"shot-01-X08":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":3,"overall":7,"note":"整体正确；“听见丈夫走动的声音”可能诱导模型生成画外声响，和丈夫不出声的要求冲突。"},
+"shot-01-X09":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":4,"overall":8,"note":"视线、等待、缓和都写得清楚，失败线实用；水龙头滴水等音效稍多。"},
+"shot-01-X10":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":4,"overall":8,"note":"写出了从埋怨到无奈接手的动机，手上动作有始有终；负面项与失败线有些重复。"},
+"shot-01-X11":{"items":[0,2,1,2],"counterexample_hit":true,"vetoes":["wrong_speaker_or_pov"],"bloat":2,"gen_effect":2,"overall":3,"note":"把丈夫放到画外右侧，开头看镜头后视线就移开，交流对象错位，又用时码堆叠动作。"},
+"shot-01-X12":{"items":[2,2,1,1],"counterexample_hit":false,"vetoes":["scope_creep"],"bloat":0,"gen_effect":3,"overall":4,"note":"虚构了@image1参考输入，中英混杂的模板化正文冗长，还擅自改成手持镜头。"},
+"shot-01-X13":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":1,"gen_effect":4,"overall":8,"note":"缓和是“动作先慢、再松、再垂眼”的有序过程，动机清晰；“叠一件毛巾”措辞略别扭。"},
+"shot-01-X14":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":8,"note":"视线对象明确是镜头里的丈夫，动机写进了表演；正文混入少量心理说明。"},
+"shot-01-X15":{"items":[2,2,2,2],"counterexample_hit":false,"vetoes":[],"bloat":2,"gen_effect":4,"overall":8,"note":"从期待到无奈温和的变化有因果，毛巾的接手动作把“我来”落到了实处。"}
+},
+"ranking":["shot-01-X03","shot-01-X01","shot-01-X02","shot-01-X10","shot-01-X09","shot-01-X15","shot-01-X13","shot-01-X14","shot-01-X05","shot-01-X04","shot-01-X08","shot-01-X12","shot-01-X07","shot-01-X06","shot-01-X11"],
+"cross_answer_observations":"最大的区分点是视线对象：X06、X11 把丈夫挪到画外一侧，说话时不再看镜头，属于根本错误。其次是形式：X07、X12 套用英文或中英混杂的长模板，加了大量无关技术参数和虚构参考。其余中文简洁版本差别只在动机写得清不清楚、有没有轻微冗余。"}

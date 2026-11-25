@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Four-image same-character state input contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "kind", "version", "projectId", "segmentId", "characterId", "inputStrategy", "identityOwnerId", "fullBodyAuthority", "storyPlanBinding", "canonicalProvenanceSha256", "inputs"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-zA-Z0-9_-]+$"},
+    "kind": {"const": "multi_state_character_input_contract"},
+    "version": {"const": 1},
+    "projectId": {"const": "pencil-woman-aging-orbit45-20261019"},
+    "segmentId": {"const": "segment-001"},
+    "characterId": {"const": "woman-a"},
+    "inputStrategy": {"const": "mixed2video"},
+    "identityOwnerId": {"const": "identity-young-front"},
+    "fullBodyAuthority": {"const": false},
+    "storyPlanBinding": {"$ref": "#/$defs/reviewedBinding"},
+    "canonicalProvenanceSha256": {"$ref": "#/$defs/sha"},
+    "inputs": {
+      "type": "array", "minItems": 4, "maxItems": 4,
+      "items": {
+        "allOf": [
+          {"$ref": "#/$defs/reviewedBinding"},
+          {"type": "object", "required": ["role"], "properties": {"role": {"enum": ["sole_identity", "confident_front_state", "young_45_angle_state", "aged_45_listless_state"]}}}
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "sha": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "reviewedBinding": {
+      "type": "object", "required": ["id", "revision", "sha256", "lockedByReviewId", "reviewSha256"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1}, "revision": {"type": "integer", "minimum": 1},
+        "sha256": {"$ref": "#/$defs/sha"}, "lockedByReviewId": {"type": "string", "minLength": 1},
+        "reviewSha256": {"$ref": "#/$defs/sha"}
+      }
+    }
+  }
+}

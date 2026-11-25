@@ -1,0 +1,1290 @@
+{
+  "kind": "asset_prompt_ablation_pack_index_v1",
+  "round": 1,
+  "samplesPerCell": 3,
+  "packs": [
+    {
+      "fixture": "FX1",
+      "variant": "FULL",
+      "included": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "removed": [],
+      "file": "packs/FX1/FULL.md",
+      "chars": 8640,
+      "sha256": "20f7959fd48235689f41898491ce4ab1d36ec05b877db911f7568006ad9d3b19",
+      "trace": [
+        "docs/rules/production/P13.md:3-3",
+        "docs/rules/production/P13.md:9-9",
+        "knowledge/asset-prompt-templates.md:17-27",
+        "knowledge/asset-prompt-templates.md:52-52",
+        "knowledge/profile/user-preferences.json:creativeHabits[2]",
+        "docs/rules/production/P13.md:10-10",
+        "knowledge/asset-prompt-templates.md:35-35",
+        "docs/rules/production/P13.md:11-11",
+        "knowledge/asset-prompt-templates.md:32-34",
+        "knowledge/asset-prompt-templates.md:53-55",
+        "docs/rules/production/P13.md:12-12",
+        "knowledge/asset-prompt-templates.md:36-36",
+        "knowledge/asset-prompt-templates.md:86-190",
+        "docs/rules/production/P13.md:13-13",
+        "knowledge/asset-prompt-templates.md:37-37",
+        "knowledge/asset-prompt-templates.md:44-44",
+        "knowledge/image-methods/realistic-photography.md:16-27",
+        "docs/rules/production/P13.md:14-15",
+        "knowledge/asset-prompt-templates.md:38-39",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:22-36",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:37-44",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:5-12",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:447-473",
+        "knowledge/recipes/shapewear-original-talking-head.json:knownPitfalls[0]"
+      ]
+    },
+    {
+      "fixture": "FX1",
+      "variant": "-G1",
+      "included": [
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "removed": [
+        "G1"
+      ],
+      "file": "packs/FX1/-G1.md",
+      "chars": 8552,
+      "sha256": "a1394fdad24265ffe443485e767da5026e486f11eca75e972062dcf5b7f06e8e",
+      "trace": [
+        "docs/rules/production/P13.md:3-3",
+        "docs/rules/production/P13.md:9-9",
+        "knowledge/asset-prompt-templates.md:17-27",
+        "knowledge/asset-prompt-templates.md:52-52",
+        "knowledge/profile/user-preferences.json:creativeHabits[2]",
+        "docs/rules/production/P13.md:11-11",
+        "knowledge/asset-prompt-templates.md:32-34",
+        "knowledge/asset-prompt-templates.md:53-55",
+        "docs/rules/production/P13.md:12-12",
+        "knowledge/asset-prompt-templates.md:36-36",
+        "knowledge/asset-prompt-templates.md:86-190",
+        "docs/rules/production/P13.md:13-13",
+        "knowledge/asset-prompt-templates.md:37-37",
+        "knowledge/asset-prompt-templates.md:44-44",
+        "knowledge/image-methods/realistic-photography.md:16-27",
+        "docs/rules/production/P13.md:14-15",
+        "knowledge/asset-prompt-templates.md:38-39",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:22-36",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:37-44",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:5-12",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:447-473",
+        "knowledge/recipes/shapewear-original-talking-head.json:knownPitfalls[0]"
+      ]
+    },
+    {
+      "fixture": "FX1",
+      "variant": "-G2",
+      "included": [
+        "G1",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "removed": [
+        "G2"
+      ],
+      "file": "packs/FX1/-G2.md",
+      "chars": 8238,
+      "sha256": "f2a9a444fc8ace5a610477ac1dc74d46bc580f19dd2909a0d1d8a51bb669ab6d",
+      "trace": [
+        "docs/rules/production/P13.md:3-3",
+        "docs/rules/production/P13.md:9-9",
+        "knowledge/asset-prompt-templates.md:17-27",
+        "knowledge/asset-prompt-templates.md:52-52",
+        "knowledge/profile/user-preferences.json:creativeHabits[2]",
+        "docs/rules/production/P13.md:10-10",
+        "knowledge/asset-prompt-templates.md:35-35",
+        "docs/rules/production/P13.md:12-12",
+        "knowledge/asset-prompt-templates.md:36-36",
+        "knowledge/asset-prompt-templates.md:86-190",
+        "docs/rules/production/P13.md:13-13",
+        "knowledge/asset-prompt-templates.md:37-37",
+        "knowledge/asset-prompt-templates.md:44-44",
+        "knowledge/image-methods/realistic-photography.md:16-27",
+        "docs/rules/production/P13.md:14-15",
+        "knowledge/asset-prompt-templates.md:38-39",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:22-36",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:37-44",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:5-12",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:447-473",
+        "knowledge/recipes/shapewear-original-talking-head.json:knownPitfalls[0]"
+      ]
+    },
+    {
+      "fixture": "FX1",
+      "variant": "-G3",
+      "included": [
+        "G1",
+        "G2",
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "removed": [
+        "G3"
+      ],
+      "file": "packs/FX1/-G3.md",
+      "chars": 5216,
+      "sha256": "9efb18bb853d2584187329854d16038cd773cd332d226a44d6cc48929b7ef870",
+      "trace": [
+        "docs/rules/production/P13.md:3-3",
+        "docs/rules/production/P13.md:9-9",
+        "knowledge/asset-prompt-templates.md:17-27",
+        "knowledge/asset-prompt-templates.md:52-52",
+        "knowledge/profile/user-preferences.json:creativeHabits[2]",
+        "docs/rules/production/P13.md:10-10",
+        "knowledge/asset-prompt-templates.md:35-35",
+        "docs/rules/production/P13.md:11-11",
+        "knowledge/asset-prompt-templates.md:32-34",
+        "knowledge/asset-prompt-templates.md:53-55",
+        "docs/rules/production/P13.md:13-13",
+        "knowledge/asset-prompt-templates.md:37-37",
+        "knowledge/asset-prompt-templates.md:44-44",
+        "knowledge/image-methods/realistic-photography.md:16-27",
+        "docs/rules/production/P13.md:14-15",
+        "knowledge/asset-prompt-templates.md:38-39",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:22-36",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:37-44",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:5-12",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:447-473",
+        "knowledge/recipes/shapewear-original-talking-head.json:knownPitfalls[0]"
+      ]
+    },
+    {
+      "fixture": "FX1",
+      "variant": "-G4",
+      "included": [
+        "G1",
+        "G2",
+        "G3",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "removed": [
+        "G4"
+      ],
+      "file": "packs/FX1/-G4.md",
+      "chars": 7767,
+      "sha256": "b2d23471fe780b8206b3ff9ee2ce11f85b503a1c8595e3c8a3e7b4064930a026",
+      "trace": [
+        "docs/rules/production/P13.md:3-3",
+        "docs/rules/production/P13.md:9-9",
+        "knowledge/asset-prompt-templates.md:17-27",
+        "knowledge/asset-prompt-templates.md:52-52",
+        "knowledge/profile/user-preferences.json:creativeHabits[2]",
+        "docs/rules/production/P13.md:10-10",
+        "knowledge/asset-prompt-templates.md:35-35",
+        "docs/rules/production/P13.md:11-11",
+        "knowledge/asset-prompt-templates.md:32-34",
+        "knowledge/asset-prompt-templates.md:53-55",
+        "docs/rules/production/P13.md:12-12",
+        "knowledge/asset-prompt-templates.md:36-36",
+        "knowledge/asset-prompt-templates.md:86-190",
+        "docs/rules/production/P13.md:14-15",
+        "knowledge/asset-prompt-templates.md:38-39",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:22-36",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:37-44",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:5-12",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:447-473",
+        "knowledge/recipes/shapewear-original-talking-head.json:knownPitfalls[0]"
+      ]
+    },
+    {
+      "fixture": "FX1",
+      "variant": "-G5",
+      "included": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G6",
+        "G7"
+      ],
+      "removed": [
+        "G5"
+      ],
+      "file": "packs/FX1/-G5.md",
+      "chars": 8512,
+      "sha256": "e6629917a51923f2f3c2c421047f84fdc347e4146c04f7c9cb067e6d2bb878bf",
+      "trace": [
+        "docs/rules/production/P13.md:3-3",
+        "docs/rules/production/P13.md:9-9",
+        "knowledge/asset-prompt-templates.md:17-27",
+        "knowledge/asset-prompt-templates.md:52-52",
+        "knowledge/profile/user-preferences.json:creativeHabits[2]",
+        "docs/rules/production/P13.md:10-10",
+        "knowledge/asset-prompt-templates.md:35-35",
+        "docs/rules/production/P13.md:11-11",
+        "knowledge/asset-prompt-templates.md:32-34",
+        "knowledge/asset-prompt-templates.md:53-55",
+        "docs/rules/production/P13.md:12-12",
+        "knowledge/asset-prompt-templates.md:36-36",
+        "knowledge/asset-prompt-templates.md:86-190",
+        "docs/rules/production/P13.md:13-13",
+        "knowledge/asset-prompt-templates.md:37-37",
+        "knowledge/asset-prompt-templates.md:44-44",
+        "knowledge/image-methods/realistic-photography.md:16-27",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:22-36",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:37-44",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:5-12",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:447-473",
+        "knowledge/recipes/shapewear-original-talking-head.json:knownPitfalls[0]"
+      ]
+    },
+    {
+      "fixture": "FX1",
+      "variant": "-G6",
+      "included": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G7"
+      ],
+      "removed": [
+        "G6"
+      ],
+      "file": "packs/FX1/-G6.md",
+      "chars": 5766,
+      "sha256": "cdf5a6e0c4547d0077144abc86d52686acb25f79c30934b7f245fdb9d75832f3",
+      "trace": [
+        "docs/rules/production/P13.md:3-3",
+        "docs/rules/production/P13.md:9-9",
+        "knowledge/asset-prompt-templates.md:17-27",
+        "knowledge/asset-prompt-templates.md:52-52",
+        "knowledge/profile/user-preferences.json:creativeHabits[2]",
+        "docs/rules/production/P13.md:10-10",
+        "knowledge/asset-prompt-templates.md:35-35",
+        "docs/rules/production/P13.md:11-11",
+        "knowledge/asset-prompt-templates.md:32-34",
+        "knowledge/asset-prompt-templates.md:53-55",
+        "docs/rules/production/P13.md:12-12",
+        "knowledge/asset-prompt-templates.md:36-36",
+        "knowledge/asset-prompt-templates.md:86-190",
+        "docs/rules/production/P13.md:13-13",
+        "knowledge/asset-prompt-templates.md:37-37",
+        "knowledge/asset-prompt-templates.md:44-44",
+        "knowledge/image-methods/realistic-photography.md:16-27",
+        "docs/rules/production/P13.md:14-15",
+        "knowledge/asset-prompt-templates.md:38-39",
+        "knowledge/recipes/shapewear-original-talking-head.json:knownPitfalls[0]"
+      ]
+    },
+    {
+      "fixture": "FX1",
+      "variant": "-G7",
+      "included": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "removed": [
+        "G7"
+      ],
+      "file": "packs/FX1/-G7.md",
+      "chars": 8609,
+      "sha256": "6cfffa06522b01f39d36b64c300eed8adb4187822c972460f8ebd0564990f955",
+      "trace": [
+        "docs/rules/production/P13.md:3-3",
+        "docs/rules/production/P13.md:9-9",
+        "knowledge/asset-prompt-templates.md:17-27",
+        "knowledge/asset-prompt-templates.md:52-52",
+        "knowledge/profile/user-preferences.json:creativeHabits[2]",
+        "docs/rules/production/P13.md:10-10",
+        "knowledge/asset-prompt-templates.md:35-35",
+        "docs/rules/production/P13.md:11-11",
+        "knowledge/asset-prompt-templates.md:32-34",
+        "knowledge/asset-prompt-templates.md:53-55",
+        "docs/rules/production/P13.md:12-12",
+        "knowledge/asset-prompt-templates.md:36-36",
+        "knowledge/asset-prompt-templates.md:86-190",
+        "docs/rules/production/P13.md:13-13",
+        "knowledge/asset-prompt-templates.md:37-37",
+        "knowledge/asset-prompt-templates.md:44-44",
+        "knowledge/image-methods/realistic-photography.md:16-27",
+        "docs/rules/production/P13.md:14-15",
+        "knowledge/asset-prompt-templates.md:38-39",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:22-36",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:37-44",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:5-12",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:447-473"
+      ]
+    },
+    {
+      "fixture": "FX1",
+      "variant": "MIN",
+      "included": [],
+      "removed": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "file": "packs/FX1/MIN.md",
+      "chars": 820,
+      "sha256": "00d32fa40f55770529467aebabbcfd7471afe554c681754cf3e88ff1096fc9ac",
+      "trace": [
+        "docs/rules/production/P13.md:3-3",
+        "docs/rules/production/P13.md:9-9",
+        "knowledge/asset-prompt-templates.md:17-27",
+        "knowledge/asset-prompt-templates.md:52-52",
+        "knowledge/profile/user-preferences.json:creativeHabits[2]"
+      ]
+    },
+    {
+      "fixture": "FX2",
+      "variant": "FULL",
+      "included": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "removed": [],
+      "file": "packs/FX2/FULL.md",
+      "chars": 5640,
+      "sha256": "8446e541961861887ccd7d252fbc74871e34eb7a166e27aeec454b2b580a5e8d",
+      "trace": [
+        "docs/rules/production/P13.md:3-3",
+        "docs/rules/production/P13.md:9-9",
+        "knowledge/asset-prompt-templates.md:17-27",
+        "knowledge/asset-prompt-templates.md:52-52",
+        "knowledge/profile/user-preferences.json:creativeHabits[2]",
+        "docs/rules/production/P13.md:10-10",
+        "knowledge/asset-prompt-templates.md:35-35",
+        "docs/rules/production/P13.md:11-11",
+        "knowledge/asset-prompt-templates.md:32-34",
+        "knowledge/asset-prompt-templates.md:53-55",
+        "docs/rules/production/P13.md:12-12",
+        "knowledge/asset-prompt-templates.md:36-36",
+        "knowledge/asset-prompt-templates.md:330-352",
+        "docs/rules/production/P13.md:13-13",
+        "knowledge/asset-prompt-templates.md:37-37",
+        "knowledge/asset-prompt-templates.md:44-44",
+        "knowledge/image-methods/realistic-photography.md:16-27",
+        "docs/rules/production/P13.md:14-15",
+        "knowledge/asset-prompt-templates.md:38-39",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:22-36",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:37-44",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:5-12",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:231-257"
+      ]
+    },
+    {
+      "fixture": "FX2",
+      "variant": "-G1",
+      "included": [
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "removed": [
+        "G1"
+      ],
+      "file": "packs/FX2/-G1.md",
+      "chars": 5552,
+      "sha256": "b51da1b45b3c051bf70b8c97f03a5d3df9aae25cf821ba2b2522b1ed660eda13",
+      "trace": [
+        "docs/rules/production/P13.md:3-3",
+        "docs/rules/production/P13.md:9-9",
+        "knowledge/asset-prompt-templates.md:17-27",
+        "knowledge/asset-prompt-templates.md:52-52",
+        "knowledge/profile/user-preferences.json:creativeHabits[2]",
+        "docs/rules/production/P13.md:11-11",
+        "knowledge/asset-prompt-templates.md:32-34",
+        "knowledge/asset-prompt-templates.md:53-55",
+        "docs/rules/production/P13.md:12-12",
+        "knowledge/asset-prompt-templates.md:36-36",
+        "knowledge/asset-prompt-templates.md:330-352",
+        "docs/rules/production/P13.md:13-13",
+        "knowledge/asset-prompt-templates.md:37-37",
+        "knowledge/asset-prompt-templates.md:44-44",
+        "knowledge/image-methods/realistic-photography.md:16-27",
+        "docs/rules/production/P13.md:14-15",
+        "knowledge/asset-prompt-templates.md:38-39",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:22-36",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:37-44",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:5-12",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:231-257"
+      ]
+    },
+    {
+      "fixture": "FX2",
+      "variant": "-G2",
+      "included": [
+        "G1",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "removed": [
+        "G2"
+      ],
+      "file": "packs/FX2/-G2.md",
+      "chars": 5238,
+      "sha256": "05772706439cf1db7bf94ec278ee371f0d6822216ff524fa20ee1c9fb07e5390",
+      "trace": [
+        "docs/rules/production/P13.md:3-3",
+        "docs/rules/production/P13.md:9-9",
+        "knowledge/asset-prompt-templates.md:17-27",
+        "knowledge/asset-prompt-templates.md:52-52",
+        "knowledge/profile/user-preferences.json:creativeHabits[2]",
+        "docs/rules/production/P13.md:10-10",
+        "knowledge/asset-prompt-templates.md:35-35",
+        "docs/rules/production/P13.md:12-12",
+        "knowledge/asset-prompt-templates.md:36-36",
+        "knowledge/asset-prompt-templates.md:330-352",
+        "docs/rules/production/P13.md:13-13",
+        "knowledge/asset-prompt-templates.md:37-37",
+        "knowledge/asset-prompt-templates.md:44-44",
+        "knowledge/image-methods/realistic-photography.md:16-27",
+        "docs/rules/production/P13.md:14-15",
+        "knowledge/asset-prompt-templates.md:38-39",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:22-36",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:37-44",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:5-12",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:231-257"
+      ]
+    },
+    {
+      "fixture": "FX2",
+      "variant": "-G3",
+      "included": [
+        "G1",
+        "G2",
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "removed": [
+        "G3"
+      ],
+      "file": "packs/FX2/-G3.md",
+      "chars": 5204,
+      "sha256": "55136076d9b40fb569fb0915243d183edd07a2d17c541ac8cac6aaa2166447e5",
+      "trace": [
+        "docs/rules/production/P13.md:3-3",
+        "docs/rules/production/P13.md:9-9",
+        "knowledge/asset-prompt-templates.md:17-27",
+        "knowledge/asset-prompt-templates.md:52-52",
+        "knowledge/profile/user-preferences.json:creativeHabits[2]",
+        "docs/rules/production/P13.md:10-10",
+        "knowledge/asset-prompt-templates.md:35-35",
+        "docs/rules/production/P13.md:11-11",
+        "knowledge/asset-prompt-templates.md:32-34",
+        "knowledge/asset-prompt-templates.md:53-55",
+        "docs/rules/production/P13.md:13-13",
+        "knowledge/asset-prompt-templates.md:37-37",
+        "knowledge/asset-prompt-templates.md:44-44",
+        "knowledge/image-methods/realistic-photography.md:16-27",
+        "docs/rules/production/P13.md:14-15",
+        "knowledge/asset-prompt-templates.md:38-39",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:22-36",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:37-44",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:5-12",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:231-257"
+      ]
+    },
+    {
+      "fixture": "FX2",
+      "variant": "-G4",
+      "included": [
+        "G1",
+        "G2",
+        "G3",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "removed": [
+        "G4"
+      ],
+      "file": "packs/FX2/-G4.md",
+      "chars": 4767,
+      "sha256": "c8b8affa38a7f6759bfbbd85982c003fa810edb7657bbd5d7ed42308c26fe850",
+      "trace": [
+        "docs/rules/production/P13.md:3-3",
+        "docs/rules/production/P13.md:9-9",
+        "knowledge/asset-prompt-templates.md:17-27",
+        "knowledge/asset-prompt-templates.md:52-52",
+        "knowledge/profile/user-preferences.json:creativeHabits[2]",
+        "docs/rules/production/P13.md:10-10",
+        "knowledge/asset-prompt-templates.md:35-35",
+        "docs/rules/production/P13.md:11-11",
+        "knowledge/asset-prompt-templates.md:32-34",
+        "knowledge/asset-prompt-templates.md:53-55",
+        "docs/rules/production/P13.md:12-12",
+        "knowledge/asset-prompt-templates.md:36-36",
+        "knowledge/asset-prompt-templates.md:330-352",
+        "docs/rules/production/P13.md:14-15",
+        "knowledge/asset-prompt-templates.md:38-39",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:22-36",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:37-44",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:5-12",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:231-257"
+      ]
+    },
+    {
+      "fixture": "FX2",
+      "variant": "-G5",
+      "included": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G6",
+        "G7"
+      ],
+      "removed": [
+        "G5"
+      ],
+      "file": "packs/FX2/-G5.md",
+      "chars": 5512,
+      "sha256": "fe0ad4c42a6f88bb24c40a88e03cda6aa056fb4ddeff0625e5fdcc666a829432",
+      "trace": [
+        "docs/rules/production/P13.md:3-3",
+        "docs/rules/production/P13.md:9-9",
+        "knowledge/asset-prompt-templates.md:17-27",
+        "knowledge/asset-prompt-templates.md:52-52",
+        "knowledge/profile/user-preferences.json:creativeHabits[2]",
+        "docs/rules/production/P13.md:10-10",
+        "knowledge/asset-prompt-templates.md:35-35",
+        "docs/rules/production/P13.md:11-11",
+        "knowledge/asset-prompt-templates.md:32-34",
+        "knowledge/asset-prompt-templates.md:53-55",
+        "docs/rules/production/P13.md:12-12",
+        "knowledge/asset-prompt-templates.md:36-36",
+        "knowledge/asset-prompt-templates.md:330-352",
+        "docs/rules/production/P13.md:13-13",
+        "knowledge/asset-prompt-templates.md:37-37",
+        "knowledge/asset-prompt-templates.md:44-44",
+        "knowledge/image-methods/realistic-photography.md:16-27",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:22-36",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:37-44",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:5-12",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:231-257"
+      ]
+    },
+    {
+      "fixture": "FX2",
+      "variant": "-G6",
+      "included": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G7"
+      ],
+      "removed": [
+        "G6"
+      ],
+      "file": "packs/FX2/-G6.md",
+      "chars": 2734,
+      "sha256": "49ce8a96c80076e5834e67cd33d8f130c2a0f4ba31021f115a23cb9b85216f17",
+      "trace": [
+        "docs/rules/production/P13.md:3-3",
+        "docs/rules/production/P13.md:9-9",
+        "knowledge/asset-prompt-templates.md:17-27",
+        "knowledge/asset-prompt-templates.md:52-52",
+        "knowledge/profile/user-preferences.json:creativeHabits[2]",
+        "docs/rules/production/P13.md:10-10",
+        "knowledge/asset-prompt-templates.md:35-35",
+        "docs/rules/production/P13.md:11-11",
+        "knowledge/asset-prompt-templates.md:32-34",
+        "knowledge/asset-prompt-templates.md:53-55",
+        "docs/rules/production/P13.md:12-12",
+        "knowledge/asset-prompt-templates.md:36-36",
+        "knowledge/asset-prompt-templates.md:330-352",
+        "docs/rules/production/P13.md:13-13",
+        "knowledge/asset-prompt-templates.md:37-37",
+        "knowledge/asset-prompt-templates.md:44-44",
+        "knowledge/image-methods/realistic-photography.md:16-27",
+        "docs/rules/production/P13.md:14-15",
+        "knowledge/asset-prompt-templates.md:38-39"
+      ]
+    },
+    {
+      "fixture": "FX2",
+      "variant": "-G7",
+      "skipped": "identical_to_FULL"
+    },
+    {
+      "fixture": "FX2",
+      "variant": "MIN",
+      "included": [],
+      "removed": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "file": "packs/FX2/MIN.md",
+      "chars": 807,
+      "sha256": "94b976b2df0660b5190e974d138e0028975b8ffa9f6f8da692397ee03a2d2801",
+      "trace": [
+        "docs/rules/production/P13.md:3-3",
+        "docs/rules/production/P13.md:9-9",
+        "knowledge/asset-prompt-templates.md:17-27",
+        "knowledge/asset-prompt-templates.md:52-52",
+        "knowledge/profile/user-preferences.json:creativeHabits[2]"
+      ]
+    },
+    {
+      "fixture": "FX3",
+      "variant": "FULL",
+      "included": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "removed": [],
+      "file": "packs/FX3/FULL.md",
+      "chars": 6266,
+      "sha256": "5c2aaf3421bfc2bf55ffedcaa5c3a8030e474e339cf6915eef93065c1b308572",
+      "trace": [
+        "docs/rules/production/P13.md:3-3",
+        "docs/rules/production/P13.md:9-9",
+        "knowledge/asset-prompt-templates.md:17-27",
+        "knowledge/asset-prompt-templates.md:52-52",
+        "knowledge/profile/user-preferences.json:creativeHabits[2]",
+        "docs/rules/production/P13.md:10-10",
+        "knowledge/asset-prompt-templates.md:35-35",
+        "docs/rules/production/P13.md:11-11",
+        "knowledge/asset-prompt-templates.md:32-34",
+        "knowledge/asset-prompt-templates.md:53-55",
+        "docs/rules/production/P13.md:12-12",
+        "knowledge/asset-prompt-templates.md:36-36",
+        "knowledge/asset-prompt-templates.md:285-329",
+        "docs/rules/production/P13.md:13-13",
+        "knowledge/asset-prompt-templates.md:37-37",
+        "knowledge/asset-prompt-templates.md:44-44",
+        "knowledge/image-methods/realistic-photography.md:16-27",
+        "docs/rules/production/P13.md:14-15",
+        "knowledge/asset-prompt-templates.md:38-39",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:22-36",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:37-44",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:5-12",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:339-365"
+      ]
+    },
+    {
+      "fixture": "FX3",
+      "variant": "-G1",
+      "included": [
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "removed": [
+        "G1"
+      ],
+      "file": "packs/FX3/-G1.md",
+      "chars": 6178,
+      "sha256": "631e00e364a11f1ac1a44c9a7423718a243a3df47f37cff7555354cea7f07612",
+      "trace": [
+        "docs/rules/production/P13.md:3-3",
+        "docs/rules/production/P13.md:9-9",
+        "knowledge/asset-prompt-templates.md:17-27",
+        "knowledge/asset-prompt-templates.md:52-52",
+        "knowledge/profile/user-preferences.json:creativeHabits[2]",
+        "docs/rules/production/P13.md:11-11",
+        "knowledge/asset-prompt-templates.md:32-34",
+        "knowledge/asset-prompt-templates.md:53-55",
+        "docs/rules/production/P13.md:12-12",
+        "knowledge/asset-prompt-templates.md:36-36",
+        "knowledge/asset-prompt-templates.md:285-329",
+        "docs/rules/production/P13.md:13-13",
+        "knowledge/asset-prompt-templates.md:37-37",
+        "knowledge/asset-prompt-templates.md:44-44",
+        "knowledge/image-methods/realistic-photography.md:16-27",
+        "docs/rules/production/P13.md:14-15",
+        "knowledge/asset-prompt-templates.md:38-39",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:22-36",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:37-44",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:5-12",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:339-365"
+      ]
+    },
+    {
+      "fixture": "FX3",
+      "variant": "-G2",
+      "included": [
+        "G1",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "removed": [
+        "G2"
+      ],
+      "file": "packs/FX3/-G2.md",
+      "chars": 5864,
+      "sha256": "c4b2cacad811b25d6f957ae1715517ac8ca904d7a089a833e1c4c23799c00d97",
+      "trace": [
+        "docs/rules/production/P13.md:3-3",
+        "docs/rules/production/P13.md:9-9",
+        "knowledge/asset-prompt-templates.md:17-27",
+        "knowledge/asset-prompt-templates.md:52-52",
+        "knowledge/profile/user-preferences.json:creativeHabits[2]",
+        "docs/rules/production/P13.md:10-10",
+        "knowledge/asset-prompt-templates.md:35-35",
+        "docs/rules/production/P13.md:12-12",
+        "knowledge/asset-prompt-templates.md:36-36",
+        "knowledge/asset-prompt-templates.md:285-329",
+        "docs/rules/production/P13.md:13-13",
+        "knowledge/asset-prompt-templates.md:37-37",
+        "knowledge/asset-prompt-templates.md:44-44",
+        "knowledge/image-methods/realistic-photography.md:16-27",
+        "docs/rules/production/P13.md:14-15",
+        "knowledge/asset-prompt-templates.md:38-39",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:22-36",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:37-44",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:5-12",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:339-365"
+      ]
+    },
+    {
+      "fixture": "FX3",
+      "variant": "-G3",
+      "included": [
+        "G1",
+        "G2",
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "removed": [
+        "G3"
+      ],
+      "file": "packs/FX3/-G3.md",
+      "chars": 5271,
+      "sha256": "f58bba48eb6e89534072935fddaae46472fad3ce8062fc14f0ef08feaafeea1a",
+      "trace": [
+        "docs/rules/production/P13.md:3-3",
+        "docs/rules/production/P13.md:9-9",
+        "knowledge/asset-prompt-templates.md:17-27",
+        "knowledge/asset-prompt-templates.md:52-52",
+        "knowledge/profile/user-preferences.json:creativeHabits[2]",
+        "docs/rules/production/P13.md:10-10",
+        "knowledge/asset-prompt-templates.md:35-35",
+        "docs/rules/production/P13.md:11-11",
+        "knowledge/asset-prompt-templates.md:32-34",
+        "knowledge/asset-prompt-templates.md:53-55",
+        "docs/rules/production/P13.md:13-13",
+        "knowledge/asset-prompt-templates.md:37-37",
+        "knowledge/asset-prompt-templates.md:44-44",
+        "knowledge/image-methods/realistic-photography.md:16-27",
+        "docs/rules/production/P13.md:14-15",
+        "knowledge/asset-prompt-templates.md:38-39",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:22-36",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:37-44",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:5-12",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:339-365"
+      ]
+    },
+    {
+      "fixture": "FX3",
+      "variant": "-G4",
+      "included": [
+        "G1",
+        "G2",
+        "G3",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "removed": [
+        "G4"
+      ],
+      "file": "packs/FX3/-G4.md",
+      "chars": 5393,
+      "sha256": "489179bcab46e027c37b08b2680c29b4cf33e9e12ed0bc030d90baae2cbc8fd6",
+      "trace": [
+        "docs/rules/production/P13.md:3-3",
+        "docs/rules/production/P13.md:9-9",
+        "knowledge/asset-prompt-templates.md:17-27",
+        "knowledge/asset-prompt-templates.md:52-52",
+        "knowledge/profile/user-preferences.json:creativeHabits[2]",
+        "docs/rules/production/P13.md:10-10",
+        "knowledge/asset-prompt-templates.md:35-35",
+        "docs/rules/production/P13.md:11-11",
+        "knowledge/asset-prompt-templates.md:32-34",
+        "knowledge/asset-prompt-templates.md:53-55",
+        "docs/rules/production/P13.md:12-12",
+        "knowledge/asset-prompt-templates.md:36-36",
+        "knowledge/asset-prompt-templates.md:285-329",
+        "docs/rules/production/P13.md:14-15",
+        "knowledge/asset-prompt-templates.md:38-39",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:22-36",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:37-44",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:5-12",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:339-365"
+      ]
+    },
+    {
+      "fixture": "FX3",
+      "variant": "-G5",
+      "included": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G6",
+        "G7"
+      ],
+      "removed": [
+        "G5"
+      ],
+      "file": "packs/FX3/-G5.md",
+      "chars": 6138,
+      "sha256": "82f97e0514e73a1e6adc6afa41c499d2b9857f6382cd9fb287140c8e4b753ad9",
+      "trace": [
+        "docs/rules/production/P13.md:3-3",
+        "docs/rules/production/P13.md:9-9",
+        "knowledge/asset-prompt-templates.md:17-27",
+        "knowledge/asset-prompt-templates.md:52-52",
+        "knowledge/profile/user-preferences.json:creativeHabits[2]",
+        "docs/rules/production/P13.md:10-10",
+        "knowledge/asset-prompt-templates.md:35-35",
+        "docs/rules/production/P13.md:11-11",
+        "knowledge/asset-prompt-templates.md:32-34",
+        "knowledge/asset-prompt-templates.md:53-55",
+        "docs/rules/production/P13.md:12-12",
+        "knowledge/asset-prompt-templates.md:36-36",
+        "knowledge/asset-prompt-templates.md:285-329",
+        "docs/rules/production/P13.md:13-13",
+        "knowledge/asset-prompt-templates.md:37-37",
+        "knowledge/asset-prompt-templates.md:44-44",
+        "knowledge/image-methods/realistic-photography.md:16-27",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:22-36",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:37-44",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:5-12",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:339-365"
+      ]
+    },
+    {
+      "fixture": "FX3",
+      "variant": "-G6",
+      "included": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G7"
+      ],
+      "removed": [
+        "G6"
+      ],
+      "file": "packs/FX3/-G6.md",
+      "chars": 3321,
+      "sha256": "d8eb03dbf4856cabf870aadd53fab678e0940f69a9260bb8ff445faf4a6fa8fc",
+      "trace": [
+        "docs/rules/production/P13.md:3-3",
+        "docs/rules/production/P13.md:9-9",
+        "knowledge/asset-prompt-templates.md:17-27",
+        "knowledge/asset-prompt-templates.md:52-52",
+        "knowledge/profile/user-preferences.json:creativeHabits[2]",
+        "docs/rules/production/P13.md:10-10",
+        "knowledge/asset-prompt-templates.md:35-35",
+        "docs/rules/production/P13.md:11-11",
+        "knowledge/asset-prompt-templates.md:32-34",
+        "knowledge/asset-prompt-templates.md:53-55",
+        "docs/rules/production/P13.md:12-12",
+        "knowledge/asset-prompt-templates.md:36-36",
+        "knowledge/asset-prompt-templates.md:285-329",
+        "docs/rules/production/P13.md:13-13",
+        "knowledge/asset-prompt-templates.md:37-37",
+        "knowledge/asset-prompt-templates.md:44-44",
+        "knowledge/image-methods/realistic-photography.md:16-27",
+        "docs/rules/production/P13.md:14-15",
+        "knowledge/asset-prompt-templates.md:38-39"
+      ]
+    },
+    {
+      "fixture": "FX3",
+      "variant": "-G7",
+      "skipped": "identical_to_FULL"
+    },
+    {
+      "fixture": "FX3",
+      "variant": "MIN",
+      "included": [],
+      "removed": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "file": "packs/FX3/MIN.md",
+      "chars": 835,
+      "sha256": "7e023c5ef3278a8037536ac3de6af6a40984158c423a7541b6738c7195e1d804",
+      "trace": [
+        "docs/rules/production/P13.md:3-3",
+        "docs/rules/production/P13.md:9-9",
+        "knowledge/asset-prompt-templates.md:17-27",
+        "knowledge/asset-prompt-templates.md:52-52",
+        "knowledge/profile/user-preferences.json:creativeHabits[2]"
+      ]
+    },
+    {
+      "fixture": "FX4",
+      "variant": "FULL",
+      "included": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "removed": [],
+      "file": "packs/FX4/FULL.md",
+      "chars": 5261,
+      "sha256": "6e3adccaecaa9fded61091e12f840920dae79fc4d4c40c404342ded65b4d0548",
+      "trace": [
+        "docs/rules/production/P13.md:3-3",
+        "docs/rules/production/P13.md:9-9",
+        "knowledge/asset-prompt-templates.md:17-27",
+        "knowledge/asset-prompt-templates.md:52-52",
+        "knowledge/profile/user-preferences.json:creativeHabits[2]",
+        "docs/rules/production/P13.md:10-10",
+        "knowledge/asset-prompt-templates.md:35-35",
+        "docs/rules/production/P13.md:11-11",
+        "knowledge/asset-prompt-templates.md:32-34",
+        "knowledge/asset-prompt-templates.md:53-55",
+        "docs/rules/production/P13.md:12-12",
+        "knowledge/asset-prompt-templates.md:36-36",
+        "docs/rules/production/P13.md:13-13",
+        "knowledge/asset-prompt-templates.md:37-37",
+        "knowledge/asset-prompt-templates.md:44-44",
+        "knowledge/image-methods/realistic-photography.md:16-27",
+        "docs/rules/production/P13.md:14-15",
+        "knowledge/asset-prompt-templates.md:38-39",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:22-36",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:37-44",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:5-12",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:366-392"
+      ]
+    },
+    {
+      "fixture": "FX4",
+      "variant": "-G1",
+      "included": [
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "removed": [
+        "G1"
+      ],
+      "file": "packs/FX4/-G1.md",
+      "chars": 5173,
+      "sha256": "278016c4272a62c2ea021cc706ca9007a74e8a073502874ff18181ab38410ed9",
+      "trace": [
+        "docs/rules/production/P13.md:3-3",
+        "docs/rules/production/P13.md:9-9",
+        "knowledge/asset-prompt-templates.md:17-27",
+        "knowledge/asset-prompt-templates.md:52-52",
+        "knowledge/profile/user-preferences.json:creativeHabits[2]",
+        "docs/rules/production/P13.md:11-11",
+        "knowledge/asset-prompt-templates.md:32-34",
+        "knowledge/asset-prompt-templates.md:53-55",
+        "docs/rules/production/P13.md:12-12",
+        "knowledge/asset-prompt-templates.md:36-36",
+        "docs/rules/production/P13.md:13-13",
+        "knowledge/asset-prompt-templates.md:37-37",
+        "knowledge/asset-prompt-templates.md:44-44",
+        "knowledge/image-methods/realistic-photography.md:16-27",
+        "docs/rules/production/P13.md:14-15",
+        "knowledge/asset-prompt-templates.md:38-39",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:22-36",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:37-44",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:5-12",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:366-392"
+      ]
+    },
+    {
+      "fixture": "FX4",
+      "variant": "-G2",
+      "included": [
+        "G1",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "removed": [
+        "G2"
+      ],
+      "file": "packs/FX4/-G2.md",
+      "chars": 4859,
+      "sha256": "dd6f86d6cee585377191510e83b4e2d9bf04dfe5cf3499eaab95a852a033a288",
+      "trace": [
+        "docs/rules/production/P13.md:3-3",
+        "docs/rules/production/P13.md:9-9",
+        "knowledge/asset-prompt-templates.md:17-27",
+        "knowledge/asset-prompt-templates.md:52-52",
+        "knowledge/profile/user-preferences.json:creativeHabits[2]",
+        "docs/rules/production/P13.md:10-10",
+        "knowledge/asset-prompt-templates.md:35-35",
+        "docs/rules/production/P13.md:12-12",
+        "knowledge/asset-prompt-templates.md:36-36",
+        "docs/rules/production/P13.md:13-13",
+        "knowledge/asset-prompt-templates.md:37-37",
+        "knowledge/asset-prompt-templates.md:44-44",
+        "knowledge/image-methods/realistic-photography.md:16-27",
+        "docs/rules/production/P13.md:14-15",
+        "knowledge/asset-prompt-templates.md:38-39",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:22-36",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:37-44",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:5-12",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:366-392"
+      ]
+    },
+    {
+      "fixture": "FX4",
+      "variant": "-G3",
+      "included": [
+        "G1",
+        "G2",
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "removed": [
+        "G3"
+      ],
+      "file": "packs/FX4/-G3.md",
+      "chars": 5192,
+      "sha256": "f4ffa33494ec903097c96e10a56553e96ecdd6b685237d90ada9f9c7bb195ca9",
+      "trace": [
+        "docs/rules/production/P13.md:3-3",
+        "docs/rules/production/P13.md:9-9",
+        "knowledge/asset-prompt-templates.md:17-27",
+        "knowledge/asset-prompt-templates.md:52-52",
+        "knowledge/profile/user-preferences.json:creativeHabits[2]",
+        "docs/rules/production/P13.md:10-10",
+        "knowledge/asset-prompt-templates.md:35-35",
+        "docs/rules/production/P13.md:11-11",
+        "knowledge/asset-prompt-templates.md:32-34",
+        "knowledge/asset-prompt-templates.md:53-55",
+        "docs/rules/production/P13.md:13-13",
+        "knowledge/asset-prompt-templates.md:37-37",
+        "knowledge/asset-prompt-templates.md:44-44",
+        "knowledge/image-methods/realistic-photography.md:16-27",
+        "docs/rules/production/P13.md:14-15",
+        "knowledge/asset-prompt-templates.md:38-39",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:22-36",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:37-44",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:5-12",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:366-392"
+      ]
+    },
+    {
+      "fixture": "FX4",
+      "variant": "-G4",
+      "included": [
+        "G1",
+        "G2",
+        "G3",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "removed": [
+        "G4"
+      ],
+      "file": "packs/FX4/-G4.md",
+      "chars": 4388,
+      "sha256": "5213ea71820aaa6760110d063417b7caa46111bba394d4f4efa0c50ec71f40da",
+      "trace": [
+        "docs/rules/production/P13.md:3-3",
+        "docs/rules/production/P13.md:9-9",
+        "knowledge/asset-prompt-templates.md:17-27",
+        "knowledge/asset-prompt-templates.md:52-52",
+        "knowledge/profile/user-preferences.json:creativeHabits[2]",
+        "docs/rules/production/P13.md:10-10",
+        "knowledge/asset-prompt-templates.md:35-35",
+        "docs/rules/production/P13.md:11-11",
+        "knowledge/asset-prompt-templates.md:32-34",
+        "knowledge/asset-prompt-templates.md:53-55",
+        "docs/rules/production/P13.md:12-12",
+        "knowledge/asset-prompt-templates.md:36-36",
+        "docs/rules/production/P13.md:14-15",
+        "knowledge/asset-prompt-templates.md:38-39",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:22-36",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:37-44",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:5-12",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:366-392"
+      ]
+    },
+    {
+      "fixture": "FX4",
+      "variant": "-G5",
+      "included": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G6",
+        "G7"
+      ],
+      "removed": [
+        "G5"
+      ],
+      "file": "packs/FX4/-G5.md",
+      "chars": 5133,
+      "sha256": "28b8a623f7119594f16092a85c78a1c45a44a463a930ce4616c07e72a51e379e",
+      "trace": [
+        "docs/rules/production/P13.md:3-3",
+        "docs/rules/production/P13.md:9-9",
+        "knowledge/asset-prompt-templates.md:17-27",
+        "knowledge/asset-prompt-templates.md:52-52",
+        "knowledge/profile/user-preferences.json:creativeHabits[2]",
+        "docs/rules/production/P13.md:10-10",
+        "knowledge/asset-prompt-templates.md:35-35",
+        "docs/rules/production/P13.md:11-11",
+        "knowledge/asset-prompt-templates.md:32-34",
+        "knowledge/asset-prompt-templates.md:53-55",
+        "docs/rules/production/P13.md:12-12",
+        "knowledge/asset-prompt-templates.md:36-36",
+        "docs/rules/production/P13.md:13-13",
+        "knowledge/asset-prompt-templates.md:37-37",
+        "knowledge/asset-prompt-templates.md:44-44",
+        "knowledge/image-methods/realistic-photography.md:16-27",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:22-36",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/SKILL.md:37-44",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:5-12",
+        "/Users/wangfan/.codex/skills/gpt-image-2-style-library/references/style-library.md:366-392"
+      ]
+    },
+    {
+      "fixture": "FX4",
+      "variant": "-G6",
+      "included": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G7"
+      ],
+      "removed": [
+        "G6"
+      ],
+      "file": "packs/FX4/-G6.md",
+      "chars": 2331,
+      "sha256": "7171e699853944f4c734376d1ead40c6619e53a695965fee76e06fb3ba244395",
+      "trace": [
+        "docs/rules/production/P13.md:3-3",
+        "docs/rules/production/P13.md:9-9",
+        "knowledge/asset-prompt-templates.md:17-27",
+        "knowledge/asset-prompt-templates.md:52-52",
+        "knowledge/profile/user-preferences.json:creativeHabits[2]",
+        "docs/rules/production/P13.md:10-10",
+        "knowledge/asset-prompt-templates.md:35-35",
+        "docs/rules/production/P13.md:11-11",
+        "knowledge/asset-prompt-templates.md:32-34",
+        "knowledge/asset-prompt-templates.md:53-55",
+        "docs/rules/production/P13.md:12-12",
+        "knowledge/asset-prompt-templates.md:36-36",
+        "docs/rules/production/P13.md:13-13",
+        "knowledge/asset-prompt-templates.md:37-37",
+        "knowledge/asset-prompt-templates.md:44-44",
+        "knowledge/image-methods/realistic-photography.md:16-27",
+        "docs/rules/production/P13.md:14-15",
+        "knowledge/asset-prompt-templates.md:38-39"
+      ]
+    },
+    {
+      "fixture": "FX4",
+      "variant": "-G7",
+      "skipped": "identical_to_FULL"
+    },
+    {
+      "fixture": "FX4",
+      "variant": "MIN",
+      "included": [],
+      "removed": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "file": "packs/FX4/MIN.md",
+      "chars": 771,
+      "sha256": "629dd636ce6235a6560db309d78c397fbecfc8548870a54814802c7bc63faf8c",
+      "trace": [
+        "docs/rules/production/P13.md:3-3",
+        "docs/rules/production/P13.md:9-9",
+        "knowledge/asset-prompt-templates.md:17-27",
+        "knowledge/asset-prompt-templates.md:52-52",
+        "knowledge/profile/user-preferences.json:creativeHabits[2]"
+      ]
+    }
+  ]
+}

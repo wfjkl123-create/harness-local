@@ -1,0 +1,34 @@
+{
+  "blindId": "B5d614adf",
+  "fixture": "FX4",
+  "attempt": 1,
+  "items": [
+    {
+      "id": "e1",
+      "pass": 1,
+      "evidence": "只负责虚构成年人物的身份特征、发型，以及大衣的版型；禁止迁移 Image1 中的姿势、背景、构图"
+    },
+    {
+      "id": "e2",
+      "pass": 1,
+      "evidence": "六颗扣子必须全部扣好，不出现解扣动作、敞开的前襟"
+    },
+    {
+      "id": "e3",
+      "pass": 0,
+      "evidence": "大衣的版型、颜色、材质和可见款式细节"
+    },
+    {
+      "id": "e4",
+      "pass": 0,
+      "evidence": "无"
+    },
+    {
+      "id": "e5",
+      "pass": 1,
+      "evidence": "9:16 竖屏；冬日街边；正面半身构图"
+    }
+  ],
+  "conflict": 0,
+  "conflictNote": "未发现互相矛盾或不可执行的约束。"
+}

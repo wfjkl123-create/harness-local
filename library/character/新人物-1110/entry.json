@@ -1,0 +1,81 @@
+{
+  "kind": "character",
+  "kindLabel": "人物",
+  "name": "新人物-1110",
+  "files": [
+    {
+      "file": "25621a5a-ed03-4b45-8ec3-0effea8ba03e.png",
+      "sha256": "4dee6abeb33c32f288e9ffdf188577adbdc1849b50c7a053a1630cb481fd91fe",
+      "source": "C:\\Users\\wangfan\\AppData\\Local\\Temp\\vmware-wangfan\\VMwareDnD\\279d6fd7\\11.10 新人物\\25621a5a-ed03-4b45-8ec3-0effea8ba03e.png",
+      "project": null,
+      "addedAt": "2026-11-19T10:28:48.801Z"
+    },
+    {
+      "file": "36130528-cd2d-49d3-8827-e1379d2c8c29.png",
+      "sha256": "2b801c26605649701de615371083755174524903db1489c0b99513fac39cfd5b",
+      "source": "C:\\Users\\wangfan\\AppData\\Local\\Temp\\vmware-wangfan\\VMwareDnD\\279d6fd7\\11.10 新人物\\36130528-cd2d-49d3-8827-e1379d2c8c29.png",
+      "project": null,
+      "addedAt": "2026-11-19T10:28:48.851Z"
+    },
+    {
+      "file": "7f497e8d-8bb0-46d2-b1ec-aaf1fcd756b1.png",
+      "sha256": "0951bc40c251b225f4306876473022eac22432f03b1be2393642155da049f279",
+      "source": "C:\\Users\\wangfan\\AppData\\Local\\Temp\\vmware-wangfan\\VMwareDnD\\279d6fd7\\11.10 新人物\\7f497e8d-8bb0-46d2-b1ec-aaf1fcd756b1.png",
+      "project": null,
+      "addedAt": "2026-11-19T10:28:48.901Z"
+    },
+    {
+      "file": "bd7d4865-a7fa-4525-9f00-94f9b99fa96e.png",
+      "sha256": "b565d2bab7a610c577b331a91fe6dba78c9edfe18a9abf3575b7c221d779b7d9",
+      "source": "C:\\Users\\wangfan\\AppData\\Local\\Temp\\vmware-wangfan\\VMwareDnD\\279d6fd7\\11.10 新人物\\bd7d4865-a7fa-4525-9f00-94f9b99fa96e.png",
+      "project": null,
+      "addedAt": "2026-11-19T10:28:48.948Z"
+    },
+    {
+      "file": "cb527030-3286-4df0-9dd1-eabca93f2e3f.png",
+      "sha256": "13d54a1f778c27834a2fd658df7fb2249149b72747df2fd23337038334495617",
+      "source": "C:\\Users\\wangfan\\AppData\\Local\\Temp\\vmware-wangfan\\VMwareDnD\\279d6fd7\\11.10 新人物\\cb527030-3286-4df0-9dd1-eabca93f2e3f.png",
+      "project": null,
+      "addedAt": "2026-11-19T10:28:49.005Z"
+    },
+    {
+      "file": "d87705d1-a103-4cfb-924b-56b9430835bf.png",
+      "sha256": "b7fafa2837c6c81d0c87413b760a9e37590d244847c361f90a0e9fe9e9fd7b06",
+      "source": "C:\\Users\\wangfan\\AppData\\Local\\Temp\\vmware-wangfan\\VMwareDnD\\279d6fd7\\11.10 新人物\\d87705d1-a103-4cfb-924b-56b9430835bf.png",
+      "project": null,
+      "addedAt": "2026-11-19T10:28:49.050Z"
+    },
+    {
+      "file": "da1601f7-8166-4a9d-bbad-3cf8b13d9a93.png",
+      "sha256": "b6ca7b3d6200db6e7e8b6d535acbaa053e72675bc69cb0417089c21c9ea653fa",
+      "source": "C:\\Users\\wangfan\\AppData\\Local\\Temp\\vmware-wangfan\\VMwareDnD\\279d6fd7\\11.10 新人物\\da1601f7-8166-4a9d-bbad-3cf8b13d9a93.png",
+      "project": null,
+      "addedAt": "2026-11-19T10:28:49.087Z"
+    },
+    {
+      "file": "ebfa22af-a0b4-463f-b4b4-882fe51a27e7.png",
+      "sha256": "803afc7b439aaa4550855482634cb4d90e7145414326dafd0c5df5e7e4d4e608",
+      "source": "C:\\Users\\wangfan\\AppData\\Local\\Temp\\vmware-wangfan\\VMwareDnD\\279d6fd7\\11.10 新人物\\ebfa22af-a0b4-463f-b4b4-882fe51a27e7.png",
+      "project": null,
+      "addedAt": "2026-11-19T10:28:49.119Z"
+    },
+    {
+      "file": "f23048bd-8376-4d6b-a9f7-e9a938b6678e.png",
+      "sha256": "789c0e8d6968a663ca103bd4aa588e9b758902b222bc527d38d246a20b5e41da",
+      "source": "C:\\Users\\wangfan\\AppData\\Local\\Temp\\vmware-wangfan\\VMwareDnD\\279d6fd7\\11.10 新人物\\f23048bd-8376-4d6b-a9f7-e9a938b6678e.png",
+      "project": null,
+      "addedAt": "2026-11-19T10:28:49.148Z"
+    }
+  ],
+  "notes": [
+    {
+      "note": "用户 11-10 提供的新人物图（原片三换用）",
+      "project": null,
+      "at": "2026-11-19T10:28:49.148Z"
+    }
+  ],
+  "tags": [
+    "人物",
+    "TikTok"
+  ]
+}
