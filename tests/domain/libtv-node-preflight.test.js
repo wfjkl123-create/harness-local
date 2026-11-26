@@ -74,6 +74,9 @@ test('output duration follows the model ceiling (user 2026-11-17: 更新规则�
   assert.ok(codes(at('Seedance 2.5 Flash', 30)).includes('duration'));
   assert.equal(at('Wan 3.0 Prime', 20).pass, true);
   assert.ok(codes(at('Wan 3.0 Prime', 22)).includes('duration'));
+  assert.ok(!codes(at('MAGI-2', 20)).includes('duration'), 'MAGI-2 schema allows 4–30 s; user cap 20 s (2026-11-24)');
+  assert.ok(!codes(at('magi-2', 16)).includes('duration'), 'the canvas flips the model name case');
+  assert.ok(codes(at('MAGI-2', 21)).includes('duration'));
   assert.ok(codes(at('Some New Model', 16)).includes('duration'), 'unknown models keep the conservative 15 s');
   assert.ok(codes(at(undefined, 16)).includes('duration'));
 });

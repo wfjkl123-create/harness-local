@@ -22,9 +22,12 @@ export const PLATFORM_LIMITS = Object.freeze({
 // Seedance 2.5 / Flash / 样片模式 4–30 s, Wan 3.0 / Wan 3.0 Prime 2–30 s, Seedance 2.0 VIP / Fast / Mini 4–15 s.
 // User 2026-11-17: “更新规则按模型上限”, then capped it: “还是20秒，30秒如果错了，亏损太大”.
 // So the per-segment ceiling is min(model schema, 20 s). Unknown models keep the conservative 15 s.
+// MAGI-2: `libtv model MAGI-2` schema checked 2026-11-24, duration 4–30 s in every mode; user approved
+// applying the same 20 s cap ("改一行代码，按 20 秒走", 星艺亮收腹裤 v3).
 export const MODEL_MAX_DURATION_SEC = Object.freeze([
   { pattern: /seedance\s*2\.5|star-video2\.5/i, maxSec: 20 },
   { pattern: /\bwan\s*3\.0|wanx3\.0/i, maxSec: 20 },
+  { pattern: /\bmagi-?\s*2\b/i, maxSec: 20 },
   { pattern: /seedance\s*2\.0|star-?video\s*2(?!\.5)|star-video2(?!\.5)/i, maxSec: 15 }
 ]);
 
