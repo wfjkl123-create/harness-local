@@ -6,7 +6,7 @@ import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { ffmpegAvailable } from '../../src/adapters/ffmpeg-media.js';
-import { filmStart, filmShow, filmAdopt, filmReview, filmBudget, filmAutopilot, filmApprove, filmSubmit, filmReconcile, filmFetch, filmSplice, filmCheck, filmCard, filmClip, filmListen, filmVerdict, filmStatus, filmStats, libtvCli } from '../../src/services/film-service.js';
+import { filmStart, filmShow, filmAdopt, filmReview, filmBudget, filmAutopilot, filmApprove, filmSubmit, filmReconcile, filmFetch, filmSplice, filmCheck, filmCard, filmClip, filmListen, filmVerdict, filmStatus, filmStats, filmAsset, libtvCli } from '../../src/services/film-service.js';
 import { cardTemplate } from '../../src/domain/film-card.js';
 import { runFilm } from '../../src/commands/film.js';
 
@@ -766,4 +766,25 @@ test('film command prints usage and refuses unknown actions', async () => {
   assert.match((await runFilm([])).usage, /film submit/);
   await assert.rejects(runFilm(['launch', '--project', 'x']), /unknown film action/);
   await assert.rejects(runFilm(['verdict', '--project', 'x', '--segment', 'S1', '--statement', 'a']), /exactly one/);
+});
+
+test('asset gate: film show blocks character/product images that were not rebuilt', async () => {
+  const { dir, root } = await project();
+  try {
+    const libtv = fakeLibtv();
+    libtv.nodes.set('v-1', readback('v-1'));
+    await filmStart(root, { title: 't', kind: 'A', assetGate: true });
+    const blocked = await filmShow(root, { segment: 'S1', node: 'v-1' }, libtv);
+    assert.equal(blocked.preflight.pass, false);
+    assert.ok(blocked.preflight.findings.some(f => f.code === 'asset_unregistered'));
+    await writeFile(join(root, 'card.png'), 'x');
+    await assert.rejects(filmAsset(root, { node: 'i-1', role: 'character', file: 'card.png', built: true }), /--note/);
+    await filmAsset(root, { node: 'i-1', role: 'character', file: 'card.png' });
+    const raw = await filmShow(root, { segment: 'S1' }, libtv);
+    assert.ok(raw.preflight.findings.some(f => f.code === 'asset_not_built'));
+    await filmAsset(root, { node: 'i-1', role: 'character', file: 'card.png', built: true, note: '分层真实感：塑像→模特卡身份→皮肤/发丝样片→定妆闪光' });
+    const ok = await filmShow(root, { segment: 'S1' }, libtv);
+    assert.equal(ok.preflight.pass, true);
+    assert.equal(ok.fingerprint, blocked.fingerprint, 'the gate does not change the package fingerprint');
+  } finally { await rm(dir, { recursive: true, force: true }); }
 });

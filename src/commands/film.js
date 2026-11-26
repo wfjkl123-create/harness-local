@@ -1,13 +1,14 @@
 import { resolve } from 'node:path';
 import { option } from './args.js';
-import { filmStart, filmShow, filmAdopt, filmReview, filmBudget, filmAutopilot, filmApprove, filmSubmit, filmReconcile, filmFetch, filmSplice, filmCheck, filmCard, filmClip, filmListen, filmVerdict, filmStatus, filmStats } from '../services/film-service.js';
+import { filmStart, filmShow, filmAdopt, filmReview, filmBudget, filmAutopilot, filmApprove, filmSubmit, filmReconcile, filmFetch, filmSplice, filmCheck, filmCard, filmClip, filmListen, filmVerdict, filmStatus, filmStats, filmAsset } from '../services/film-service.js';
 
 export const FILM_USAGE = `剧情/复刻片的主路径（每一步都自动记账到 <项目>/film/，并更新 项目卡.md 的段落进度）：
-  film start     --project <目录> --title <片名> --kind A|B|C|D [--libtv-project <画布UUID>] [--watermark true|false]
+  film start     --project <目录> --title <片名> --kind A|B|C|D [--libtv-project <画布UUID>] [--watermark true|false] [--no-asset-gate（只给老项目）]
   film show      --project <目录> --segment <段名> [--node <LibTV视频节点>]    读回节点+平台体检，写出完整生成包给用户看
   film adopt     --project <目录> --segment <段名> --node <已生成的节点> --note "<怎么生成的、授权原话>"   把账本外已生成的段记进来
   film review    --project <目录> --segment <段名> --verdict pass|fail --file <审查记录.md> --reviewer "<谁审的>"   每版提示词都要先过对抗式审查
   film budget    --project <目录> --extra <0-5> [--segments <计划段数>] --statement "<用户原话>"   设一次返修额度：总提交数最多 段数+extra，每段可自动返修 1 次
+  film asset     --project <目录> --node <图片节点> --role character|product|scene --file <本地图> [--built --note '<怎么构建的 / 复用哪个已构建资产>']   登记绑进视频的图；人物和产品没 --built 时 film show 报 BLOCK（用户 2026-11-26：人物图、产品图一律重新构建，除非用已构建好的图）
   film autopilot --project <目录> --segments <计划段数> [--extra 2] --statement "<用户把整条交给助手的原话>"   简单复刻全权：开工时授权一次
   film approve   --project <目录> --segment <段名> --auto [--reason "<返修原因>"]   全权片：审查+体检通过、不短于10秒后自己授权
   film approve   --project <目录> --segment <段名>|all --fingerprint <指纹> --statement "<用户原话>"
@@ -46,8 +47,9 @@ export async function runFilm(args, { libtv } = {}) {
     case 'start': {
       const watermark = option(rest, 'watermark', { required: false });
       if (watermark !== undefined && !['true', 'false'].includes(watermark)) throw new Error('--watermark must be true or false');
-      return filmStart(root, { title: option(rest, 'title'), kind: option(rest, 'kind'), libtvProject: option(rest, 'libtv-project', { required: false }), watermark: watermark === 'true' });
+      return filmStart(root, { title: option(rest, 'title'), kind: option(rest, 'kind'), libtvProject: option(rest, 'libtv-project', { required: false }), watermark: watermark === 'true', assetGate: !rest.includes('--no-asset-gate') });
     }
+    case 'asset': return filmAsset(root, { node: option(rest, 'node'), role: option(rest, 'role'), file: option(rest, 'file'), built: rest.includes('--built'), note: option(rest, 'note', { required: false }) });
     case 'show': return filmShow(root, { segment: segment(), node: option(rest, 'node', { required: false }) }, ...deps);
     case 'adopt': return filmAdopt(root, { segment: segment(), node: option(rest, 'node'), note: option(rest, 'note') }, ...deps);
     case 'review': return filmReview(root, { segment: segment(), verdict: option(rest, 'verdict'), file: option(rest, 'file'), reviewer: option(rest, 'reviewer') });

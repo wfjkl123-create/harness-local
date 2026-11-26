@@ -5,6 +5,7 @@ import { readJson, writeJsonAtomic } from '../storage/json-store.js';
 import { withProjectLock } from '../storage/project-lock.js';
 import { runProcess } from '../adapters/process-runner.js';
 import { preflightLibTvNode } from '../domain/libtv-node-preflight.js';
+import { assetGateFindings, withFindings, ASSET_ROLES } from '../domain/film-asset-gate.js';
 import {
   FILM_KINDS, SEGMENT_STATUS, assertSegmentKey, nodePackage, packageFingerprint, batchFingerprint, batchCandidates,
   approvalProblem, submitGate, knownTaskIds, taskOutcome, statusTable, reworkProblem, submissionsUsed, autopilotProblem, MIN_GENERATION_SECONDS
@@ -25,6 +26,7 @@ import { sha256File } from './video-source-diff-service.js';
 const LEDGER = 'film/ledger.json';
 const LOG = 'film/log.jsonl';
 const CARD = '项目卡.md';
+const ASSETS = 'film/assets.json';
 const CARD_START = '<!-- film:status:start（自动生成，不要手改）-->';
 const CARD_END = '<!-- film:status:end -->';
 
@@ -99,7 +101,12 @@ async function readCurrent(root, ledger, seg, libtv, label) {
   const file = join(dir, `${seg.key}-${label}-${Date.now()}.json`);
   await writeFile(file, `${JSON.stringify(readback, null, 2)}\n`);
   const pkg = nodePackage(readback);
-  return { readback, pkg, fingerprint: packageFingerprint(pkg), preflight: preflightLibTvNode(readback), file: rel(root, file) };
+  let preflight = preflightLibTvNode(readback);
+  if (ledger.assetGate) {
+    const manifest = existsSync(join(root, ASSETS)) ? await readJson(join(root, ASSETS)) : { assets: {} };
+    preflight = withFindings(preflight, assetGateFindings((readback?.data ?? readback)?.params?.imageList, manifest));
+  }
+  return { readback, pkg, fingerprint: packageFingerprint(pkg), preflight, file: rel(root, file) };
 }
 
 function packageMarkdown(seg, pkg, fingerprint, preflight) {
@@ -118,13 +125,13 @@ function packageMarkdown(seg, pkg, fingerprint, preflight) {
   ].join('\n');
 }
 
-export async function filmStart(root, { title, kind, libtvProject, watermark = false }) {
+export async function filmStart(root, { title, kind, libtvProject, watermark = false, assetGate = false }) {
   if (!Object.hasOwn(FILM_KINDS, kind)) throw new Error(`--kind must be one of ${Object.keys(FILM_KINDS).join(', ')}`);
   if (typeof title !== 'string' || !title.trim()) throw new Error('--title is required');
   await mkdir(root, { recursive: true });
   return withProjectLock(root, async () => {
     if (existsSync(join(root, LEDGER))) throw new Error('film ledger already exists in this project');
-    const ledger = { kind: 'film_ledger_v1', title: title.trim(), filmKind: kind, filmKindLabel: FILM_KINDS[kind], libtvProject: libtvProject ?? null, watermark: Boolean(watermark), createdAt: now(), order: [], segments: {}, checks: [] };
+    const ledger = { kind: 'film_ledger_v1', title: title.trim(), filmKind: kind, filmKindLabel: FILM_KINDS[kind], libtvProject: libtvProject ?? null, watermark: Boolean(watermark), assetGate: Boolean(assetGate), createdAt: now(), order: [], segments: {}, checks: [] };
     const cardPath = join(root, CARD);
     if (!existsSync(cardPath)) {
       await writeFile(cardPath, [
@@ -832,4 +839,28 @@ export async function filmStatus(root) {
     autopilot: ledger.autopilot ? { maxSubmissions: ledger.autopilot.maxSubmissions, used: submissionsUsed(ledger), statement: ledger.autopilot.statement } : null,
     lastCheck: ledger.checks.at(-1) ?? null
   };
+}
+
+/**
+ * Register an image node bound to video nodes. Character and product images count as
+ * built only with --built and a note saying how they were built (realism pipeline or
+ * the built library asset reused); film show blocks anything else when assetGate is on.
+ */
+export async function filmAsset(root, { node, role, file, built = false, note }) {
+  if (typeof node !== 'string' || !/^i-/.test(node)) throw new Error('--node must be an image node id (i-...)');
+  if (!Object.hasOwn(ASSET_ROLES, role)) throw new Error(`--role must be one of ${Object.keys(ASSET_ROLES).join(', ')}`);
+  if (!file) throw new Error('--file is required (the local image uploaded to that node)');
+  const abs = resolve(root, file);
+  if (!existsSync(abs)) throw new Error(`file not found: ${file}`);
+  if (built && (typeof note !== 'string' || !note.trim())) throw new Error('--built needs --note: how it was built (分层真实感步骤) or which built library asset it reuses');
+  return withProjectLock(root, async () => {
+    const path = join(root, ASSETS);
+    const manifest = existsSync(path) ? await readJson(path) : { kind: 'film_assets_v1', assets: {} };
+    const entry = { role, built: role === 'scene' ? true : Boolean(built), file: rel(root, abs), sha256: await sha256File(abs), note: note ?? null, at: now() };
+    manifest.assets[node] = entry;
+    await mkdir(join(root, 'film'), { recursive: true });
+    await writeJsonAtomic(path, manifest);
+    await log(root, { event: 'asset', node, role, built: entry.built, file: entry.file });
+    return { kind: 'film_asset', node, ...entry, next: entry.built ? 'film show' : '人物/产品图未构建：film show 会 BLOCK，先按分层真实感重建' };
+  });
 }
