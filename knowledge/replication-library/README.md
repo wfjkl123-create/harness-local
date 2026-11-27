@@ -28,7 +28,7 @@
 - 复刻控制方式先按 [workflows/09-remake-control-router.md](./workflows/09-remake-control-router.md) 路由；选中分镜图或深度视频时，调用 [prompt-templates/09-reverse-storyboard-engineer.md](./prompt-templates/09-reverse-storyboard-engineer.md)。
 - 选中原视频编辑时，可按 [workflows/10-source-video-edit-method.md](./workflows/10-source-video-edit-method.md) 选用目标帧、改法模板和成片自检（候选方法，来源 scenario-alter）；整段帧锁改写、新机位、两步换人与生成前置补充见 [workflows/13-frame-lock-rewrite-and-preproduction.md](./workflows/13-frame-lock-rewrite-and-preproduction.md)（候选方法，来源 Higgsfield 博主 10 篇教程）。
 - 剧情带货短片的资产编号、去掉抽象词、段间衔接（截图站位、去人留景）、台词密度、参考图状态压过文字等制作补充，以及人物一致性补充（2026-11-17 候选方法，来源刺猬星球 16 篇）：见 [workflows/14-super-i-ad-shorts-2026-11.md](./workflows/14-super-i-ad-shorts-2026-11.md)。
-- 一个镜头要几级控制、视频提示词写法要点、用词风险清单、资产检查清单、原创编排的颜色块轻量粗模（2026-11-25 候选方法，来源 Higgsfield《Passport Rush》博客与三个讲解视频）：见 [workflows/15-control-ladder-passport-rush.md](./workflows/15-control-ladder-passport-rush.md)。
+- 一个镜头要几级控制、视频提示词写法要点、用词风险清单、资产检查清单、原创编排的颜色块轻量粗模（2026-11-25 候选方法，来源 Higgsfield《Passport Rush》博客与三个讲解视频；2026-11-26 并入 HILLS 眼镜广告与刺猬星球 15 篇的写法，资产、人物与台词部分见 14 号卡第八部分）：见 [workflows/15-control-ladder-passport-rush.md](./workflows/15-control-ladder-passport-rush.md)。
 - 倒推结果先作为源事实底稿与逆向编译合同；对接新人物、商品和场景权威资产并通过编译审核后，才形成 harness 的 `shot_narration` / `seedance_prompt`。
 - 反复出现的避坑解法沉淀为 `rules` 的 candidate 规则，见 [harness-rules-candidates.md](./harness-rules-candidates.md)。
 - 台词符号与标点语气、情境驱动表演、电影术语、同轴正反打、一镜到底、动作小抄、拉片反推与重生成对照（2026-10-28 候选方法）：先读 [directing-methods.md](./directing-methods.md)，按其中“模型缺什么信息”路由到对应卡片。

@@ -16,7 +16,7 @@
 | 人物图、产品图的默认做法（形状、身份、材质样片、平淡闪光照）、原创生物、七段式空场景、视频绑定的职责隔离与按秒节拍（2026-11-22 用户采用为默认） | [分层真实感](../image-methods/realism-pipeline/README.md)；图片正文仍走P13 |
 | 生成前置（道具分状态、文字与屏幕内容做成图片、站位坐标图、服装独立资产）、物理因果段、动物动作组合、四拍与短剧结构（2026-11-17 候选方法，未验证） | [13 号补充卡第二部分](../replication-library/workflows/13-frame-lock-rewrite-and-preproduction.md#第二部分生成前置原创广告可选)；原片改写写法见同卡第一部分 |
 | 剧情带货短片：资产编号与引用、抽象词改物理描述、提示词不放例句、段间衔接（截图站位、去人留景）、台词密度、同类道具错开、身高与尺寸表、运镜起止点；人物一致性补充（剧情状态做成图、文字只做索引、说话方式、场景坐标物、表情资产）（2026-11-17 候选方法，未验证） | [14 号补充卡](../replication-library/workflows/14-super-i-ad-shorts-2026-11.md) |
-| 一个镜头要几级控制（文字→资产→截帧→首帧→视频人物参考→轻量粗模→局部视频编辑）、视频提示词写法要点（前段放主约束、参考清单通告单、命名锁加反例、视场角与百分比坐标、构图锚点）、用词风险清单、资产检查清单、原创编排的颜色块轻量粗模（2026-11-25 候选方法，未验证） | [15 号补充卡](../replication-library/workflows/15-control-ladder-passport-rush.md)；完整分析见[研究资料](../../docs/research/2026-11-25-passport-rush-workflow-analysis.md) |
+| 一个镜头要几级控制（文字→资产→截帧→首帧→视频人物参考→轻量粗模→局部视频编辑）、视频提示词写法要点（前段放主约束、参考清单通告单、命名锁加反例、视场角与百分比坐标、构图锚点）、用词风险清单、资产检查清单、原创编排的颜色块轻量粗模；2026-11-26 补：场景图颜色占位块、计数锁、证明摄影机在移动、背景参照物逼出机位、长镜头遮挡接力、三类纠偏、灰色虚拟手定道具比例、改光做氛围（候选方法，未验证） | [15 号补充卡](../replication-library/workflows/15-control-ladder-passport-rush.md)；完整分析见[研究资料](../../docs/research/2026-11-25-passport-rush-workflow-analysis.md) |
 | 已选择原创场景模块、需要生活空间或场景覆盖 | [现有场景方法](../original-story/scene-realism.md) |
 | 变形宽银幕、胶片/眩光外观或对应问题修正 | [Anamorphic完整METHOD](~/.codex/skills/seedance2-prompt-skill/references/cinematic-playbook/full-skills/anamorphic-look/METHOD.md)，refs31/40–43接现有执行 |
 | 动态人物/声线参考、多版选片、补机位、重叠对白接段、延长或具体声效 | [制作工具](~/.codex/skills/seedance2-prompt-skill/references/cinematic-playbook/production-techniques.md) |
