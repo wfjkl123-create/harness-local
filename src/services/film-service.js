@@ -14,6 +14,7 @@ import { runFilmCompare, writeStrip } from './film-compare-service.js';
 import { audioFindings, audioHints, listenSpans, listenMarkdown } from '../domain/film-listen.js';
 import { fileURLToPath } from 'node:url';
 import { validateCard, decideCard, cardMarkdown } from '../domain/film-card.js';
+import { compareWords, wordsMarkdown, WORDS_LABEL } from '../domain/film-words.js';
 import * as ffmpegMedia from '../adapters/ffmpeg-media.js';
 import { sha256File } from './video-source-diff-service.js';
 
@@ -411,8 +412,18 @@ export function taskCreatedAt(taskId) {
  * reason, and the person checks the canvas and uses --task-id / --not-created as before.  An empty node
  * is never taken as "not created": the canvas write-back can fail while the task still runs (复刻#3 S3).
  */
+// A submit whose process died (killed, timeout, app quit) leaves "submitting" with no finishedAt forever.
+// After this long it is treated like submit_unknown, but only for --from-node, which proves the task is this submit's.
+const STALE_SUBMIT_MS = 10 * 60 * 1000;
+export function isStaleSubmitting(seg, nowMs = Date.now()) {
+  if (seg?.status !== 'submitting' || seg.attempt?.finishedAt) return false;
+  const at = Date.parse(seg.attempt?.at ?? '');
+  return Number.isFinite(at) && nowMs - at > STALE_SUBMIT_MS;
+}
+const reconcilable = seg => seg.status === 'submit_unknown' || isStaleSubmitting(seg);
+
 async function reconcileFromNode(root, ledger, seg, libtv) {
-  if (seg.status !== 'submit_unknown') throw new Error(`segment ${seg.key} is ${SEGMENT_STATUS[seg.status]}, not submit_unknown`);
+  if (!reconcilable(seg)) throw new Error(`segment ${seg.key} is ${SEGMENT_STATUS[seg.status]}, not submit_unknown${seg.status === 'submitting' ? ' (submit started under 10 minutes ago; wait, or let it finish)' : ''}`);
   const current = await readCurrent(root, ledger, seg, libtv, 'reconcile');
   const nodeTask = current.pkg.taskInfo?.taskId ?? null;
   const refuse = reason => ({ kind: 'film_reconcile', segment: seg.key, status: seg.status, reconciled: false, nodeTask, readback: current.file, reason,
@@ -428,8 +439,8 @@ async function reconcileFromNode(root, ledger, seg, libtv) {
   if (seg.attempt?.fingerprint && current.fingerprint !== seg.attempt.fingerprint) return refuse('节点内容和提交时不一样，无法确认这个任务就是这次提交的');
   return withProjectLock(root, async () => {
     const fresh = await loadLedger(root); const s = fresh.segments[seg.key];
-    if (s.status !== 'submit_unknown') throw new Error(`segment ${seg.key} changed to ${SEGMENT_STATUS[s.status]} while reconciling`);
-    const evidence = { taskId: nodeTask, at: now(), fromNode: { readback: current.file, taskCreatedAt: new Date(created).toISOString(), submitAt: s.attempt.at } };
+    if (!reconcilable(s)) throw new Error(`segment ${seg.key} changed to ${SEGMENT_STATUS[s.status]} while reconciling`);
+    const evidence = { taskId: nodeTask, at: now(), fromNode: { readback: current.file, taskCreatedAt: new Date(created).toISOString(), submitAt: s.attempt.at, ...(s.status === 'submitting' ? { staleSubmitting: true } : {}) } };
     Object.assign(s, { status: 'submitted', taskId: nodeTask, reconciled: evidence });
     await save(root, fresh);
     await log(root, { event: 'reconcile', segment: s.key, taskId: nodeTask, notCreated: false, fromNode: evidence.fromNode });
@@ -524,7 +535,7 @@ export async function filmFetch(root, { segment, file, statement }, libtv = libt
   });
   await log(root, { event: 'fetch', segment: seg.key, outcome, status, output });
   return { kind: 'film_fetch', segment: seg.key, outcome, status, statusLabel: SEGMENT_STATUS[status], output,
-    next: status === 'generated' ? '按正常速度开声音看这一段，再 film check 看整片' : status === 'generation_failed' ? '平台失败：不自动重试，告诉用户并找原因' : '还在生成，稍后再 fetch' };
+    next: status === 'generated' ? `先 film words --segment ${seg.key} --source <原片> --source-start <秒> --source-end <秒> 比对台词，再 film check 看整片` : status === 'generation_failed' ? '平台失败：不自动重试，告诉用户并找原因' : '还在生成，稍后再 fetch' };
 }
 
 /** Whole-film compare of every segment that has a usable result, in ledger order. */
@@ -735,6 +746,65 @@ export async function filmSplice(root, { segment, plan, note }, media = ffmpegMe
     next: `${target.key} 现在的成片是拼接版：film check 看整片，再填审片卡；${parts.filter(p => p.segment !== target.key).map(p => p.segment).join('、')} 不再单独进整片检查` };
 }
 
+/** The local word-level transcriber (tools/asr-whisper; no external model). */
+export function localTranscriber(platform = process.platform) {
+  const script = join(REPO, 'tools', 'asr-whisper', 'transcribe.py');
+  if (platform === 'win32') return { python: join(REPO, 'tools', 'asr-whisper', '.venv', 'Scripts', 'python.exe'), script };
+  return { python: 'python3', script };
+}
+
+async function transcribeRange(runner, transcriber, media, outJson, { start, end, language, workDir, name }) {
+  const wav = join(workDir, `${name}.wav`);
+  const range = [...(start ? ['-ss', String(start)] : []), ...(Number.isFinite(end) ? ['-to', String(end)] : [])];
+  const cut = await runner('ffmpeg', ['-v', 'error', '-nostdin', '-y', ...range, '-i', media, '-vn', '-ac', '1', '-ar', '16000', wav], { cwd: REPO });
+  if (cut.code !== 0) throw new Error(`ffmpeg 抽音频失败：${String(cut.stderr || '').trim().slice(-300)}`);
+  const res = await runner(transcriber.python, ['-I', transcriber.script, wav, outJson, '--model', 'small', ...(language ? ['--language', language] : [])], { cwd: REPO });
+  if (res.code !== 0) throw new Error(`本地转写失败（退出码 ${res.code}）：${String(res.stderr || res.stdout || '').trim().slice(-300)}`);
+  return JSON.parse(await readFile(outJson, 'utf8'));
+}
+
+/**
+ * 台词比对门：transcribe the segment's output and the same stretch of the source with the
+ * same local model and compare word by word.  MAGI-2 sometimes re-voices a segment bound to
+ * the original voice (2026-11-27 ① S1 v1, ② S1 v3) and a picture check cannot catch it.
+ * The result is stored on the segment; film verdict --accept needs a pass for this exact
+ * output, or --words-heard (the user listened to the flagged stretches).
+ */
+export async function filmWords(root, { segment, source, sourceStart = 0, sourceEnd, language }, { runner = runProcess, transcriber = localTranscriber() } = {}) {
+  const ledger = await loadLedger(root);
+  const seg = segmentOf(ledger, segment);
+  if (!['generated', 'accepted', 'rejected'].includes(seg.status) || !seg.output) throw new Error(`segment ${seg.key} is ${SEGMENT_STATUS[seg.status]}; no generated output to compare`);
+  if (!source) throw new Error('--source is required: the original video (or its voice track)');
+  const src = resolve(source);
+  if (!existsSync(src)) throw new Error(`找不到原片 ${source}`);
+  if (Number.isFinite(sourceEnd) && !(sourceEnd > sourceStart)) throw new Error('--source-end must be after --source-start');
+  if (transcriber.python !== 'python3' && !existsSync(transcriber.python)) throw new Error(`本地转写环境不在：${transcriber.python}（见 tools/asr-whisper/README.md）`);
+  const dir = join(root, 'film', 'words', `${seg.key}-${now().replace(/[:.]/g, '-')}`);
+  await mkdir(dir, { recursive: true });
+  const outputPath = join(root, seg.output);
+  const outputSha256 = await sha256File(outputPath);
+  const sourceT = await transcribeRange(runner, transcriber, src, join(dir, 'source.json'), { start: sourceStart, end: sourceEnd, language, workDir: dir, name: 'source' });
+  const outputT = await transcribeRange(runner, transcriber, outputPath, join(dir, 'output.json'), { language, workDir: dir, name: 'output' });
+  const result = compareWords(sourceT, outputT);
+  await writeFile(join(dir, 'words.json'), `${JSON.stringify({ kind: 'film_words_v1', segment: seg.key, output: seg.output, outputSha256, source: src, sourceStart, sourceEnd: sourceEnd ?? null, ...result }, null, 2)}\n`);
+  await writeFile(join(dir, 'words.md'), wordsMarkdown(seg.key, result, { output: seg.output, source: src, sourceStart, sourceEnd }));
+  const record = { dir: rel(root, dir), output: seg.output, outputSha256, decision: result.decision, wer: result.wer, onsetShift: result.onsetShift, reasons: result.reasons, at: now() };
+  await withProjectLock(root, async () => {
+    const fresh = await loadLedger(root); const s = fresh.segments[seg.key];
+    if (s.output !== seg.output) throw new Error(`segment ${seg.key} output changed while comparing; run film words again`);
+    s.words = record;
+    await save(root, fresh);
+  });
+  await log(root, { event: 'words', segment: seg.key, decision: result.decision, wer: result.wer, onsetShift: result.onsetShift });
+  const flagged = result.spans.filter(x => x.changed >= 2).map(x => `${x.from}–${x.to}`).join('、');
+  const next = {
+    pass: '台词对上了；照常 film check、填审片卡',
+    listen: `用 film clip 把 ${flagged || '标出的'} 秒切出来发给用户听；用户说没改词，采用时加 --words-heard`,
+    fail: `台词被改：film verdict --segment ${seg.key} --reject --self-check，返修时把原声写成唯一说话来源；不要交给用户当成片`
+  }[result.decision];
+  return { kind: 'film_words', segment: seg.key, decision: result.decision, label: WORDS_LABEL[result.decision], wer: result.wer, onsetShift: result.onsetShift, reasons: result.reasons, spans: result.spans, read: `${rel(root, dir)}/words.md`, next };
+}
+
 /** The filed card that covers this exact output, or a reason why there is none. */
 async function cardFor(root, ledger, seg) {
   const covering = [...(ledger.checks ?? [])].reverse().find(c => c.segments?.includes(seg.key) && c.outputs?.[seg.key] === seg.output);
@@ -750,7 +820,7 @@ async function cardFor(root, ledger, seg) {
  * The verdict on one generated segment: the user's, quoted — or, only to reject,
  * the assistant's own self-check finding (selfCheck), which can open a budgeted redo.
  */
-export async function filmVerdict(root, { segment, accepted, statement, selfCheck = false }) {
+export async function filmVerdict(root, { segment, accepted, statement, selfCheck = false, wordsHeard = false }) {
   if (typeof statement !== 'string' || !statement.trim()) throw new Error(selfCheck ? '--statement must say what the self-check found' : '--statement must quote what the user said');
   if (selfCheck && accepted) throw new Error('自查只能判不合格；采用要用户说');
   return withProjectLock(root, async () => {
@@ -764,6 +834,11 @@ export async function filmVerdict(root, { segment, accepted, statement, selfChec
       const found = await cardFor(root, ledger, seg);
       if (found.problem) throw new Error(`不能记采用：${found.problem}`);
       card = { dir: found.dir, decision: found.card.decision, reviewer: found.card.reviewer };
+      // 台词比对门（2026-11-29）：这一版成片必须比对过台词；没对上的，只有用户听过才能采用。
+      const words = seg.words?.output === seg.output ? seg.words : null;
+      if (!words && !wordsHeard) throw new Error(`不能记采用：${seg.key} 这一版还没比对台词：先 film words --segment ${seg.key} --source <原片> --source-start <秒> --source-end <秒>；没有台词的段，用户整段听过后加 --words-heard`);
+      if (words && words.decision !== 'pass' && !wordsHeard) throw new Error(`不能记采用：${seg.key} 台词比对是“${WORDS_LABEL[words.decision]}”（${(words.reasons ?? []).join('；')}）：把这些片段发给用户听，用户说没改词再加 --words-heard`);
+      if (wordsHeard) card.wordsHeard = true;
     }
     Object.assign(seg, { status: accepted ? 'accepted' : 'rejected', verdict: { accepted, statement: statement.trim(), by, at: now(), ...(card ? { card } : {}) } });
     await save(root, ledger);

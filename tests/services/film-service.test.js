@@ -6,7 +6,7 @@ import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { ffmpegAvailable } from '../../src/adapters/ffmpeg-media.js';
-import { filmStart, filmShow, filmAdopt, filmReview, filmBudget, filmAutopilot, filmApprove, filmSubmit, filmReconcile, filmFetch, filmSplice, filmCheck, filmCard, filmClip, filmListen, filmVerdict, filmStatus, filmStats, filmAsset, libtvCli } from '../../src/services/film-service.js';
+import { filmStart, filmShow, filmAdopt, filmReview, filmBudget, filmAutopilot, filmApprove, filmSubmit, filmReconcile, filmFetch, filmSplice, filmCheck, filmCard, filmClip, filmListen, filmWords, filmVerdict, filmStatus, filmStats, filmAsset, libtvCli } from '../../src/services/film-service.js';
 import { cardTemplate } from '../../src/domain/film-card.js';
 import { runFilm } from '../../src/commands/film.js';
 
@@ -90,6 +90,23 @@ async function pass(root, segment, verdict = 'pass') {
   return filmReview(root, { segment, verdict, file, reviewer: '零上下文子代理' });
 }
 
+/** A source video placeholder for film words (the fake transcriber never reads it). */
+async function sourceFile(dir) { const f = join(dir, 'src.mp4'); await writeFile(f, 'source'); return f; }
+
+/** Fake ffmpeg + local transcriber: writes real transcripts kept in tests/fixtures/film-words. */
+function fakeTranscriber(sourceFixture, outputFixture) {
+  const calls = [];
+  const runner = async (cmd, args) => {
+    calls.push([cmd, ...args]);
+    if (cmd === 'ffmpeg') { await writeFile(args.at(-1), 'wav'); return { code: 0, stdout: '', stderr: '' }; }
+    const wav = args[2]; const out = args[3];
+    const name = wav.endsWith('source.wav') ? sourceFixture : outputFixture;
+    await copyFile(join('tests', 'fixtures', 'film-words', `${name}.json`), out);
+    return { code: 0, stdout: '', stderr: '' };
+  };
+  return { runner, transcriber: { python: 'python3', script: 'transcribe.py' }, calls };
+}
+
 test('main path: start → show → approve → submit once → fetch → verdict, all recorded', async () => {
   const { dir, root } = await project();
   try {
@@ -135,6 +152,9 @@ test('main path: start → show → approve → submit once → fetch → verdic
     await assert.rejects(filmVerdict(root, { segment: 'S1', accepted: true, statement: '采用这版' }), /还没有填审片卡/, 'no acceptance before the card is filed');
     const filed = await fileCard(root);
     assert.equal(filed.result.decision, 'ready');
+    await assert.rejects(filmVerdict(root, { segment: 'S1', accepted: true, statement: '采用这版' }), /还没比对台词/, 'no acceptance before the words are compared');
+    const words = await filmWords(root, { segment: 'S1', source: await sourceFile(dir), sourceStart: 0, sourceEnd: 12.77 }, fakeTranscriber('a-s1src', 'a-s1v2'));
+    assert.equal(words.decision, 'pass');
     await filmVerdict(root, { segment: 'S1', accepted: true, statement: '采用这版' });
     const status = await filmStatus(root);
     assert.equal(status.segments[0].verdict.card.decision, 'ready');
@@ -144,7 +164,7 @@ test('main path: start → show → approve → submit once → fetch → verdic
     assert.match(card, /段落进度（film 账本）/);
     assert.match(card, /采用：采用这版/);
     const log = (await readFile(join(root, 'film', 'log.jsonl'), 'utf8')).trim().split('\n').map(l => JSON.parse(l).event);
-    assert.deepEqual(log, ['start', 'show', 'review', 'show', 'show', 'show', 'review', 'approve', 'submit_start', 'submit_end', 'fetch', 'fetch', 'check', 'card', 'verdict']);
+    assert.deepEqual(log, ['start', 'show', 'review', 'show', 'show', 'show', 'review', 'approve', 'submit_start', 'submit_end', 'fetch', 'fetch', 'check', 'card', 'words', 'verdict']);
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
 
@@ -250,7 +270,7 @@ test('a patch spliced in by frames becomes the segment output; the patch leaves 
     await assert.rejects(filmVerdict(root, { segment: 'S1', accepted: true, statement: '收下' }), /还没有填审片卡/);
     const filed = await fileCard(root);
     assert.equal(filed.result.decision, 'ready');
-    await filmVerdict(root, { segment: 'S1', accepted: true, statement: 'Keep S1' });
+    await filmVerdict(root, { segment: 'S1', accepted: true, statement: 'Keep S1', wordsHeard: true });
     await assert.rejects(filmSplice(root, { segment: 'S1', plan: 'S1:0-63,S1fix:0-106', note: '再修' }, media), /not accepted/);
     // 采用后用户又发现穿帮：先记退回，再局部修；修好回到“已下载，待审片”，要重新填卡、记采用
     await filmVerdict(root, { segment: 'S1', accepted: false, statement: '穿帮了' });
@@ -404,6 +424,34 @@ test('reconcile --from-node refuses an empty node, an old task and a changed nod
       assert.match(r.reason, reason, name);
       assert.equal((await filmStatus(root)).segments[0].status, 'submit_unknown', name);
       assert.equal(libtv.calls.run.length, 1, name);
+    } finally { await rm(dir, { recursive: true, force: true }); }
+  }
+});
+
+test('reconcile --from-node recovers a submit whose process died in "submitting", but not a fresh one', async () => {
+  for (const [ageMin, ok] of [[15, true], [2, false]]) {
+    const { dir, root } = await project();
+    try {
+      const libtv = fakeLibtv();
+      const startedAt = Date.now() - ageMin * 60 * 1000;
+      const taskId = libtvTaskId(startedAt);
+      await unknownSubmit(libtv, root, taskId);
+      const file = join(root, 'film', 'ledger.json');
+      const ledger = JSON.parse(await readFile(file, 'utf8'));
+      const s = ledger.segments.S1;
+      s.status = 'submitting'; s.taskId = null; s.attempt.at = new Date(startedAt).toISOString(); delete s.attempt.finishedAt;
+      await writeFile(file, JSON.stringify(ledger, null, 2));
+      if (ok) {
+        const r = await filmReconcile(root, { segment: 'S1', fromNode: true }, libtv);
+        assert.equal(r.reconciled, true);
+        assert.equal(r.taskId, taskId);
+        assert.equal(r.evidence.staleSubmitting, true);
+        assert.equal((await filmStatus(root)).segments[0].status, 'submitted');
+      } else {
+        await assert.rejects(filmReconcile(root, { segment: 'S1', fromNode: true }, libtv), /under 10 minutes/);
+        await assert.rejects(filmReconcile(root, { segment: 'S1', taskId }), /not submit_unknown/);
+      }
+      assert.equal(libtv.calls.run.length, 1);
     } finally { await rm(dir, { recursive: true, force: true }); }
   }
 });
@@ -786,5 +834,45 @@ test('asset gate: film show blocks character/product images that were not rebuil
     const ok = await filmShow(root, { segment: 'S1' }, libtv);
     assert.equal(ok.preflight.pass, true);
     assert.equal(ok.fingerprint, blocked.fingerprint, 'the gate does not change the package fingerprint');
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('台词比对门: a re-voiced take blocks acceptance until the user has listened; a new output needs a new comparison', async () => {
+  const { dir, root } = await project();
+  try {
+    const libtv = fakeLibtv();
+    libtv.nodes.set('v-1', readback('v-1')); libtv.nodes.set('v-2', readback('v-2', { prompt: '修补。' }));
+    await filmStart(root, { title: 't', kind: 'A' });
+    for (const [s, n] of [['S1', 'v-1'], ['S1fix', 'v-2']]) {
+      const shown = await filmShow(root, { segment: s, node: n }, libtv);
+      await pass(root, s);
+      await filmApprove(root, { segment: s, fingerprint: shown.fingerprint, statement: '授权' });
+      await filmSubmit(root, { segment: s }, libtv);
+      await filmFetch(root, { segment: s }, libtv);
+    }
+    const src = await sourceFile(dir);
+    await assert.rejects(filmWords(root, { segment: 'S1' }, fakeTranscriber('a', 'b')), /--source/);
+    const bad = await filmWords(root, { segment: 'S1', source: src, sourceStart: 0, sourceEnd: 12.8 }, fakeTranscriber('b-s1', 'b-s1v3'));
+    assert.equal(bad.decision, 'fail');
+    assert.ok(bad.reasons.some(r => /开口时间差/.test(r)), 'the early start is named');
+    assert.match(bad.next, /--reject --self-check/);
+    await filmCheck(root, {}, fakeCompare);
+    await fileCard(root);
+    await assert.rejects(filmVerdict(root, { segment: 'S1', accepted: true, statement: '采用' }), /台词被改/);
+    const ledger = JSON.parse(await readFile(join(root, 'film', 'ledger.json'), 'utf8'));
+    assert.equal(ledger.segments.S1.words.decision, 'fail');
+    assert.match(await readFile(join(root, ledger.segments.S1.words.dir, 'words.md'), 'utf8'), /台词被改/);
+    // the user listened and says the words are right: accepted with --words-heard, recorded on the verdict
+    await filmVerdict(root, { segment: 'S1', accepted: true, statement: '听过了，没改词', wordsHeard: true });
+    assert.equal((await filmStatus(root)).segments[0].verdict.card.wordsHeard, true);
+    // a spliced output is a new output: the old comparison no longer counts
+    await filmVerdict(root, { segment: 'S1', accepted: false, statement: '还是要修' });
+    await filmSplice(root, { segment: 'S1', plan: 'S1:0-63,S1fix:0-106,S1:169-300', note: '补 0-3.5 秒' }, fakeSpliceMedia());
+    await filmCheck(root, {}, fakeCompare);
+    await fileCard(root);
+    await assert.rejects(filmVerdict(root, { segment: 'S1', accepted: true, statement: '采用' }), /还没比对台词/);
+    const ok = await filmWords(root, { segment: 'S1', source: src, sourceEnd: 12.77 }, fakeTranscriber('a-s1src', 'a-s1v2'));
+    assert.equal(ok.decision, 'pass');
+    await filmVerdict(root, { segment: 'S1', accepted: true, statement: '采用' });
   } finally { await rm(dir, { recursive: true, force: true }); }
 });

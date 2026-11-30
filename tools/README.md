@@ -43,3 +43,14 @@
 - 输出：同目录 `segment-001-storyboard-v4-clean.png`、小于 3 MB 的 JPG 预览及 `segment-001-storyboard-cleanup-v4.json`；任何输出已存在时拒绝覆盖。
 - 检查命令：`python tools/normalize_segment_001_storyboard_grid_v4.py`；脚本校验尺寸、PNG 完整性和预览大小，并记录源格位、输出格线及 SHA-256。
 - 外部副作用：仅在上述项目候选资产目录新增文件；无网络、付费生成、原图修改或项目状态写入。
+
+## `person-parse/head_mask.py`（2026-11-27 加，人像头发/脸掩膜，5 条复刻共用）
+
+- 用途：把参考原片里原博主的头发和脸逐帧盖掉（防融脸，生产经验第 34 条），只留身体动作给视频模型或 LibTV 深度动作捕捉。**不生成深度视频**（本地深度已禁止，见生产经验第 3 条）。
+- 模型：`person-parse/models/segformer_b2_clothes/model.onnx`（Hugging Face `Xenova/segformer_b2_clothes`，110 MB，sha256 `12aee5578c95cd43706062d9a37e7359b320c147c92c437681c730a580716ef4`，与 HF X-Linked-ETag 一致）。用户 2026-11-26 批准下载（协调对话转达原话“批准下载”）。离线运行，不联网。
+- 解释器：复用 `depth-onnx/.venv`（numpy、onnxruntime、pillow），不装新包；ffmpeg 读写视频。
+- 类别：Hair、Hat、Sunglasses 全保留；Face 类只保留到脖子（这个模型把脖子、胸口、肚子的皮肤也标成 Face，按“脸最宽处往下宽度不再变窄的那一行”截断）。
+- 用法：`--mode mask`（掩膜视频）→ `--mode colour --mask-video <掩膜>`（原片盖灰）。建议 `--seg-width 448 --stride 2 --cache <目录>`：隔帧分割、断点续跑。拒绝覆盖已有输出。
+- 速度：本机 1080×1920 约 2–3.4 秒/帧（占内存，属于“本地重任务”，跑前先报协调对话）。
+- 检查：输出帧数用 `ffmpeg -v quiet -i <out> -map 0:v -f framemd5 - | grep -c '^0,'` 核对；逐 0.25 秒拼图看头发、脸是否全盖住、胸部有没有被误盖。
+- 已知局限：黑色蕾丝罩杯上偶有小块被误判成头发（只影响产品区，生成时会被换掉）。

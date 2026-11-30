@@ -1,0 +1,38 @@
+{
+  "kind": "product",
+  "kindLabel": "产品",
+  "name": "普通内衣-黑紫蝴蝶-产品卡-分层重建",
+  "files": [
+    {
+      "file": "产品卡-黑紫蝴蝶-正面-k1.png",
+      "sha256": "0bfd8cd99d80688d15d77947272584f71a42471f8fc2417fb4c6e7fd34f1c02c",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\红唇-三款对比-手持黑蝴蝶-三换-20261125\\assets\\build\\product\\产品卡-黑紫蝴蝶-正面-k1.png",
+      "project": "红唇-三款对比-手持黑蝴蝶-三换-20261125",
+      "addedAt": "2026-11-27T09:21:14.048Z"
+    },
+    {
+      "file": "产品卡-黑紫蝴蝶-侧面-k1.png",
+      "sha256": "2475ce5c173698c7b64b727af402a37c00785f433eb8b8ca43075b3addda3b56",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\红唇-三款对比-手持黑蝴蝶-三换-20261125\\assets\\build\\product\\产品卡-黑紫蝴蝶-侧面-k1.png",
+      "project": "红唇-三款对比-手持黑蝴蝶-三换-20261125",
+      "addedAt": "2026-11-27T09:21:14.064Z"
+    },
+    {
+      "file": "产品卡-黑紫蝴蝶-背面-k1.png",
+      "sha256": "3d11baaf2c26ea5520a03fbcf94a08f0b4309f1836cdc5e951a304541175feb6",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\红唇-三款对比-手持黑蝴蝶-三换-20261125\\assets\\build\\product\\产品卡-黑紫蝴蝶-背面-k1.png",
+      "project": "红唇-三款对比-手持黑蝴蝶-三换-20261125",
+      "addedAt": "2026-11-27T09:21:14.082Z"
+    }
+  ],
+  "notes": [
+    {
+      "note": "按分层真实感产品轨重建，用户 2026-11-27 确认",
+      "project": "红唇-三款对比-手持黑蝴蝶-三换-20261125",
+      "at": "2026-11-27T09:21:14.082Z"
+    }
+  ],
+  "tags": [
+    "built"
+  ]
+}

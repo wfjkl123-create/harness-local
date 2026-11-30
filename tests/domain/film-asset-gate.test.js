@@ -4,16 +4,17 @@ import { assetGateFindings, withFindings } from '../../src/domain/film-asset-gat
 
 const img = nodeId => ({ nodeId });
 
-test('unregistered images and unbuilt character/product images are blocked; scenes pass', () => {
+test('unregistered images and any unbuilt image (character, product or scene) are blocked', () => {
   const manifest = { assets: {
     'i-face': { role: 'character', built: true },
     'i-card': { role: 'character', built: false },
     'i-bra': { role: 'product', built: false },
-    'i-room': { role: 'scene', built: true }
+    'i-room': { role: 'scene', built: true },
+    'i-photo': { role: 'scene', built: false }
   } };
-  const findings = assetGateFindings([img('i-face'), img('i-card'), img('i-bra'), img('i-room'), img('i-new')], manifest);
+  const findings = assetGateFindings([img('i-face'), img('i-card'), img('i-bra'), img('i-room'), img('i-photo'), img('i-new')], manifest);
   assert.deepEqual(findings.map(f => [f.code, f.ref]), [
-    ['asset_not_built', 'i-card'], ['asset_not_built', 'i-bra'], ['asset_unregistered', 'i-new']
+    ['asset_not_built', 'i-card'], ['asset_not_built', 'i-bra'], ['asset_not_built', 'i-photo'], ['asset_unregistered', 'i-new']
   ]);
   assert.ok(findings.every(f => f.level === 'BLOCK'));
 });

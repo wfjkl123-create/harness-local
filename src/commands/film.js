@@ -1,6 +1,6 @@
 import { resolve } from 'node:path';
 import { option } from './args.js';
-import { filmStart, filmShow, filmAdopt, filmReview, filmBudget, filmAutopilot, filmApprove, filmSubmit, filmReconcile, filmFetch, filmSplice, filmCheck, filmCard, filmClip, filmListen, filmVerdict, filmStatus, filmStats, filmAsset } from '../services/film-service.js';
+import { filmStart, filmShow, filmAdopt, filmReview, filmBudget, filmAutopilot, filmApprove, filmSubmit, filmReconcile, filmFetch, filmSplice, filmCheck, filmCard, filmClip, filmListen, filmWords, filmVerdict, filmStatus, filmStats, filmAsset } from '../services/film-service.js';
 
 export const FILM_USAGE = `剧情/复刻片的主路径（每一步都自动记账到 <项目>/film/，并更新 项目卡.md 的段落进度）：
   film start     --project <目录> --title <片名> --kind A|B|C|D [--libtv-project <画布UUID>] [--watermark true|false] [--no-asset-gate（只给老项目）]
@@ -22,8 +22,9 @@ export const FILM_USAGE = `剧情/复刻片的主路径（每一步都自动记�
   film check     --project <目录> [--source <原片> --source-start <秒> --source-end <秒>] [--keep-source-voice]
   film card      --project <目录> [--check <检查目录>] [--file <填好的 card.json>]   交付前：核对审片卡每项都有结论和证据，给出 返工/问用户/听声音/可交付
   film listen    --project <目录> [--check <检查目录>] [--lines <台词定稿.txt>] [--prompt "<人名、品牌名>"] [--language zh|en|es]   本地转写（不给语言就自动识别）+语调测量：标出要听的片段、写口型连拍（不接外部模型）
+  film words     --project <目录> --segment <段名> --source <原片> [--source-start <秒>] [--source-end <秒>] [--language en|zh|es]   台词比对门：成片和原片同一段逐词比对（本地转写）；采用前必须过，或用户听过后 --words-heard
   film clip      --project <目录> --from <秒> --to <秒> [--check <检查目录>]       切出一段给用户听（助手听不到声音）
-  film verdict   --project <目录> --segment <段名> --accept|--reject --statement "<用户原话>"   记采用前必须先 film card
+  film verdict   --project <目录> --segment <段名> --accept|--reject --statement "<用户原话>" [--words-heard]   记采用前必须先 film card 和 film words（没过的要用户听过）
   film verdict   --project <目录> --segment <段名> --reject --self-check --statement "<自查发现的问题>"
   film status    --project <目录>
   film stats     [--projects <项目总目录，默认 projects>]                    各项目首次通过率、按模型的采用率、用户花的精力`;
@@ -86,11 +87,12 @@ export async function runFilm(args, { libtv } = {}) {
     }
     case 'card': return filmCard(root, { check: option(rest, 'check', { required: false }), file: option(rest, 'file', { required: false }) });
     case 'listen': return filmListen(root, { check: option(rest, 'check', { required: false }), lines: option(rest, 'lines', { required: false }), prompt: option(rest, 'prompt', { required: false }), language: option(rest, 'language', { required: false }) });
+    case 'words': return filmWords(root, { segment: segment(), source: option(rest, 'source'), sourceStart: seconds(rest, 'source-start') ?? 0, sourceEnd: seconds(rest, 'source-end'), language: option(rest, 'language', { required: false }) });
     case 'clip': return filmClip(root, { check: option(rest, 'check', { required: false }), from: seconds(rest, 'from'), to: seconds(rest, 'to') });
     case 'verdict': {
       const accept = rest.includes('--accept'); const reject = rest.includes('--reject');
       if (accept === reject) throw new Error('verdict needs exactly one of --accept or --reject');
-      return filmVerdict(root, { segment: segment(), accepted: accept, statement: option(rest, 'statement'), selfCheck: rest.includes('--self-check') });
+      return filmVerdict(root, { segment: segment(), accepted: accept, statement: option(rest, 'statement'), selfCheck: rest.includes('--self-check'), wordsHeard: rest.includes('--words-heard') });
     }
     case 'status': return filmStatus(root);
     default: throw new Error(`unknown film action: ${action}\n${FILM_USAGE}`);

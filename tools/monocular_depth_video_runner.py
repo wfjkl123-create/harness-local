@@ -43,6 +43,11 @@ The default output contract is the locked project contract: 30 fps,
 """
 
 from __future__ import annotations
+# BLOCKED-LOCAL-VIDEO-MODEL（2026-11-26 用户明令）：禁止在本地生成深度视频。
+# 深度视频一律在 LibTV 画布点“深度动作捕捉”生成，见 docs/rules/production-lessons.md 第 3 条。
+import sys as _blocked_sys
+_blocked_sys.exit("已禁用：禁止本地生成深度视频，改用 LibTV。见 docs/rules/production-lessons.md 第 3 条。")
+
 
 import argparse
 import errno
