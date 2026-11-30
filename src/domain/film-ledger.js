@@ -153,6 +153,14 @@ export function reworkProblem(ledger, seg, reason) {
 
 /** Shortest clip worth generating (user 2026-11-25: “以后所有视频最短都不要低于 10 秒钟”). */
 export const MIN_GENERATION_SECONDS = 10;
+/**
+ * Patch takes that only fix a few seconds may be shorter (user 2026-11-29: “补段可以短于10秒”),
+ * down to the platform minimum the preflight already enforces.  A patch is a segment whose
+ * name says so (S1fix, S2-patch, …), the naming every splice so far has used.
+ */
+export const MIN_PATCH_SECONDS = 4;
+export const isPatchSegment = key => /fix|patch|补/i.test(String(key ?? ''));
+export const minSecondsFor = key => (isPatchSegment(key) ? MIN_PATCH_SECONDS : MIN_GENERATION_SECONDS);
 
 /**
  * Simple replication on full autonomy (docs/rules/batch-authorization.md, 简单复刻全权): the user
@@ -166,7 +174,8 @@ export function autopilotProblem(ledger, seg, reason) {
   if (!auto) return '这条片没有开简单复刻全权（film autopilot）：要用户授权';
   const shown = approvalProblem(seg, seg?.fingerprint);
   if (shown) return shown;
-  if (!(Number(seg.duration) >= MIN_GENERATION_SECONDS)) return `这一段只有 ${seg.duration ?? '?'} 秒：每次生成不短于 ${MIN_GENERATION_SECONDS} 秒`;
+  const min = minSecondsFor(seg.key);
+  if (!(Number(seg.duration) >= min)) return `这一段只有 ${seg.duration ?? '?'} 秒：${isPatchSegment(seg.key) ? '补段' : '每次生成'}不短于 ${min} 秒${isPatchSegment(seg.key) ? '' : '（只修几秒的补段请把段名写成 S1fix 这样，可以短到 4 秒）'}`;
   const used = submissionsUsed(ledger);
   if (used >= auto.maxSubmissions) return `全权额度用完：这条片最多提交 ${auto.maxSubmissions} 次，已用 ${used} 次，停下问用户`;
   const runs = (seg.history ?? []).filter(h => h.taskId);

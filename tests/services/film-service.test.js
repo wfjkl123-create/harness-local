@@ -876,3 +876,19 @@ test('台词比对门: a re-voiced take blocks acceptance until the user has lis
     await filmVerdict(root, { segment: 'S1', accepted: true, statement: '采用' });
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
+
+test('patch takes (S1fix) may be shorter than 10 s on autopilot; whole segments may not (user 2026-11-29)', async () => {
+  const { dir, root } = await project();
+  try {
+    const libtv = fakeLibtv();
+    const short = () => { const r = readback('v-9', { prompt: '补 0–3.5 秒' }); r.data.params.settings.duration = 6; return r; };
+    libtv.nodes.set('v-9', short());
+    await filmStart(root, { title: 't', kind: 'A' });
+    await filmAutopilot(root, { segments: 2, extra: 2, statement: '全权' });
+    await filmShow(root, { segment: 'S2', node: 'v-9' }, libtv); await pass(root, 'S2');
+    await assert.rejects(filmApprove(root, { segment: 'S2', auto: true }), /不短于 10 秒.*S1fix/);
+    await filmShow(root, { segment: 'S1fix', node: 'v-9' }, libtv); await pass(root, 'S1fix');
+    const ok = await filmApprove(root, { segment: 'S1fix', auto: true });
+    assert.equal(ok.scope, 'autopilot');
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
