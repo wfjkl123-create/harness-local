@@ -17,6 +17,8 @@ import { validateCard, decideCard, cardMarkdown } from '../domain/film-card.js';
 import { compareWords, wordsMarkdown, WORDS_LABEL } from '../domain/film-words.js';
 import * as ffmpegMedia from '../adapters/ffmpeg-media.js';
 import { sha256File } from './video-source-diff-service.js';
+import { detectShots } from '../domain/film-compare.js';
+import { buildShotMap, parseWindows, windowFacts, shotPromptFindings, performanceFindings, judgeKeyframes, compareBackgroundMotion, shotMapMarkdown, CAMERA_LABEL } from '../domain/film-shots.js';
 
 // The thin main path for a story/remake film.  Every step leaves a record in
 // <project>/film/: ledger.json (current state), log.jsonl (append-only events),
@@ -107,8 +109,30 @@ async function readCurrent(root, ledger, seg, libtv, label) {
     const manifest = existsSync(join(root, ASSETS)) ? await readJson(join(root, ASSETS)) : { assets: {} };
     preflight = withFindings(preflight, assetGateFindings((readback?.data ?? readback)?.params?.imageList, manifest));
   }
+  if (shotGateOn(ledger)) preflight = withFindings(preflight, await shotGateFindings(root, ledger, seg.key, String((readback?.data ?? readback)?.params?.prompt ?? '')));
   return { readback, pkg, fingerprint: packageFingerprint(pkg), preflight, file: rel(root, file) };
 }
+
+// 镜头地图门（生产经验第 36 条）：A 类原片三换，原片固定就固定、原片切才切、逐句表演写透。
+export function shotGateOn(ledger) {
+  return ledger.filmKind === 'A' && ledger.shotGate !== false;
+}
+
+async function shotGateFindings(root, ledger, key, prompt) {
+  const map = ledger.shotMap;
+  if (!map) return [{ level: 'BLOCK', code: 'shot_map_missing', message: 'A 类复刻先出原片镜头地图：film shots --source <原片> --segments "S1:0-12.9,S2:12.9-22.2"（哪里硬切、固定还是运镜、是不是同一机位）' }];
+  const window = map.windows?.[key];
+  if (!window) return [{ level: 'BLOCK', code: 'shot_window_missing', message: `镜头地图里没有 ${key} 对应原片哪几秒：重跑 film shots，--segments 里加上 ${key}:<起>-<止>` }];
+  const shotMap = await readJson(join(root, map.file));
+  const transcript = map.transcript ? await readJson(join(root, map.transcript)) : null;
+  const facts = windowFacts(shotMap, window, transcript);
+  const findings = [...shotPromptFindings(prompt, facts), ...performanceFindings(prompt, facts)];
+  const kf = ledger.keyframes?.[key];
+  if (!kf) findings.push({ level: 'WARN', code: 'keyframes_unchecked', message: `${key} 的关键帧还没量背景：film bg --segment ${key} --images <同机位关键帧，第一张是底图> …` });
+  else if (kf.decision !== 'pass') findings.push({ level: 'BLOCK', code: 'keyframes_bg_fail', message: `${key} 的关键帧背景对不上（${kf.rows.filter(r => !r.ok).map(r => `${r.name}：${r.problem}`).join('；')}）：在第一张关键帧上只改人物姿势重做，再 film bg` });
+  return findings;
+}
+
 
 function packageMarkdown(seg, pkg, fingerprint, preflight) {
   const mediaLines = (title, list) => list.length ? [`**${title}**`, ...list.map((m, i) => `${i + 1}. ${m.label || '(无标签)'} — ${m.nodeId ?? ''}${m.width ? ` ${m.width}×${m.height}` : ''}${m.durationSec ? ` ${m.durationSec}s` : ''}\n   ${m.url ?? ''}`), ''] : [];
@@ -126,13 +150,13 @@ function packageMarkdown(seg, pkg, fingerprint, preflight) {
   ].join('\n');
 }
 
-export async function filmStart(root, { title, kind, libtvProject, watermark = false, assetGate = false }) {
+export async function filmStart(root, { title, kind, libtvProject, watermark = false, assetGate = false, shotGate = true }) {
   if (!Object.hasOwn(FILM_KINDS, kind)) throw new Error(`--kind must be one of ${Object.keys(FILM_KINDS).join(', ')}`);
   if (typeof title !== 'string' || !title.trim()) throw new Error('--title is required');
   await mkdir(root, { recursive: true });
   return withProjectLock(root, async () => {
     if (existsSync(join(root, LEDGER))) throw new Error('film ledger already exists in this project');
-    const ledger = { kind: 'film_ledger_v1', title: title.trim(), filmKind: kind, filmKindLabel: FILM_KINDS[kind], libtvProject: libtvProject ?? null, watermark: Boolean(watermark), assetGate: Boolean(assetGate), createdAt: now(), order: [], segments: {}, checks: [] };
+    const ledger = { kind: 'film_ledger_v1', title: title.trim(), filmKind: kind, filmKindLabel: FILM_KINDS[kind], libtvProject: libtvProject ?? null, watermark: Boolean(watermark), assetGate: Boolean(assetGate), ...(kind === 'A' ? { shotGate: Boolean(shotGate) } : {}), createdAt: now(), order: [], segments: {}, checks: [] };
     const cardPath = join(root, CARD);
     if (!existsSync(cardPath)) {
       await writeFile(cardPath, [
@@ -820,7 +844,7 @@ async function cardFor(root, ledger, seg) {
  * The verdict on one generated segment: the user's, quoted — or, only to reject,
  * the assistant's own self-check finding (selfCheck), which can open a budgeted redo.
  */
-export async function filmVerdict(root, { segment, accepted, statement, selfCheck = false, wordsHeard = false }) {
+export async function filmVerdict(root, { segment, accepted, statement, selfCheck = false, wordsHeard = false, bgSeen = false }) {
   if (typeof statement !== 'string' || !statement.trim()) throw new Error(selfCheck ? '--statement must say what the self-check found' : '--statement must quote what the user said');
   if (selfCheck && accepted) throw new Error('自查只能判不合格；采用要用户说');
   return withProjectLock(root, async () => {
@@ -839,6 +863,13 @@ export async function filmVerdict(root, { segment, accepted, statement, selfChec
       if (!words && !wordsHeard) throw new Error(`不能记采用：${seg.key} 这一版还没比对台词：先 film words --segment ${seg.key} --source <原片> --source-start <秒> --source-end <秒>；没有台词的段，用户整段听过后加 --words-heard`);
       if (words && words.decision !== 'pass' && !wordsHeard) throw new Error(`不能记采用：${seg.key} 台词比对是“${WORDS_LABEL[words.decision]}”（${(words.reasons ?? []).join('；')}）：把这些片段发给用户听，用户说没改词再加 --words-heard`);
       if (wordsHeard) card.wordsHeard = true;
+      // 背景门（生产经验第 36 条）：A 类成片的背景运动要跟原片一致，接缝前后背景不跳。
+      if (shotGateOn(ledger)) {
+        const bg = seg.bg?.output === seg.output ? seg.bg : null;
+        if (!bg && !bgSeen) throw new Error(`不能记采用：${seg.key} 这一版还没量背景：先 film bg --segment ${seg.key}（看背景有没有忽大忽小、忽左忽右、接缝跳）`);
+        if (bg && bg.decision !== 'pass' && !bgSeen) throw new Error(`不能记采用：${seg.key} 背景检查是“${bg.decision}”（${bg.summary}）：返修；量不出来的，用户看过对比视频说背景没跳再加 --bg-seen`);
+        if (bgSeen) card.bgSeen = true;
+      }
     }
     Object.assign(seg, { status: accepted ? 'accepted' : 'rejected', verdict: { accepted, statement: statement.trim(), by, at: now(), ...(card ? { card } : {}) } });
     await save(root, ledger);
@@ -938,4 +969,137 @@ export async function filmAsset(root, { node, role, file, built = false, note })
     await log(root, { event: 'asset', node, role, built: entry.built, file: entry.file });
     return { kind: 'film_asset', node, ...entry, next: entry.built ? 'film show' : '人物/产品图未构建：film show 会 BLOCK，先按分层真实感重建' };
   });
+}
+
+
+const BG_SCRIPT = () => join(REPO, 'tools', 'asr-whisper', 'bg_track.py');
+async function runBgTrack(runner, transcriber, args) {
+  const res = await runner(transcriber.python, ['-I', BG_SCRIPT(), ...args], { cwd: REPO });
+  if (res.code !== 0) throw new Error(`背景跟踪失败（退出码 ${res.code}）：${String(res.stderr || res.stdout || '').trim().slice(-300)}`);
+  return JSON.parse(String(res.stdout).trim().split('\n').pop());
+}
+
+/**
+ * 原片镜头地图（生产经验第 36 条）：硬切在哪、每个镜头固定还是运镜、切点前后是不是同一机位，
+ * 加上每段对应原片哪几秒。之后 A 类的 film show 按它检查提示词，film bg 按它量成片背景。
+ */
+export async function filmShots(root, { source, sourceStart = 0, sourceEnd, segments, transcript }, { runner = runProcess, transcriber = localTranscriber(), media = ffmpegMedia } = {}) {
+  await loadLedger(root);
+  if (!source) throw new Error('--source is required: the original video');
+  const src = resolve(source);
+  if (!existsSync(src)) throw new Error(`找不到原片 ${source}`);
+  const windows = parseWindows(segments);
+  if (transcriber.python !== 'python3' && !existsSync(transcriber.python)) throw new Error(`本地环境不在：${transcriber.python}（见 tools/asr-whisper/README.md）`);
+  const dir = join(root, 'film', 'shots');
+  await mkdir(dir, { recursive: true });
+  const clip = join(dir, 'source-range.mp4');
+  await media.cutClip(src, clip, { start: sourceStart, end: sourceEnd });
+  const info = await media.probeVideo(clip);
+  const width = 160; const height = Math.max(2, Math.round(info.height * width / info.width / 2) * 2);
+  // 同机位跳剪只有人物在跳，10 帧/秒会漏（2026-11-29 圣诞客厅原片漏了 12.93、15.33 两处），按原片帧率（最多 30）检测。
+  const fps = Math.min(30, Math.max(10, Math.round(info.fps) || 30));
+  const gray = (await media.decodeFrames(clip, { width, height, fps })).frames;
+  const cuts = detectShots(gray, fps, info.duration).cuts.filter(c => c.time > 0.2 && c.time < info.duration - 0.2).map(c => Math.round((c.time + sourceStart) * 1000) / 1000);
+  const end = sourceStart + info.duration;
+  const track = await runBgTrack(runner, transcriber, ['track', src, '--start', String(sourceStart), '--end', String(end), '--step', '0.25', '--cuts', cuts.join(',')]);
+  const map = buildShotMap({ cuts, track });
+  let transcriptRel;
+  const given = transcript ? resolve(transcript) : join(root, 'work', 'analysis', 'transcript.json');
+  const copy = join(dir, 'transcript.json');
+  if (existsSync(given)) {
+    await copyFile(given, copy);
+  } else {
+    const t = await transcribeRange(runner, transcriber, src, copy, { start: sourceStart, end: sourceEnd, workDir: dir, name: 'source-voice' });
+    for (const seg of t.segments ?? []) { seg.start += sourceStart; seg.end += sourceStart; }
+    await writeFile(copy, `${JSON.stringify(t, null, 2)}\n`);
+  }
+  transcriptRel = rel(root, copy);
+  await writeFile(join(dir, 'shot-map.json'), `${JSON.stringify({ ...map, source: src, track }, null, 2)}\n`);
+  await writeFile(join(dir, 'shot-map.md'), `${shotMapMarkdown(map, windows)}\n`);
+  const sourceSha256 = await sha256File(src);
+  await withProjectLock(root, async () => {
+    const fresh = await loadLedger(root);
+    fresh.shotMap = { file: rel(root, join(dir, 'shot-map.json')), md: rel(root, join(dir, 'shot-map.md')), source: src, sourceSha256, start: sourceStart, end: Math.round(end * 1000) / 1000, windows, transcript: transcriptRel, at: now() };
+    await save(root, fresh);
+  });
+  await log(root, { event: 'shots', cuts: map.cuts, setups: map.setups, windows });
+  return {
+    kind: 'film_shots', cuts: map.cuts, setups: map.setups,
+    shots: map.shots.map(s => ({ index: s.index, start: s.start, end: s.end, setup: s.setup, camera: CAMERA_LABEL[s.camera], cut: s.cutFromPrevious ? (s.cutFromPrevious.sameSetup ? '同机位跳剪' : '换机位') : null })),
+    read: rel(root, join(dir, 'shot-map.md')),
+    next: '按 shot-map.md 写每段：同一机位只做一张背景底图，固定机位就写固定机位，硬切只放在原片硬切处；关键帧做好后 film bg --segment <段> --images …'
+  };
+}
+
+/**
+ * 量背景（生产经验第 36 条）。
+ * --images：同一机位的关键帧，第一张是底图；每张背景相对底图的缩放、位移，超了就不合格（film show 会拦）。
+ * 不给 --images：量这一段成片的背景运动，和原片同一段比；再和同机位的上一段成片开头比。
+ */
+export async function filmBg(root, { segment, images }, { runner = runProcess, transcriber = localTranscriber() } = {}) {
+  const ledger = await loadLedger(root);
+  const key = assertSegmentKey(segment);
+  if (!ledger.shotMap) throw new Error('先 film shots 出原片镜头地图');
+  const window = ledger.shotMap.windows?.[key];
+  if (!window) throw new Error(`镜头地图里没有 ${key}：重跑 film shots，--segments 里加上 ${key}`);
+  if (transcriber.python !== 'python3' && !existsSync(transcriber.python)) throw new Error(`本地环境不在：${transcriber.python}`);
+  const dir = join(root, 'film', 'bg');
+  await mkdir(dir, { recursive: true });
+  const stamp = now().replace(/[:.]/g, '-');
+  if (images?.length) {
+    if (images.length < 2) throw new Error('--images 至少两张：第一张是底图，后面是要比的关键帧');
+    const files = images.map(f => resolve(f));
+    for (const f of files) if (!existsSync(f)) throw new Error(`找不到图 ${f}`);
+    const result = await runBgTrack(runner, transcriber, ['compare', ...files]);
+    const judged = judgeKeyframes(result.rows.map((r, i) => ({ ...r, name: rel(root, files[i + 1]) })));
+    const rows = judged.rows.map(({ item, ...r }) => r);
+    const record = { decision: judged.decision, base: rel(root, files[0]), rows, files: await Promise.all(files.map(async f => ({ file: rel(root, f), sha256: await sha256File(f) }))), at: now() };
+    const mdFile = join(dir, `${key}-keyframes-${stamp}.md`);
+    await writeFile(mdFile, [`# ${key} 关键帧背景（底图 ${record.base}）`, '', `结论：${judged.decision === 'pass' ? '都对得上' : '有对不上的'}`, '',
+      '| 关键帧 | 缩放 | 位移 dx/dy（% 画宽/高） | 特征点 | 结论 |', '|---|---|---|---|---|',
+      ...rows.map(r => `| ${r.name} | ${r.scale ?? '—'} | ${r.dx ?? '—'} / ${r.dy ?? '—'} | ${r.inliers ?? 0} | ${r.ok ? '对得上' : r.problem} |`), ''].join('\n'));
+    await withProjectLock(root, async () => { const fresh = await loadLedger(root); fresh.keyframes = { ...(fresh.keyframes ?? {}), [key]: record }; await save(root, fresh); });
+    await log(root, { event: 'bg_keyframes', segment: key, decision: judged.decision });
+    return { kind: 'film_bg_keyframes', segment: key, decision: judged.decision, rows: rows.map(r => ({ name: r.name, ok: r.ok, problem: r.problem ?? null })), read: rel(root, mdFile),
+      next: judged.decision === 'pass' ? '关键帧背景一致：拼总表给用户看' : '在第一张关键帧上只改人物姿势，重做对不上的那几张，再 film bg' };
+  }
+  const seg = segmentOf(ledger, key);
+  if (!seg.output) throw new Error(`${key} 还没有成片：先 film fetch`);
+  const out = join(root, seg.output);
+  const srcMap = await readJson(join(root, ledger.shotMap.file));
+  const facts = windowFacts(srcMap, window);
+  const srcTrack = await runBgTrack(runner, transcriber, ['track', ledger.shotMap.source, '--start', String(window.start), '--end', String(window.end), '--step', '0.25', '--cuts', srcMap.cuts.join(',')]);
+  const outTrack = await runBgTrack(runner, transcriber, ['track', out, '--step', '0.25', '--cuts', facts.cuts.join(',')]);
+  const motion = compareBackgroundMotion(srcTrack, outTrack, { offset: window.start, shots: srcMap.shots });
+  // 接缝：同一机位的前一段，两段开头的背景关系要和原片里那两处一样。
+  let seam = null;
+  const prevKey = ledger.order[ledger.order.indexOf(key) - 1];
+  const prev = prevKey ? ledger.segments[prevKey] : null;
+  const prevWindow = prevKey ? ledger.shotMap.windows?.[prevKey] : null;
+  if (prev?.output && prevWindow && windowFacts(srcMap, prevWindow).setups.some(x => facts.setups.includes(x))) {
+    const pair = await runBgTrack(runner, transcriber, ['compare', `${join(root, prev.output)}@0.1`, `${out}@0.1`]);
+    const srcPair = await runBgTrack(runner, transcriber, ['compare', `${ledger.shotMap.source}@${prevWindow.start + 0.1}`, `${ledger.shotMap.source}@${window.start + 0.1}`]);
+    const o = pair.rows[0]; const sp = srcPair.rows[0];
+    const ok = o?.scale != null && sp?.scale != null && Math.abs(o.scale - sp.scale) <= 0.02 && Math.hypot(o.dx - sp.dx, o.dy - sp.dy) <= 1.5;
+    seam = { with: prevKey, ok, output: o, source: sp };
+  }
+  const decision = motion.decision === 'pass' && (!seam || seam.ok) ? 'pass' : motion.decision === 'unmeasured' && !seam ? 'unmeasured' : 'fail';
+  const summary = [
+    motion.flagged.length ? `${motion.flagged.length} 处背景和原片动得不一样（${motion.flagged.slice(0, 5).map(f => `${f.t}s 缩放差${f.scaleDiff}% 位移差${f.shiftDiff}%`).join('，')}）` : '',
+    motion.unmeasured ? `${motion.unmeasured} 个时刻背景配不上` : '',
+    seam && !seam.ok ? `和 ${prevKey} 的背景对不上` : ''
+  ].filter(Boolean).join('；') || '背景跟原片一致';
+  const mdFile = join(dir, `${key}-output-${stamp}.md`);
+  await writeFile(mdFile, [`# ${key} 成片背景（原片 ${window.start}–${window.end} 秒）`, '', `结论：${decision}。${summary}`, '',
+    `比了 ${motion.compared} 个时刻；${seam ? `接 ${prevKey}：${seam.ok ? '对得上' : '对不上'}` : '没有同机位的前一段'}`, '',
+    ...(motion.flagged.length ? ['| 秒 | 缩放差 % | 位移差 % |', '|---|---|---|', ...motion.flagged.map(f => `| ${f.t} | ${f.scaleDiff} | ${f.shiftDiff} |`)] : []), ''].join('\n'));
+  const record = { output: seg.output, decision, summary, flagged: motion.flagged, seam, read: rel(root, mdFile), at: now() };
+  await withProjectLock(root, async () => {
+    const fresh = await loadLedger(root); const s2 = fresh.segments[key];
+    if (s2.output !== seg.output) throw new Error(`segment ${key} output changed while measuring; run film bg again`);
+    s2.bg = record; await save(root, fresh);
+  });
+  await log(root, { event: 'bg_output', segment: key, decision, summary });
+  return { kind: 'film_bg_output', segment: key, decision, summary, read: rel(root, mdFile),
+    next: decision === 'pass' ? '背景一致：照常 film check、填审片卡' : `背景不对：film verdict --segment ${key} --reject --self-check，不要交给用户` };
 }

@@ -173,7 +173,7 @@ test('any change to the node after approval blocks the paid submit', async () =>
   try {
     const libtv = fakeLibtv();
     libtv.nodes.set('v-1', readback('v-1'));
-    await filmStart(root, { title: 't', kind: 'A' });
+    await filmStart(root, { title: 't', kind: 'A', shotGate: false });
     const shown = await filmShow(root, { segment: 'S1', node: 'v-1' }, libtv);
     await pass(root, 'S1');
     await filmApprove(root, { segment: 'S1', fingerprint: shown.fingerprint, statement: '提交' });
@@ -190,7 +190,7 @@ test('a result the canvas never wrote back is recorded from the user download, c
   try {
     const libtv = fakeLibtv();
     libtv.nodes.set('v-1', readback('v-1'));
-    await filmStart(root, { title: 't', kind: 'A' });
+    await filmStart(root, { title: 't', kind: 'A', shotGate: false });
     const shown = await filmShow(root, { segment: 'S1', node: 'v-1' }, libtv);
     await pass(root, 'S1');
     await filmApprove(root, { segment: 'S1', fingerprint: shown.fingerprint, statement: '提交' });
@@ -238,7 +238,7 @@ test('a patch spliced in by frames becomes the segment output; the patch leaves 
   try {
     const libtv = fakeLibtv();
     libtv.nodes.set('v-1', readback('v-1')); libtv.nodes.set('v-2', readback('v-2', { prompt: '修补第二镜。' }));
-    await filmStart(root, { title: 't', kind: 'A' });
+    await filmStart(root, { title: 't', kind: 'A', shotGate: false });
     for (const [s, n] of [['S1', 'v-1'], ['S1fix', 'v-2']]) {
       const shown = await filmShow(root, { segment: s, node: n }, libtv);
       await pass(root, s);
@@ -289,7 +289,7 @@ test('splice joins parts of different frame rates at the highest rate', async ()
   try {
     const libtv = fakeLibtv();
     libtv.nodes.set('v-1', readback('v-1')); libtv.nodes.set('v-2', readback('v-2', { prompt: '修补后半段。' }));
-    await filmStart(root, { title: 't', kind: 'A' });
+    await filmStart(root, { title: 't', kind: 'A', shotGate: false });
     for (const [s, n] of [['S1', 'v-1'], ['S1x', 'v-2']]) {
       const shown = await filmShow(root, { segment: s, node: n }, libtv);
       await pass(root, s);
@@ -336,7 +336,7 @@ test('a platform BLOCK cannot be approved', async () => {
   try {
     const libtv = fakeLibtv();
     libtv.nodes.set('v-1', readback('v-1', { audioUrl: 'https://x/a.m4a' }));
-    await filmStart(root, { title: 't', kind: 'A' });
+    await filmStart(root, { title: 't', kind: 'A', shotGate: false });
     const shown = await filmShow(root, { segment: 'S1', node: 'v-1' }, libtv);
     assert.equal(shown.preflight.pass, false);
     await assert.rejects(filmApprove(root, { segment: 'S1', fingerprint: shown.fingerprint, statement: '提交' }), /BLOCK/);
@@ -379,7 +379,7 @@ async function unknownSubmit(libtv, root, taskId) {
     if (taskId) libtv.nodes.get(node).data.taskInfo = { taskId, status: 1, progressPercent: 30 };
     throw new Error("UND_ERR_SOCKET nodesBatch 写回失败");
   };
-  await filmStart(root, { title: 't', kind: 'A' });
+  await filmStart(root, { title: 't', kind: 'A', shotGate: false });
   const shown = await filmShow(root, { segment: 'S1', node: 'v-1' }, libtv);
   await pass(root, 'S1');
   await filmApprove(root, { segment: 'S1', fingerprint: shown.fingerprint, statement: '授权' });
@@ -524,7 +524,7 @@ test('simple replication on full autonomy: one hand-over, reviewed ≥10 s packa
     const libtv = fakeLibtv();
     libtv.nodes.set('v-1', readback('v-1')); libtv.nodes.set('v-2', readback('v-2', { prompt: '第二段' }));
     const short = readback('v-3', { prompt: '第三段' }); short.data.params.settings.duration = 6; libtv.nodes.set('v-3', short);
-    await filmStart(root, { title: 't', kind: 'A' });
+    await filmStart(root, { title: 't', kind: 'A', shotGate: false });
     const s1 = await filmShow(root, { segment: 'S1', node: 'v-1' }, libtv);
     await pass(root, 'S1');
     await assert.rejects(filmApprove(root, { segment: 'S1', auto: true }), /film autopilot/, 'no hand-over, no self-approval');
@@ -566,7 +566,7 @@ test('rework budget: one self-approved redo per segment, never past segments + e
   try {
     const libtv = fakeLibtv();
     libtv.nodes.set('v-1', readback('v-1')); libtv.nodes.set('v-2', readback('v-2', { prompt: '第二段' }));
-    await filmStart(root, { title: 't', kind: 'A' });
+    await filmStart(root, { title: 't', kind: 'A', shotGate: false });
     await assert.rejects(filmBudget(root, { extra: 2, statement: '允许' }), /先 film show/);
     await filmShow(root, { segment: 'S1', node: 'v-1' }, libtv);
     await filmShow(root, { segment: 'S2', node: 'v-2' }, libtv);
@@ -634,7 +634,7 @@ test('without a budget a redo needs the user', async () => {
   try {
     const libtv = fakeLibtv();
     libtv.nodes.set('v-1', readback('v-1'));
-    await filmStart(root, { title: 't', kind: 'A' });
+    await filmStart(root, { title: 't', kind: 'A', shotGate: false });
     const shown = await filmShow(root, { segment: 'S1', node: 'v-1' }, libtv);
     await pass(root, 'S1');
     await assert.rejects(filmApprove(root, { segment: 'S1', fingerprint: shown.fingerprint, rework: true, reason: '脸不对' }), /没有设返修额度/);
@@ -821,7 +821,7 @@ test('asset gate: film show blocks character/product images that were not rebuil
   try {
     const libtv = fakeLibtv();
     libtv.nodes.set('v-1', readback('v-1'));
-    await filmStart(root, { title: 't', kind: 'A', assetGate: true });
+    await filmStart(root, { title: 't', kind: 'A', assetGate: true, shotGate: false });
     const blocked = await filmShow(root, { segment: 'S1', node: 'v-1' }, libtv);
     assert.equal(blocked.preflight.pass, false);
     assert.ok(blocked.preflight.findings.some(f => f.code === 'asset_unregistered'));
@@ -842,7 +842,7 @@ test('台词比对门: a re-voiced take blocks acceptance until the user has lis
   try {
     const libtv = fakeLibtv();
     libtv.nodes.set('v-1', readback('v-1')); libtv.nodes.set('v-2', readback('v-2', { prompt: '修补。' }));
-    await filmStart(root, { title: 't', kind: 'A' });
+    await filmStart(root, { title: 't', kind: 'A', shotGate: false });
     for (const [s, n] of [['S1', 'v-1'], ['S1fix', 'v-2']]) {
       const shown = await filmShow(root, { segment: s, node: n }, libtv);
       await pass(root, s);
@@ -883,12 +883,44 @@ test('patch takes (S1fix) may be shorter than 10 s on autopilot; whole segments 
     const libtv = fakeLibtv();
     const short = () => { const r = readback('v-9', { prompt: '补 0–3.5 秒' }); r.data.params.settings.duration = 6; return r; };
     libtv.nodes.set('v-9', short());
-    await filmStart(root, { title: 't', kind: 'A' });
+    await filmStart(root, { title: 't', kind: 'A', shotGate: false });
     await filmAutopilot(root, { segments: 2, extra: 2, statement: '全权' });
     await filmShow(root, { segment: 'S2', node: 'v-9' }, libtv); await pass(root, 'S2');
     await assert.rejects(filmApprove(root, { segment: 'S2', auto: true }), /不短于 10 秒.*S1fix/);
     await filmShow(root, { segment: 'S1fix', node: 'v-9' }, libtv); await pass(root, 'S1fix');
     const ok = await filmApprove(root, { segment: 'S1fix', auto: true });
     assert.equal(ok.scope, 'autopilot');
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('镜头地图门: A-kind show blocks without a shot map, then checks cuts, fixed camera and per-line performance (user 2026-11-29)', async () => {
+  const { dir, root } = await project();
+  try {
+    const libtv = fakeLibtv();
+    libtv.nodes.set('v-1', readback('v-1', { prompt: '她站在客厅里讲解。6 秒硬切到背面。镜头缓慢推近。' }));
+    await filmStart(root, { title: 't', kind: 'A' });
+    const bare = await filmShow(root, { segment: 'S1', node: 'v-1' }, libtv);
+    assert.ok(bare.preflight.findings.some(f => f.code === 'shot_map_missing'));
+    // Plant a measured tripod map: one cut at 3.3 s, one setup, two lines of speech in S1.
+    await mkdir(join(root, 'film', 'shots'), { recursive: true });
+    await writeFile(join(root, 'film', 'shots', 'shot-map.json'), JSON.stringify({ start: 0, end: 12, cuts: [3.3], setups: 1, shots: [{ index: 1, start: 0, end: 3.3, setup: 1, camera: 'fixed' }, { index: 2, start: 3.3, end: 12, setup: 1, camera: 'fixed', cutFromPrevious: { sameSetup: true } }] }));
+    await writeFile(join(root, 'film', 'shots', 'transcript.json'), JSON.stringify({ segments: [{ start: 0.5, end: 3, text: 'My melons are wide.' }, { start: 4, end: 8, text: 'Think again, sister.' }] }));
+    const ledger = JSON.parse(await readFile(join(root, 'film', 'ledger.json'), 'utf8'));
+    ledger.shotMap = { file: 'film/shots/shot-map.json', transcript: 'film/shots/transcript.json', source: join(root, 'src.mp4'), windows: { S1: { start: 0, end: 12 } } };
+    await writeFile(join(root, 'film', 'ledger.json'), JSON.stringify(ledger));
+    const bad = await filmShow(root, { segment: 'S1' }, libtv);
+    const codes = bad.preflight.findings.map(f => f.code);
+    for (const c of ['shot_cut_unwritten', 'shot_extra_cut', 'camera_extra_move', 'camera_fixed_unwritten', 'performance_missing']) assert.ok(codes.includes(c), c);
+    assert.equal(bad.preflight.pass, false);
+    libtv.nodes.get('v-1').data.params.prompt = [
+      '固定机位，镜头全程不动，不推拉、不摇移；同一机位跳剪，背景和取景不变。0–3.3 秒正面。3.3 秒硬切到背面。',
+      '',
+      '逐句表演',
+      '- 0.5–3 秒：因为想让大胸观众觉得被说中，她直视镜头，眉头微皱、嘴角下撇，语气拖长带点自嘲。',
+      '- 4–8 秒：她想安慰观众，回头看镜头，笑着挑眉，语速加快、声音上扬，手指拉起肩带。'
+    ].join('\n');
+    const good = await filmShow(root, { segment: 'S1' }, libtv);
+    assert.equal(good.preflight.pass, true, JSON.stringify(good.preflight.findings));
+    assert.ok(good.preflight.findings.some(f => f.code === 'keyframes_unchecked'), 'keyframes not measured yet only warns');
   } finally { await rm(dir, { recursive: true, force: true }); }
 });

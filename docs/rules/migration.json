@@ -132,10 +132,10 @@
       "sha256": "6066fe300dfae2f7cc6f8a56f54f13f0bfbeb39e52ebe38edd17a11406a171ea"
     },
     "docs/rules/production/P11.md": {
-      "date": "2026-11-04",
-      "authorization": "用户授权解决创作误拦、重复确认和流程死锁；实质放宽历史泛化限制，保留来源、费用和精确节点授权",
+      "date": "2026-11-29",
+      "authorization": "用户授权解决创作误拦、重复确认和流程死锁；实质放宽历史泛化限制，保留来源、费用和精确节点授权；用户 2026-11-29“先清一下规则吧”：门表加标注，审核界面已改为对话展示（内容与付费授权不变）",
       "previousPath": "docs/rules/archive/2026-11-04-rule-deadlock-repair/docs/rules/production/P11.md",
-      "sha256": "965b1a363c9c64155ad70f2a34f13e553080e8add4b760fa86b97f0c632c1356"
+      "sha256": "9157ca91c459d52803bae5f3eed60b29a75583b4d0586a64e1c1074120448151"
     },
     "docs/rules/production/P12.md": {
       "date": "2026-11-04",

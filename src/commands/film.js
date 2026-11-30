@@ -1,9 +1,11 @@
 import { resolve } from 'node:path';
 import { option } from './args.js';
-import { filmStart, filmShow, filmAdopt, filmReview, filmBudget, filmAutopilot, filmApprove, filmSubmit, filmReconcile, filmFetch, filmSplice, filmCheck, filmCard, filmClip, filmListen, filmWords, filmVerdict, filmStatus, filmStats, filmAsset } from '../services/film-service.js';
+import { filmStart, filmShow, filmAdopt, filmReview, filmBudget, filmAutopilot, filmApprove, filmSubmit, filmReconcile, filmFetch, filmSplice, filmCheck, filmCard, filmClip, filmListen, filmWords, filmVerdict, filmStatus, filmStats, filmAsset, filmShots, filmBg } from '../services/film-service.js';
 
 export const FILM_USAGE = `剧情/复刻片的主路径（每一步都自动记账到 <项目>/film/，并更新 项目卡.md 的段落进度）：
-  film start     --project <目录> --title <片名> --kind A|B|C|D [--libtv-project <画布UUID>] [--watermark true|false] [--no-asset-gate（只给老项目）]
+  film start     --project <目录> --title <片名> --kind A|B|C|D [--libtv-project <画布UUID>] [--watermark true|false] [--no-asset-gate（只给老项目）] [--no-shot-gate（只给老项目）]
+  film shots     --project <目录> --source <原片> --segments "S1:0-12.9,S2:12.9-22.2" [--source-start <秒>] [--source-end <秒>] [--transcript <转写.json>]   A 类先出原片镜头地图：硬切、固定还是运镜、是不是同一机位；film show 按它查提示词（生产经验第 36 条）
+  film bg        --project <目录> --segment <段名> [--images <底图> <关键帧> ...]   量背景：给 --images 量关键帧相对底图；不给就量这段成片的背景运动和接缝，A 类采用前必须过
   film show      --project <目录> --segment <段名> [--node <LibTV视频节点>]    读回节点+平台体检，写出完整生成包给用户看
   film adopt     --project <目录> --segment <段名> --node <已生成的节点> --note "<怎么生成的、授权原话>"   把账本外已生成的段记进来
   film review    --project <目录> --segment <段名> --verdict pass|fail --file <审查记录.md> --reviewer "<谁审的>"   每版提示词都要先过对抗式审查
@@ -24,7 +26,7 @@ export const FILM_USAGE = `剧情/复刻片的主路径（每一步都自动记�
   film listen    --project <目录> [--check <检查目录>] [--lines <台词定稿.txt>] [--prompt "<人名、品牌名>"] [--language zh|en|es]   本地转写（不给语言就自动识别）+语调测量：标出要听的片段、写口型连拍（不接外部模型）
   film words     --project <目录> --segment <段名> --source <原片> [--source-start <秒>] [--source-end <秒>] [--language en|zh|es]   台词比对门：成片和原片同一段逐词比对（本地转写）；采用前必须过，或用户听过后 --words-heard
   film clip      --project <目录> --from <秒> --to <秒> [--check <检查目录>]       切出一段给用户听（助手听不到声音）
-  film verdict   --project <目录> --segment <段名> --accept|--reject --statement "<用户原话>" [--words-heard]   记采用前必须先 film card 和 film words（没过的要用户听过）
+  film verdict   --project <目录> --segment <段名> --accept|--reject --statement "<用户原话>" [--words-heard] [--bg-seen]   记采用前必须先 film card 和 film words（没过的要用户听过）
   film verdict   --project <目录> --segment <段名> --reject --self-check --statement "<自查发现的问题>"
   film status    --project <目录>
   film stats     [--projects <项目总目录，默认 projects>]                    各项目首次通过率、按模型的采用率、用户花的精力`;
@@ -48,9 +50,17 @@ export async function runFilm(args, { libtv } = {}) {
     case 'start': {
       const watermark = option(rest, 'watermark', { required: false });
       if (watermark !== undefined && !['true', 'false'].includes(watermark)) throw new Error('--watermark must be true or false');
-      return filmStart(root, { title: option(rest, 'title'), kind: option(rest, 'kind'), libtvProject: option(rest, 'libtv-project', { required: false }), watermark: watermark === 'true', assetGate: !rest.includes('--no-asset-gate') });
+      return filmStart(root, { title: option(rest, 'title'), kind: option(rest, 'kind'), libtvProject: option(rest, 'libtv-project', { required: false }), watermark: watermark === 'true', assetGate: !rest.includes('--no-asset-gate'), shotGate: !rest.includes('--no-shot-gate') });
     }
     case 'asset': return filmAsset(root, { node: option(rest, 'node'), role: option(rest, 'role'), file: option(rest, 'file'), built: rest.includes('--built'), note: option(rest, 'note', { required: false }) });
+    case 'shots': return filmShots(root, { source: option(rest, 'source'), sourceStart: seconds(rest, 'source-start') ?? 0, sourceEnd: seconds(rest, 'source-end'), segments: option(rest, 'segments'), transcript: option(rest, 'transcript', { required: false }) });
+    case 'bg': {
+      const at = rest.indexOf('--images');
+      const after = at === -1 ? [] : rest.slice(at + 1);
+      const stop = after.findIndex(x => x.startsWith('--'));
+      const images = stop === -1 ? after : after.slice(0, stop);
+      return filmBg(root, { segment: segment(), images });
+    }
     case 'show': return filmShow(root, { segment: segment(), node: option(rest, 'node', { required: false }) }, ...deps);
     case 'adopt': return filmAdopt(root, { segment: segment(), node: option(rest, 'node'), note: option(rest, 'note') }, ...deps);
     case 'review': return filmReview(root, { segment: segment(), verdict: option(rest, 'verdict'), file: option(rest, 'file'), reviewer: option(rest, 'reviewer') });
@@ -92,7 +102,7 @@ export async function runFilm(args, { libtv } = {}) {
     case 'verdict': {
       const accept = rest.includes('--accept'); const reject = rest.includes('--reject');
       if (accept === reject) throw new Error('verdict needs exactly one of --accept or --reject');
-      return filmVerdict(root, { segment: segment(), accepted: accept, statement: option(rest, 'statement'), selfCheck: rest.includes('--self-check'), wordsHeard: rest.includes('--words-heard') });
+      return filmVerdict(root, { segment: segment(), accepted: accept, statement: option(rest, 'statement'), selfCheck: rest.includes('--self-check'), wordsHeard: rest.includes('--words-heard'), bgSeen: rest.includes('--bg-seen') });
     }
     case 'status': return filmStatus(root);
     default: throw new Error(`unknown film action: ${action}\n${FILM_USAGE}`);
