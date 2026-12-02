@@ -67,6 +67,7 @@ export async function withProjectLock(root, operation, options = {}) {
   const acquireTimeoutMs = options.acquireTimeoutMs ?? ACQUIRE_TIMEOUT_MS;
   const now = options.now ?? Date.now;
   const sleep = options.sleep ?? defaultSleep;
+  const platform = options.platform ?? process.platform;
   const path = join(root, LOCK_NAME);
   const token = randomUUID();
   const deadline = now() + acquireTimeoutMs;
@@ -83,7 +84,11 @@ export async function withProjectLock(root, operation, options = {}) {
       break;
     } catch (error) {
       if (created) await cleanFailedAcquisition(path, handle, fs, error);
-      if (error.code !== 'EEXIST') throw error;
+      // Windows: creating the lock while the previous holder's unlink is still pending fails with
+      // EPERM instead of EEXIST; that is the lock being busy, not a permission problem
+      // (seen 2026-12-02 with parallel film kf plan writes).
+      const busy = error.code === 'EEXIST' || (!created && platform === 'win32' && error.code === 'EPERM');
+      if (!busy) throw error;
       if (now() >= deadline) throw await blockedError(path, fs);
       await sleep(retryIntervalMs);
     }

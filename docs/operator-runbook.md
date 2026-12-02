@@ -1148,3 +1148,14 @@ The command claims the approval before calling the external model. Any interrupt
 - **H5 平台审核记录表**：`moderation-matrix record --input <Harness 相对 JSON>`（`platform/model/route/contentClass/stage(input|output)/result(pass|blocked|failed_unexplained)/attempts/date/note/evidence[path+sha256]`），`moderation-matrix query [--content-class] [--platform]`。存于 `knowledge/capabilities/moderation-matrix.json`，只是观察，不自动变规则。选路线前先查同类内容在各平台的结果，没有记录就做能力探针。
 - **H6 费用入账**：`source-chain show` 给每段和整条的 `estimatedCredits`（`higgsfield generate cost`，传入与提交相同的参考视频/音频/图片和画幅，已包含参考媒体；带参考视频的 Wan 3.0 Prime 约为纯时长报价两倍，见 production-lessons 第28条）；`submit` 记录预估费用与提交前余额，`sync` 记录完成后余额与平台状态（failed/nsfw 记 0）；`source-chain status` 汇总已扣、待结算、未扣次数。并行任务会让余额差不准，以预估与平台状态为准。
 - **H7 原声对齐**：`audio-align --project <项目> --generated <rel> --reference <rel> [--offset 秒]`，10 毫秒包络、0.5 秒窗口、±150 毫秒偏移搜索，静音窗口不判。`medianLagMs` 是整段提前/延后，不是重配；只有 `lowWindows` 需要人工听。粗窗口低分不得直接下“被重配”结论。
+
+### 补充：关键帧出图、均匀挑帧与马赛克路线（`film kf` / `kf-pick` / `mosaic`，2026-12-02）
+
+来源：1126 批四条三换复盘（`projects/_交付-最终-20261202-1126批/复盘-1126批四条三换-20261202.md`）。把 `projects/_共享资产-1126批/` 临时脚本的修复并进 `film`，下一批不再用临时脚本。只是操作入口，不改变视频付费授权；关键帧是图片，不逐张索取生成授权，但绑定前仍要 `film asset --built` 登记。
+
+- **出图只认节点自己的成品**：`film kf --project <目录> --name <帧名> --t <原片秒> --prompt-file <提示词.txt> --refs <参考节点...> [--base] [--fix-only]`。只读 `libtv node` 的 `data.url`；为空（被审核拦或没出完）就记 `empty`、报错、不下载，不得绑进视频（旧脚本 grep 到上游参考图，3 次提交被平台以 10003 拒收）。已有同名图先移到 `work/kf/old/`，不删。
+- **出完全部核一遍**：`film kf --project <目录> --check` 逐个读回，空的标 `empty` 并把本地图移到 `work/kf/bad/`；有图但本地缺失或 URL 变了的重新下载。
+- **计划文件加锁合并**：`work/kf/plan.json` 每次在项目锁里读-合并-写（按帧名合并，旧字段保留），出图期间不持锁；多个 `film kf` 并行不再丢条目。
+- **超过 MAGI-2 图片上限按时间均匀挑**：`film kf-pick --project <目录> --from <秒> --to <秒> --fixed <脸+产品卡+场景等固定图数> [--max 10] [--fix]`，在段内等距取目标时刻、各取最近的一张，首尾都覆盖；输出 `largestGapSec` 供核对，不再从中间删（1126-1 S1 曾空 7 秒）。补段帧（fixOnly）只在 `--fix` 时参与。
+- **原片传不上 LibTV**：`film mosaic --project <目录> --source <原片> [--start] [--end] [--block 24] [--frames "1.2,3.4"] [--upload]` 出整帧 24 像素马赛克视频（无声）和马赛克截帧；路线是马赛克视频上传 → 画布提深度 → 深度 + 关键帧 + 原声，第一步就走这条，不先试纯分镜法。传不上换更大的块，不换更细的。马赛克截帧只当姿势取景参考，提示词写明成品清晰、不带马赛克。
+- **体检“逐句表演”只认标题行**：以“逐句表演”开头的行（可带 `#`、`**`、`【`）才算这一节；正文里提到这四个字不再被当成标题。

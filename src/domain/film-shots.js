@@ -139,7 +139,10 @@ export function shotPromptFindings(prompt, facts, t = SHOT_THRESHOLDS) {
   return out;
 }
 
-const PERF_HEADER = /逐句表演/;
+// The heading line only: a line that starts with 逐句表演 (optionally after markdown #, ** or 【).
+// The words in running text are not the section (1126 批: an opening sentence that said
+// “按逐句表演衔接” was taken as the heading, so the real section was never read).
+const PERF_HEADER = /^[ \t]*(?:#{1,6}[ \t]*|\*\*|【)?逐句表演/m;
 const PERF_GROUPS = Object.freeze([
   ['视线', /(看|视线|眼神|目光|眼睛|盯|瞥|直视|注视|望|对着镜头|垂眼|抬眼)/],
   ['神态', /(表情|神态|神情|眉|嘴角|笑|皱|撇嘴|抿)/],
