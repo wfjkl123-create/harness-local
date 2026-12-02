@@ -57,7 +57,13 @@ export function libtvCli({ cwd, runner = runProcess } = {}) {
     },
     runNode: (node, libtvProject) => call(['node', node, ...project(libtvProject), '--run']),
     // `libtv download` prints plain text; success is its exit code plus the file it writes (checked by the caller).
-    download: (node, outDir, { libtvProject, watermark }) => call(['download', '-n', node, ...project(libtvProject), '-o', outDir, '--watermark', String(watermark)], { json: false })
+    download: (node, outDir, { libtvProject, watermark }) => call(['download', '-n', node, ...project(libtvProject), '-o', outDir, '--watermark', String(watermark)], { json: false }),
+    // Image keyframe node (free image generation, no video payment involved).  Output may be
+    // JSON lines, so the caller pulls the nodeKey out of the raw text.
+    createImageNode: (name, { refs = [], prompt, model, settings, libtvProject }) => call(['node', 'create', name, ...project(libtvProject), '-t', 'image',
+      ...refs.flatMap(r => ['--left', r]), '-s', 'modeType=image2image', '-s', `model=${model}`, '-s', `settings=${JSON.stringify(settings)}`,
+      '--prompt', prompt, '--run'], { json: false }),
+    upload: (name, file, { libtvProject } = {}) => call(['upload', name, ...project(libtvProject), '-f', file], { json: false })
   };
 }
 

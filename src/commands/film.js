@@ -1,11 +1,16 @@
 import { resolve } from 'node:path';
 import { option } from './args.js';
+import { filmKeyframe, filmKeyframeCheck, filmKeyframePick, filmMosaic } from '../services/film-keyframe-service.js';
 import { filmStart, filmShow, filmAdopt, filmReview, filmBudget, filmAutopilot, filmApprove, filmSubmit, filmReconcile, filmFetch, filmSplice, filmCheck, filmCard, filmClip, filmListen, filmWords, filmVerdict, filmStatus, filmStats, filmAsset, filmShots, filmBg } from '../services/film-service.js';
 
 export const FILM_USAGE = `剧情/复刻片的主路径（每一步都自动记账到 <项目>/film/，并更新 项目卡.md 的段落进度）：
   film start     --project <目录> --title <片名> --kind A|B|C|D [--libtv-project <画布UUID>] [--watermark true|false] [--no-asset-gate（只给老项目）] [--no-shot-gate（只给老项目）]
   film shots     --project <目录> --source <原片> --segments "S1:0-12.9,S2:12.9-22.2" [--source-start <秒>] [--source-end <秒>] [--transcript <转写.json>]   A 类先出原片镜头地图：硬切、固定还是运镜、是不是同一机位；film show 按它查提示词（生产经验第 36 条）
   film bg        --project <目录> --segment <段名> [--images <底图> <关键帧> ...]   量背景：给 --images 量关键帧相对底图；不给就量这段成片的背景运动和接缝，A 类采用前必须过
+  film mosaic    --project <目录> --source <原片> [--start <秒>] [--end <秒>] [--block 24] [--frames "1.2,3.4"] [--upload]   原片传不上 LibTV（审核）：出整帧 24 像素马赛克视频（无声，提深度用）和马赛克截帧（关键帧姿势参考）；路线：马赛克视频上传 → 画布提深度 → 深度+关键帧+原声（生产经验第 39 条）
+  film kf        --project <目录> --name <帧名> --t <原片秒> --prompt-file <提示词.txt> --refs <参考节点...> [--base] [--fix-only] [--model "Seedream 5.5"] [--ratio 9:16] [--quality 2K]   出一张关键帧：只认节点自己的 data.url，空节点报错不下载；记 work/kf/plan.json（加锁合并，并行不丢条目）
+  film kf        --project <目录> --check     逐个读回关键帧节点：空的标 empty 并把本地图移到 work/kf/bad，有图的本地缺了或换了就重新下载
+  film kf-pick   --project <目录> --from <原片秒> --to <原片秒> --fixed <脸+产品卡+场景等固定图数> [--max 10] [--fix]   关键帧超过 MAGI-2 图片上限时按时间均匀挑，不从中间删
   film show      --project <目录> --segment <段名> [--node <LibTV视频节点>]    读回节点+平台体检，写出完整生成包给用户看
   film adopt     --project <目录> --segment <段名> --node <已生成的节点> --note "<怎么生成的、授权原话>"   把账本外已生成的段记进来
   film review    --project <目录> --segment <段名> --verdict pass|fail --file <审查记录.md> --reviewer "<谁审的>"   每版提示词都要先过对抗式审查
@@ -30,6 +35,14 @@ export const FILM_USAGE = `剧情/复刻片的主路径（每一步都自动记�
   film verdict   --project <目录> --segment <段名> --reject --self-check --statement "<自查发现的问题>"
   film status    --project <目录>
   film stats     [--projects <项目总目录，默认 projects>]                    各项目首次通过率、按模型的采用率、用户花的精力`;
+
+function listAfter(args, flag) {
+  const at = args.indexOf(flag);
+  if (at === -1) return [];
+  const after = args.slice(at + 1);
+  const stop = after.findIndex(x => x.startsWith('--'));
+  return stop === -1 ? after : after.slice(0, stop);
+}
 
 function seconds(args, name) {
   const raw = option(args, name, { required: false });
@@ -60,6 +73,26 @@ export async function runFilm(args, { libtv } = {}) {
       const stop = after.findIndex(x => x.startsWith('--'));
       const images = stop === -1 ? after : after.slice(0, stop);
       return filmBg(root, { segment: segment(), images });
+    }
+    case 'mosaic': {
+      const block = option(rest, 'block', { required: false });
+      const frames = option(rest, 'frames', { required: false });
+      const times = frames === undefined ? [] : frames.split(',').map(x => Number(x.trim()));
+      if (times.some(x => !Number.isFinite(x) || x < 0)) throw new Error('--frames must be comma-separated seconds');
+      return filmMosaic(root, { source: option(rest, 'source'), start: seconds(rest, 'start') ?? 0, end: seconds(rest, 'end'), block: block === undefined ? undefined : Number(block), frames: times, upload: rest.includes('--upload') }, libtv ? { libtv } : {});
+    }
+    case 'kf': {
+      if (rest.includes('--check')) return filmKeyframeCheck(root, ...deps);
+      const opt = n => option(rest, n, { required: false });
+      return filmKeyframe(root, {
+        name: option(rest, 'name'), t: seconds(rest, 't'), promptFile: option(rest, 'prompt-file'), refs: listAfter(rest, '--refs'),
+        base: rest.includes('--base'), fixOnly: rest.includes('--fix-only'),
+        ...(opt('model') ? { model: opt('model') } : {}), ...(opt('ratio') ? { ratio: opt('ratio') } : {}), ...(opt('quality') ? { quality: opt('quality') } : {})
+      }, ...deps);
+    }
+    case 'kf-pick': {
+      const max = option(rest, 'max', { required: false });
+      return filmKeyframePick(root, { from: seconds(rest, 'from'), to: seconds(rest, 'to'), fixed: Number(option(rest, 'fixed')), ...(max === undefined ? {} : { maxImages: Number(max) }), fix: rest.includes('--fix') });
     }
     case 'show': return filmShow(root, { segment: segment(), node: option(rest, 'node', { required: false }) }, ...deps);
     case 'adopt': return filmAdopt(root, { segment: segment(), node: option(rest, 'node'), note: option(rest, 'note') }, ...deps);

@@ -100,3 +100,12 @@ test('output background must move the way the source does', () => {
   assert.equal(compareBackgroundMotion(src, loose, { offset: 10, shots: moving }).decision, 'pass', 'a moving source allows a looser follow');
   assert.equal(compareBackgroundMotion(src, loose, { offset: 10 }).decision, 'fail', 'a fixed source does not');
 });
+
+test('逐句表演 is found by its heading line, not by the words in running text (1126 批)', () => {
+  const facts = { lineCount: 1 };
+  const entry = '- 0–3 秒「Hi」：因为想先打招呼，她眼睛看镜头、嘴角上扬，语气轻快。';
+  const misled = ['动作按下面逐句表演依次衔接。', '', '镜头：同一个机位。', '', '逐句表演（秒数相对本段）', entry].join('\n');
+  assert.deepEqual(performanceFindings(misled, facts), []);
+  assert.deepEqual(performanceFindings(`## 逐句表演\n${entry}`, facts), []);
+  assert.equal(performanceFindings('动作按逐句表演衔接，表情自然。', facts)[0].code, 'performance_missing');
+});
