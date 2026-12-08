@@ -9,6 +9,7 @@
 - **整个场景**：`Use image 1 for the character. From image 2 take only the place.`
 - **场景里的一个元素**：`From image 2 take only the exit door with the lamp above it. Isolate the door from everything else in that image: no corridor, walls, floor, ceiling lights, windows or handrails.` 然后写它在新场景里多大、多远。必要时加 `Ignore the door's size and framing in image 2: in this scene it is always a distant object.`
 - **人物从自己的成图里保留什么、丢掉什么**（这一句必须写，因为成图是闪光灯拍的）：`Do not take its wall, floor, flash lighting, hard shadow or pose.`
+- **原创和模仿剧情绑的是[第六层基调版](README.md#第六层基调定妆)**，不是闪光底稿：它的色调、颗粒和光感要模型继承，所以不再写“不取闪光”，只写不取它的纯色底和姿势。光由场景空景图给，提示词里不写光位。
 - **人物要保留的识别点逐项写**，例如：`exactly her face, her skin tone, her full lips, her wet black hair, the purple sea-urchin spine halo around her head, the sea-urchin-shell armour laced with cord and the shark-tooth pendant.`
 - **场景只作背景时**写：`In this shot the chamber is only soft, out-of-focus background.`
 
