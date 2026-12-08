@@ -86,6 +86,14 @@ test('reference videos in mixed mode stay capped at 15 s regardless of output le
   assert.ok(codes(report).includes('video_duration'));
 });
 
+test('HappyWan: 20 s output cap and 20 s mixed reference video (schema 2–45 s, user cap 20 s)', () => {
+  const at = (duration, refSec) => preflightLibTvNode(node({ model: 'HappyWan', settings: { duration, resolution: '480P', enableSound: 'on' }, videoList: [{ nodeId: 'v-1', label: '原片-S1', durationSec: refSec }] }));
+  assert.ok(!codes(at(20, 19.98)).includes('duration'));
+  assert.ok(!codes(at(20, 19.98)).includes('video_duration'));
+  assert.ok(codes(at(21, 19)).includes('duration'));
+  assert.ok(codes(at(20, 21)).includes('video_duration'));
+});
+
 test('duration and reference-count limits', () => {
   assert.ok(codes(preflightLibTvNode(node({ model: 'Seedance 2.0 VIP', settings: { duration: 16, resolution: '480p', enableSound: 'on' } }))).includes('duration'));
   const many = Array.from({ length: 10 }, (_, i) => ({ nodeId: `i-${i}`, width: 900, height: 1600 }));
@@ -111,4 +119,32 @@ test('upscale gate requires every item ticked plus frame check and listening', (
   const noAudio = evaluateUpscaleGate('- [x] 驼背和体态图一样\n- [x] 逐帧检查\n');
   assert.ok(noAudio.findings.some(({ code }) => code === 'audio_listened'));
   assert.equal(evaluateUpscaleGate('').pass, false);
+});
+
+test('MAGI-2 with a bound voice must name the voice as the only speech source; quoted English only warns', () => {
+  const audioList = [{ nodeId: 'a-1', label: '原声-S1', url: 'https://x/a.mp3', durationSec: 12 }];
+  // ① S1 v1 wording (re-voiced on 2026-11-27): the voice is "used", not the only source
+  const soft = preflightLibTvNode(node({ model: 'MAGI-2', audioList, prompt: '{{Node a-1}} 是本段原声，负责全部人声。直接使用这段原声作为成片的声音。' }));
+  assert.ok(codes(soft).includes('voice_ownership'));
+  assert.equal(soft.pass, false);
+  // ① S1 v2 wording (words came out exact)
+  const hard = preflightLibTvNode(node({ model: 'MAGI-2', audioList, prompt: '{{Node a-1}} 是唯一的说话来源：成片的声音就是这段原声本身，逐字照原声，不改词、不重配。' }));
+  assert.ok(!codes(hard).includes('voice_ownership'));
+  const quoted = preflightLibTvNode(node({ model: 'MAGI-2', audioList, prompt: '这段原声是唯一的声音，逐字照原声。她说 "That\'s why instead of uncomfortable wired bras I wear these"。' }));
+  assert.ok(codes(quoted).includes('quoted_dialogue'));
+  assert.ok(quoted.findings.find(f => f.code === 'quoted_dialogue').level === 'WARN');
+  const print = preflightLibTvNode(node({ model: 'MAGI-2', audioList, prompt: '这段原声是唯一的声音，逐字照原声。文胸印花是 MUAH XOXO love kiss muapu。' }));
+  assert.ok(!codes(print).includes('quoted_dialogue'), 'product print words are not dialogue');
+  // other models and silent nodes are not affected
+  assert.ok(!codes(preflightLibTvNode(node({ model: 'Wan 3.0 Prime', audioList, prompt: '直接使用这段原声。' }))).includes('voice_ownership'));
+  assert.ok(!codes(preflightLibTvNode(node({ model: 'MAGI-2', prompt: '她推门进来。' }))).includes('voice_ownership'));
+});
+
+test('MAGI-2 runs at 1080p by default (user 2026-11-29); other models still default to 480p', () => {
+  const at = (model, resolution) => codes(preflightLibTvNode(node({ model, settings: { ratio: '9:16', resolution, duration: 11, enableSound: 'on' } })));
+  assert.ok(!at('MAGI-2', '1080p').includes('resolution'));
+  assert.ok(!at('MAGI-2', '1080P').includes('resolution'));
+  assert.ok(at('MAGI-2', '480p').includes('resolution'));
+  assert.ok(at('Wan 3.0 Prime', '1080p').includes('resolution'));
+  assert.ok(!at('Wan 3.0 Prime', '480p').includes('resolution'));
 });

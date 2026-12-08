@@ -202,3 +202,18 @@ export async function extractFramePng(path, outPath, seconds) {
   const seek = seconds < 0 ? ['-sseof', String(seconds)] : ['-ss', String(seconds)];
   await run('ffmpeg', ['-v', 'error', '-nostdin', ...seek, '-i', path, '-frames:v', '1', '-update', '1', '-y', outPath]);
 }
+
+/**
+ * Whole-frame pixel mosaic of [start, end) seconds, picture only (for a canvas depth
+ * extraction when LibTV refuses the plain source).  `filter` comes from mosaicFilter().
+ */
+export async function mosaicClip(path, outPath, { filter, start = 0, end } = {}) {
+  const range = ['-ss', String(start), ...(Number.isFinite(end) ? ['-to', String(end)] : [])];
+  await run('ffmpeg', ['-v', 'error', '-nostdin', '-i', path, ...range, '-vf', filter, '-an',
+    '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', '-n', outPath]);
+}
+
+/** One mosaic still at `seconds` (pose/framing reference for a keyframe). */
+export async function mosaicFramePng(path, outPath, seconds, { filter }) {
+  await run('ffmpeg', ['-v', 'error', '-nostdin', '-ss', String(seconds), '-i', path, '-frames:v', '1', '-vf', filter, '-update', '1', '-n', outPath]);
+}

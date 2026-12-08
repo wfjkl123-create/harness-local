@@ -1,0 +1,250 @@
+{
+ "language": "en",
+ "duration": 12.8,
+ "segments": [
+  {
+   "start": 1.55,
+   "end": 5.79,
+   "text": "You need this bra. I hate wearing bras. Girl, me too. You think I want to be stuck with this?",
+   "words": [
+    {
+     "start": 1.55,
+     "end": 2.03,
+     "word": "You"
+    },
+    {
+     "start": 2.03,
+     "end": 2.19,
+     "word": "need"
+    },
+    {
+     "start": 2.19,
+     "end": 2.39,
+     "word": "this"
+    },
+    {
+     "start": 2.39,
+     "end": 2.59,
+     "word": "bra."
+    },
+    {
+     "start": 2.77,
+     "end": 2.87,
+     "word": "I"
+    },
+    {
+     "start": 2.87,
+     "end": 3.09,
+     "word": "hate"
+    },
+    {
+     "start": 3.09,
+     "end": 3.31,
+     "word": "wearing"
+    },
+    {
+     "start": 3.31,
+     "end": 3.83,
+     "word": "bras."
+    },
+    {
+     "start": 4.05,
+     "end": 4.19,
+     "word": "Girl,"
+    },
+    {
+     "start": 4.27,
+     "end": 4.35,
+     "word": "me"
+    },
+    {
+     "start": 4.35,
+     "end": 4.55,
+     "word": "too."
+    },
+    {
+     "start": 4.67,
+     "end": 4.69,
+     "word": "You"
+    },
+    {
+     "start": 4.69,
+     "end": 4.83,
+     "word": "think"
+    },
+    {
+     "start": 4.83,
+     "end": 4.97,
+     "word": "I"
+    },
+    {
+     "start": 4.97,
+     "end": 5.11,
+     "word": "want"
+    },
+    {
+     "start": 5.11,
+     "end": 5.17,
+     "word": "to"
+    },
+    {
+     "start": 5.17,
+     "end": 5.27,
+     "word": "be"
+    },
+    {
+     "start": 5.27,
+     "end": 5.41,
+     "word": "stuck"
+    },
+    {
+     "start": 5.41,
+     "end": 5.61,
+     "word": "with"
+    },
+    {
+     "start": 5.61,
+     "end": 5.79,
+     "word": "this?"
+    }
+   ]
+  },
+  {
+   "start": 5.95,
+   "end": 12.47,
+   "text": "That's why instead of uncomfortable wired bras, I wear these. Other comfy bras literally spill. This bra is super lifting. Other comfy bras have no shape.",
+   "words": [
+    {
+     "start": 5.95,
+     "end": 6.19,
+     "word": "That's"
+    },
+    {
+     "start": 6.19,
+     "end": 6.27,
+     "word": "why"
+    },
+    {
+     "start": 6.27,
+     "end": 6.43,
+     "word": "instead"
+    },
+    {
+     "start": 6.43,
+     "end": 6.55,
+     "word": "of"
+    },
+    {
+     "start": 6.55,
+     "end": 6.85,
+     "word": "uncomfortable"
+    },
+    {
+     "start": 6.85,
+     "end": 7.25,
+     "word": "wired"
+    },
+    {
+     "start": 7.25,
+     "end": 7.57,
+     "word": "bras,"
+    },
+    {
+     "start": 7.77,
+     "end": 7.87,
+     "word": "I"
+    },
+    {
+     "start": 7.87,
+     "end": 8.03,
+     "word": "wear"
+    },
+    {
+     "start": 8.03,
+     "end": 8.29,
+     "word": "these."
+    },
+    {
+     "start": 8.53,
+     "end": 8.67,
+     "word": "Other"
+    },
+    {
+     "start": 8.67,
+     "end": 8.89,
+     "word": "comfy"
+    },
+    {
+     "start": 8.89,
+     "end": 9.09,
+     "word": "bras"
+    },
+    {
+     "start": 9.09,
+     "end": 9.31,
+     "word": "literally"
+    },
+    {
+     "start": 9.31,
+     "end": 9.67,
+     "word": "spill."
+    },
+    {
+     "start": 9.91,
+     "end": 10.03,
+     "word": "This"
+    },
+    {
+     "start": 10.03,
+     "end": 10.23,
+     "word": "bra"
+    },
+    {
+     "start": 10.23,
+     "end": 10.37,
+     "word": "is"
+    },
+    {
+     "start": 10.37,
+     "end": 10.53,
+     "word": "super"
+    },
+    {
+     "start": 10.53,
+     "end": 10.89,
+     "word": "lifting."
+    },
+    {
+     "start": 11.25,
+     "end": 11.43,
+     "word": "Other"
+    },
+    {
+     "start": 11.43,
+     "end": 11.67,
+     "word": "comfy"
+    },
+    {
+     "start": 11.67,
+     "end": 11.89,
+     "word": "bras"
+    },
+    {
+     "start": 11.89,
+     "end": 12.07,
+     "word": "have"
+    },
+    {
+     "start": 12.07,
+     "end": 12.21,
+     "word": "no"
+    },
+    {
+     "start": 12.21,
+     "end": 12.47,
+     "word": "shape."
+    }
+   ]
+  }
+ ]
+}

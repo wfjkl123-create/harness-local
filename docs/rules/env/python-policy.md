@@ -8,4 +8,4 @@
 - 调用前检查解释器、依赖、模型文件及输出目录；缺失时报告准确缺口，不自动改变生成路线。
 - 子进程使用参数数组，不经 shell 拼接；禁止把凭据写入参数、日志或产物。
 - 测试使用临时目录与本地样本，不访问生产或付费生成接口。超时、失败和输出校验必须可观察，保留失败证据。
-- 当前已知生产入口：`src/services/koc-media-preparation-service.js` 调用 `scripts/derive-multiface-full-head-scrub-v1.py`；`film listen`（`src/services/film-service.js`）调用 `tools/prosody-pull/prosody_pull.py`（2026-11-22 加，本地转写，不联网、不下载模型）。本次未重装环境或声称已验证所有历史 Python 脚本。
+- 当前已知生产入口：`src/services/koc-media-preparation-service.js` 调用 `scripts/derive-multiface-full-head-scrub-v1.py`；`film listen`（`src/services/film-service.js`）调用 `tools/prosody-pull/prosody_pull.py`（2026-11-22 加，本地转写，不联网、不下载模型）；`film shots`、`film bg` 调用 `tools/asr-whisper/bg_track.py`（2026-11-29 加，量背景缩放和位移，不联网、不下载模型）。本次未重装环境或声称已验证所有历史 Python 脚本。

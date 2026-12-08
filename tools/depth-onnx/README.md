@@ -1,5 +1,8 @@
 # depth-onnx：Windows ARM64 单目深度视频辅助工具
 
+> **已禁用（2026-11-26 用户明令）**：禁止用本工具在本地生成深度视频。深度视频一律在 LibTV 画布上点“深度动作捕捉”生成，见 `docs/rules/production-lessons.md` 第 3 条。
+
+
 - 用途：把一段本地视频转换为单目相对深度视频（近白远黑），作为 Seedance 全能参考的空间与动作控制。
 - 调用者：助手手动调用；首次用于 `projects/红唇XOXO文胸-卧室自拍试穿-20261110` 第1段（2026-11-11，用户同意下载安装）。
 - 解释器：Python 3.12 (win_arm64)，独立虚拟环境 `.venv/`；依赖固定见 `requirements.lock.txt`（numpy 2.5.4、onnxruntime 1.31.1、pillow 13.0.0）。本机无 opencv 的 win_arm64 安装包，故用 ffmpeg 读写视频、Pillow 缩放。

@@ -1,13 +1,21 @@
 import { resolve } from 'node:path';
 import { option } from './args.js';
-import { filmStart, filmShow, filmAdopt, filmReview, filmBudget, filmAutopilot, filmApprove, filmSubmit, filmReconcile, filmFetch, filmSplice, filmCheck, filmCard, filmClip, filmListen, filmVerdict, filmStatus, filmStats } from '../services/film-service.js';
+import { filmKeyframe, filmKeyframeCheck, filmKeyframePick, filmMosaic } from '../services/film-keyframe-service.js';
+import { filmStart, filmShow, filmAdopt, filmReview, filmBudget, filmAutopilot, filmApprove, filmSubmit, filmReconcile, filmFetch, filmSplice, filmCheck, filmCard, filmClip, filmListen, filmWords, filmVerdict, filmStatus, filmStats, filmAsset, filmShots, filmBg, filmBgUserPass } from '../services/film-service.js';
 
 export const FILM_USAGE = `剧情/复刻片的主路径（每一步都自动记账到 <项目>/film/，并更新 项目卡.md 的段落进度）：
-  film start     --project <目录> --title <片名> --kind A|B|C|D [--libtv-project <画布UUID>] [--watermark true|false]
+  film start     --project <目录> --title <片名> --kind A|B|C|D [--libtv-project <画布UUID>] [--watermark true|false] [--no-asset-gate（只给老项目）] [--no-shot-gate（只给老项目）]
+  film shots     --project <目录> --source <原片> --segments "S1:0-12.9,S2:12.9-22.2" [--source-start <秒>] [--source-end <秒>] [--transcript <转写.json>]   A 类先出原片镜头地图：硬切、固定还是运镜、是不是同一机位；film show 按它查提示词（生产经验第 36 条）
+  film bg        --project <目录> --segment <段名> [--images <底图> <关键帧> ...] [--user-pass --statement <用户原话>]   量背景：给 --images 量关键帧相对底图；不给就量这段成片的背景运动和接缝，A 类采用前必须过；近景量不出来、用户看图放行时用 --user-pass
+  film mosaic    --project <目录> --source <原片> [--start <秒>] [--end <秒>] [--block 24] [--frames "1.2,3.4"] [--upload]   原片传不上 LibTV（审核）：出整帧 24 像素马赛克视频（无声，提深度用）和马赛克截帧（关键帧姿势参考）；路线：马赛克视频上传 → 画布提深度 → 深度+关键帧+原声（生产经验第 39 条）
+  film kf        --project <目录> --name <帧名> --t <原片秒> --prompt-file <提示词.txt> --refs <参考节点...> [--base] [--fix-only] [--model "Seedream 5.5"] [--ratio 9:16] [--quality 2K]   出一张关键帧：只认节点自己的 data.url，空节点报错不下载；记 work/kf/plan.json（加锁合并，并行不丢条目）
+  film kf        --project <目录> --check     逐个读回关键帧节点：空的标 empty 并把本地图移到 work/kf/bad，有图的本地缺了或换了就重新下载
+  film kf-pick   --project <目录> --from <原片秒> --to <原片秒> --fixed <脸+产品卡+场景等固定图数> [--max 10] [--fix]   关键帧超过 MAGI-2 图片上限时按时间均匀挑，不从中间删
   film show      --project <目录> --segment <段名> [--node <LibTV视频节点>]    读回节点+平台体检，写出完整生成包给用户看
   film adopt     --project <目录> --segment <段名> --node <已生成的节点> --note "<怎么生成的、授权原话>"   把账本外已生成的段记进来
   film review    --project <目录> --segment <段名> --verdict pass|fail --file <审查记录.md> --reviewer "<谁审的>"   每版提示词都要先过对抗式审查
   film budget    --project <目录> --extra <0-5> [--segments <计划段数>] --statement "<用户原话>"   设一次返修额度：总提交数最多 段数+extra，每段可自动返修 1 次
+  film asset     --project <目录> --node <图片节点> --role character|product|scene --file <本地图> [--built --note '<怎么构建的 / 复用哪个已构建资产>']   登记绑进视频的图；人物和产品没 --built 时 film show 报 BLOCK（用户 2026-11-26：人物图、产品图一律重新构建，除非用已构建好的图）
   film autopilot --project <目录> --segments <计划段数> [--extra 2] --statement "<用户把整条交给助手的原话>"   简单复刻全权：开工时授权一次
   film approve   --project <目录> --segment <段名> --auto [--reason "<返修原因>"]   全权片：审查+体检通过、不短于10秒后自己授权
   film approve   --project <目录> --segment <段名>|all --fingerprint <指纹> --statement "<用户原话>"
@@ -21,11 +29,20 @@ export const FILM_USAGE = `剧情/复刻片的主路径（每一步都自动记�
   film check     --project <目录> [--source <原片> --source-start <秒> --source-end <秒>] [--keep-source-voice]
   film card      --project <目录> [--check <检查目录>] [--file <填好的 card.json>]   交付前：核对审片卡每项都有结论和证据，给出 返工/问用户/听声音/可交付
   film listen    --project <目录> [--check <检查目录>] [--lines <台词定稿.txt>] [--prompt "<人名、品牌名>"] [--language zh|en|es]   本地转写（不给语言就自动识别）+语调测量：标出要听的片段、写口型连拍（不接外部模型）
+  film words     --project <目录> --segment <段名> --source <原片> [--source-start <秒>] [--source-end <秒>] [--language en|zh|es]   台词比对门：成片和原片同一段逐词比对（本地转写）；采用前必须过，或用户听过后 --words-heard
   film clip      --project <目录> --from <秒> --to <秒> [--check <检查目录>]       切出一段给用户听（助手听不到声音）
-  film verdict   --project <目录> --segment <段名> --accept|--reject --statement "<用户原话>"   记采用前必须先 film card
+  film verdict   --project <目录> --segment <段名> --accept|--reject --statement "<用户原话>" [--words-heard] [--bg-seen]   记采用前必须先 film card 和 film words（没过的要用户听过）
   film verdict   --project <目录> --segment <段名> --reject --self-check --statement "<自查发现的问题>"
   film status    --project <目录>
   film stats     [--projects <项目总目录，默认 projects>]                    各项目首次通过率、按模型的采用率、用户花的精力`;
+
+function listAfter(args, flag) {
+  const at = args.indexOf(flag);
+  if (at === -1) return [];
+  const after = args.slice(at + 1);
+  const stop = after.findIndex(x => x.startsWith('--'));
+  return stop === -1 ? after : after.slice(0, stop);
+}
 
 function seconds(args, name) {
   const raw = option(args, name, { required: false });
@@ -46,7 +63,37 @@ export async function runFilm(args, { libtv } = {}) {
     case 'start': {
       const watermark = option(rest, 'watermark', { required: false });
       if (watermark !== undefined && !['true', 'false'].includes(watermark)) throw new Error('--watermark must be true or false');
-      return filmStart(root, { title: option(rest, 'title'), kind: option(rest, 'kind'), libtvProject: option(rest, 'libtv-project', { required: false }), watermark: watermark === 'true' });
+      return filmStart(root, { title: option(rest, 'title'), kind: option(rest, 'kind'), libtvProject: option(rest, 'libtv-project', { required: false }), watermark: watermark === 'true', assetGate: !rest.includes('--no-asset-gate'), shotGate: !rest.includes('--no-shot-gate') });
+    }
+    case 'asset': return filmAsset(root, { node: option(rest, 'node'), role: option(rest, 'role'), file: option(rest, 'file'), built: rest.includes('--built'), note: option(rest, 'note', { required: false }) });
+    case 'shots': return filmShots(root, { source: option(rest, 'source'), sourceStart: seconds(rest, 'source-start') ?? 0, sourceEnd: seconds(rest, 'source-end'), segments: option(rest, 'segments'), transcript: option(rest, 'transcript', { required: false }) });
+    case 'bg': {
+      if (rest.includes('--user-pass')) return filmBgUserPass(root, { segment: segment(), statement: option(rest, 'statement') });
+      const at = rest.indexOf('--images');
+      const after = at === -1 ? [] : rest.slice(at + 1);
+      const stop = after.findIndex(x => x.startsWith('--'));
+      const images = stop === -1 ? after : after.slice(0, stop);
+      return filmBg(root, { segment: segment(), images });
+    }
+    case 'mosaic': {
+      const block = option(rest, 'block', { required: false });
+      const frames = option(rest, 'frames', { required: false });
+      const times = frames === undefined ? [] : frames.split(',').map(x => Number(x.trim()));
+      if (times.some(x => !Number.isFinite(x) || x < 0)) throw new Error('--frames must be comma-separated seconds');
+      return filmMosaic(root, { source: option(rest, 'source'), start: seconds(rest, 'start') ?? 0, end: seconds(rest, 'end'), block: block === undefined ? undefined : Number(block), frames: times, upload: rest.includes('--upload') }, libtv ? { libtv } : {});
+    }
+    case 'kf': {
+      if (rest.includes('--check')) return filmKeyframeCheck(root, ...deps);
+      const opt = n => option(rest, n, { required: false });
+      return filmKeyframe(root, {
+        name: option(rest, 'name'), t: seconds(rest, 't'), promptFile: option(rest, 'prompt-file'), refs: listAfter(rest, '--refs'),
+        base: rest.includes('--base'), fixOnly: rest.includes('--fix-only'),
+        ...(opt('model') ? { model: opt('model') } : {}), ...(opt('ratio') ? { ratio: opt('ratio') } : {}), ...(opt('quality') ? { quality: opt('quality') } : {})
+      }, ...deps);
+    }
+    case 'kf-pick': {
+      const max = option(rest, 'max', { required: false });
+      return filmKeyframePick(root, { from: seconds(rest, 'from'), to: seconds(rest, 'to'), fixed: Number(option(rest, 'fixed')), ...(max === undefined ? {} : { maxImages: Number(max) }), fix: rest.includes('--fix') });
     }
     case 'show': return filmShow(root, { segment: segment(), node: option(rest, 'node', { required: false }) }, ...deps);
     case 'adopt': return filmAdopt(root, { segment: segment(), node: option(rest, 'node'), note: option(rest, 'note') }, ...deps);
@@ -84,11 +131,12 @@ export async function runFilm(args, { libtv } = {}) {
     }
     case 'card': return filmCard(root, { check: option(rest, 'check', { required: false }), file: option(rest, 'file', { required: false }) });
     case 'listen': return filmListen(root, { check: option(rest, 'check', { required: false }), lines: option(rest, 'lines', { required: false }), prompt: option(rest, 'prompt', { required: false }), language: option(rest, 'language', { required: false }) });
+    case 'words': return filmWords(root, { segment: segment(), source: option(rest, 'source'), sourceStart: seconds(rest, 'source-start') ?? 0, sourceEnd: seconds(rest, 'source-end'), language: option(rest, 'language', { required: false }) });
     case 'clip': return filmClip(root, { check: option(rest, 'check', { required: false }), from: seconds(rest, 'from'), to: seconds(rest, 'to') });
     case 'verdict': {
       const accept = rest.includes('--accept'); const reject = rest.includes('--reject');
       if (accept === reject) throw new Error('verdict needs exactly one of --accept or --reject');
-      return filmVerdict(root, { segment: segment(), accepted: accept, statement: option(rest, 'statement'), selfCheck: rest.includes('--self-check') });
+      return filmVerdict(root, { segment: segment(), accepted: accept, statement: option(rest, 'statement'), selfCheck: rest.includes('--self-check'), wordsHeard: rest.includes('--words-heard'), bgSeen: rest.includes('--bg-seen') });
     }
     case 'status': return filmStatus(root);
     default: throw new Error(`unknown film action: ${action}\n${FILM_USAGE}`);

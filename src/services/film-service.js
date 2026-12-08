@@ -1,10 +1,11 @@
-import { appendFile, copyFile, mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
+import { appendFile, copyFile, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { readJson, writeJsonAtomic } from '../storage/json-store.js';
 import { withProjectLock } from '../storage/project-lock.js';
 import { runProcess } from '../adapters/process-runner.js';
 import { preflightLibTvNode } from '../domain/libtv-node-preflight.js';
+import { assetGateFindings, withFindings, ASSET_ROLES } from '../domain/film-asset-gate.js';
 import {
   FILM_KINDS, SEGMENT_STATUS, assertSegmentKey, nodePackage, packageFingerprint, batchFingerprint, batchCandidates,
   approvalProblem, submitGate, knownTaskIds, taskOutcome, statusTable, reworkProblem, submissionsUsed, autopilotProblem, MIN_GENERATION_SECONDS
@@ -13,8 +14,11 @@ import { runFilmCompare, writeStrip } from './film-compare-service.js';
 import { audioFindings, audioHints, listenSpans, listenMarkdown } from '../domain/film-listen.js';
 import { fileURLToPath } from 'node:url';
 import { validateCard, decideCard, cardMarkdown } from '../domain/film-card.js';
+import { compareWords, wordsMarkdown, WORDS_LABEL } from '../domain/film-words.js';
 import * as ffmpegMedia from '../adapters/ffmpeg-media.js';
 import { sha256File } from './video-source-diff-service.js';
+import { detectShots } from '../domain/film-compare.js';
+import { buildShotMap, parseWindows, windowFacts, shotPromptFindings, performanceFindings, judgeKeyframes, compareBackgroundMotion, shotMapMarkdown, CAMERA_LABEL } from '../domain/film-shots.js';
 
 // The thin main path for a story/remake film.  Every step leaves a record in
 // <project>/film/: ledger.json (current state), log.jsonl (append-only events),
@@ -25,6 +29,7 @@ import { sha256File } from './video-source-diff-service.js';
 const LEDGER = 'film/ledger.json';
 const LOG = 'film/log.jsonl';
 const CARD = '项目卡.md';
+const ASSETS = 'film/assets.json';
 const CARD_START = '<!-- film:status:start（自动生成，不要手改）-->';
 const CARD_END = '<!-- film:status:end -->';
 
@@ -52,7 +57,13 @@ export function libtvCli({ cwd, runner = runProcess } = {}) {
     },
     runNode: (node, libtvProject) => call(['node', node, ...project(libtvProject), '--run']),
     // `libtv download` prints plain text; success is its exit code plus the file it writes (checked by the caller).
-    download: (node, outDir, { libtvProject, watermark }) => call(['download', '-n', node, ...project(libtvProject), '-o', outDir, '--watermark', String(watermark)], { json: false })
+    download: (node, outDir, { libtvProject, watermark }) => call(['download', '-n', node, ...project(libtvProject), '-o', outDir, '--watermark', String(watermark)], { json: false }),
+    // Image keyframe node (free image generation, no video payment involved).  Output may be
+    // JSON lines, so the caller pulls the nodeKey out of the raw text.
+    createImageNode: (name, { refs = [], prompt, model, settings, libtvProject }) => call(['node', 'create', name, ...project(libtvProject), '-t', 'image',
+      ...refs.flatMap(r => ['--left', r]), '-s', 'modeType=image2image', '-s', `model=${model}`, '-s', `settings=${JSON.stringify(settings)}`,
+      '--prompt', prompt, '--run'], { json: false }),
+    upload: (name, file, { libtvProject } = {}) => call(['upload', name, ...project(libtvProject), '-f', file], { json: false })
   };
 }
 
@@ -99,8 +110,65 @@ async function readCurrent(root, ledger, seg, libtv, label) {
   const file = join(dir, `${seg.key}-${label}-${Date.now()}.json`);
   await writeFile(file, `${JSON.stringify(readback, null, 2)}\n`);
   const pkg = nodePackage(readback);
-  return { readback, pkg, fingerprint: packageFingerprint(pkg), preflight: preflightLibTvNode(readback), file: rel(root, file) };
+  let preflight = preflightLibTvNode(readback);
+  if (ledger.assetGate) {
+    const manifest = existsSync(join(root, ASSETS)) ? await readJson(join(root, ASSETS)) : { assets: {} };
+    preflight = withFindings(preflight, assetGateFindings((readback?.data ?? readback)?.params?.imageList, manifest));
+  }
+  if (shotGateOn(ledger)) preflight = withFindings(preflight, await shotGateFindings(root, ledger, seg.key, String((readback?.data ?? readback)?.params?.prompt ?? '')));
+  return { readback, pkg, fingerprint: packageFingerprint(pkg), preflight, file: rel(root, file) };
 }
+
+// 镜头地图门（生产经验第 36 条）：A 类原片三换，原片固定就固定、原片切才切、逐句表演写透。
+export function shotGateOn(ledger) {
+  return ledger.filmKind === 'A' && ledger.shotGate !== false;
+}
+
+async function shotGateFindings(root, ledger, key, prompt) {
+  const map = ledger.shotMap;
+  if (!map) return [{ level: 'BLOCK', code: 'shot_map_missing', message: 'A 类复刻先出原片镜头地图：film shots --source <原片> --segments "S1:0-12.9,S2:12.9-22.2"（哪里硬切、固定还是运镜、是不是同一机位）' }];
+  const window = map.windows?.[key];
+  if (!window) return [{ level: 'BLOCK', code: 'shot_window_missing', message: `镜头地图里没有 ${key} 对应原片哪几秒：重跑 film shots，--segments 里加上 ${key}:<起>-<止>` }];
+  const shotMap = await readJson(join(root, map.file));
+  const transcript = map.transcript ? await readJson(join(root, map.transcript)) : null;
+  const facts = windowFacts(shotMap, window, transcript);
+  const findings = [...shotPromptFindings(prompt, facts), ...performanceFindings(prompt, facts)];
+  const kf = ledger.keyframes?.[key];
+  if (!kf) findings.push({ level: 'WARN', code: 'keyframes_unchecked', message: `${key} 的关键帧还没量背景：film bg --segment ${key} --images <同机位关键帧，第一张是底图> …` });
+  else if (kf.decision !== 'pass') findings.push(keyframeGateFinding(key, kf));
+  return findings;
+}
+
+/**
+ * 关键帧背景没过时的拦截。用户看图放行（film bg --user-pass）只对“量不出来”的近景生效：
+ * 量出来缩放/位移超标的照样拦；放行记着用户原话，图一改（重跑 film bg）就作废。
+ */
+export function keyframeGateFinding(key, kf) {
+  if (kf.userPass) return { level: 'WARN', code: 'keyframes_user_pass', message: `${key} 的关键帧背景系统量不出来（近景露出房间太少），用户看图放行：“${kf.userPass.statement}”` };
+  return { level: 'BLOCK', code: 'keyframes_bg_fail', message: `${key} 的关键帧背景对不上（${kf.rows.filter(r => !r.ok).map(r => `${r.name}：${r.problem}`).join('；')}）：在第一张关键帧上只改人物姿势重做，再 film bg；若只是近景量不出来，给用户看图，用户明说放行再 film bg --user-pass --statement "<原话>"` };
+}
+
+/** 用户看图放行：只限上一次 film bg 的失败全是“特征点太少、量不出来”，且图没改过。 */
+export async function filmBgUserPass(root, { segment, statement }) {
+  const key = assertSegmentKey(segment);
+  if (!statement?.trim()) throw new Error('--statement 必填：写用户放行的原话');
+  return withProjectLock(root, async () => {
+    const ledger = await loadLedger(root);
+    const kf = ledger.keyframes?.[key];
+    if (!kf) throw new Error(`${key} 还没量过关键帧背景：先 film bg --segment ${key} --images <底图> <关键帧>`);
+    if (kf.decision === 'pass') throw new Error(`${key} 关键帧背景已经通过，不需要放行`);
+    const bad = kf.rows.filter(r => !r.ok);
+    if (!bad.every(r => r.unmeasured)) throw new Error(`${key} 有量出来就对不上的关键帧（${bad.filter(r => !r.unmeasured).map(r => `${r.name}：${r.problem}`).join('；')}），不能人工放行，要重做`);
+    for (const f of kf.files ?? []) {
+      if (!existsSync(join(root, f.file)) || await sha256File(join(root, f.file)) !== f.sha256) throw new Error(`${f.file} 在量背景之后改过：重跑 film bg 再放行`);
+    }
+    kf.userPass = { statement: statement.trim(), at: now() };
+    await save(root, ledger);
+    await log(root, { event: 'bg_keyframes_user_pass', segment: key, statement: kf.userPass.statement });
+    return { kind: 'film_bg_user_pass', segment: key, statement: kf.userPass.statement, files: (kf.files ?? []).map(f => f.file), next: `film show --segment ${key}` };
+  });
+}
+
 
 function packageMarkdown(seg, pkg, fingerprint, preflight) {
   const mediaLines = (title, list) => list.length ? [`**${title}**`, ...list.map((m, i) => `${i + 1}. ${m.label || '(无标签)'} — ${m.nodeId ?? ''}${m.width ? ` ${m.width}×${m.height}` : ''}${m.durationSec ? ` ${m.durationSec}s` : ''}\n   ${m.url ?? ''}`), ''] : [];
@@ -118,13 +186,13 @@ function packageMarkdown(seg, pkg, fingerprint, preflight) {
   ].join('\n');
 }
 
-export async function filmStart(root, { title, kind, libtvProject, watermark = false }) {
+export async function filmStart(root, { title, kind, libtvProject, watermark = false, assetGate = false, shotGate = true }) {
   if (!Object.hasOwn(FILM_KINDS, kind)) throw new Error(`--kind must be one of ${Object.keys(FILM_KINDS).join(', ')}`);
   if (typeof title !== 'string' || !title.trim()) throw new Error('--title is required');
   await mkdir(root, { recursive: true });
   return withProjectLock(root, async () => {
     if (existsSync(join(root, LEDGER))) throw new Error('film ledger already exists in this project');
-    const ledger = { kind: 'film_ledger_v1', title: title.trim(), filmKind: kind, filmKindLabel: FILM_KINDS[kind], libtvProject: libtvProject ?? null, watermark: Boolean(watermark), createdAt: now(), order: [], segments: {}, checks: [] };
+    const ledger = { kind: 'film_ledger_v1', title: title.trim(), filmKind: kind, filmKindLabel: FILM_KINDS[kind], libtvProject: libtvProject ?? null, watermark: Boolean(watermark), assetGate: Boolean(assetGate), ...(kind === 'A' ? { shotGate: Boolean(shotGate) } : {}), createdAt: now(), order: [], segments: {}, checks: [] };
     const cardPath = join(root, CARD);
     if (!existsSync(cardPath)) {
       await writeFile(cardPath, [
@@ -404,8 +472,18 @@ export function taskCreatedAt(taskId) {
  * reason, and the person checks the canvas and uses --task-id / --not-created as before.  An empty node
  * is never taken as "not created": the canvas write-back can fail while the task still runs (复刻#3 S3).
  */
+// A submit whose process died (killed, timeout, app quit) leaves "submitting" with no finishedAt forever.
+// After this long it is treated like submit_unknown, but only for --from-node, which proves the task is this submit's.
+const STALE_SUBMIT_MS = 10 * 60 * 1000;
+export function isStaleSubmitting(seg, nowMs = Date.now()) {
+  if (seg?.status !== 'submitting' || seg.attempt?.finishedAt) return false;
+  const at = Date.parse(seg.attempt?.at ?? '');
+  return Number.isFinite(at) && nowMs - at > STALE_SUBMIT_MS;
+}
+const reconcilable = seg => seg.status === 'submit_unknown' || isStaleSubmitting(seg);
+
 async function reconcileFromNode(root, ledger, seg, libtv) {
-  if (seg.status !== 'submit_unknown') throw new Error(`segment ${seg.key} is ${SEGMENT_STATUS[seg.status]}, not submit_unknown`);
+  if (!reconcilable(seg)) throw new Error(`segment ${seg.key} is ${SEGMENT_STATUS[seg.status]}, not submit_unknown${seg.status === 'submitting' ? ' (submit started under 10 minutes ago; wait, or let it finish)' : ''}`);
   const current = await readCurrent(root, ledger, seg, libtv, 'reconcile');
   const nodeTask = current.pkg.taskInfo?.taskId ?? null;
   const refuse = reason => ({ kind: 'film_reconcile', segment: seg.key, status: seg.status, reconciled: false, nodeTask, readback: current.file, reason,
@@ -421,8 +499,8 @@ async function reconcileFromNode(root, ledger, seg, libtv) {
   if (seg.attempt?.fingerprint && current.fingerprint !== seg.attempt.fingerprint) return refuse('节点内容和提交时不一样，无法确认这个任务就是这次提交的');
   return withProjectLock(root, async () => {
     const fresh = await loadLedger(root); const s = fresh.segments[seg.key];
-    if (s.status !== 'submit_unknown') throw new Error(`segment ${seg.key} changed to ${SEGMENT_STATUS[s.status]} while reconciling`);
-    const evidence = { taskId: nodeTask, at: now(), fromNode: { readback: current.file, taskCreatedAt: new Date(created).toISOString(), submitAt: s.attempt.at } };
+    if (!reconcilable(s)) throw new Error(`segment ${seg.key} changed to ${SEGMENT_STATUS[s.status]} while reconciling`);
+    const evidence = { taskId: nodeTask, at: now(), fromNode: { readback: current.file, taskCreatedAt: new Date(created).toISOString(), submitAt: s.attempt.at, ...(s.status === 'submitting' ? { staleSubmitting: true } : {}) } };
     Object.assign(s, { status: 'submitted', taskId: nodeTask, reconciled: evidence });
     await save(root, fresh);
     await log(root, { event: 'reconcile', segment: s.key, taskId: nodeTask, notCreated: false, fromNode: evidence.fromNode });
@@ -517,7 +595,7 @@ export async function filmFetch(root, { segment, file, statement }, libtv = libt
   });
   await log(root, { event: 'fetch', segment: seg.key, outcome, status, output });
   return { kind: 'film_fetch', segment: seg.key, outcome, status, statusLabel: SEGMENT_STATUS[status], output,
-    next: status === 'generated' ? '按正常速度开声音看这一段，再 film check 看整片' : status === 'generation_failed' ? '平台失败：不自动重试，告诉用户并找原因' : '还在生成，稍后再 fetch' };
+    next: status === 'generated' ? `先 film words --segment ${seg.key} --source <原片> --source-start <秒> --source-end <秒> 比对台词，再 film check 看整片` : status === 'generation_failed' ? '平台失败：不自动重试，告诉用户并找原因' : '还在生成，稍后再 fetch' };
 }
 
 /** Whole-film compare of every segment that has a usable result, in ledger order. */
@@ -728,6 +806,65 @@ export async function filmSplice(root, { segment, plan, note }, media = ffmpegMe
     next: `${target.key} 现在的成片是拼接版：film check 看整片，再填审片卡；${parts.filter(p => p.segment !== target.key).map(p => p.segment).join('、')} 不再单独进整片检查` };
 }
 
+/** The local word-level transcriber (tools/asr-whisper; no external model). */
+export function localTranscriber(platform = process.platform) {
+  const script = join(REPO, 'tools', 'asr-whisper', 'transcribe.py');
+  if (platform === 'win32') return { python: join(REPO, 'tools', 'asr-whisper', '.venv', 'Scripts', 'python.exe'), script };
+  return { python: 'python3', script };
+}
+
+async function transcribeRange(runner, transcriber, media, outJson, { start, end, language, workDir, name }) {
+  const wav = join(workDir, `${name}.wav`);
+  const range = [...(start ? ['-ss', String(start)] : []), ...(Number.isFinite(end) ? ['-to', String(end)] : [])];
+  const cut = await runner('ffmpeg', ['-v', 'error', '-nostdin', '-y', ...range, '-i', media, '-vn', '-ac', '1', '-ar', '16000', wav], { cwd: REPO });
+  if (cut.code !== 0) throw new Error(`ffmpeg 抽音频失败：${String(cut.stderr || '').trim().slice(-300)}`);
+  const res = await runner(transcriber.python, ['-I', transcriber.script, wav, outJson, '--model', 'small', ...(language ? ['--language', language] : [])], { cwd: REPO });
+  if (res.code !== 0) throw new Error(`本地转写失败（退出码 ${res.code}）：${String(res.stderr || res.stdout || '').trim().slice(-300)}`);
+  return JSON.parse(await readFile(outJson, 'utf8'));
+}
+
+/**
+ * 台词比对门：transcribe the segment's output and the same stretch of the source with the
+ * same local model and compare word by word.  MAGI-2 sometimes re-voices a segment bound to
+ * the original voice (2026-11-27 ① S1 v1, ② S1 v3) and a picture check cannot catch it.
+ * The result is stored on the segment; film verdict --accept needs a pass for this exact
+ * output, or --words-heard (the user listened to the flagged stretches).
+ */
+export async function filmWords(root, { segment, source, sourceStart = 0, sourceEnd, language }, { runner = runProcess, transcriber = localTranscriber() } = {}) {
+  const ledger = await loadLedger(root);
+  const seg = segmentOf(ledger, segment);
+  if (!['generated', 'accepted', 'rejected'].includes(seg.status) || !seg.output) throw new Error(`segment ${seg.key} is ${SEGMENT_STATUS[seg.status]}; no generated output to compare`);
+  if (!source) throw new Error('--source is required: the original video (or its voice track)');
+  const src = resolve(source);
+  if (!existsSync(src)) throw new Error(`找不到原片 ${source}`);
+  if (Number.isFinite(sourceEnd) && !(sourceEnd > sourceStart)) throw new Error('--source-end must be after --source-start');
+  if (transcriber.python !== 'python3' && !existsSync(transcriber.python)) throw new Error(`本地转写环境不在：${transcriber.python}（见 tools/asr-whisper/README.md）`);
+  const dir = join(root, 'film', 'words', `${seg.key}-${now().replace(/[:.]/g, '-')}`);
+  await mkdir(dir, { recursive: true });
+  const outputPath = join(root, seg.output);
+  const outputSha256 = await sha256File(outputPath);
+  const sourceT = await transcribeRange(runner, transcriber, src, join(dir, 'source.json'), { start: sourceStart, end: sourceEnd, language, workDir: dir, name: 'source' });
+  const outputT = await transcribeRange(runner, transcriber, outputPath, join(dir, 'output.json'), { language, workDir: dir, name: 'output' });
+  const result = compareWords(sourceT, outputT);
+  await writeFile(join(dir, 'words.json'), `${JSON.stringify({ kind: 'film_words_v1', segment: seg.key, output: seg.output, outputSha256, source: src, sourceStart, sourceEnd: sourceEnd ?? null, ...result }, null, 2)}\n`);
+  await writeFile(join(dir, 'words.md'), wordsMarkdown(seg.key, result, { output: seg.output, source: src, sourceStart, sourceEnd }));
+  const record = { dir: rel(root, dir), output: seg.output, outputSha256, decision: result.decision, wer: result.wer, onsetShift: result.onsetShift, reasons: result.reasons, at: now() };
+  await withProjectLock(root, async () => {
+    const fresh = await loadLedger(root); const s = fresh.segments[seg.key];
+    if (s.output !== seg.output) throw new Error(`segment ${seg.key} output changed while comparing; run film words again`);
+    s.words = record;
+    await save(root, fresh);
+  });
+  await log(root, { event: 'words', segment: seg.key, decision: result.decision, wer: result.wer, onsetShift: result.onsetShift });
+  const flagged = result.spans.filter(x => x.changed >= 2).map(x => `${x.from}–${x.to}`).join('、');
+  const next = {
+    pass: '台词对上了；照常 film check、填审片卡',
+    listen: `用 film clip 把 ${flagged || '标出的'} 秒切出来发给用户听；用户说没改词，采用时加 --words-heard`,
+    fail: `台词被改：film verdict --segment ${seg.key} --reject --self-check，返修时把原声写成唯一说话来源；不要交给用户当成片`
+  }[result.decision];
+  return { kind: 'film_words', segment: seg.key, decision: result.decision, label: WORDS_LABEL[result.decision], wer: result.wer, onsetShift: result.onsetShift, reasons: result.reasons, spans: result.spans, read: `${rel(root, dir)}/words.md`, next };
+}
+
 /** The filed card that covers this exact output, or a reason why there is none. */
 async function cardFor(root, ledger, seg) {
   const covering = [...(ledger.checks ?? [])].reverse().find(c => c.segments?.includes(seg.key) && c.outputs?.[seg.key] === seg.output);
@@ -743,7 +880,7 @@ async function cardFor(root, ledger, seg) {
  * The verdict on one generated segment: the user's, quoted — or, only to reject,
  * the assistant's own self-check finding (selfCheck), which can open a budgeted redo.
  */
-export async function filmVerdict(root, { segment, accepted, statement, selfCheck = false }) {
+export async function filmVerdict(root, { segment, accepted, statement, selfCheck = false, wordsHeard = false, bgSeen = false }) {
   if (typeof statement !== 'string' || !statement.trim()) throw new Error(selfCheck ? '--statement must say what the self-check found' : '--statement must quote what the user said');
   if (selfCheck && accepted) throw new Error('自查只能判不合格；采用要用户说');
   return withProjectLock(root, async () => {
@@ -757,6 +894,18 @@ export async function filmVerdict(root, { segment, accepted, statement, selfChec
       const found = await cardFor(root, ledger, seg);
       if (found.problem) throw new Error(`不能记采用：${found.problem}`);
       card = { dir: found.dir, decision: found.card.decision, reviewer: found.card.reviewer };
+      // 台词比对门（2026-11-29）：这一版成片必须比对过台词；没对上的，只有用户听过才能采用。
+      const words = seg.words?.output === seg.output ? seg.words : null;
+      if (!words && !wordsHeard) throw new Error(`不能记采用：${seg.key} 这一版还没比对台词：先 film words --segment ${seg.key} --source <原片> --source-start <秒> --source-end <秒>；没有台词的段，用户整段听过后加 --words-heard`);
+      if (words && words.decision !== 'pass' && !wordsHeard) throw new Error(`不能记采用：${seg.key} 台词比对是“${WORDS_LABEL[words.decision]}”（${(words.reasons ?? []).join('；')}）：把这些片段发给用户听，用户说没改词再加 --words-heard`);
+      if (wordsHeard) card.wordsHeard = true;
+      // 背景门（生产经验第 36 条）：A 类成片的背景运动要跟原片一致，接缝前后背景不跳。
+      if (shotGateOn(ledger)) {
+        const bg = seg.bg?.output === seg.output ? seg.bg : null;
+        if (!bg && !bgSeen) throw new Error(`不能记采用：${seg.key} 这一版还没量背景：先 film bg --segment ${seg.key}（看背景有没有忽大忽小、忽左忽右、接缝跳）`);
+        if (bg && bg.decision !== 'pass' && !bgSeen) throw new Error(`不能记采用：${seg.key} 背景检查是“${bg.decision}”（${bg.summary}）：返修；量不出来的，用户看过对比视频说背景没跳再加 --bg-seen`);
+        if (bgSeen) card.bgSeen = true;
+      }
     }
     Object.assign(seg, { status: accepted ? 'accepted' : 'rejected', verdict: { accepted, statement: statement.trim(), by, at: now(), ...(card ? { card } : {}) } });
     await save(root, ledger);
@@ -832,4 +981,164 @@ export async function filmStatus(root) {
     autopilot: ledger.autopilot ? { maxSubmissions: ledger.autopilot.maxSubmissions, used: submissionsUsed(ledger), statement: ledger.autopilot.statement } : null,
     lastCheck: ledger.checks.at(-1) ?? null
   };
+}
+
+/**
+ * Register an image node bound to video nodes. Character and product images count as
+ * built only with --built and a note saying how they were built (realism pipeline or
+ * the built library asset reused); film show blocks anything else when assetGate is on.
+ */
+export async function filmAsset(root, { node, role, file, built = false, note }) {
+  if (typeof node !== 'string' || !/^i-/.test(node)) throw new Error('--node must be an image node id (i-...)');
+  if (!Object.hasOwn(ASSET_ROLES, role)) throw new Error(`--role must be one of ${Object.keys(ASSET_ROLES).join(', ')}`);
+  if (!file) throw new Error('--file is required (the local image uploaded to that node)');
+  const abs = resolve(root, file);
+  if (!existsSync(abs)) throw new Error(`file not found: ${file}`);
+  if (built && (typeof note !== 'string' || !note.trim())) throw new Error('--built needs --note: how it was built (分层真实感步骤) or which built library asset it reuses');
+  return withProjectLock(root, async () => {
+    const path = join(root, ASSETS);
+    const manifest = existsSync(path) ? await readJson(path) : { kind: 'film_assets_v1', assets: {} };
+    const entry = { role, built: role === 'scene' ? true : Boolean(built), file: rel(root, abs), sha256: await sha256File(abs), note: note ?? null, at: now() };
+    manifest.assets[node] = entry;
+    await mkdir(join(root, 'film'), { recursive: true });
+    await writeJsonAtomic(path, manifest);
+    await log(root, { event: 'asset', node, role, built: entry.built, file: entry.file });
+    return { kind: 'film_asset', node, ...entry, next: entry.built ? 'film show' : '人物/产品图未构建：film show 会 BLOCK，先按分层真实感重建' };
+  });
+}
+
+
+const BG_SCRIPT = () => join(REPO, 'tools', 'asr-whisper', 'bg_track.py');
+async function runBgTrack(runner, transcriber, args) {
+  const res = await runner(transcriber.python, ['-I', BG_SCRIPT(), ...args], { cwd: REPO });
+  if (res.code !== 0) throw new Error(`背景跟踪失败（退出码 ${res.code}）：${String(res.stderr || res.stdout || '').trim().slice(-300)}`);
+  return JSON.parse(String(res.stdout).trim().split('\n').pop());
+}
+
+/**
+ * 原片镜头地图（生产经验第 36 条）：硬切在哪、每个镜头固定还是运镜、切点前后是不是同一机位，
+ * 加上每段对应原片哪几秒。之后 A 类的 film show 按它检查提示词，film bg 按它量成片背景。
+ */
+export async function filmShots(root, { source, sourceStart = 0, sourceEnd, segments, transcript }, { runner = runProcess, transcriber = localTranscriber(), media = ffmpegMedia } = {}) {
+  await loadLedger(root);
+  if (!source) throw new Error('--source is required: the original video');
+  const src = resolve(source);
+  if (!existsSync(src)) throw new Error(`找不到原片 ${source}`);
+  const windows = parseWindows(segments);
+  if (transcriber.python !== 'python3' && !existsSync(transcriber.python)) throw new Error(`本地环境不在：${transcriber.python}（见 tools/asr-whisper/README.md）`);
+  const dir = join(root, 'film', 'shots');
+  await mkdir(dir, { recursive: true });
+  const clip = join(dir, 'source-range.mp4');
+  // cutClip never overwrites (ffmpeg -n): drop the previous run's clip, or a re-run on another
+  // source silently re-measures the old one (2026-11-30 返修-1130: cuts stayed those of the old film).
+  await rm(clip, { force: true });
+  await media.cutClip(src, clip, { start: sourceStart, end: sourceEnd });
+  const info = await media.probeVideo(clip);
+  const width = 160; const height = Math.max(2, Math.round(info.height * width / info.width / 2) * 2);
+  // 同机位跳剪只有人物在跳，10 帧/秒会漏（2026-11-29 圣诞客厅原片漏了 12.93、15.33 两处），按原片帧率（最多 30）检测。
+  const fps = Math.min(30, Math.max(10, Math.round(info.fps) || 30));
+  const gray = (await media.decodeFrames(clip, { width, height, fps })).frames;
+  const cuts = detectShots(gray, fps, info.duration).cuts.filter(c => c.time > 0.2 && c.time < info.duration - 0.2).map(c => Math.round((c.time + sourceStart) * 1000) / 1000);
+  const end = sourceStart + info.duration;
+  const track = await runBgTrack(runner, transcriber, ['track', src, '--start', String(sourceStart), '--end', String(end), '--step', '0.25', '--cuts', cuts.join(',')]);
+  const map = buildShotMap({ cuts, track });
+  let transcriptRel;
+  const given = transcript ? resolve(transcript) : join(root, 'work', 'analysis', 'transcript.json');
+  const copy = join(dir, 'transcript.json');
+  if (existsSync(given)) {
+    await copyFile(given, copy);
+  } else {
+    const t = await transcribeRange(runner, transcriber, src, copy, { start: sourceStart, end: sourceEnd, workDir: dir, name: 'source-voice' });
+    for (const seg of t.segments ?? []) { seg.start += sourceStart; seg.end += sourceStart; }
+    await writeFile(copy, `${JSON.stringify(t, null, 2)}\n`);
+  }
+  transcriptRel = rel(root, copy);
+  await writeFile(join(dir, 'shot-map.json'), `${JSON.stringify({ ...map, source: src, track }, null, 2)}\n`);
+  await writeFile(join(dir, 'shot-map.md'), `${shotMapMarkdown(map, windows)}\n`);
+  const sourceSha256 = await sha256File(src);
+  await withProjectLock(root, async () => {
+    const fresh = await loadLedger(root);
+    fresh.shotMap = { file: rel(root, join(dir, 'shot-map.json')), md: rel(root, join(dir, 'shot-map.md')), source: src, sourceSha256, start: sourceStart, end: Math.round(end * 1000) / 1000, windows, transcript: transcriptRel, at: now() };
+    await save(root, fresh);
+  });
+  await log(root, { event: 'shots', cuts: map.cuts, setups: map.setups, windows });
+  return {
+    kind: 'film_shots', cuts: map.cuts, setups: map.setups,
+    shots: map.shots.map(s => ({ index: s.index, start: s.start, end: s.end, setup: s.setup, camera: CAMERA_LABEL[s.camera], cut: s.cutFromPrevious ? (s.cutFromPrevious.sameSetup ? '同机位跳剪' : '换机位') : null })),
+    read: rel(root, join(dir, 'shot-map.md')),
+    next: '按 shot-map.md 写每段：同一机位只做一张背景底图，固定机位就写固定机位，硬切只放在原片硬切处；关键帧做好后 film bg --segment <段> --images …'
+  };
+}
+
+/**
+ * 量背景（生产经验第 36 条）。
+ * --images：同一机位的关键帧，第一张是底图；每张背景相对底图的缩放、位移，超了就不合格（film show 会拦）。
+ * 不给 --images：量这一段成片的背景运动，和原片同一段比；再和同机位的上一段成片开头比。
+ */
+export async function filmBg(root, { segment, images }, { runner = runProcess, transcriber = localTranscriber() } = {}) {
+  const ledger = await loadLedger(root);
+  const key = assertSegmentKey(segment);
+  if (!ledger.shotMap) throw new Error('先 film shots 出原片镜头地图');
+  const window = ledger.shotMap.windows?.[key];
+  if (!window) throw new Error(`镜头地图里没有 ${key}：重跑 film shots，--segments 里加上 ${key}`);
+  if (transcriber.python !== 'python3' && !existsSync(transcriber.python)) throw new Error(`本地环境不在：${transcriber.python}`);
+  const dir = join(root, 'film', 'bg');
+  await mkdir(dir, { recursive: true });
+  const stamp = now().replace(/[:.]/g, '-');
+  if (images?.length) {
+    if (images.length < 2) throw new Error('--images 至少两张：第一张是底图，后面是要比的关键帧');
+    const files = images.map(f => resolve(f));
+    for (const f of files) if (!existsSync(f)) throw new Error(`找不到图 ${f}`);
+    const result = await runBgTrack(runner, transcriber, ['compare', ...files]);
+    const judged = judgeKeyframes(result.rows.map((r, i) => ({ ...r, name: rel(root, files[i + 1]) })));
+    const rows = judged.rows.map(({ item, ...r }) => r);
+    const record = { decision: judged.decision, base: rel(root, files[0]), rows, files: await Promise.all(files.map(async f => ({ file: rel(root, f), sha256: await sha256File(f) }))), at: now() };
+    const mdFile = join(dir, `${key}-keyframes-${stamp}.md`);
+    await writeFile(mdFile, [`# ${key} 关键帧背景（底图 ${record.base}）`, '', `结论：${judged.decision === 'pass' ? '都对得上' : '有对不上的'}`, '',
+      '| 关键帧 | 缩放 | 位移 dx/dy（% 画宽/高） | 特征点 | 结论 |', '|---|---|---|---|---|',
+      ...rows.map(r => `| ${r.name} | ${r.scale ?? '—'} | ${r.dx ?? '—'} / ${r.dy ?? '—'} | ${r.inliers ?? 0} | ${r.ok ? '对得上' : r.problem} |`), ''].join('\n'));
+    await withProjectLock(root, async () => { const fresh = await loadLedger(root); fresh.keyframes = { ...(fresh.keyframes ?? {}), [key]: record }; await save(root, fresh); });
+    await log(root, { event: 'bg_keyframes', segment: key, decision: judged.decision });
+    return { kind: 'film_bg_keyframes', segment: key, decision: judged.decision, rows: rows.map(r => ({ name: r.name, ok: r.ok, problem: r.problem ?? null })), read: rel(root, mdFile),
+      next: judged.decision === 'pass' ? '关键帧背景一致：拼总表给用户看' : '在第一张关键帧上只改人物姿势，重做对不上的那几张，再 film bg' };
+  }
+  const seg = segmentOf(ledger, key);
+  if (!seg.output) throw new Error(`${key} 还没有成片：先 film fetch`);
+  const out = join(root, seg.output);
+  const srcMap = await readJson(join(root, ledger.shotMap.file));
+  const facts = windowFacts(srcMap, window);
+  const srcTrack = await runBgTrack(runner, transcriber, ['track', ledger.shotMap.source, '--start', String(window.start), '--end', String(window.end), '--step', '0.25', '--cuts', srcMap.cuts.join(',')]);
+  const outTrack = await runBgTrack(runner, transcriber, ['track', out, '--step', '0.25', '--cuts', facts.cuts.join(',')]);
+  const motion = compareBackgroundMotion(srcTrack, outTrack, { offset: window.start, shots: srcMap.shots });
+  // 接缝：同一机位的前一段，两段开头的背景关系要和原片里那两处一样。
+  let seam = null;
+  const prevKey = ledger.order[ledger.order.indexOf(key) - 1];
+  const prev = prevKey ? ledger.segments[prevKey] : null;
+  const prevWindow = prevKey ? ledger.shotMap.windows?.[prevKey] : null;
+  if (prev?.output && prevWindow && windowFacts(srcMap, prevWindow).setups.some(x => facts.setups.includes(x))) {
+    const pair = await runBgTrack(runner, transcriber, ['compare', `${join(root, prev.output)}@0.1`, `${out}@0.1`]);
+    const srcPair = await runBgTrack(runner, transcriber, ['compare', `${ledger.shotMap.source}@${prevWindow.start + 0.1}`, `${ledger.shotMap.source}@${window.start + 0.1}`]);
+    const o = pair.rows[0]; const sp = srcPair.rows[0];
+    const ok = o?.scale != null && sp?.scale != null && Math.abs(o.scale - sp.scale) <= 0.02 && Math.hypot(o.dx - sp.dx, o.dy - sp.dy) <= 1.5;
+    seam = { with: prevKey, ok, output: o, source: sp };
+  }
+  const decision = motion.decision === 'pass' && (!seam || seam.ok) ? 'pass' : motion.decision === 'unmeasured' && !seam ? 'unmeasured' : 'fail';
+  const summary = [
+    motion.flagged.length ? `${motion.flagged.length} 处背景和原片动得不一样（${motion.flagged.slice(0, 5).map(f => `${f.t}s 缩放差${f.scaleDiff}% 位移差${f.shiftDiff}%`).join('，')}）` : '',
+    motion.unmeasured ? `${motion.unmeasured} 个时刻背景配不上` : '',
+    seam && !seam.ok ? `和 ${prevKey} 的背景对不上` : ''
+  ].filter(Boolean).join('；') || '背景跟原片一致';
+  const mdFile = join(dir, `${key}-output-${stamp}.md`);
+  await writeFile(mdFile, [`# ${key} 成片背景（原片 ${window.start}–${window.end} 秒）`, '', `结论：${decision}。${summary}`, '',
+    `比了 ${motion.compared} 个时刻；${seam ? `接 ${prevKey}：${seam.ok ? '对得上' : '对不上'}` : '没有同机位的前一段'}`, '',
+    ...(motion.flagged.length ? ['| 秒 | 缩放差 % | 位移差 % |', '|---|---|---|', ...motion.flagged.map(f => `| ${f.t} | ${f.scaleDiff} | ${f.shiftDiff} |`)] : []), ''].join('\n'));
+  const record = { output: seg.output, decision, summary, flagged: motion.flagged, seam, read: rel(root, mdFile), at: now() };
+  await withProjectLock(root, async () => {
+    const fresh = await loadLedger(root); const s2 = fresh.segments[key];
+    if (s2.output !== seg.output) throw new Error(`segment ${key} output changed while measuring; run film bg again`);
+    s2.bg = record; await save(root, fresh);
+  });
+  await log(root, { event: 'bg_output', segment: key, decision, summary });
+  return { kind: 'film_bg_output', segment: key, decision, summary, read: rel(root, mdFile),
+    next: decision === 'pass' ? '背景一致：照常 film check、填审片卡' : `背景不对：film verdict --segment ${key} --reject --self-check，不要交给用户` };
 }

@@ -115,3 +115,18 @@ test('cleans up a lock created by this attempt when closing its handle fails', a
   assert.equal(operationRan, false);
   await assert.rejects(readFile(lockPath), /ENOENT/);
 });
+
+test('on Windows an EPERM while the lock file is being deleted is treated as busy and retried', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'harness-lock-'));
+  let attempts = 0;
+  const pending = async (...args) => {
+    attempts += 1;
+    if (attempts < 3) throw Object.assign(new Error('EPERM: operation not permitted'), { code: 'EPERM' });
+    return open(...args);
+  };
+  const result = await withProjectLock(root, async () => 'ran', { fs: { open: pending }, platform: 'win32', retryIntervalMs: 0, sleep: async () => {} });
+  assert.equal(result, 'ran');
+  assert.equal(attempts, 3);
+  attempts = 0;
+  await assert.rejects(withProjectLock(root, async () => 'ran', { fs: { open: pending }, platform: 'linux', ...quickTiming }), /EPERM/);
+});

@@ -28,6 +28,9 @@ export const MODEL_MAX_DURATION_SEC = Object.freeze([
   { pattern: /seedance\s*2\.5|star-video2\.5/i, maxSec: 20 },
   { pattern: /\bwan\s*3\.0|wanx3\.0/i, maxSec: 20 },
   { pattern: /\bmagi-?\s*2\b/i, maxSec: 20 },
+  // HappyWan / HappyWan-Prime: `libtv model happywan` schema checked 2026-12-07, duration 2–45 s,
+  // mixed2video reference videos 2–45 s each (45 s total); same 20 s user cap (用户 2026-12-07“按20秒切”).
+  { pattern: /happy\s*wan/i, maxSec: 20 },
   { pattern: /seedance\s*2\.0|star-?video\s*2(?!\.5)|star-video2(?!\.5)/i, maxSec: 15 }
 ]);
 
@@ -36,12 +39,31 @@ export function maxOutputDurationFor(model) {
   return MODEL_MAX_DURATION_SEC.find(({ pattern }) => pattern.test(name))?.maxSec ?? PLATFORM_LIMITS.mixedMaxDurationSec;
 }
 
+// Reference-video ceiling in mixed2video. Only models whose schema allows longer references are
+// listed; the rest keep 15 s. HappyWan's reference may match the 20 s output it is edited into.
+const MIXED_REFERENCE_VIDEO_MAX_SEC = Object.freeze([
+  { pattern: /happy\s*wan/i, maxSec: 20 }
+]);
+
+export function maxMixedReferenceVideoFor(model) {
+  const name = String(model ?? '');
+  return MIXED_REFERENCE_VIDEO_MAX_SEC.find(({ pattern }) => pattern.test(name))?.maxSec ?? PLATFORM_LIMITS.mixedReferenceVideoMaxSec;
+}
+
 // A hit is negated when its clause (text since the last ，。；！？、 or newline) contains a negation word.
 const NEGATION = /(不|没|别|禁止|避免|无|勿|never|\bno\b|\bnot\b|without)/i;
 const CLAUSE_BREAK = /[，。；！？、,.;!?\n]/;
 // Only the case that actually got blocked: pulling the product bra down to show a second bra beneath it.
 // Lifting a T-shirt to show the product bra, or a lace top under a blazer, is fine and not flagged.
 const INNER_LAYER_PATTERNS = [/里层/g, /拉到胸下/g, /往下(翻开|拉开)/g, /露出里面那件/g];
+
+export const VOICE_TEMPLATE = '这段原声是成片唯一的声音和唯一的说话来源，逐字照原声，不改词、不重配、不增不减不重复';
+const VOICE_ONLY = /唯一的?(?:声音|说话来源|人声)|only (?:speech|voice) source/i;
+const VOICE_VERBATIM = /逐字|word for word|verbatim/i;
+// five or more English words in a row, e.g. a quoted line of dialogue
+const ENGLISH_RUN = /[A-Za-z][A-Za-z'’]*(?:[\s,]+[A-Za-z'’]+){4,}/g;
+// product print words and model/technical names are not dialogue
+const PRINT_WORDS = /^(?:(?:muah|xoxo|love|kiss|muapu|magi|seedance|wan|prime|depth|video|node|mp3|wav|png|i|v)[\s,]*)+$/i;
 
 function extOf(url) {
   const clean = String(url ?? '').split('?')[0];
@@ -116,7 +138,7 @@ export function preflightLibTvNode(readback) {
   }
   for (const video of videos) {
     const ref = `${video.nodeId ?? '?'} ${video.label ?? ''}`.trim();
-    const limit = mode === 'videoEdit2video' ? PLATFORM_LIMITS.videoEditMaxDurationSec : PLATFORM_LIMITS.mixedReferenceVideoMaxSec;
+    const limit = mode === 'videoEdit2video' ? PLATFORM_LIMITS.videoEditMaxDurationSec : maxMixedReferenceVideoFor(params.model);
     if (typeof video.durationSec === 'number' && video.durationSec > limit) add('BLOCK', 'video_duration', `video ${video.durationSec}s > ${limit}s for ${mode || 'this mode'}`, ref);
     if (!looksDerived(video.label)) {
       add('WARN', 'real_person_source', 'looks like raw real-person footage: Seedance compliance often blocks it (needs character-library registration). Have a depth or keyframe route ready', ref);
@@ -126,10 +148,24 @@ export function preflightLibTvNode(readback) {
   for (const pattern of INNER_LAYER_PATTERNS) {
     for (const hit of unnegatedHits(prompt, pattern)) add('WARN', 'inner_layer_exposure', `prompt may describe an exposed inner layer (moderation blocked this 3×): “…${hit}…”`);
   }
+  // MAGI-2 re-voices a segment bound to the original voice now and then (2026-11-27 ① S1 v1, ② S1 v3).
+  // The one single-variable fix on record: writing the bound voice as the only speech source, word for word
+  // (① S1 v1 → v2, nothing else changed, words went from garbled to exact). Quoted English lines in the prompt
+  // came with one re-voiced take (② S1 v5) but also with takes that shipped (③ S1/S4), so they only warn.
+  if (/\bmagi-?\s*2\b/i.test(String(params.model ?? '')) && audios.length) {
+    if (!(VOICE_ONLY.test(prompt) && VOICE_VERBATIM.test(prompt))) {
+      add('BLOCK', 'voice_ownership', `bound voice is not written as the only speech source: add “${VOICE_TEMPLATE}” (生产经验第 35 条)`);
+    }
+    const quoted = (prompt.match(ENGLISH_RUN) ?? []).filter(run => !PRINT_WORDS.test(run.trim()));
+    if (quoted.length) add('WARN', 'quoted_dialogue', `prompt quotes spoken English (“${quoted[0].slice(0, 60)}”); with a bound voice the model may read the quote instead — describe actions in Chinese and leave the words to the voice`);
+  }
   if (/\btodo\b/i.test(prompt)) add('BLOCK', 'todo_token', 'prompt contains "todo"; the platform intercepts it (use "el día entero" etc.)');
   for (const finding of lintPrompt(prompt, { durationSec: duration })) add(finding.level, finding.code, finding.message);
 
-  if (settings.resolution && settings.resolution !== '480p') add('WARN', 'resolution', `resolution ${settings.resolution}; project default is 480p unless the user asked`);
+  // MAGI-2 has only 1080p on LibTV; user 2026-11-29: “magi默认就是1080p”.
+  const isMagi = /\bmagi-?\s*2\b/i.test(String(params.model ?? ''));
+  const defaultResolution = isMagi ? '1080p' : '480p';
+  if (settings.resolution && String(settings.resolution).toLowerCase() !== defaultResolution) add('WARN', 'resolution', `resolution ${settings.resolution}; project default is ${defaultResolution} for ${isMagi ? 'MAGI-2' : 'this model'} unless the user asked`);
   if (settings.enableSound && settings.enableSound !== 'on') add('WARN', 'sound_off', 'sound is off; default is on, and sound must come from generation');
 
   const blocks = findings.filter(({ level }) => level === 'BLOCK').length;

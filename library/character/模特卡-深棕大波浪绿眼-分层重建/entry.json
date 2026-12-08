@@ -1,0 +1,50 @@
+{
+  "kind": "character",
+  "kindLabel": "人物",
+  "name": "模特卡-深棕大波浪绿眼-分层重建",
+  "files": [
+    {
+      "file": "人物-脸部特写-k1.png",
+      "sha256": "9bebbdc78a6d459f08c6c60e9b368a429a65b83d31f6fa60a37cff666846a36d",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\红唇-三款对比-手持黑蝴蝶-三换-20261125\\assets\\build\\board\\人物-脸部特写-k1.png",
+      "project": "红唇-三款对比-手持黑蝴蝶-三换-20261125",
+      "addedAt": "2026-11-27T09:21:12.993Z"
+    },
+    {
+      "file": "人物-全身正面-k1.png",
+      "sha256": "eaae8c47d62710e4c010de1547e9e4c2c73ae7dee920efda4805415e8745cfa1",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\红唇-三款对比-手持黑蝴蝶-三换-20261125\\assets\\build\\board\\人物-全身正面-k1.png",
+      "project": "红唇-三款对比-手持黑蝴蝶-三换-20261125",
+      "addedAt": "2026-11-27T09:21:13.017Z"
+    },
+    {
+      "file": "人物-全身侧面-k1.png",
+      "sha256": "f93db41e63bd438aa55249fce2f7c104ddc3d0abbf37c020af10a0e4355dafac",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\红唇-三款对比-手持黑蝴蝶-三换-20261125\\assets\\build\\board\\人物-全身侧面-k1.png",
+      "project": "红唇-三款对比-手持黑蝴蝶-三换-20261125",
+      "addedAt": "2026-11-27T09:21:13.040Z"
+    },
+    {
+      "file": "人物-全身背面-k3.png",
+      "sha256": "5ebddf93e5d47f0b84863c895181dd1d9d46a68290ad21f367d5bb0084e9a7fb",
+      "source": "C:\\Users\\wangfan\\harness-local\\projects\\红唇-三款对比-手持黑蝴蝶-三换-20261125\\assets\\build\\board\\人物-全身背面-k3.png",
+      "project": "红唇-三款对比-手持黑蝴蝶-三换-20261125",
+      "addedAt": "2026-11-27T09:21:13.065Z"
+    }
+  ],
+  "notes": [
+    {
+      "note": "按分层真实感重建（塑像→模特卡身份→皮肤/头发/T恤/运动裤样片→定妆闪光），用户 2026-11-27 确认“可以，重做④”",
+      "project": "红唇-三款对比-手持黑蝴蝶-三换-20261125",
+      "at": "2026-11-27T09:21:13.065Z"
+    },
+    {
+      "note": "按分层真实感重建，用户 2026-11-27 确认",
+      "project": "红唇-三款对比-手持黑蝴蝶-三换-20261125",
+      "at": "2026-11-27T09:21:28.180Z"
+    }
+  ],
+  "tags": [
+    "built"
+  ]
+}

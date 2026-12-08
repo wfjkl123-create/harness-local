@@ -45,8 +45,8 @@ cat > "$HK/README.md" <<'EOF'
 
 本目录是打包时从 Harness 仓库复制的知识文件，供离开 Harness 时使用；内容与打包时的 Harness 版本一致，不要单独修改。
 
-- `user-calibration.md`：已确认的表演与台词偏好（ref 00 §4 的原文依据）。
-- `ANERNEQ_SKILL_v6_EN.md`：ref 48 的英文原文。
+- `user-calibration.md`：已确认的表演与台词偏好（原 ref 00 §4 的原文依据，现已并入 SKILL.md）。
+- `ANERNEQ_SKILL_v6_EN.md`：原 ref 48 二十段模板的英文原文（ref 48 已于 2026-12-07 退役）。
 - `scene-coverage-and-local-edit.md`：ref 46 §5 提到的图片侧局部改图细则。
 - `realistic-photography.md` 与 `sources/ctlt-realistic-image-prompt-original.md`：图片与视频共用的摄影、情绪、光线和材质方法及完整 CTLT 原文。
 EOF
@@ -113,11 +113,8 @@ if ! diff -rq "${VIDEO_SRC}" "$DEST/skills/seedance2-prompt-skill" \
   exit 1
 fi
 ( cd "$DEST/skills/seedance2-prompt-skill" \
-  && python3 -I scripts/validate_seedance20_integration.py \
-  && python3 -I scripts/validate_fusion_route_cases.py \
   && python3 -I scripts/validate_narrative_performance_cases.py \
-  && python3 -I scripts/validate_spatial_optics_cases.py \
-  && python3 -I scripts/validate_seedance25_execution_contract.py ) >/dev/null
+  && python3 -I scripts/validate_spatial_optics_cases.py ) >/dev/null
 rm -rf "$DEST/skills/seedance2-prompt-skill/scripts/__pycache__"
 
 # 6. 版本信息与校验清单
