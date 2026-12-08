@@ -21,7 +21,7 @@
 | 变形宽银幕、胶片/眩光外观或对应问题修正 | [Anamorphic完整METHOD](~/.codex/skills/seedance2-prompt-skill/references/cinematic-playbook/full-skills/anamorphic-look/METHOD.md)，refs31/40–43接现有执行 |
 | 动态人物/声线参考、多版选片、补机位、重叠对白接段、延长或具体声效 | [制作工具](~/.codex/skills/seedance2-prompt-skill/references/cinematic-playbook/production-techniques.md) |
 | 写实人物、对白、带货广告或多镜头分镜的默认写法（2026-10-27 盲评与审查后定稿） | [ref 49 统一主写法](~/.codex/skills/seedance2-prompt-skill/references/49_统一主写法_骨架对白与镜头.md)，表演补读 [ref 50](~/.codex/skills/seedance2-prompt-skill/references/50_表演补遗_地位距离与坏表演图鉴.md)；短剧、多镜头广告、TVC、原片修改、电商图等专项按 [ref 51 触发表](~/.codex/skills/seedance2-prompt-skill/references/51_专项模块与触发表.md) 主动调用；整合依据见 [技能卡](../../docs/research/2026-10-27-技能卡.md) 与 [石狮子盲评](../../docs/research/2026-10-27-石狮子盲评/评分说明.md) |
-| 写实人物/对白/复杂调度镜头的提示词结构、风格块、去AI规则与负面词库 | [ANERNEQ二十段式模板与去AI规则](~/.codex/skills/seedance2-prompt-skill/references/48_ANERNEQ二十段式模板与去AI规则.md)（2026-10-27用户采纳；风格标签鼓励使用，不设字数限制） |
+| 写实人物/对白/复杂调度镜头的提示词结构、风格块、去AI规则与负面词库 | Skill 入口 `~/.codex/skills/seedance2-prompt-skill/SKILL.md` 主写法（2026-12-07 起；原 ref 48 二十段模板已退役归档，英文原文见[ANERNEQ原文](sources/originals/ANERNEQ_SKILL_v6_EN.md)；风格标签鼓励使用，不设字数限制） |
 | 台词符号与标点语气、情境驱动表演、电影术语下指令、同轴正反打、一镜到底、动作小抄、拉片反推与重生成对照（2026-10-28 候选方法，带货与短剧两条主线） | [导演方法总览](../replication-library/directing-methods.md) |
 | 广告复杂调度、多参考裁决、舞蹈、商品叙事与跨线剪辑 | [两份完整Skill、24条案例与图片档案](commercial-direction/README.md)；现有视频ref51按职责调用，图片仍走原入口 |
 | 写作或维护本项目电影方法/Skill、去重与积累资料 | [写法与知识维护](skill-writing.md) |

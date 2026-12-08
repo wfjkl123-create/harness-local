@@ -6,7 +6,7 @@
 
 | 文件夹 | 管什么 |
 |---|---|
-| `skills/seedance2-prompt-skill/` | **视频提示词**（主体）。包括统一主写法和石狮子标准范例（ref 49）、表演补遗（ref 50）、专项模块触发表（ref 51）、二十段式模板（ref 48）、你的偏好与底线（ref 00），以及 Seedance 2.0/2.5 写法、分镜、连续性、去 AI 感。 |
+| `skills/seedance2-prompt-skill/` | **视频提示词**（主体）。入口 SKILL.md 是主写法（含你的偏好与底线、镜头密度、写完自查）；`genres/` 按题材的卡片（带标准范例），`models/` 按模型的卡片，`references/` 是资料库（先看 `references/INDEX.md`）。 |
 | `skills/harness-image-prompt/` | **图片和资产提示词**的规则：Harness 的资产提示词合同（P13）和人物、场景、道具、站位图模板。 |
 | `skills/gpt-image-2-style-library/` | 图片提示词的**模板与风格库**（第三方开源，MIT 许可），上面那个图片 Skill 会调用它。 |
 | `skills/seedance-tvc-director/` 等 9 个 | **已安装的广告和视频专项 skill**：TVC 导演（两个）、广告素材准备、千川素材研究、电商详情页、原片特效、返工简报、分镜排序、机位选择。视频 skill 的触发表（ref 51）遇到对应场景会主动调用它们。 |

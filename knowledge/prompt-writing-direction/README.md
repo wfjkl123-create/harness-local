@@ -37,12 +37,11 @@
 
 1. 本文件。
 2. 当前项目的 `创作笔记.md`（没有就新建）。
-3. `~/.codex/skills/seedance2-prompt-skill/references/00_使用者偏好与项目底线.md`
-4. `~/.codex/skills/seedance2-prompt-skill/references/49_统一主写法_骨架对白与镜头.md`
-5. `~/.codex/skills/seedance2-prompt-skill/references/cinematic-playbook/full-skills/higgsfield-acting-skill/METHOD.md`
-6. 范例库里一条最接近的范例。
+3. `~/.codex/skills/seedance2-prompt-skill/SKILL.md`（2026-12-07 起是约 170 行的主写法，已合并原 ref 00 和 ref 49，要完整读）。
+4. SKILL.md 第 7 节指到的一张题材卡（例如 `genres/dialogue-drama.md`、`genres/explainer.md`），每张卡带标准范例。
+5. 范例库里一条最接近的范例。
 
-其他 Skill 文件只在碰到具体问题时定向搜索，例如 2.5 参数、打斗或特殊运镜。不要整读 `SKILL.md`。上下文被压缩后，重读 1 和 2。
+其他 Skill 文件只在卡片指名或碰到具体问题时定向搜索，例如 2.5 参数、打斗或特殊运镜。上下文被压缩后，重读 1、2 和 3。
 
 ## 第一步：拆对标
 

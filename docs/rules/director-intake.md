@@ -57,7 +57,7 @@
 | 同上 | 美颜过度、油光、脸发亮 | [人物真实感](../../knowledge/original-story/character-realism.md)"布光、颜色与材料分开写" |
 | 同上 | 人和背景不融，像贴上去 | [13 号卡](../../knowledge/replication-library/workflows/13-frame-lock-rewrite-and-preproduction.md)第 3–4 节（不继承清单、融合段）；分层真实感卡 D 节（素材光不带进视频）；[保留空间的重打光](../../knowledge/image-methods/scene-coverage-and-local-edit.md)第 6 节 |
 | 同上 | 房间像样板间、像 CG | [生活化场景](../../knowledge/original-story/scene-realism.md)；分层真实感卡 E 节七段式空场景 |
-| 同上 / AI 味 | 画面太"完美"、广告腔、形容词堆砌 | `~/.codex/skills/seedance2-prompt-skill/references/48_ANERNEQ二十段式模板与去AI规则.md`；[写实摄影写法](../../knowledge/image-methods/realistic-photography.md)；[14 号卡](../../knowledge/replication-library/workflows/14-super-i-ad-shorts-2026-11.md)第一部分第 2 条（抽象词改物理描述） |
+| 同上 / AI 味 | 画面太"完美"、广告腔、形容词堆砌 | `~/.codex/skills/seedance2-prompt-skill/SKILL.md` 第 4.7、6 节（正向写法与写完自查；原 ref 48 已于 2026-12-07 退役归档）；[写实摄影写法](../../knowledge/image-methods/realistic-photography.md)；[14 号卡](../../knowledge/replication-library/workflows/14-super-i-ad-shorts-2026-11.md)第一部分第 2 条（抽象词改物理描述） |
 | 活人感 | 表情假、眼神空、笑得僵 | 表演任务（`~/.codex/skills/seedance2-prompt-skill/references/cinematic-playbook/full-skills/higgsfield-acting-skill/`）；ref 50 坏表演图鉴；[用户校准案例](../../knowledge/cinematic-playbook/user-calibration.md) |
 | 活人感 | 动作像机器人、没重量 | 13 号卡第二部分"物理段""动物动作组合"；自己拍一段动作当参考 |
 | 不像同一个人 / 穿帮 | 脸、头发、背景在段间变 | [生产经验](production-lessons.md)第 1 条接龙；四格人物板（默认设置）；[14 号卡](../../knowledge/replication-library/workflows/14-super-i-ad-shorts-2026-11.md)第七部分（剧情状态做成图、文字只做索引、场景坐标物） |
