@@ -171,7 +171,7 @@ export function performanceFindings(prompt, facts) {
 /** Keyframes (or any stills) against the first one of the same camera setup. */
 export function judgeKeyframes(rows, t = SHOT_THRESHOLDS) {
   const judged = rows.map(r => {
-    if (!measured(r)) return { ...r, ok: false, problem: '背景配不上（特征点太少，多半整个房间都重画了）' };
+    if (!measured(r)) return { ...r, ok: false, unmeasured: true, problem: '背景配不上（特征点太少，多半整个房间都重画了）' };
     const scale = Math.abs(r.scale - 1); const s = shift(r);
     const problems = [];
     if (scale > t.keyframeScale) problems.push(`背景${r.scale > 1 ? '缩小' : '放大'} ${round2(scale * 100)}%`);

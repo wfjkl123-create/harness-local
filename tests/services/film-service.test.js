@@ -6,7 +6,7 @@ import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { ffmpegAvailable } from '../../src/adapters/ffmpeg-media.js';
-import { filmStart, filmShow, filmAdopt, filmReview, filmBudget, filmAutopilot, filmApprove, filmSubmit, filmReconcile, filmFetch, filmSplice, filmCheck, filmCard, filmClip, filmListen, filmWords, filmVerdict, filmStatus, filmStats, filmAsset, libtvCli } from '../../src/services/film-service.js';
+import { filmStart, filmShow, filmAdopt, filmReview, filmBudget, filmAutopilot, filmApprove, filmSubmit, filmReconcile, filmFetch, filmSplice, filmCheck, filmCard, filmClip, filmListen, filmWords, filmShots, filmVerdict, filmStatus, filmStats, filmAsset, filmBgUserPass, keyframeGateFinding, libtvCli } from '../../src/services/film-service.js';
 import { cardTemplate } from '../../src/domain/film-card.js';
 import { runFilm } from '../../src/commands/film.js';
 
@@ -922,5 +922,57 @@ test('镜头地图门: A-kind show blocks without a shot map, then checks cuts, 
     const good = await filmShow(root, { segment: 'S1' }, libtv);
     assert.equal(good.preflight.pass, true, JSON.stringify(good.preflight.findings));
     assert.ok(good.preflight.findings.some(f => f.code === 'keyframes_unchecked'), 'keyframes not measured yet only warns');
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('film shots re-run on another source measures the new source, not the previous clip (2026-11-30)', async () => {
+  const { dir, root } = await project();
+  try {
+    await filmStart(root, { title: 't', kind: 'A' });
+    const a = join(dir, 'a.mp4'); const b = join(dir, 'b.mp4');
+    await writeFile(a, 'A'); await writeFile(b, 'B');
+    const transcript = join(dir, 't.json'); await writeFile(transcript, JSON.stringify({ segments: [] }));
+    const cutFrom = [];
+    // like ffmpeg -n: never overwrites an existing clip
+    const media = {
+      cutClip: async (src, out) => { if (!existsSync(out)) await writeFile(out, await readFile(src)); cutFrom.push(String(await readFile(out))); },
+      probeVideo: async () => ({ width: 160, height: 284, fps: 10, duration: 4 }),
+      decodeFrames: async () => ({ frames: [] })
+    };
+    const runner = async (cmd, args) => ({ code: 0, stdout: JSON.stringify({ start: Number(args[args.indexOf('--start') + 1]), end: Number(args[args.indexOf('--end') + 1]), samples: [], cutPairs: [] }), stderr: '' });
+    const deps = { runner, transcriber: { python: 'python3', script: 'x' }, media };
+    await filmShots(root, { source: a, segments: 'S1:0-4', transcript }, deps);
+    await filmShots(root, { source: b, segments: 'S1:0-4', transcript }, deps);
+    assert.deepEqual(cutFrom, ['A', 'B'], 'the second run cuts the new source');
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('a close-up whose room cannot be measured passes only on the user\'s own words; a measured mismatch never does (2026-12-04)', async () => {
+  const { dir, root } = await project();
+  try {
+    await filmStart(root, { title: 't', kind: 'A' });
+    await mkdir(join(root, 'kf'), { recursive: true });
+    await writeFile(join(root, 'kf/plate.png'), 'plate'); await writeFile(join(root, 'kf/close.png'), 'close');
+    const { createHash } = await import('node:crypto');
+    const sha = s => createHash('sha256').update(s).digest('hex');
+    const ledgerFile = join(root, 'film/ledger.json');
+    const setKf = async rows => {
+      const l = JSON.parse(await readFile(ledgerFile, 'utf8'));
+      l.keyframes = { R3: { decision: 'fail', base: 'kf/plate.png', rows, files: [{ file: 'kf/plate.png', sha256: sha('plate') }, { file: 'kf/close.png', sha256: sha('close') }] } };
+      await writeFile(ledgerFile, JSON.stringify(l));
+    };
+    await assert.rejects(filmBgUserPass(root, { segment: 'R3', statement: '' }), /原话/);
+    await setKf([{ name: 'kf/close.png', ok: false, problem: '背景偏移 9% 画宽' }]);
+    await assert.rejects(filmBgUserPass(root, { segment: 'R3', statement: '我看图放行' }), /不能人工放行/);
+    await setKf([{ name: 'kf/close.png', ok: false, unmeasured: true, problem: '背景配不上（特征点太少）' }]);
+    assert.equal(keyframeGateFinding('R3', JSON.parse(await readFile(ledgerFile, 'utf8')).keyframes.R3).level, 'BLOCK');
+    await writeFile(join(root, 'kf/close.png'), 'redrawn');
+    await assert.rejects(filmBgUserPass(root, { segment: 'R3', statement: '我看图放行' }), /改过/);
+    await writeFile(join(root, 'kf/close.png'), 'close');
+    const ok = await filmBgUserPass(root, { segment: 'R3', statement: '保持近景，我看图放行' });
+    assert.equal(ok.statement, '保持近景，我看图放行');
+    const f = keyframeGateFinding('R3', JSON.parse(await readFile(ledgerFile, 'utf8')).keyframes.R3);
+    assert.equal(f.level, 'WARN');
+    assert.match(f.message, /保持近景，我看图放行/);
   } finally { await rm(dir, { recursive: true, force: true }); }
 });

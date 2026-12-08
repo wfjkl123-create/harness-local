@@ -83,6 +83,7 @@ test('keyframes whose room was regenerated wider fail; same plate passes', () =>
   assert.equal(judged.decision, 'fail');
   assert.deepEqual(judged.rows.map(r => r.ok), [true, false, false]);
   assert.match(judged.rows[1].problem, /缩小 18%|放大|偏移/);
+  assert.deepEqual(judged.rows.map(r => Boolean(r.unmeasured)), [false, false, true], 'only a row with no measurement is marked unmeasured');
 });
 
 test('output background must move the way the source does', () => {

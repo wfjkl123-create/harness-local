@@ -1,4 +1,4 @@
-import { appendFile, copyFile, mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
+import { appendFile, copyFile, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { readJson, writeJsonAtomic } from '../storage/json-store.js';
@@ -135,8 +135,38 @@ async function shotGateFindings(root, ledger, key, prompt) {
   const findings = [...shotPromptFindings(prompt, facts), ...performanceFindings(prompt, facts)];
   const kf = ledger.keyframes?.[key];
   if (!kf) findings.push({ level: 'WARN', code: 'keyframes_unchecked', message: `${key} 的关键帧还没量背景：film bg --segment ${key} --images <同机位关键帧，第一张是底图> …` });
-  else if (kf.decision !== 'pass') findings.push({ level: 'BLOCK', code: 'keyframes_bg_fail', message: `${key} 的关键帧背景对不上（${kf.rows.filter(r => !r.ok).map(r => `${r.name}：${r.problem}`).join('；')}）：在第一张关键帧上只改人物姿势重做，再 film bg` });
+  else if (kf.decision !== 'pass') findings.push(keyframeGateFinding(key, kf));
   return findings;
+}
+
+/**
+ * 关键帧背景没过时的拦截。用户看图放行（film bg --user-pass）只对“量不出来”的近景生效：
+ * 量出来缩放/位移超标的照样拦；放行记着用户原话，图一改（重跑 film bg）就作废。
+ */
+export function keyframeGateFinding(key, kf) {
+  if (kf.userPass) return { level: 'WARN', code: 'keyframes_user_pass', message: `${key} 的关键帧背景系统量不出来（近景露出房间太少），用户看图放行：“${kf.userPass.statement}”` };
+  return { level: 'BLOCK', code: 'keyframes_bg_fail', message: `${key} 的关键帧背景对不上（${kf.rows.filter(r => !r.ok).map(r => `${r.name}：${r.problem}`).join('；')}）：在第一张关键帧上只改人物姿势重做，再 film bg；若只是近景量不出来，给用户看图，用户明说放行再 film bg --user-pass --statement "<原话>"` };
+}
+
+/** 用户看图放行：只限上一次 film bg 的失败全是“特征点太少、量不出来”，且图没改过。 */
+export async function filmBgUserPass(root, { segment, statement }) {
+  const key = assertSegmentKey(segment);
+  if (!statement?.trim()) throw new Error('--statement 必填：写用户放行的原话');
+  return withProjectLock(root, async () => {
+    const ledger = await loadLedger(root);
+    const kf = ledger.keyframes?.[key];
+    if (!kf) throw new Error(`${key} 还没量过关键帧背景：先 film bg --segment ${key} --images <底图> <关键帧>`);
+    if (kf.decision === 'pass') throw new Error(`${key} 关键帧背景已经通过，不需要放行`);
+    const bad = kf.rows.filter(r => !r.ok);
+    if (!bad.every(r => r.unmeasured)) throw new Error(`${key} 有量出来就对不上的关键帧（${bad.filter(r => !r.unmeasured).map(r => `${r.name}：${r.problem}`).join('；')}），不能人工放行，要重做`);
+    for (const f of kf.files ?? []) {
+      if (!existsSync(join(root, f.file)) || await sha256File(join(root, f.file)) !== f.sha256) throw new Error(`${f.file} 在量背景之后改过：重跑 film bg 再放行`);
+    }
+    kf.userPass = { statement: statement.trim(), at: now() };
+    await save(root, ledger);
+    await log(root, { event: 'bg_keyframes_user_pass', segment: key, statement: kf.userPass.statement });
+    return { kind: 'film_bg_user_pass', segment: key, statement: kf.userPass.statement, files: (kf.files ?? []).map(f => f.file), next: `film show --segment ${key}` };
+  });
 }
 
 
@@ -999,6 +1029,9 @@ export async function filmShots(root, { source, sourceStart = 0, sourceEnd, segm
   const dir = join(root, 'film', 'shots');
   await mkdir(dir, { recursive: true });
   const clip = join(dir, 'source-range.mp4');
+  // cutClip never overwrites (ffmpeg -n): drop the previous run's clip, or a re-run on another
+  // source silently re-measures the old one (2026-11-30 返修-1130: cuts stayed those of the old film).
+  await rm(clip, { force: true });
   await media.cutClip(src, clip, { start: sourceStart, end: sourceEnd });
   const info = await media.probeVideo(clip);
   const width = 160; const height = Math.max(2, Math.round(info.height * width / info.width / 2) * 2);
