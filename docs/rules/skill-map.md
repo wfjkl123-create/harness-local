@@ -1,6 +1,6 @@
 # Skill 分工表：做什么事用哪个
 
-来源：用户 2026-11-17：“合并相近的 skill，写清各自什么时候用”。本表只管**选哪个 Skill**；默认值看 [一页需求表“默认设置”](quick-intake.md)，立项怎么问看 [导演式立项](director-intake.md)，付费授权不因选了哪个 Skill 而变化。
+来源：用户 2026-11-17：“合并相近的 skill，写清各自什么时候用”。本表只管**选哪个 Skill**；默认值看 [一页需求表“默认设置”](quick-intake.md)，立项怎么问看 [导演式立项](director-intake.md)，付费授权不因选了哪个 Skill 而变化。各 Skill 的做法背后共用一套原理，见 [和视频模型沟通的底层原理](../../knowledge/model-communication-principles.md)。
 
 ## 1. 按要做的事选
 
@@ -31,6 +31,8 @@
 | `shot-sequencing` | 并入 `cinematography` 第二部分 | 同一来源的两半：一个定单镜，一个定怎么接 |
 | `ai-video-qa-rework-brief` | 并入 `libtv-review-and-rewrite` 的 `references/feedback-to-rework-brief.md`（原文保留） | 两者都是“看成片 → 问题 → 原因 → 修法 → 新提示词”；原文自己就写“在 Harness 先按 libtv-review-and-rewrite” |
 | `tvc-director` | 并入 `seedance-tvc-director`（2026-11-17 早些时候） | 同题 |
+| `happywan-pe`（HappyWan 官方，2026-12-07 接入） | 原文存 `seedance2-prompt/references/external-skills/happywan-pe/SOURCE.md`，由 ref 54 路由；模型是 HappyWan 时自动读，不用输入 `/happywan-pe` | 单独安装会成为第二个提示词入口；官方写法覆盖我们的通用格式，Harness 底线和提交包不变；更新方法见 ref 54 §6；官方《模型使用指南》精读存同目录 `官方使用指南精读.md` |
+| `happywan-clay-render`（HappyWan 官方白模预演，2026-12-07 接入） | 原文存 `seedance2-prompt/references/external-skills/happywan-clay-render/SOURCE.md`，由 ref 54 §5 路由 | 只在要做白模、或运镜和站位用文字和图控不住时用；它出白模视频，提示词仍由 `seedance2-prompt` 写 |
 
 备份：`~/skill-backups/2026-11-17-merge-similar/`（本次）、`~/skill-backups/2026-11-17-tvc-director-merge/`。`libtv-review-and-rewrite` 原在仓库 `.agents/skills/`，Claude 看不到；现已在 `~/.claude/skills/` 建链接。
 

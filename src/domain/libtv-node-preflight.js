@@ -28,12 +28,26 @@ export const MODEL_MAX_DURATION_SEC = Object.freeze([
   { pattern: /seedance\s*2\.5|star-video2\.5/i, maxSec: 20 },
   { pattern: /\bwan\s*3\.0|wanx3\.0/i, maxSec: 20 },
   { pattern: /\bmagi-?\s*2\b/i, maxSec: 20 },
+  // HappyWan / HappyWan-Prime: `libtv model happywan` schema checked 2026-12-07, duration 2–45 s,
+  // mixed2video reference videos 2–45 s each (45 s total); same 20 s user cap (用户 2026-12-07“按20秒切”).
+  { pattern: /happy\s*wan/i, maxSec: 20 },
   { pattern: /seedance\s*2\.0|star-?video\s*2(?!\.5)|star-video2(?!\.5)/i, maxSec: 15 }
 ]);
 
 export function maxOutputDurationFor(model) {
   const name = String(model ?? '');
   return MODEL_MAX_DURATION_SEC.find(({ pattern }) => pattern.test(name))?.maxSec ?? PLATFORM_LIMITS.mixedMaxDurationSec;
+}
+
+// Reference-video ceiling in mixed2video. Only models whose schema allows longer references are
+// listed; the rest keep 15 s. HappyWan's reference may match the 20 s output it is edited into.
+const MIXED_REFERENCE_VIDEO_MAX_SEC = Object.freeze([
+  { pattern: /happy\s*wan/i, maxSec: 20 }
+]);
+
+export function maxMixedReferenceVideoFor(model) {
+  const name = String(model ?? '');
+  return MIXED_REFERENCE_VIDEO_MAX_SEC.find(({ pattern }) => pattern.test(name))?.maxSec ?? PLATFORM_LIMITS.mixedReferenceVideoMaxSec;
 }
 
 // A hit is negated when its clause (text since the last ，。；！？、 or newline) contains a negation word.
@@ -124,7 +138,7 @@ export function preflightLibTvNode(readback) {
   }
   for (const video of videos) {
     const ref = `${video.nodeId ?? '?'} ${video.label ?? ''}`.trim();
-    const limit = mode === 'videoEdit2video' ? PLATFORM_LIMITS.videoEditMaxDurationSec : PLATFORM_LIMITS.mixedReferenceVideoMaxSec;
+    const limit = mode === 'videoEdit2video' ? PLATFORM_LIMITS.videoEditMaxDurationSec : maxMixedReferenceVideoFor(params.model);
     if (typeof video.durationSec === 'number' && video.durationSec > limit) add('BLOCK', 'video_duration', `video ${video.durationSec}s > ${limit}s for ${mode || 'this mode'}`, ref);
     if (!looksDerived(video.label)) {
       add('WARN', 'real_person_source', 'looks like raw real-person footage: Seedance compliance often blocks it (needs character-library registration). Have a depth or keyframe route ready', ref);

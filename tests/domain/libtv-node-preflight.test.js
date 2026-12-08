@@ -86,6 +86,14 @@ test('reference videos in mixed mode stay capped at 15 s regardless of output le
   assert.ok(codes(report).includes('video_duration'));
 });
 
+test('HappyWan: 20 s output cap and 20 s mixed reference video (schema 2–45 s, user cap 20 s)', () => {
+  const at = (duration, refSec) => preflightLibTvNode(node({ model: 'HappyWan', settings: { duration, resolution: '480P', enableSound: 'on' }, videoList: [{ nodeId: 'v-1', label: '原片-S1', durationSec: refSec }] }));
+  assert.ok(!codes(at(20, 19.98)).includes('duration'));
+  assert.ok(!codes(at(20, 19.98)).includes('video_duration'));
+  assert.ok(codes(at(21, 19)).includes('duration'));
+  assert.ok(codes(at(20, 21)).includes('video_duration'));
+});
+
 test('duration and reference-count limits', () => {
   assert.ok(codes(preflightLibTvNode(node({ model: 'Seedance 2.0 VIP', settings: { duration: 16, resolution: '480p', enableSound: 'on' } }))).includes('duration'));
   const many = Array.from({ length: 10 }, (_, i) => ({ nodeId: `i-${i}`, width: 900, height: 1600 }));
