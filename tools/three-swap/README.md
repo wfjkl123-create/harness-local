@@ -1,6 +1,6 @@
 # three-swap：原片三换批处理工具
 
-把 1209 批（8 条内衣换款口播，HappyWan）实际用过的脚本整理成通用版，换人、换产品、换背景的 A 类片都能用。规则仍以 `docs/rules/quick-intake.md` 默认设置、`docs/rules/production-lessons.md`（先读第 36 条，再读 50、51 条）和根目录 `CLAUDE.md` 的付费授权底线为准；脚本只把做法固定下来，不放宽授权。
+把 1209 批（8 条内衣换款口播，HappyWan）实际用过的脚本整理成通用版，换人、换产品、换背景的 A 类片都能用。规则仍以 `docs/rules/quick-intake.md` 默认设置、`docs/rules/production-lessons.md`和[复刻清单](../../docs/rules/lessons/replication.md)和根目录 `CLAUDE.md` 的付费授权底线为准；脚本只把做法固定下来，不放宽授权。
 
 所有 `.sh` 在 Git Bash 里跑，第一个参数 `<项目>` 可以是项目目录路径或 `projects/` 下的目录名；设了 `BATCH=<批次目录>` 时，也可以写批次 `projects.txt` 里的编号（每行 `<编号> <项目目录名>`）。
 

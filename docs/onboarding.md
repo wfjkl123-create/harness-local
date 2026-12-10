@@ -82,6 +82,6 @@ npm run verify
 ## 以后怎么保持一致
 
 - 每天开工前 `git pull`。
-- 用户（你们主管）的新纠正、新经验，写进 `docs/rules/production-lessons.md`、`docs/rules/quick-intake.md` 默认设置或 `docs/rules/working-preferences.md`，提交推送；不要只写进自己的 Claude 记忆，那里别人看不到。
+- 用户（你们主管）的新纠正、新经验，写进 `docs/rules/production-lessons.md` 或 `docs/rules/lessons/` 里对应的那一页（改那句话，不在末尾追加）、`docs/rules/quick-intake.md` 默认设置或 `docs/rules/working-preferences.md`，提交推送；不要只写进自己的 Claude 记忆，那里别人看不到。
 - 改 Skill、规则、代码都走 Git；同时改同一个文件时先拉再改。
 - 付费授权、审核门这些底线见根目录 `CLAUDE.md`，两边一样。

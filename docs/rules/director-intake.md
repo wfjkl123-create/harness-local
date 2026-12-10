@@ -60,10 +60,10 @@
 | 同上 / AI 味 | 画面太"完美"、广告腔、形容词堆砌 | `~/.codex/skills/seedance2-prompt-skill/SKILL.md` 第 4.7、6 节（正向写法与写完自查；原 ref 48 已于 2026-12-07 退役归档）；[写实摄影写法](../../knowledge/image-methods/realistic-photography.md)；[14 号卡](../../knowledge/replication-library/workflows/14-super-i-ad-shorts-2026-11.md)第一部分第 2 条（抽象词改物理描述） |
 | 活人感 | 表情假、眼神空、笑得僵 | 表演任务（`~/.codex/skills/seedance2-prompt-skill/references/cinematic-playbook/full-skills/higgsfield-acting-skill/`）；ref 50 坏表演图鉴；[用户校准案例](../../knowledge/cinematic-playbook/user-calibration.md) |
 | 活人感 | 动作像机器人、没重量 | 13 号卡第二部分"物理段""动物动作组合"；自己拍一段动作当参考 |
-| 不像同一个人 / 穿帮 | 脸、头发、背景在段间变 | [生产经验](production-lessons.md)第 1 条接龙；四格人物板（默认设置）；[14 号卡](../../knowledge/replication-library/workflows/14-super-i-ad-shorts-2026-11.md)第七部分（剧情状态做成图、文字只做索引、场景坐标物） |
+| 不像同一个人 / 穿帮 | 脸、头发、背景在段间变 | [复刻清单](lessons/replication.md)第 3 节（首帧重画、同机位一张底图）；四格人物板（默认设置）；[14 号卡](../../knowledge/replication-library/workflows/14-super-i-ad-shorts-2026-11.md)第七部分（剧情状态做成图、文字只做索引、场景坐标物） |
 | 同上 | 原片的人脸残留 | 13 号卡第 7 节先去身份再换人 |
-| 口型、声音不对 | 声音被重新合成、对不上嘴 | 生产经验第 2 条（Wan 3.0 Prime + 深度视频 + 原声 mp3） |
-| 动作走样 | 和原片动作不一样 | 生产经验第 2 条（提示词不重述原片动作）；13 号卡第 1 节帧锁 |
+| 口型、声音不对 | 声音被重新合成、对不上嘴 | [复刻清单](lessons/replication.md)第 4 节（原声主权句）、第 6 节（台词比对） |
+| 动作走样 | 和原片动作不一样 | [复刻清单](lessons/replication.md)第 2、4 节（绑了原片就不重述动作）；13 号卡第 1 节帧锁 |
 | 身体扭曲 | 扭头、手指数不对、多出人 | 生产经验第 7 条生成前自查 |
 | 产品不对 | 像塑料、形状变了、贴纸感 | [A 类配方](recipe-a-keyframe-swap.md)已知坑（在图上就改）；[10 号卡](../../knowledge/replication-library/workflows/10-source-video-edit-method.md)目标帧 |
 | 高级 / 电影感 | 色调、光、镜头没设计 | 写实摄影写法的摄影风格卡；`cinematography` skill；电影外观见[电影方法工具](../../knowledge/cinematic-playbook/README.md) |
@@ -76,7 +76,7 @@
 
 > **我的理解**：一句话——给谁看、记住什么、靠什么画面兑现。
 > **我会这样做**：类别、做法、模型（按默认设置）。
-> **用到的规则和方法**（路由回执）：例如"A 类配方第 1 步 + 生产经验第 2 条 + `seedance2-prompt` ref 49"。我选错了你一眼能纠正。
+> **用到的规则和方法**（路由回执）：例如"A 类配方第 1 步 + 复刻清单第 2 节 + `seedance2-prompt` ref 49"。我选错了你一眼能纠正。
 > **规模与花费**：几段、每段几次、视频生成总次数上限、超分几次。能查到单价时给积分估算，查不到就只报次数，不编数字。
 > **最可能花冤枉钱的地方**：1–3 条，每条写"先用什么便宜的方式验证"（例：先出效果图板 / 一张关键帧 / 黑白分镜，你点头才生成视频）。
 > **先给你看什么**：花视频钱之前，你会先看到的图或板。
