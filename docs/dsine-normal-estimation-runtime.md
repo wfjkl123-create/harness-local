@@ -57,7 +57,7 @@
 在 Harness 根目录执行：
 
 ```bash
-HARNESS_ROOT="/Volumes/WD_BLACK/AI学习文件/提升词-harness"
+HARNESS_ROOT="$(git rev-parse --show-toplevel)"
 DSINE_RUNTIME="$HARNESS_ROOT/tools/vendor/dsine-runtime"
 JOBS_JSON="/absolute/path/normal-jobs.json"
 

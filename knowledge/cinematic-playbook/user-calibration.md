@@ -12,7 +12,7 @@
 
 ### 重点正例：玄关“没问题”，原速8–9秒
 
-[实际原速片段](/Volumes/WD_BLACK/AI学习文件/提升词-harness/outputs/mom-power-skill-fullread-20261023/segment-004-seedance25/generated-s04-once/review/fourth-segment-25.mp4) · [实际生成提示词](/Volumes/WD_BLACK/AI学习文件/提升词-harness/outputs/mom-power-skill-fullread-20261023/segment-004-seedance25/execution-prompt.txt)。本段为2026-10-23生成的Seedance 2.5、12.064秒原片。
+实际原速片段（外接盘存档，仓库里没有：`/Volumes/WD_BLACK/AI学习文件/提升词-harness/outputs/mom-power-skill-fullread-20261023/segment-004-seedance25/generated-s04-once/review/fourth-segment-25.mp4`） · 实际生成提示词（外接盘存档，仓库里没有：`/Volumes/WD_BLACK/AI学习文件/提升词-harness/outputs/mom-power-skill-fullread-20261023/segment-004-seedance25/execution-prompt.txt`）。本段为2026-10-23生成的Seedance 2.5、12.064秒原片。
 
 用户明确认可：8–9秒说“没问题”时，眨眼、语气、声音、语调及整体动作共同传达了听到丈夫嫌弃后的无奈或受挫。第一段总体评价“还行”。
 
@@ -20,7 +20,7 @@
 
 ### 辅助正例：全家福
 
-[实际原速片段](/Volumes/WD_BLACK/AI学习文件/提升词-harness/outputs/mom-power-skill-fullread-20261023/segment-003-v2-over-shoulder/generated-s03-v2-once/review/third-segment-over-shoulder-25.mp4)。用户评价第三段“还行”，没有指定认可的秒点和细节，使用时保留这个范围。第二段未获评价，不补写为差评。
+实际原速片段（外接盘存档，仓库里没有：`/Volumes/WD_BLACK/AI学习文件/提升词-harness/outputs/mom-power-skill-fullread-20261023/segment-003-v2-over-shoulder/generated-s03-v2-once/review/third-segment-over-shoulder-25.mp4`）。用户评价第三段“还行”，没有指定认可的秒点和细节，使用时保留这个范围。第二段未获评价，不补写为差评。
 
 ### 明确负例：石狮子开口，人物机械完成动作
 
@@ -40,4 +40,4 @@
 
 这些是用户对具体表演的评价，足以用作审美校准；不扩张为整片空间、产品、连续性或业务验收。助手本轮没有完成上述原片的完整原速有声听审，不把用户评价伪装成助手的完整听审结果。
 
-片段作为分析案例保留；用来分析不自动授权上传为生成输入、复制声线或创建付费任务。完整取证、用户原话和未解决项见[本轮记录](/Volumes/WD_BLACK/AI学习文件/提升词-harness/outputs/cinematic-playbook-study-20261025/skill-use-calibration-20261026/calibration.md)。
+片段作为分析案例保留；用来分析不自动授权上传为生成输入、复制声线或创建付费任务。完整取证、用户原话和未解决项见本轮记录（外接盘存档，仓库里没有：`/Volumes/WD_BLACK/AI学习文件/提升词-harness/outputs/cinematic-playbook-study-20261025/skill-use-calibration-20261026/calibration.md`）。

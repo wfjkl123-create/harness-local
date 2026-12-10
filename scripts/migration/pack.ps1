@@ -12,7 +12,7 @@ param(
   [string]$RepoDir = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path,
   [string]$OutRoot = 'D:\harness-迁移包',
   [switch]$SkipData,          # 不打项目数据（projects/outputs/交付打包/拖拽收件箱），只打环境
-  [string]$InboxDir = (Join-Path $env:LOCALAPPDATA 'Temp\vmware-wangfan\VMwareDnD')
+  [string]$InboxDir = (Join-Path $env:LOCALAPPDATA "Temp\vmware-$env:USERNAME\VMwareDnD")
 )
 $ErrorActionPreference = 'Stop'
 $HomeDir = $env:USERPROFILE

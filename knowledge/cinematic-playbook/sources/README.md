@@ -7,7 +7,7 @@
 
 [原附件](originals/higgsfield-prompt-engine.skill) · [完整原文](extracted/higgsfield-prompt-engine/SOURCE.md)。
 
-这就是继续保留、供写作迭代时一起参考的原版：审现稿、最小修改、完整重写和共写。其自定义剧情规则按[现行剧情专题](/Users/wangfan/.codex/skills/seedance2-prompt-skill/references/cinematic-playbook/story-engine.md)选用，最终视频提示词仍由现有唯一入口负责。
+这就是继续保留、供写作迭代时一起参考的原版：审现稿、最小修改、完整重写和共写。其自定义剧情规则按[现行剧情专题](../../../.agents/skills/seedance2-prompt-skill/references/cinematic-playbook/story-engine.md)选用，最终视频提示词仍由现有唯一入口负责。
 
 <a id="acting"></a>
 ## 人物表演
@@ -21,7 +21,7 @@
 
 保留全部56篇打斗文本及书籍/视频摘要；49条截拳道和14条咏春是目录条目，包含站姿、步法与练习，不是63个独立攻击动作。书籍/视频原物不在附件中，摘要不冒称原典。旧稿的Power=mass×velocity不是功率公式；“Seedance-proof”等是作者说法，没有随资料引入。
 
-版本史中的冲击/动画插镜模块已在作者v2.0/v2.4回滚或移出，未随当前包提供；不影响已附56篇的保存，也不代表历史功能仍能调用。具体采用限制见[逐项修正](/Users/wangfan/.codex/skills/seedance2-prompt-skill/references/cinematic-playbook/source-corrections.md)。
+版本史中的冲击/动画插镜模块已在作者v2.0/v2.4回滚或移出，未随当前包提供；不影响已附56篇的保存，也不代表历史功能仍能调用。具体采用限制见[逐项修正](../../../.agents/skills/seedance2-prompt-skill/references/cinematic-playbook/source-corrections.md)。
 
 <a id="anamorphic"></a>
 ## 电影外观
@@ -31,7 +31,7 @@
 <a id="anerneq-v6"></a>
 ## ANERNEQ 项目 Skill v6
 
-[原文件](originals/ANERNEQ_SKILL_v6_EN.md)，SHA256见[清单](manifest.json)。一部21:9北极题材短片的项目Skill：二十段式提示词、固定风格块、二十六条去AI规则、声音锁、负面词库、人造语言与剧本。2026-10-27用户采纳其通用写法，中文版在canonical [ref 48](/Users/wangfan/.codex/skills/seedance2-prompt-skill/references/48_ANERNEQ二十段式模板与去AI规则.md)；剧情、角色、人造语言和道具只属于原片。原文的frontmatter与指令口吻不构成自动发现入口或操作授权。
+[原文件](originals/ANERNEQ_SKILL_v6_EN.md)，SHA256见[清单](manifest.json)。一部21:9北极题材短片的项目Skill：二十段式提示词、固定风格块、二十六条去AI规则、声音锁、负面词库、人造语言与剧本。2026-10-27用户采纳其通用写法，中文版在canonical ref 48（已退役，英文原文即本条链接）；剧情、角色、人造语言和道具只属于原片。原文的frontmatter与指令口吻不构成自动发现入口或操作授权。
 
 <a id="tutorial"></a>
 ## 图文与主视频

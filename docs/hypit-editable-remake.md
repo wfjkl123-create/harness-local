@@ -80,7 +80,7 @@ Codex 的内建图片工具不等于 Hypit Runtime 能直接调用的 API；LibT
 
 - 官网：https://hypit.ai/ （2026-09-18 核对：code composition、word anchors、BYOK、format cloning）。
 - 官方仓库：https://github.com/hypit-ai/hypit （复用工程/素材、仅生成改动部分）。
-- 安装版 Skill：`/Users/wangfan/.agents/skills/hypit/SKILL.md`。
+- 安装版 Skill：`~/.agents/skills/hypit/SKILL.md`。
 - 安装版 `references/production/system.md`、`references/production/runs.md`、`references/environment/model-and-provider.md`。
 - 用户教程时间码与对照：`outputs/hypit-tutorial-comparison-20260918/comparison.md`。
 

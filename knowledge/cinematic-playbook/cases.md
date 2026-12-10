@@ -88,8 +88,8 @@
 
 ## 研究记录与边界
 
-主视频原件在[来源档案](sources/README.md#tutorial)。此前逐项研究、全时长机器转写、采样图、36个重做链接和冲突记录仍完整留在[研究目录](/Volumes/WD_BLACK/AI学习文件/提升词-harness/outputs/cinematic-playbook-study-20261025/完整拆解讲义.md)。原始附件见[SHA清单](sources/manifest.json)，媒体字节见[媒体清单](sources/media-manifest.json)。
+主视频原件在[来源档案](sources/README.md#tutorial)。此前逐项研究、全时长机器转写、采样图、36个重做链接和冲突记录仍完整留在研究目录（外接盘存档，仓库里没有：`/Volumes/WD_BLACK/AI学习文件/提升词-harness/outputs/cinematic-playbook-study-20261025/完整拆解讲义.md`）。原始附件见[SHA清单](sources/manifest.json)，媒体字节见[媒体清单](sources/media-manifest.json)。
 
 主视频逐字人工听校与连续正常速度完整有声核对尚未完成；35段案例同样不能把采样/ASR当完整听看。打斗资料里的原书/原视频是二手摘要，原典并未在附件中。
 
-本次逐条对照见[核销账本目录](/Volumes/WD_BLACK/AI学习文件/提升词-harness/outputs/cinematic-playbook-study-20261025/knowledge-reconciliation-20261026/核销口径.md)。主视频的[第一版机器候选](/Volumes/WD_BLACK/AI学习文件/提升词-harness/outputs/cinematic-playbook-study-20261025/video-audit/transcript-asr.md)、[第二版机器候选](/Volumes/WD_BLACK/AI学习文件/提升词-harness/outputs/cinematic-playbook-study-20261025/video-audit/transcript-medium.md)和[时间点对照账本](/Volumes/WD_BLACK/AI学习文件/提升词-harness/outputs/cinematic-playbook-study-20261025/knowledge-reconciliation-20261026/main-video-asr-ledger.json)都保留；[图像与案例观察账本](/Volumes/WD_BLACK/AI学习文件/提升词-harness/outputs/cinematic-playbook-study-20261025/knowledge-reconciliation-20261026/media-ledger.json)逐个列出已观察信息、各候选的独有细节及限制。账本只证明这些候选与观察已有去向，不提升音画验证等级。
+本次逐条对照见核销账本目录（外接盘存档，仓库里没有：`/Volumes/WD_BLACK/AI学习文件/提升词-harness/outputs/cinematic-playbook-study-20261025/knowledge-reconciliation-20261026/核销口径.md`）。主视频的第一版机器候选（外接盘存档，仓库里没有：`/Volumes/WD_BLACK/AI学习文件/提升词-harness/outputs/cinematic-playbook-study-20261025/video-audit/transcript-asr.md`）、第二版机器候选（外接盘存档，仓库里没有：`/Volumes/WD_BLACK/AI学习文件/提升词-harness/outputs/cinematic-playbook-study-20261025/video-audit/transcript-medium.md`）和时间点对照账本（外接盘存档，仓库里没有：`/Volumes/WD_BLACK/AI学习文件/提升词-harness/outputs/cinematic-playbook-study-20261025/knowledge-reconciliation-20261026/main-video-asr-ledger.json`）都保留；图像与案例观察账本（外接盘存档，仓库里没有：`/Volumes/WD_BLACK/AI学习文件/提升词-harness/outputs/cinematic-playbook-study-20261025/knowledge-reconciliation-20261026/media-ledger.json`）逐个列出已观察信息、各候选的独有细节及限制。账本只证明这些候选与观察已有去向，不提升音画验证等级。

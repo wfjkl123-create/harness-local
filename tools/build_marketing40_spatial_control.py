@@ -14,7 +14,7 @@ import bpy
 from mathutils import Vector
 
 
-ROOT = Path("/Volumes/WD_BLACK/AI学习文件/提升词-harness")
+ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "projects/marketing40-shapewear-onefold-001/preproduction/modeling/segment-001"
 OUT.mkdir(parents=True, exist_ok=True)
 

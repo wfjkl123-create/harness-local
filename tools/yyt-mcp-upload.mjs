@@ -1,5 +1,6 @@
 import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -7,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 // The standard yyt wrapper times every call out after 30 seconds, which is
 // insufficient for a 66 MB local video upload. No credentials are emitted.
 const here = dirname(fileURLToPath(import.meta.url));
-const yytHome = '/Users/wangfan/YYT-MCP';
+const yytHome = process.env.YYT_MCP_HOME || join(homedir(), 'YYT-MCP');
 const config = {};
 for (const line of readFileSync(join(yytHome, 'config.env'), 'utf8').split('\n')) {
   const match = line.match(/^([A-Z_]+)=(.*)$/);

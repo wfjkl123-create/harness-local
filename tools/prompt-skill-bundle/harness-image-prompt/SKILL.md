@@ -18,12 +18,12 @@ description: "编写或改写图片生成/编辑提示词与视频资产图提�
 
 | P13 原文写的路径 | 本包中的位置 |
 |---|---|
-| `/Users/wangfan/.codex/skills/gpt-image-2-style-library/` | 同级 Skill 目录 `gpt-image-2-style-library/` |
+| `~/.codex/skills/gpt-image-2-style-library/` | 同级 Skill 目录 `gpt-image-2-style-library/` |
 | `knowledge/asset-prompt-templates.md` | `references/knowledge/asset-prompt-templates.md` |
 | `knowledge/capabilities/overhead-blocking-diagram.md` | `references/knowledge/capabilities/overhead-blocking-diagram.md` |
 | `knowledge/image-methods/…`、`knowledge/original-story/…`、`knowledge/image-profiles/…` | `references/knowledge/` 下同名路径 |
 | `seedance-characters`、`seedance-camera`、`seedance-sequence` | 视频 Skill 内 `seedance2-prompt-skill/references/seedance20-v67/skills/<名称>/MODULE.md` |
-| `/Users/wangfan/.codex/skills/.system/imagegen/SKILL.md` | 不随包提供：它只是 Codex 自带的出图执行工具，不提供提示词写法；在 Codex 里使用时用其系统自带版本 |
+| `~/.codex/skills/.system/imagegen/SKILL.md` | 不随包提供：它只是 Codex 自带的出图执行工具，不提供提示词写法；在 Codex 里使用时用其系统自带版本 |
 
 ## 写法顺序
 

@@ -2,7 +2,7 @@
 
 这是所有项目在机器审核、独立审查和用户人审之前必须执行的 Agent 自检。自检不是形式记录；任一关键项不通过，必须回到故事/导演预演重写。
 
-提示词写作唯一来源：全局 Prompt Skill `/Users/wangfan/.codex/skills/seedance2-prompt-skill/`。自检还必须确认没有其他 Skill、模板、通用方法、模型输出或助手自创结构参与提示词正文。
+提示词写作唯一来源：全局 Prompt Skill `~/.codex/skills/seedance2-prompt-skill/`。自检还必须确认没有其他 Skill、模板、通用方法、模型输出或助手自创结构参与提示词正文。
 
 ## A. 镜头编排自检
 
@@ -31,7 +31,7 @@
 - [ ] 爆发性或需要观众明确读到峰值的 `clear` 面部主导表演是否有进入、峰值和退出；`micro` 或 `restrained` 镜头是否避免强凑三相；极短窗口若装不下三相，是否已降为 `micro` 或 `restrained` 而不是伪造 `clear` 豁免？
 - [ ] 最危险的提前反应是否被明确禁止到具体触发；最终正文是否只用可见自然语言，没有 FACS/AU 编号或情绪公式？
 - [ ] 素材职责、提示词 Skill、镜头动作和排除项是否彼此一致？
-- [ ] 是否能证明提示词正文只来自 canonical `/Users/wangfan/.codex/skills/seedance2-prompt-skill/SKILL.md`，其他能力仅做非提示词工作？
+- [ ] 是否能证明提示词正文只来自 canonical `~/.codex/skills/seedance2-prompt-skill/SKILL.md`，其他能力仅做非提示词工作？
 
 ## 交付顺序
 
