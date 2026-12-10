@@ -5,8 +5,8 @@ import { filmStart, filmShow, filmAdopt, filmReview, filmBudget, filmAutopilot, 
 
 export const FILM_USAGE = `剧情/复刻片的主路径（每一步都自动记账到 <项目>/film/，并更新 项目卡.md 的段落进度）：
   film start     --project <目录> --title <片名> --kind A|B|C|D [--libtv-project <画布UUID>] [--watermark true|false] [--no-asset-gate（只给老项目）] [--no-shot-gate（只给老项目）]
-  film shots     --project <目录> --source <原片> --segments "S1:0-12.9,S2:12.9-22.2" [--source-start <秒>] [--source-end <秒>] [--transcript <转写.json>]   A 类先出原片镜头地图：硬切、固定还是运镜、是不是同一机位；film show 按它查提示词（生产经验第 36 条）
-  film bg        --project <目录> --segment <段名> [--images <底图> <关键帧> ...] [--user-pass --statement <用户原话>]   量背景：给 --images 量关键帧相对底图；不给就量这段成片的背景运动和接缝，A 类采用前必须过；近景量不出来、用户看图放行时用 --user-pass
+  film shots     --project <目录> --source <原片> --segments "S1:0-12.9,S2:12.9-22.2" [--source-start <秒>] [--source-end <秒>] [--transcript <转写.json>] [--cuts "2.57,16.73" --cuts-evidence "<逐帧核实：前后帧画面、帧差>"]   A 类先出原片镜头地图（自动检测漏掉的切点用 --cuts 补，只补逐帧核实过的）：硬切、固定还是运镜、是不是同一机位；film show 按它查提示词（生产经验第 36 条）
+  film bg        --project <目录> --segment <段名> [--images <底图> <关键帧> ...] [--pairs --statement <用户原话>] [--user-pass --statement <用户原话>]   量背景：给 --images 量关键帧相对底图；不给就量这段成片的背景运动和接缝，A 类采用前必须过；近景量不出来、用户看图放行时用 --user-pass；段内跳剪取景变、用户同意逐帧对原片比时用 --pairs（图成对：原片帧 关键帧 …）
   film mosaic    --project <目录> --source <原片> [--start <秒>] [--end <秒>] [--block 24] [--frames "1.2,3.4"] [--upload]   原片传不上 LibTV（审核）：出整帧 24 像素马赛克视频（无声，提深度用）和马赛克截帧（关键帧姿势参考）；路线：马赛克视频上传 → 画布提深度 → 深度+关键帧+原声（生产经验第 39 条）
   film kf        --project <目录> --name <帧名> --t <原片秒> --prompt-file <提示词.txt> --refs <参考节点...> [--base] [--fix-only] [--model "Seedream 5.5"] [--ratio 9:16] [--quality 2K]   出一张关键帧：只认节点自己的 data.url，空节点报错不下载；记 work/kf/plan.json（加锁合并，并行不丢条目）
   film kf        --project <目录> --check     逐个读回关键帧节点：空的标 empty 并把本地图移到 work/kf/bad，有图的本地缺了或换了就重新下载
@@ -66,14 +66,14 @@ export async function runFilm(args, { libtv } = {}) {
       return filmStart(root, { title: option(rest, 'title'), kind: option(rest, 'kind'), libtvProject: option(rest, 'libtv-project', { required: false }), watermark: watermark === 'true', assetGate: !rest.includes('--no-asset-gate'), shotGate: !rest.includes('--no-shot-gate') });
     }
     case 'asset': return filmAsset(root, { node: option(rest, 'node'), role: option(rest, 'role'), file: option(rest, 'file'), built: rest.includes('--built'), note: option(rest, 'note', { required: false }) });
-    case 'shots': return filmShots(root, { source: option(rest, 'source'), sourceStart: seconds(rest, 'source-start') ?? 0, sourceEnd: seconds(rest, 'source-end'), segments: option(rest, 'segments'), transcript: option(rest, 'transcript', { required: false }) });
+    case 'shots': return filmShots(root, { source: option(rest, 'source'), sourceStart: seconds(rest, 'source-start') ?? 0, sourceEnd: seconds(rest, 'source-end'), segments: option(rest, 'segments'), transcript: option(rest, 'transcript', { required: false }), manualCuts: option(rest, 'cuts', { required: false }), manualCutsEvidence: option(rest, 'cuts-evidence', { required: false }) });
     case 'bg': {
       if (rest.includes('--user-pass')) return filmBgUserPass(root, { segment: segment(), statement: option(rest, 'statement') });
       const at = rest.indexOf('--images');
       const after = at === -1 ? [] : rest.slice(at + 1);
       const stop = after.findIndex(x => x.startsWith('--'));
       const images = stop === -1 ? after : after.slice(0, stop);
-      return filmBg(root, { segment: segment(), images });
+      return filmBg(root, { segment: segment(), images, pairs: rest.includes('--pairs'), statement: option(rest, 'statement', { required: false }) });
     }
     case 'mosaic': {
       const block = option(rest, 'block', { required: false });
