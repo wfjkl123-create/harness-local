@@ -1,0 +1,6 @@
+interface:
+  display_name: "电商详情页生成器"
+  short_description: "根据商品图片生成适配主流平台的高质感完整电商详情页"
+  default_prompt: "Use $ecommerce-detail-page-generator to create a platform-ready detail page from my product images."
+policy:
+  allow_implicit_invocation: true

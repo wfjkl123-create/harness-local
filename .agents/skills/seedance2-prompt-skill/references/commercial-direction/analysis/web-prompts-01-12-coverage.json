@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "prompt": 1,
+      "characters": 3839,
+      "readStatus": "full_untruncated_tool_output",
+      "analysis": "web-prompts-01-12-analysis.md"
+    },
+    {
+      "prompt": 2,
+      "characters": 1119,
+      "readStatus": "full_untruncated_tool_output",
+      "analysis": "web-prompts-01-12-analysis.md"
+    },
+    {
+      "prompt": 3,
+      "characters": 2476,
+      "readStatus": "full_untruncated_tool_output",
+      "analysis": "web-prompts-01-12-analysis.md"
+    },
+    {
+      "prompt": 4,
+      "characters": 2253,
+      "readStatus": "full_untruncated_tool_output",
+      "analysis": "web-prompts-01-12-analysis.md"
+    },
+    {
+      "prompt": 5,
+      "characters": 9836,
+      "readStatus": "full_untruncated_tool_output",
+      "analysis": "web-prompts-01-12-analysis.md"
+    },
+    {
+      "prompt": 6,
+      "characters": 9147,
+      "readStatus": "full_untruncated_tool_output",
+      "analysis": "web-prompts-01-12-analysis.md"
+    },
+    {
+      "prompt": 7,
+      "characters": 4227,
+      "readStatus": "full_untruncated_tool_output",
+      "analysis": "web-prompts-01-12-analysis.md"
+    },
+    {
+      "prompt": 8,
+      "characters": 5358,
+      "readStatus": "full_untruncated_tool_output",
+      "analysis": "web-prompts-01-12-analysis.md"
+    },
+    {
+      "prompt": 9,
+      "characters": 2295,
+      "readStatus": "full_untruncated_tool_output",
+      "analysis": "web-prompts-01-12-analysis.md"
+    },
+    {
+      "prompt": 10,
+      "characters": 13112,
+      "readStatus": "full_untruncated_tool_output",
+      "analysis": "web-prompts-01-12-analysis.md"
+    },
+    {
+      "prompt": 11,
+      "characters": 12632,
+      "readStatus": "full_untruncated_tool_output",
+      "analysis": "web-prompts-01-12-analysis.md"
+    },
+    {
+      "prompt": 12,
+      "characters": 8454,
+      "readStatus": "full_untruncated_tool_output",
+      "analysis": "web-prompts-01-12-analysis.md"
+    }
+  ],
+  "totalCharacters": 74748,
+  "mediaReviewed": false
+}

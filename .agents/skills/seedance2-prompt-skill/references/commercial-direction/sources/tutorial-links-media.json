@@ -1,0 +1,252 @@
+{
+  "links": [
+    {
+      "data-layout-track": "{\"event_type\":\"navigation_item_clicked\",\"event_properties\":{\"env\":\"production\",\"navigation_item\":\"Logo\",\"current_page\":\"Motions page\"}}",
+      "href": "/",
+      "class": "inline-flex items-center gap-2"
+    },
+    {
+      "data-nav-id": "Motions",
+      "data-layout-track": "{\"event_type\":\"navigation_item_clicked\",\"event_properties\":{\"env\":\"production\",\"navigation_item\":\"Motions\",\"current_page\":\"Motions page\",\"place\":\"header\"}}",
+      "data-radix-collection-item": "",
+      "href": "/",
+      "class": "hfnav-item *:shrink-0 inline-flex items-center gap-1 border-0 bg-transparent rounded-lg cursor-pointer select-none whitespace-nowrap no-underline text-qc-body-sm-medium transition-colors hover:bg-qc-overlay-hover data-[state=open]:bg-qc-overlay-hover"
+    },
+    {
+      "data-nav-trigger": "Create Image Tab",
+      "data-layout-track": "{\"event_type\":\"navigation_item_clicked\",\"event_properties\":{\"env\":\"production\",\"navigation_item\":\"Create Image Tab\",\"current_page\":\"Motions page\",\"place\":\"header\"}}",
+      "id": "radix-_R_2iilej6_-trigger-Create Image Tab",
+      "data-state": "closed",
+      "aria-expanded": "false",
+      "aria-controls": "radix-_R_2iilej6_-content-Create Image Tab",
+      "data-radix-collection-item": "",
+      "href": "/ai/image?model=gpt_image_2",
+      "class": "hfnav-item *:shrink-0 inline-flex items-center gap-1 border-0 bg-transparent rounded-lg cursor-pointer select-none whitespace-nowrap no-underline text-qc-body-sm-medium transition-colors hover:bg-qc-overlay-hover data-[state=open]:bg-qc-overlay-hover"
+    },
+    {
+      "data-nav-trigger": "Create Video Tab",
+      "data-layout-track": "{\"event_type\":\"navigation_item_clicked\",\"event_properties\":{\"env\":\"production\",\"navigation_item\":\"Create Video Tab\",\"current_page\":\"Motions page\",\"place\":\"header\"}}",
+      "id": "radix-_R_2iilej6_-trigger-Create Video Tab",
+      "data-state": "closed",
+      "aria-expanded": "false",
+      "aria-controls": "radix-_R_2iilej6_-content-Create Video Tab",
+      "data-radix-collection-item": "",
+      "href": "/ai/video",
+      "class": "hfnav-item *:shrink-0 inline-flex items-center gap-1 border-0 bg-transparent rounded-lg cursor-pointer select-none whitespace-nowrap no-underline text-qc-body-sm-medium transition-colors hover:bg-qc-overlay-hover data-[state=open]:bg-qc-overlay-hover"
+    },
+    {
+      "data-nav-trigger": "Audio Tab",
+      "data-layout-track": "{\"event_type\":\"navigation_item_clicked\",\"event_properties\":{\"env\":\"production\",\"navigation_item\":\"Audio Tab\",\"current_page\":\"Motions page\",\"place\":\"header\"}}",
+      "id": "radix-_R_2iilej6_-trigger-Audio Tab",
+      "data-state": "closed",
+      "aria-expanded": "false",
+      "aria-controls": "radix-_R_2iilej6_-content-Audio Tab",
+      "data-radix-collection-item": "",
+      "href": "/audio",
+      "class": "hfnav-item *:shrink-0 inline-flex items-center gap-1 border-0 bg-transparent rounded-lg cursor-pointer select-none whitespace-nowrap no-underline text-qc-body-sm-medium transition-colors hover:bg-qc-overlay-hover data-[state=open]:bg-qc-overlay-hover"
+    },
+    {
+      "href": "/mcp",
+      "class": "hfnav-item *:shrink-0 inline-flex items-center gap-1 border-0 bg-transparent rounded-lg cursor-pointer select-none whitespace-nowrap no-underline text-qc-body-sm-medium transition-colors hover:bg-qc-overlay-hover data-[state=open]:bg-qc-overlay-hover",
+      "data-nav-trigger": "CLI",
+      "data-layout-track": "{\"event_type\":\"navigation_item_clicked\",\"event_properties\":{\"env\":\"production\",\"navigation_item\":\"CLI\",\"current_page\":\"Motions page\",\"place\":\"header\"}}",
+      "id": "radix-_R_2iilej6_-trigger-CLI",
+      "data-state": "closed",
+      "aria-expanded": "false",
+      "aria-controls": "radix-_R_2iilej6_-content-CLI",
+      "data-radix-collection-item": ""
+    },
+    {
+      "href": "https://console.higgsfield.ai",
+      "data-nav-id": "Higgsfield API",
+      "class": "hfnav-item *:shrink-0 inline-flex items-center gap-1 border-0 bg-transparent rounded-lg cursor-pointer select-none whitespace-nowrap no-underline text-qc-body-sm-medium transition-colors hover:bg-qc-overlay-hover data-[state=open]:bg-qc-overlay-hover",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "data-layout-track": "{\"event_type\":\"navigation_item_clicked\",\"event_properties\":{\"env\":\"production\",\"navigation_item\":\"Higgsfield API\",\"current_page\":\"Motions page\",\"place\":\"header\"}}",
+      "data-radix-collection-item": ""
+    },
+    {
+      "data-nav-id": "Genjutsu",
+      "data-layout-track": "{\"event_type\":\"navigation_item_clicked\",\"event_properties\":{\"env\":\"production\",\"navigation_item\":\"Higgsfield Genjutsu\",\"current_page\":\"Motions page\",\"place\":\"header\"}}",
+      "data-radix-collection-item": "",
+      "href": "/ai/video?model=genjutsu",
+      "class": "hfnav-item *:shrink-0 inline-flex items-center gap-1 border-0 bg-transparent rounded-lg cursor-pointer select-none whitespace-nowrap no-underline text-qc-body-sm-medium transition-colors hover:bg-qc-overlay-hover data-[state=open]:bg-qc-overlay-hover"
+    },
+    {
+      "data-nav-id": "What If",
+      "data-layout-track": "{\"event_type\":\"navigation_item_clicked\",\"event_properties\":{\"env\":\"production\",\"navigation_item\":\"What If\",\"current_page\":\"Motions page\",\"place\":\"header\"}}",
+      "data-radix-collection-item": "",
+      "href": "/content-factory",
+      "class": "hfnav-item *:shrink-0 inline-flex items-center gap-1 border-0 bg-transparent rounded-lg cursor-pointer select-none whitespace-nowrap no-underline text-qc-body-sm-medium transition-colors hover:bg-qc-overlay-hover data-[state=open]:bg-qc-overlay-hover"
+    },
+    {
+      "data-nav-id": "Playable",
+      "data-layout-track": "{\"event_type\":\"navigation_item_clicked\",\"event_properties\":{\"env\":\"production\",\"navigation_item\":\"Playable\",\"current_page\":\"Motions page\",\"place\":\"header\"}}",
+      "data-radix-collection-item": "",
+      "href": "/playable",
+      "class": "hfnav-item *:shrink-0 inline-flex items-center gap-1 border-0 bg-transparent rounded-lg cursor-pointer select-none whitespace-nowrap no-underline text-qc-body-sm-medium transition-colors hover:bg-qc-overlay-hover data-[state=open]:bg-qc-overlay-hover"
+    },
+    {
+      "data-nav-id": "AI Influencer",
+      "data-layout-track": "{\"event_type\":\"navigation_item_clicked\",\"event_properties\":{\"env\":\"production\",\"navigation_item\":\"AI Influencer\",\"current_page\":\"Motions page\",\"place\":\"header\"}}",
+      "data-radix-collection-item": "",
+      "href": "/ai-influencer-studio",
+      "class": "hfnav-item *:shrink-0 inline-flex items-center gap-1 border-0 bg-transparent rounded-lg cursor-pointer select-none whitespace-nowrap no-underline text-qc-body-sm-medium transition-colors hover:bg-qc-overlay-hover data-[state=open]:bg-qc-overlay-hover"
+    },
+    {
+      "data-nav-id": "Academy",
+      "data-layout-track": "{\"event_type\":\"navigation_item_clicked\",\"event_properties\":{\"env\":\"production\",\"navigation_item\":\"Academy\",\"current_page\":\"Motions page\",\"place\":\"header\"}}",
+      "data-radix-collection-item": "",
+      "href": "/academy",
+      "class": "hfnav-item *:shrink-0 inline-flex items-center gap-1 border-0 bg-transparent rounded-lg cursor-pointer select-none whitespace-nowrap no-underline text-qc-body-sm-medium transition-colors hover:bg-qc-overlay-hover data-[state=open]:bg-qc-overlay-hover"
+    },
+    {
+      "data-nav-id": "Katana",
+      "data-layout-track": "{\"event_type\":\"navigation_item_clicked\",\"event_properties\":{\"env\":\"production\",\"navigation_item\":\"Katana\",\"current_page\":\"Motions page\",\"place\":\"header\"}}",
+      "data-radix-collection-item": "",
+      "href": "/katana",
+      "class": "hfnav-item *:shrink-0 inline-flex items-center gap-1 border-0 bg-transparent rounded-lg cursor-pointer select-none whitespace-nowrap no-underline text-qc-body-sm-medium transition-colors hover:bg-qc-overlay-hover data-[state=open]:bg-qc-overlay-hover"
+    },
+    {
+      "href": "/mcp?tab=chatgpt",
+      "data-nav-id": "ChatGPT Plugin",
+      "class": "hfnav-item *:shrink-0 inline-flex items-center gap-1 border-0 bg-transparent rounded-lg cursor-pointer select-none whitespace-nowrap no-underline text-qc-body-sm-medium transition-colors hover:bg-qc-overlay-hover data-[state=open]:bg-qc-overlay-hover",
+      "data-layout-track": "{\"event_type\":\"navigation_item_clicked\",\"event_properties\":{\"env\":\"production\",\"navigation_item\":\"ChatGPT Plugin\",\"current_page\":\"Motions page\",\"place\":\"header\"}}",
+      "data-radix-collection-item": ""
+    },
+    {
+      "data-nav-id": "Ads Studio",
+      "data-layout-track": "{\"event_type\":\"navigation_item_clicked\",\"event_properties\":{\"env\":\"production\",\"navigation_item\":\"Ads Studio\",\"current_page\":\"Motions page\",\"place\":\"header\"}}",
+      "data-radix-collection-item": "",
+      "href": "/ads-studio",
+      "class": "hfnav-item *:shrink-0 inline-flex items-center gap-1 border-0 bg-transparent rounded-lg cursor-pointer select-none whitespace-nowrap no-underline text-qc-body-sm-medium transition-colors hover:bg-qc-overlay-hover data-[state=open]:bg-qc-overlay-hover"
+    },
+    {
+      "data-nav-id": "Effects",
+      "data-layout-track": "{\"event_type\":\"navigation_item_clicked\",\"event_properties\":{\"env\":\"production\",\"navigation_item\":\"Effects\",\"current_page\":\"Motions page\",\"place\":\"header\"}}",
+      "data-radix-collection-item": "",
+      "href": "/effects/use",
+      "class": "hfnav-item *:shrink-0 inline-flex items-center gap-1 border-0 bg-transparent rounded-lg cursor-pointer select-none whitespace-nowrap no-underline text-qc-body-sm-medium transition-colors hover:bg-qc-overlay-hover data-[state=open]:bg-qc-overlay-hover"
+    },
+    {
+      "data-nav-id": "Cinema Studio",
+      "data-layout-track": "{\"event_type\":\"navigation_item_clicked\",\"event_properties\":{\"env\":\"production\",\"navigation_item\":\"Cinema Studio\",\"current_page\":\"Motions page\",\"place\":\"header\"}}",
+      "data-radix-collection-item": "",
+      "href": "/generate",
+      "class": "hfnav-item *:shrink-0 inline-flex items-center gap-1 border-0 bg-transparent rounded-lg cursor-pointer select-none whitespace-nowrap no-underline text-qc-body-sm-medium transition-colors hover:bg-qc-overlay-hover data-[state=open]:bg-qc-overlay-hover"
+    },
+    {
+      "data-nav-id": "Contests",
+      "data-layout-track": "{\"event_type\":\"navigation_item_clicked\",\"event_properties\":{\"env\":\"production\",\"navigation_item\":\"Contests\",\"current_page\":\"Motions page\",\"place\":\"header\"}}",
+      "data-radix-collection-item": "",
+      "href": "/community/contests",
+      "class": "hfnav-item *:shrink-0 inline-flex items-center gap-1 border-0 bg-transparent rounded-lg cursor-pointer select-none whitespace-nowrap no-underline text-qc-body-sm-medium transition-colors hover:bg-qc-overlay-hover data-[state=open]:bg-qc-overlay-hover"
+    },
+    {
+      "data-nav-id": "Marketing Studio",
+      "data-layout-track": "{\"event_type\":\"navigation_item_clicked\",\"event_properties\":{\"env\":\"production\",\"navigation_item\":\"Marketing Studio\",\"current_page\":\"Motions page\",\"place\":\"header\"}}",
+      "data-radix-collection-item": "",
+      "href": "/marketing-studio",
+      "class": "hfnav-item *:shrink-0 inline-flex items-center gap-1 border-0 bg-transparent rounded-lg cursor-pointer select-none whitespace-nowrap no-underline text-qc-body-sm-medium transition-colors hover:bg-qc-overlay-hover data-[state=open]:bg-qc-overlay-hover"
+    },
+    {
+      "rel": "noopener noreferrer",
+      "data-layout-track": "{\"event_type\":\"navigation_item_clicked\",\"event_properties\":{\"env\":\"production\",\"navigation_item\":\"Supercomputer\",\"current_page\":\"Motions page\"}}",
+      "href": "/supercomputer",
+      "target": "_blank",
+      "class": "hfnav-item hfnav-item-accent inline-flex items-center gap-1 rounded-lg px-2 py-1 no-underline text-qc-body-sm-medium transition-colors hover:bg-qc-overlay-hover"
+    },
+    {
+      "data-nav-id": "Layer",
+      "data-layout-track": "{\"event_type\":\"navigation_item_clicked\",\"event_properties\":{\"env\":\"production\",\"navigation_item\":\"Layer\",\"current_page\":\"Motions page\",\"place\":\"header\"}}",
+      "data-radix-collection-item": "",
+      "href": "/layers",
+      "class": "hfnav-item *:shrink-0 inline-flex items-center gap-1 border-0 bg-transparent rounded-lg cursor-pointer select-none whitespace-nowrap no-underline text-qc-body-sm-medium transition-colors hover:bg-qc-overlay-hover data-[state=open]:bg-qc-overlay-hover"
+    },
+    {
+      "data-nav-id": "Community",
+      "data-layout-track": "{\"event_type\":\"navigation_item_clicked\",\"event_properties\":{\"env\":\"production\",\"navigation_item\":\"Community\",\"current_page\":\"Motions page\",\"place\":\"header\"}}",
+      "data-radix-collection-item": "",
+      "href": "/community",
+      "class": "hfnav-item *:shrink-0 inline-flex items-center gap-1 border-0 bg-transparent rounded-lg cursor-pointer select-none whitespace-nowrap no-underline text-qc-body-sm-medium transition-colors hover:bg-qc-overlay-hover data-[state=open]:bg-qc-overlay-hover"
+    },
+    {
+      "href": "/plugins/after-effects",
+      "class": "hfnav-item *:shrink-0 inline-flex items-center gap-1 border-0 bg-transparent rounded-lg cursor-pointer select-none whitespace-nowrap no-underline text-qc-body-sm-medium transition-colors hover:bg-qc-overlay-hover data-[state=open]:bg-qc-overlay-hover",
+      "data-nav-trigger": "Plugins",
+      "data-layout-track": "{\"event_type\":\"navigation_item_clicked\",\"event_properties\":{\"env\":\"production\",\"navigation_item\":\"Plugins\",\"current_page\":\"Motions page\",\"place\":\"header\"}}",
+      "id": "radix-_R_2iilej6_-trigger-Plugins",
+      "data-state": "closed",
+      "aria-expanded": "false",
+      "aria-controls": "radix-_R_2iilej6_-content-Plugins",
+      "data-radix-collection-item": ""
+    },
+    {
+      "data-nav-id": "Canvas",
+      "data-layout-track": "{\"event_type\":\"navigation_item_clicked\",\"event_properties\":{\"env\":\"production\",\"navigation_item\":\"Canvas\",\"current_page\":\"Motions page\",\"place\":\"header\"}}",
+      "data-radix-collection-item": "",
+      "href": "/canvas",
+      "class": "hfnav-item *:shrink-0 inline-flex items-center gap-1 border-0 bg-transparent rounded-lg cursor-pointer select-none whitespace-nowrap no-underline text-qc-body-sm-medium transition-colors hover:bg-qc-overlay-hover data-[state=open]:bg-qc-overlay-hover"
+    },
+    {
+      "data-nav-id": "Originals",
+      "data-layout-track": "{\"event_type\":\"navigation_item_clicked\",\"event_properties\":{\"env\":\"production\",\"navigation_item\":\"Originals\",\"current_page\":\"Motions page\",\"place\":\"header\"}}",
+      "data-radix-collection-item": "",
+      "href": "/original-series",
+      "class": "hfnav-item *:shrink-0 inline-flex items-center gap-1 border-0 bg-transparent rounded-lg cursor-pointer select-none whitespace-nowrap no-underline text-qc-body-sm-medium transition-colors hover:bg-qc-overlay-hover data-[state=open]:bg-qc-overlay-hover"
+    },
+    {
+      "href": "https://www.instagram.com/higgsfield.ai",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "class": "hfnav-icon-trigger hfnav-mobile-only",
+      "aria-label": "Higgsfield on Instagram",
+      "data-layout-track": "{\"event_type\":\"social_media_link_clicked\",\"event_properties\":{\"env\":\"production\",\"link\":\"https://www.instagram.com/higgsfield.ai\",\"social_media\":\"Instagram\",\"layout_location\":\"Header\",\"is_mobile\":false}}"
+    },
+    {
+      "title": "View Higgsfield AI pricing plans and subscription options",
+      "data-layout-track": "{\"event_type\":\"navigation_item_clicked\",\"event_properties\":{\"env\":\"production\",\"navigation_item\":\"Pricing\",\"current_page\":\"Motions page\"}}",
+      "href": "/pricing",
+      "class": "hfnav-action hfnav-action-pricing"
+    },
+    {
+      "href": "https://higgsfield.ai/enterprise",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "class": "hfnav-action hfnav-desktop-only",
+      "data-layout-track": "{\"event_type\":\"navigation_item_clicked\",\"event_properties\":{\"env\":\"production\",\"navigation_item\":\"Enterprise\",\"current_page\":\"Motions page\"}}"
+    },
+    {
+      "href": "/creator-hub/help-center",
+      "class": "gap-1.5 inline-grid grid-flow-col content-center text-ellipsis overflow-hidden whitespace-nowrap font-medium transition hover:not-disabled:not-active:brightness-60 focus-visible:not-disabled:not-active:brightness-60 [&>svg]:h-full",
+      "target": "_self",
+      "data-layout-track": "{\"event_type\":\"navigation_item_clicked\",\"event_properties\":{\"env\":\"production\",\"navigation_item\":\"Help center\",\"current_page\":\"Motions page\"}}"
+    },
+    {
+      "data-layout-track": "{\"event_type\":\"navigation_item_clicked\",\"event_properties\":{\"env\":\"production\",\"navigation_item\":\"Cookie Notice\",\"current_page\":\"Motions page\"}}",
+      "href": "/cookie-notice",
+      "target": "_self",
+      "class": "gap-1.5 inline-grid grid-flow-col content-center text-ellipsis overflow-hidden whitespace-nowrap font-medium transition hover:not-disabled:not-active:brightness-60 focus-visible:not-disabled:not-active:brightness-60 [&>svg]:h-full"
+    },
+    {
+      "href": "/terms-of-use-agreement",
+      "class": "gap-1.5 inline-grid grid-flow-col content-center text-ellipsis overflow-hidden whitespace-nowrap font-medium transition hover:not-disabled:not-active:brightness-60 focus-visible:not-disabled:not-active:brightness-60 [&>svg]:h-full",
+      "target": "_self",
+      "data-layout-track": "{\"event_type\":\"navigation_item_clicked\",\"event_properties\":{\"env\":\"production\",\"navigation_item\":\"Terms\",\"current_page\":\"Motions page\"}}"
+    },
+    {
+      "href": "/privacy-policy",
+      "class": "gap-1.5 inline-grid grid-flow-col content-center text-ellipsis overflow-hidden whitespace-nowrap font-medium transition hover:not-disabled:not-active:brightness-60 focus-visible:not-disabled:not-active:brightness-60 [&>svg]:h-full",
+      "target": "_self",
+      "data-layout-track": "{\"event_type\":\"navigation_item_clicked\",\"event_properties\":{\"env\":\"production\",\"navigation_item\":\"Privacy\",\"current_page\":\"Motions page\"}}"
+    },
+    {
+      "href": "https://bugcrowd.com/engagements/higgsfield-ai-vdp-pro",
+      "class": "gap-1.5 inline-grid grid-flow-col content-center text-ellipsis overflow-hidden whitespace-nowrap font-medium transition hover:not-disabled:not-active:brightness-60 focus-visible:not-disabled:not-active:brightness-60 [&>svg]:h-full",
+      "rel": "noopener noreferrer",
+      "target": "_blank",
+      "data-layout-track": "{\"event_type\":\"navigation_item_clicked\",\"event_properties\":{\"env\":\"production\",\"navigation_item\":\"Report a vulnerability\",\"current_page\":\"Motions page\"}}"
+    }
+  ],
+  "media": []
+}

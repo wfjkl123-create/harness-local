@@ -1,0 +1,274 @@
+[
+  {
+    "name": "fullwidth_tilde_shot_heading_overlap_fails",
+    "profile": "character-action", "control": "timeline", "duration": 12,
+    "expectedStatus": "FAIL", "expectedCodes": ["TIMELINE_OUT_OF_ORDER"],
+    "prompt": "0-12秒：看到文件后继续整理，最后收好。\n镜头二 5～8秒：她转身。"
+  },
+  {
+    "name": "spoken_product_au_and_facs_are_verbatim_not_muscle_codes",
+    "profile": "dialogue", "control": "sequence", "duration": 12,
+    "expectedStatus": "PASS", "expectedCodes": [], "expectedDialogueCount": 1,
+    "forbiddenCodes": ["FACS_AU_IN_MODEL_PROMPT"],
+    "prompt": "听见邀请后，她按原音频说：“这款产品叫AU，另一款叫FACS。”随后继续整理文件。"
+  },
+  {
+    "name": "quoted_director_au_cannot_hide_as_spoken_dialogue",
+    "profile": "character-action", "control": "sequence", "duration": 5,
+    "expectedStatus": "FAIL", "expectedCodes": ["FACS_AU_IN_MODEL_PROMPT"],
+    "prompt": "看到礼物后继续整理文件，最后收好。面部使用“AU4”校准。"
+  },
+  {
+    "name": "mixed_shot_heading_overlap_fails",
+    "profile": "character-action", "control": "timeline", "duration": 12,
+    "expectedStatus": "FAIL", "expectedCodes": ["TIMELINE_OUT_OF_ORDER"],
+    "prompt": "0-12秒：看到文件后继续整理，最后收好。\n镜头二 5–8秒：她转身。"
+  },
+  {
+    "name": "bullet_heading_overlap_fails_in_sequence_too",
+    "profile": "character-action", "control": "sequence", "duration": 12,
+    "expectedStatus": "FAIL", "expectedCodes": ["TIMELINE_OUT_OF_ORDER"],
+    "prompt": "0-12秒：看到文件后继续整理，最后收好。\n- 镜头二：5–8秒：她转身。"
+  },
+  {
+    "name": "inline_heading_overlap_fails",
+    "profile": "character-action", "control": "timeline", "duration": 12,
+    "expectedStatus": "FAIL", "expectedCodes": ["TIMELINE_OUT_OF_ORDER"],
+    "prompt": "全段0-12秒：看到文件后继续整理，最后收好。镜头二 5–8秒：她转身。"
+  },
+  {
+    "name": "spoken_numeric_range_is_not_a_director_timeline",
+    "profile": "dialogue", "control": "sequence", "duration": 5,
+    "expectedStatus": "PASS", "expectedCodes": [], "expectedDialogueCount": 1,
+    "forbiddenCodes": ["TIMELINE_START_NOT_ZERO", "DURATION_NOT_COVERED"],
+    "prompt": "听见问题后她说：“大概需要5-8秒。”随后继续整理文件。"
+  },
+  {
+    "name": "unchanged_preoptimization_baseline_has_two_spoken_lines",
+    "profile": "dialogue", "control": "timeline", "duration": 12,
+    "expectedStatus": "PASS", "expectedCodes": [], "expectedDialogueCount": 2,
+    "prompt": "12秒，9:16，真人生活质感。固定平视中景，整段一个镜头不切换，桌面、两人的上身和脸始终同框清楚可见。下班前的普通办公室，女同事站在画面左侧的桌后，男同事站在画面右侧桌旁，两人均为成年同事，穿普通办公室便装。前景是桌沿和文件，后方是办公室墙面，窗户在左后方。室内日光灯照亮桌面和人脸，窗外仅剩傍晚余光，亮度和色调全程保持。\n\n0–2秒：女同事低头把桌上散开的文件逐张叠齐，手上的纸页持续发出轻响。男同事已站在桌旁，视线从她正在整理的文件移到她脸上，略吸一口气准备开口；女同事仍看着文件。\n\n2–6秒：男同事看着女同事，以日常交谈的普通话男声说：“周末那场展览，我多买了一张票。”在逗号处略停，“多买了一张票”说得清楚，不刻意提高音量。女同事听见前半句时仍叠着文件；直到听到“多买了一张票”，她的视线才从纸面抬向他，手上正要对齐的纸页停在原处。男同事说完闭口，仍看着她，留出等待回答的空隙。\n\n6–9秒：女同事与男同事对上视线，嘴唇刚分开，又轻轻合上；她把目光落回文件，先将停住的纸页沿着下面那叠纸的边缘推齐，纸页摩擦声重新响起。男同事顺着她落下的视线看一眼文件，再看回她，留在桌旁安静等着，没有催促或接话。\n\n9–12秒：女同事将纸叠托稳，抬眼看向男同事，轻轻呼出一口气，以音量不大的普通话女声回答：“好啊。”两个字连贯说完，尾音轻轻落下。男同事听完才轻点一下头。女同事说后把目光转回桌面，将文件整叠收放在桌侧，手掌松开，收尾停在整理完成的桌面和仍留在两人之间的距离上。\n\n声音只保留两人的这两句对白、对应纸页动作声和低声办公室底噪。两人均看向场内对方或文件，不看镜头；女同事在听到“多买了一张票”之前不提前抬头或停手。无新增人物、剧情和台词，无字幕、可读文字、水印与音乐，不展示或递交实体票。\n"
+  },
+  {
+    "name": "sequence_motive_task_no_muscle_quota",
+    "profile": "dialogue", "control": "sequence", "duration": 8,
+    "expectedStatus": "PASS", "expectedCodes": [],
+    "forbiddenCodes": ["MISSING_PERFORMANCE_TIMELINE", "MISSING_BODY_LEAK", "DIALOGUE_WITHOUT_LISTENER_REACTION"],
+    "prompt": "下班前，成年女同事正在整理明天要用的文件。男同事说：“明天我陪你去。”听见邀请后她很开心，但不想让旁边的人误会两人的关系，仍把文件收好，随后回答：“好啊。”两人一起离开办公室。"
+  },
+  {
+    "name": "one_character_original_dialogue_is_not_missing",
+    "profile": "dialogue", "control": "sequence", "duration": 3,
+    "expectedStatus": "PASS", "expectedCodes": [], "expectedDialogueCount": 1,
+    "forbiddenCodes": ["MISSING_DIALOGUE"],
+    "prompt": "听见邀请后，她按原音频说：“好”随后继续整理文件。"
+  },
+  {
+    "name": "sequence_empty_emotion_is_review_not_false_quality_pass",
+    "profile": "character-action", "control": "sequence", "duration": 5,
+    "expectedStatus": "PASS", "expectedCodes": ["ABSTRACT_EMOTION_WITHOUT_CARRIER", "MISSING_TRIGGER"],
+    "expectedSeverities": {"ABSTRACT_EMOTION_WITHOUT_CARRIER": "warning", "MISSING_TRIGGER": "warning"},
+    "prompt": "真人感。自然，紧张，克制，高级。"
+  },
+  {
+    "name": "sequence_unmotivated_microgesture_stack_warns",
+    "profile": "character-action", "control": "sequence", "duration": 5,
+    "expectedStatus": "PASS", "expectedCodes": ["PERFORMANCE_OVERCONTROL"],
+    "expectedSeverities": {"PERFORMANCE_OVERCONTROL": "warning"},
+    "prompt": "人物眉毛扬起，眼睛转动，嘴角微扬，嘴唇抿紧，下颌收紧，呼吸停住，然后吞咽。"
+  },
+  {
+    "name": "overt_joy_does_not_require_concealment",
+    "profile": "character-action", "control": "sequence", "duration": 6,
+    "expectedStatus": "PASS", "expectedCodes": [],
+    "forbiddenCodes": ["ABSTRACT_EMOTION_WITHOUT_CARRIER", "PERFORMANCE_OVERCONTROL"],
+    "prompt": "两个成年队友看到比赛获胜的结果，想一起庆祝，开心地拥抱，随后笑起来。无需掩饰喜悦。"
+  },
+  {
+    "name": "precise_product_contact_is_not_performance_overcontrol",
+    "profile": "character-action", "control": "sequence", "duration": 8,
+    "expectedStatus": "PASS", "expectedCodes": [],
+    "forbiddenCodes": ["PERFORMANCE_OVERCONTROL"],
+    "prompt": "顾客看到扣件错位，想完成准确扣合。左手固定底座，右手拇指与食指捏住扣舌，先对齐最外侧扣眼，扣舌穿过扣眼后才轻拉确认，随后松开手，产品保持扣合。"
+  },
+  {
+    "name": "verbatim_source_dialogue_not_used_as_negative_or_gesture_directions",
+    "profile": "dialogue", "control": "sequence", "duration": 12,
+    "expectedStatus": "PASS", "expectedCodes": [],
+    "forbiddenCodes": ["NEGATIVE_OVERLOAD", "PERFORMANCE_OVERCONTROL", "GENERIC_REACTION_ACTION"],
+    "expectedDialogueCount": 1,
+    "prompt": "演员按原音频说：“不要动眉毛，不要动眼睛，不要动嘴角，不要动嘴唇，不要动下颌，不要屏住呼吸，不要吞咽，不要点头，不要紧张。”说完继续整理桌面，不修改原句。"
+  },
+  {
+    "name": "reverse_performance_is_not_negative_keyword_pile",
+    "profile": "character-action", "control": "sequence", "duration": 5,
+    "expectedStatus": "PASS", "expectedCodes": ["NEGATIVE_OVERLOAD"],
+    "expectedSeverities": {"NEGATIVE_OVERLOAD": "warning"},
+    "prompt": "不要紧张，不要笑，不要哭，不要僵硬，不要点头，不要转身，不要停顿，不要害羞，不要夸张。"
+  },
+  {
+    "name": "timeline_one_continuous_interval_is_legal",
+    "profile": "dialogue", "duration": 5,
+    "expectedStatus": "PASS", "expectedCodes": [],
+    "prompt": "0-5秒：甲听见门铃后继续收好文件，开口说：“我这就来。”最后离开书桌。"
+  },
+  {
+    "name": "sequence_does_not_hide_broken_explicit_timeline",
+    "profile": "character-action", "control": "sequence", "duration": 5,
+    "expectedStatus": "FAIL", "expectedCodes": ["TIMELINE_OUT_OF_ORDER"],
+    "prompt": "0-3秒：看到杯子后拿起。2-5秒：继续喝水，最后放回。"
+  },
+  {
+    "name": "timeline_requires_zero_start",
+    "profile": "character-action", "duration": 5,
+    "expectedStatus": "FAIL", "expectedCodes": ["TIMELINE_START_NOT_ZERO"],
+    "prompt": "1-5秒：看到杯子后拿起，最后放回。"
+  },
+  {
+    "name": "timeline_small_gap_still_fails",
+    "profile": "character-action", "duration": 5,
+    "expectedStatus": "FAIL", "expectedCodes": ["TIMELINE_GAP"],
+    "prompt": "0-2秒：看到杯子后拿起。2.1-5秒：继续喝水，最后放回。"
+  },
+  {
+    "name": "timeline_incomplete_duration_fails",
+    "profile": "character-action", "duration": 5,
+    "expectedStatus": "FAIL", "expectedCodes": ["DURATION_NOT_COVERED"],
+    "prompt": "0-4.9秒：看到杯子后拿起，最后放回。"
+  },
+  {
+    "name": "abstract_dialogue_must_fail",
+    "profile": "dialogue",
+    "duration": 7,
+    "expectedStatus": "FAIL",
+    "expectedCodes": ["MISSING_PERFORMANCE_TIMELINE", "ABSTRACT_EMOTION_WITHOUT_CARRIER", "NEGATIVE_OVERLOAD"],
+    "prompt": "两个人自然地聊天。甲很克制地说：“你怎么还穿这个？”乙尴尬地问：“那我穿什么？”不要僵硬，不要看镜头，不要假笑，不要塑料皮肤，不要字幕，不要文字，不要水印，不要夸张，不要卡顿，不要多余动作。"
+  },
+  {
+    "name": "timecoded_lived_in_dialogue_passes",
+    "profile": "dialogue",
+    "duration": 7,
+    "expectedStatus": "PASS",
+    "expectedCodes": [],
+    "prompt": "0-0.7秒：乙原本在整理肩上的包带，甲看到包带旁的衣领，视线从衣领移到乙的脸。0.7-3.8秒：甲下颌轻收，先看向乙的脸再开口说：“这件不合适。”听者乙仍捏着包带，听见这句话时拇指停住，短促鼻息后没有立刻转头。3.8-5.2秒：乙眼睛先看向甲，头晚半拍跟过去，选择把不舒服压住；对方甲看见后收住准备继续说的气口。5.2-6.5秒：乙音量略低地开口问：“那我穿什么？”说后仍看着甲；听者甲肩膀松开一点，视线留在乙脸上。6.5-7秒：收尾末态保持两人原位，乙手指仍搭在包带上，甲没有定格，远处路人从背景经过。无字幕、无水印。"
+  },
+  {
+    "name": "generic_nod_is_not_performance",
+    "profile": "dialogue",
+    "duration": 5,
+    "expectedStatus": "FAIL",
+    "expectedCodes": ["MISSING_PERFORMANCE_TIMELINE", "GENERIC_REACTION_ACTION"],
+    "prompt": "两人面对面。甲自然地介绍产品，乙轻轻点头，然后甲说：“你试试。”乙说：“好。”最后开心微笑。"
+  },
+  {
+    "name": "keyword_stuffing_without_dialogue_fails",
+    "profile": "dialogue",
+    "duration": 3,
+    "expectedStatus": "FAIL",
+    "expectedCodes": ["MISSING_DIALOGUE"],
+    "prompt": "0-1秒：听见。1-2秒：视线、呼吸、选择、对方反馈。2-3秒：收尾末态。"
+  },
+  {
+    "name": "out_of_order_timeline_fails",
+    "profile": "dialogue",
+    "duration": 3,
+    "expectedStatus": "FAIL",
+    "expectedCodes": ["TIMELINE_OUT_OF_ORDER"],
+    "prompt": "2-3秒：收尾末态，对方肩膀放松。0-1秒：甲看到乙，视线转过去，手指停住，开口说：“你还好吗？”听者乙没有立刻回答。1-2秒：乙选择移开目光，呼吸停半拍。"
+  },
+  {
+    "name": "dialogue_without_trigger_clock_requires_review_not_forced_gesture",
+    "profile": "dialogue",
+    "duration": 4,
+    "expectedStatus": "PASS",
+    "expectedCodes": ["MISSING_DIALOGUE_TRIGGER_CLOCK"],
+    "expectedSeverities": {"MISSING_DIALOGUE_TRIGGER_CLOCK": "warning"},
+    "changeReason": "词法无法证明因果缺失；不得为消除提示逼每句对白增加微动作。保留人工语义复核提示。",
+    "prompt": "0-1秒：甲看到桌上的钥匙，视线停在钥匙上，拇指压住票据。1-2秒：甲看向乙，开口说：“钥匙还你。”听者乙手指停住，呼吸变轻。2-3秒：乙选择移开目光，对方甲收住气口。3-4秒：收尾末态保持两人原位，乙手仍停在桌沿，人物没有定格。"
+  },
+  {
+    "name": "facs_codes_never_enter_model_prompt",
+    "profile": "dialogue",
+    "duration": 4,
+    "expectedStatus": "FAIL",
+    "expectedCodes": ["FACS_AU_IN_MODEL_PROMPT"],
+    "prompt": "0-1秒：甲看到桌上的钥匙，视线停在钥匙上，拇指压住票据。1-2秒：甲说到“还给你”后才把钥匙推向乙，开口说：“钥匙还给你。”听者乙听见后手指停住，眉间收紧，内部使用AU4校准。2-3秒：乙选择移开目光，对方甲收住气口。3-4秒：收尾末态保持两人原位，乙手仍停在桌沿，人物没有定格。"
+  },
+  {
+    "name": "bare_au_never_enters_model_prompt",
+    "profile": "dialogue",
+    "duration": 4,
+    "expectedStatus": "FAIL",
+    "expectedCodes": ["FACS_AU_IN_MODEL_PROMPT"],
+    "prompt": "0-1秒：甲看到桌上的钥匙，视线停在钥匙上，拇指压住票据。1-2秒：甲说到“还给你”后才把钥匙推向乙，开口说：“钥匙还给你。”听者乙听见后手指停住，眉间收紧，内部使用AU校准。2-3秒：乙选择移开目光，对方甲收住气口。3-4秒：收尾末态保持两人原位，乙手仍停在桌沿，人物没有定格。"
+  },
+  {
+    "name": "action_unit_words_never_enter_model_prompt",
+    "profile": "dialogue",
+    "duration": 4,
+    "expectedStatus": "FAIL",
+    "expectedCodes": ["FACS_AU_IN_MODEL_PROMPT"],
+    "prompt": "0-1秒：甲看到桌上的钥匙，视线停在钥匙上，拇指压住票据。1-2秒：甲说到“还给你”后才把钥匙推向乙，开口说：“钥匙还给你。”听者乙听见后手指停住，眉间收紧，内部使用Action Unit校准。2-3秒：乙选择移开目光，对方甲收住气口。3-4秒：收尾末态保持两人原位，乙手仍停在桌沿，人物没有定格。"
+  },
+  {
+    "name": "reversed_time_range_fails",
+    "profile": "dialogue",
+    "duration": 2,
+    "expectedStatus": "FAIL",
+    "expectedCodes": ["INVALID_TIME_RANGE"],
+    "prompt": "0-1秒：甲看到乙，视线移向对方，手指停住，开口说：“你还好吗？”听者乙听见后没有立刻回答。1-2秒：乙选择移开目光，呼吸停半拍，对方肩膀放松。2-1秒：收尾末态。"
+  },
+  {
+    "name": "dialogue_before_timeline_fails",
+    "profile": "dialogue",
+    "duration": 3,
+    "expectedStatus": "FAIL",
+    "expectedCodes": ["DIALOGUE_OUTSIDE_TIMELINE"],
+    "prompt": "人物甲开口说：“你还好吗？” 0-1秒：甲看到乙，视线移向对方，手指停住。1-2秒：听者乙听见后没有立刻回答，呼吸停半拍，选择移开目光。2-3秒：对方肩膀放松，收尾末态。"
+  },
+  {
+    "name": "compiler_governance_blocks_do_not_create_dialogue_or_negative_overload",
+    "profile": "dialogue",
+    "duration": 4,
+    "expectedStatus": "PASS",
+    "expectedCodes": [],
+    "expectedDialogueCount": 1,
+    "prompt": "0-1秒：甲看到桌上的钥匙，视线停在钥匙上，拇指压住票据。1-2秒：甲说到还给你后才把钥匙推向乙，开口说：“钥匙还给你。”听者乙听见后手指停住，呼吸变轻，没有立刻回答。2-3秒：乙选择移开目光，对方甲收住气口。3-4秒：收尾末态保持两人原位，乙手仍停在桌沿，人物没有定格。\n【director-constraints-v1｜S01】\n动作终点：钥匙停在乙手边。\n禁止动作：无动机挥手；机械重复\n【/director-constraints-v1｜S01】\n【performance-continuity-v1｜S01｜person-a】\n禁止提前反应：直到甲说出“还给你”才允许乙移动手指。\n结束状态：钥匙停在乙手边。\n连续保留：两人身份与桌面位置不变。\n【/performance-continuity-v1｜S01】"
+  },
+  {
+    "name": "mismatched_governance_close_cannot_hide_negative_prose",
+    "profile": "dialogue",
+    "duration": 4,
+    "expectedStatus": "FAIL",
+    "expectedCodes": ["MALFORMED_GOVERNANCE_BLOCK", "NEGATIVE_OVERLOAD"],
+    "expectedDialogueCount": 1,
+    "prompt": "0-1秒：甲看到桌上的钥匙，视线停在钥匙上，拇指压住票据。1-2秒：甲说到还给你后才把钥匙推向乙，开口说：“钥匙还给你。”听者乙听见后手指停住，呼吸变轻，没有立刻回答。2-3秒：乙选择移开目光，对方甲收住气口。3-4秒：收尾末态保持两人原位，乙手仍停在桌沿，人物没有定格。\n【director-constraints-v1｜S01】禁止挥手，不要假笑，不得跳切，不能重置，避免穿模，无字幕，无文字，无水印，不看镜头。【/performance-continuity-v1｜S01】"
+  },
+  {
+    "name": "long_dialogue_and_original_audio_continue_are_counted",
+    "profile": "dialogue",
+    "duration": 4,
+    "expectedStatus": "PASS",
+    "expectedCodes": [],
+    "expectedDialogueCount": 2,
+    "prompt": "0-1秒：人物看到产品，视线移向手指，身体略微靠近。1-2秒：她说到舒适后才靠近镜头，按原音频说：“This deliberately long spoken sentence contains more than one hundred characters so the validator must keep the whole real dialogue turn instead of silently dropping it.”听者从镜头看见她的呼吸变化，肩膀放松，没有立刻移开视线。2-3秒：她按原音频继续：“Still comfortable.”听者仍看向她的手指，选择继续保持静默。3-4秒：最后保持原位，手指松开布料，留下呼吸余波。"
+  },
+  {
+    "name": "nested_beats_inside_long_shot_pass",
+    "profile": "character-action", "control": "timeline", "duration": 8,
+    "expectedStatus": "PASS", "expectedCodes": [],
+    "prompt": "镜头一，0.0至3.0秒：她看到门开了，停住脚步。\n镜头二，3.0至8.0秒，人物长镜。\n3.0至4.5秒：她听到声音后退半步，攥紧包带。\n4.6至6.0秒：她抬眼对上对方的眼睛，停住。\n6.0至8.0秒：她呼出一口气，决定上前，收好东西继续往前走。"
+  },
+  {
+    "name": "nested_beats_out_of_order_fail",
+    "profile": "character-action", "control": "timeline", "duration": 8,
+    "expectedStatus": "FAIL", "expectedCodes": ["TIMELINE_OUT_OF_ORDER"],
+    "prompt": "镜头一，0.0至3.0秒：她看到门开了，停住脚步。\n镜头二，3.0至8.0秒。\n5.0至6.0秒：她抬眼。\n3.5至4.5秒：她后退半步。"
+  },
+  {
+    "name": "labelled_shot_inside_previous_shot_still_fails",
+    "profile": "character-action", "control": "timeline", "duration": 8,
+    "expectedStatus": "FAIL", "expectedCodes": ["TIMELINE_OUT_OF_ORDER"],
+    "prompt": "镜头一，0.0至8.0秒：她看到文件后继续整理，最后收好。\n镜头二，3.0至5.0秒：她转身。"
+  }
+]

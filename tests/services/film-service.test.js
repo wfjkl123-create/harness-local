@@ -6,7 +6,7 @@ import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { ffmpegAvailable } from '../../src/adapters/ffmpeg-media.js';
-import { filmStart, filmShow, filmAdopt, filmReview, filmBudget, filmAutopilot, filmApprove, filmSubmit, filmReconcile, filmFetch, filmSplice, filmCheck, filmCard, filmClip, filmListen, filmWords, filmShots, filmVerdict, filmStatus, filmStats, filmAsset, filmBgUserPass, keyframeGateFinding, libtvCli } from '../../src/services/film-service.js';
+import { filmStart, filmShow, filmAdopt, filmReview, filmBudget, filmAutopilot, filmApprove, filmSubmit, filmReconcile, filmFetch, filmSplice, filmCheck, filmCard, filmClip, filmListen, filmWords, filmShots, parseManualCuts, mergeCuts, filmVerdict, filmStatus, filmStats, filmAsset, filmBgUserPass, keyframeGateFinding, libtvCli } from '../../src/services/film-service.js';
 import { cardTemplate } from '../../src/domain/film-card.js';
 import { runFilm } from '../../src/commands/film.js';
 
@@ -944,6 +944,29 @@ test('film shots re-run on another source measures the new source, not the previ
     await filmShots(root, { source: a, segments: 'S1:0-4', transcript }, deps);
     await filmShots(root, { source: b, segments: 'S1:0-4', transcript }, deps);
     assert.deepEqual(cutFrom, ['A', 'B'], 'the second run cuts the new source');
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('film shots takes frame-checked manual cuts only with evidence, and records them (2026-12-09 1208-2 missed 2.57)', async () => {
+  assert.deepEqual(parseManualCuts(undefined), []);
+  assert.throws(() => parseManualCuts('2.57'), /cuts-evidence/);
+  assert.throws(() => parseManualCuts('abc', '逐帧核实：2.53 门外、2.60 店内，帧差 56'), /逗号分隔/);
+  assert.deepEqual(parseManualCuts('16.73, 2.57,2.57', '逐帧核实：前后帧画面不同，帧差 56'), [2.57, 16.73]);
+  assert.deepEqual(mergeCuts([1.7, 2.6], [2.57, 4.1]), [1.7, 2.6, 4.1], 'a manual cut next to a detected one is not doubled');
+  const { dir, root } = await project();
+  try {
+    await filmStart(root, { title: 't', kind: 'A' });
+    const a = join(dir, 'a.mp4'); await writeFile(a, 'A');
+    const transcript = join(dir, 't.json'); await writeFile(transcript, JSON.stringify({ segments: [] }));
+    const media = { cutClip: async (src, out) => writeFile(out, 'A'), probeVideo: async () => ({ width: 160, height: 284, fps: 10, duration: 5 }), decodeFrames: async () => ({ frames: [] }) };
+    let trackCuts;
+    const runner = async (cmd, args) => { trackCuts = args[args.indexOf('--cuts') + 1]; return { code: 0, stdout: JSON.stringify({ start: 0, end: 5, samples: [], cutPairs: [] }), stderr: '' }; };
+    const out = await filmShots(root, { source: a, segments: 'S1:0-5', transcript, manualCuts: '2.57', manualCutsEvidence: '逐帧核实：2.53 门外斑马线、2.60 店内货架，帧差 56' }, { runner, transcriber: { python: 'python3', script: 'x' }, media });
+    assert.deepEqual(out.cuts, [2.57]);
+    assert.equal(trackCuts, '2.57', 'camera tracking also splits at the manual cut');
+    const ledger = JSON.parse(await readFile(join(root, 'film/ledger.json'), 'utf8'));
+    assert.deepEqual(ledger.shotMap.manualCuts, [2.57]);
+    assert.match(ledger.shotMap.manualCutsEvidence, /帧差 56/);
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
 

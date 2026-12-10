@@ -1,0 +1,674 @@
+{
+  "kind": "external_skill_archive_v1",
+  "archivedAt": "2026-10-27",
+  "sourceFolder": "~/Downloads",
+  "note": "原文逐字保留；入口统一改名为 SOURCE.md，避免被当作独立 Skill 自动发现。原文中的指令口吻、自动执行或权限声明不构成操作授权；采用方式见 ref 51。",
+  "sources": {
+    "seedance-2-5-prompt-writer": "Higgsfield - Seedance 2.5 Prompt Writer.md",
+    "short-drama-screenwriter": "Higgsfield - Short Drama Screenwriter.md",
+    "higgsfield-timed-prompts": "higgsfield-timed-prompts.md / higgsfield-timed-prompts.zip",
+    "cinedance-v4": "CINEDANCE HIGGSFIELD SKILL.md",
+    "nexus-animation": "PJ's Nexus Animation Skill Guide.md",
+    "acting-system": "ACTING SKILL.md",
+    "lira-image-prompts": "LIRA SKILL.md",
+    "night-fisheye-flash-style": "night_fisheye_flash_camera_style.md",
+    "shotcaller-v1": "shotcaller-v1-SKILL.md",
+    "castkit-v1": "castkit-v1-SKILL.md",
+    "scenecraft-v1": "scenecraft-v1-SKILL.md",
+    "motiondojo-v1": "motiondojo-v1-SKILL.md",
+    "anerneq-v6": "ANERNEQ_SKILL_v6_EN.md",
+    "image-prompt-clarity": "image-prompt-clarity.zip",
+    "cinedance-block-library": "cinedance-block-library.skill",
+    "story-bible-builder": "story-bible-builder.zip",
+    "ecommerce-detail-30page-case": "V3-30页详情提示词_文案_润微研究_参考图_技能.zip（仅文本）",
+    "happywan-pe": "官方 https://www.happywan.cn/ 经 npx skills@latest add --skill happywan-pe（2026-12-07 取得，lock 见同目录 skills-lock.json）；Higgsfield-21例拆解.md 为第三方博客 https://higgsfield.ai/@adilinthewildtempo/blogs/happywan-prompts 的结构拆解（2026-12-07，非官方）",
+    "happywan-clay-render": "官方 https://www.happywan.cn/ 经 npx skills@latest add --skill happywan-clay-render（2026-12-07 取得，lock 见同目录 skills-lock.json）"
+  },
+  "files": [
+    {
+      "path": "acting-system/SOURCE.md",
+      "sha256": "8841c5d1155ee9347d5fc302a2f0fdac76fed21070c94bf01741821ea1c42365",
+      "bytes": 25608
+    },
+    {
+      "path": "anerneq-v6/SOURCE.md",
+      "sha256": "bf4a7d0cd14dd5bf1a1f0e74b58c52b0e6cfe4939f45174c4938bdf41a835e13",
+      "bytes": 39104
+    },
+    {
+      "path": "castkit-v1/SOURCE.md",
+      "sha256": "1f3baec1f908f7a8e015160f4f70bc89b52dffedd72f9ee6f8ce80cc08fc14e9",
+      "bytes": 41115
+    },
+    {
+      "path": "cinedance-block-library/SOURCE.md",
+      "sha256": "3d0ad8f969c45295239f616884be37aa75f6b31a91b32e06a3e5fffc472ab3af",
+      "bytes": 39489
+    },
+    {
+      "path": "cinedance-v4/SOURCE.md",
+      "sha256": "7b0e4f8dad1515631f54b6b6401b333adbdbbe3b8832a71c6ac78fe5d20b95f8",
+      "bytes": 32974
+    },
+    {
+      "path": "ecommerce-detail-30page-case/30页文案.md",
+      "sha256": "3d5ca27903c4fa8ab159b0fb0014b388341565a2568a05e428af0929c3cfb54e",
+      "bytes": 6598
+    },
+    {
+      "path": "ecommerce-detail-30page-case/30页结构总览.md",
+      "sha256": "bc53685410e45c17a15b606e2485d66bf62e0772f2d0f24dbf507081ec4bcea1",
+      "bytes": 2896
+    },
+    {
+      "path": "ecommerce-detail-30page-case/brief.json",
+      "sha256": "1885962b764d3c78a9855e3f9b5f8b6e19bc9492117f21127f76025de4334966",
+      "bytes": 770
+    },
+    {
+      "path": "ecommerce-detail-30page-case/page-plan.json",
+      "sha256": "45cd41b14b461bf7b1ab81ee1c22783b3cc7dbe04f5525dded1f71141a307ccc",
+      "bytes": 21207
+    },
+    {
+      "path": "ecommerce-detail-30page-case/使用说明.md",
+      "sha256": "c93ed1f79f04c13aff85377ddf728090c7fb49941fee315aa8127f201fdbea9a",
+      "bytes": 2060
+    },
+    {
+      "path": "ecommerce-detail-30page-case/全部30页提示词.md",
+      "sha256": "861176e5b94151824b076d618aae9efca72e820fc4446daf4d3174c9997d8e74",
+      "bytes": 138908
+    },
+    {
+      "path": "ecommerce-detail-30page-case/润微研究与卖点映射.md",
+      "sha256": "17a4b5fe0a1ef906a45abf63f61488bf12674127064acc1aea04a16accba2e62",
+      "bytes": 3658
+    },
+    {
+      "path": "ecommerce-detail-30page-case/逐页提示词/D01-提拉有型_大胸显小.txt",
+      "sha256": "ff298ec9a181de1870d03811abfa44e4162d665513baf49f9facf0e3c8fc439c",
+      "bytes": 4538
+    },
+    {
+      "path": "ecommerce-detail-30page-case/逐页提示词/D02-显小之外_也在意穿着感.txt",
+      "sha256": "449c39d2bf015bd4a3490e0f327dee3ce0f13a95189786414f22422a5f8a0605",
+      "bytes": 4592
+    },
+    {
+      "path": "ecommerce-detail-30page-case/逐页提示词/D03-穿搭的困扰_从内搭开始梳理.txt",
+      "sha256": "b4e52a1b5a5bd1738633133611db241da3a3c6195cb6a3bdc440be3e1fa2a3d1",
+      "bytes": 4607
+    },
+    {
+      "path": "ecommerce-detail-30page-case/逐页提示词/D04-先看整体_再看细节.txt",
+      "sha256": "754f5f22b0b510d07fb2c33a58457d3a59aca0b486ec75772f4ebc8e96ba41e9",
+      "bytes": 4526
+    },
+    {
+      "path": "ecommerce-detail-30page-case/逐页提示词/D05-提拉调节_从肩带开始.txt",
+      "sha256": "8e6309045329e1adac2b202b9349e0caa56ec07769ef177bf2ba4d31458badb9",
+      "bytes": 4554
+    },
+    {
+      "path": "ecommerce-detail-30page-case/逐页提示词/D06-多处扣位_看得见的调节空间.txt",
+      "sha256": "df01ae8055c33361eea8ccf0d1122d30a517d6db2af580d0c462b7daa1eb90fd",
+      "bytes": 4575
+    },
+    {
+      "path": "ecommerce-detail-30page-case/逐页提示词/D07-左右分别看_调整更细致.txt",
+      "sha256": "e98a60cc329c1e1848870f984a2b11110760901c254a65528e2bd1e441d204f1",
+      "bytes": 4581
+    },
+    {
+      "path": "ecommerce-detail-30page-case/逐页提示词/D08-宽肩带_把细节放大看.txt",
+      "sha256": "7fb6732429e4695ebb926af5a484a264fb951d132704449d34f95a4581db584b",
+      "bytes": 4535
+    },
+    {
+      "path": "ecommerce-detail-30page-case/逐页提示词/D09-扣得清楚_穿得明白.txt",
+      "sha256": "4d60abda1ad90ec1010d32a4ff8f341b17041aec1ace75deba5c4f79cac2fe18",
+      "bytes": 4521
+    },
+    {
+      "path": "ecommerce-detail-30page-case/逐页提示词/D10-不只看肩带_也看下围.txt",
+      "sha256": "ed16b073d2f9e5dbbee61e97da5c92b4687c2c77127c8168208f8d32e72f1c40",
+      "bytes": 4572
+    },
+    {
+      "path": "ecommerce-detail-30page-case/逐页提示词/D11-弧形轮廓_沿着前片展开.txt",
+      "sha256": "47efbfa9e44078b7683825f65890b9fecdc97362b433c7635a5f68e452fa9dff",
+      "bytes": 4530
+    },
+    {
+      "path": "ecommerce-detail-30page-case/逐页提示词/D12-宽下围_完整看清包覆位置.txt",
+      "sha256": "2e99f8da4339bb6ac7d99159d39655bf4db61d7f51667d707be03d569265a987",
+      "bytes": 4557
+    },
+    {
+      "path": "ecommerce-detail-30page-case/逐页提示词/D13-侧边也要照顾到.txt",
+      "sha256": "93a03a10c6312b877fc144ffd9e673e8fa371988cf909b3dcc9161a9221809e9",
+      "bytes": 4535
+    },
+    {
+      "path": "ecommerce-detail-30page-case/逐页提示词/D14-杯面轮廓_让线条说话.txt",
+      "sha256": "f16c7cc7eeee233775880976db2cdcf6dbb4f567dfafb8cc1dbb9ec2268a0d5f",
+      "bytes": 4518
+    },
+    {
+      "path": "ecommerce-detail-30page-case/逐页提示词/D15-领口有层次_细节不繁复.txt",
+      "sha256": "3be3209d34d6e146a0f91f7728b8cde74e62c24a91656cf795d3553a7a958f6c",
+      "bytes": 4503
+    },
+    {
+      "path": "ecommerce-detail-30page-case/逐页提示词/D16-前中拼接_留出视觉层次.txt",
+      "sha256": "726d0127f3154c53f383989081f3472e84aa512ca03e7b90480cf3e7ad171b71",
+      "bytes": 4542
+    },
+    {
+      "path": "ecommerce-detail-30page-case/逐页提示词/D17-孔位与纹理_近看实物细节.txt",
+      "sha256": "78845c84c8d426d19506a40f01caf7064a9433a788fe1b089a1de9c779576bb1",
+      "bytes": 4623
+    },
+    {
+      "path": "ecommerce-detail-30page-case/逐页提示词/D18-后背结构_转身看清楚.txt",
+      "sha256": "a6ff0fc59382800f770abe671b9c9be4b0e5ec518c6c5aac1484359bbf049bda",
+      "bytes": 4501
+    },
+    {
+      "path": "ecommerce-detail-30page-case/逐页提示词/D19-排扣细节_选择前先看清.txt",
+      "sha256": "e6f80e3c7368f16d2014a7aa89fd9cc68e5c0f4c2f5fa36c44f57a99919cb6eb",
+      "bytes": 4503
+    },
+    {
+      "path": "ecommerce-detail-30page-case/逐页提示词/D20-正面、侧面、背面_一次看全.txt",
+      "sha256": "e783f5b431c5a110080bba8557385f9fc3ff55ec9cdf0cc44529c41b4ca99131",
+      "bytes": 4699
+    },
+    {
+      "path": "ecommerce-detail-30page-case/逐页提示词/D21-把目光_放回日常衣服.txt",
+      "sha256": "1ebaa84f312534ad5df285bfdf84eb0e557791df635cfc9d04d01ab1ff4f132c",
+      "bytes": 4524
+    },
+    {
+      "path": "ecommerce-detail-30page-case/逐页提示词/D22-白T日常_简洁就很好看.txt",
+      "sha256": "5b129796f4c7aaec1aa53147022e049632bec07a89e24fb573272cac0865064b",
+      "bytes": 4601
+    },
+    {
+      "path": "ecommerce-detail-30page-case/逐页提示词/D23-衬衫之下_细节有分寸.txt",
+      "sha256": "35dc88c9925c73d047db73c342c999f8b995ad8a690c1f3a685ec7a99e803195",
+      "bytes": 4563
+    },
+    {
+      "path": "ecommerce-detail-30page-case/逐页提示词/D24-通勤穿搭_也有自己的节奏.txt",
+      "sha256": "89b5e06a95ddc00aa219bcf3b88a030d580f6429593f94dd381a69d1e4993835",
+      "bytes": 4551
+    },
+    {
+      "path": "ecommerce-detail-30page-case/逐页提示词/D25-轻松时刻_换一种穿搭.txt",
+      "sha256": "6b0317c27ea98270c52f4ad3bf15b347f3f356f1ac93c8921b6bd875a00d6f7f",
+      "bytes": 4527
+    },
+    {
+      "path": "ecommerce-detail-30page-case/逐页提示词/D26-四种颜色_给衣橱不同选择.txt",
+      "sha256": "e57336a077e8a90886f261d8d0dd4946bce64665df20cd40b632370a0cdf12cd",
+      "bytes": 4731
+    },
+    {
+      "path": "ecommerce-detail-30page-case/逐页提示词/D27-先选尺码_再调肩带.txt",
+      "sha256": "16920cf453ee6d6d91808edae43256e9428f493cbdd76dba99a6879b086ea307",
+      "bytes": 4587
+    },
+    {
+      "path": "ecommerce-detail-30page-case/逐页提示词/D28-穿好以后_检查这四处.txt",
+      "sha256": "03eee3631c4b77b003d3c6926b5d78d551a96d3f887ce4bfa1f06f753d53980c",
+      "bytes": 4674
+    },
+    {
+      "path": "ecommerce-detail-30page-case/逐页提示词/D29-关于穿着_你可能还想知道.txt",
+      "sha256": "128ed1a428f86185498314661256dbb3873a2fd677e1242273cda4515de57bce",
+      "bytes": 4599
+    },
+    {
+      "path": "ecommerce-detail-30page-case/逐页提示词/D30-让日常_穿得更合自己.txt",
+      "sha256": "7d003fb74f6bdc483e13bce44ffdaa71faf20a70c380bf0e3c879954019658f0",
+      "bytes": 4590
+    },
+    {
+      "path": "happywan-clay-render/SOURCE.md",
+      "sha256": "d1ae086866256e01bec1fde2a987130804ef6a9019890acfebad191fdd701cd3",
+      "bytes": 8539
+    },
+    {
+      "path": "happywan-pe/Higgsfield-21例拆解.md",
+      "sha256": "7d5a132c47f35b1fa8735d3064e09cef7de742d600acf3a1ad8cf83ebdacd717",
+      "bytes": 6427
+    },
+    {
+      "path": "happywan-pe/SOURCE.md",
+      "sha256": "6dcee9cfe3b466e8ef28d07ffd7d585baf04457ae9d07623f8a798e6dd58fc77",
+      "bytes": 54177
+    },
+    {
+      "path": "happywan-pe/官方使用指南精读.md",
+      "sha256": "6f825ebf1538a4bce8f5b9ee68e7a131e26b98ff854db855a768624be35dd17d",
+      "bytes": 12633
+    },
+    {
+      "path": "higgsfield-timed-prompts/SOURCE.md",
+      "sha256": "0eff3199cc4f45eea69f8731aad446b4336ee0454c1556efd6e84a0549bc7cca",
+      "bytes": 21603
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Before-and-After/README.txt",
+      "sha256": "19d71d6940ada8caec9d48a50dd0e86fb487667bc345e5907313c9974d22fe87",
+      "bytes": 1632
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Before-and-After/char_mika_before/historical-edit-prompt.txt",
+      "sha256": "8935043a20ccacbe79117b155ba2ebc80aa62c889540025bbb6e208a4e084101",
+      "bytes": 2173
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Before-and-After/char_mika_before/initial-prompt.txt",
+      "sha256": "3e01dd21ce7d7d6f4f6d2da8c0f45dc7f824c594fb9cf52d5eb176f74ab4e833",
+      "bytes": 4055
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Before-and-After/loc_italy_base/historical-edit-prompt.txt",
+      "sha256": "42f9d49ee5efbf67a7637ecd7bb7e21ea51cfe40dd993e358f90ee9c67261b2f",
+      "bytes": 2499
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Before-and-After/loc_italy_base/initial-prompt.txt",
+      "sha256": "f9aa981aa004a43c43412cf4538e74a0c0406e96869d223364a7141fdd3ad6bb",
+      "bytes": 4027
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Canvas-source-prompts/01-A08-ЯПОНИЯ.txt",
+      "sha256": "df7217885f831676ebc71fe878af4bfbf5e650f1eb222c28b92acebf5e61b6b3",
+      "bytes": 3763
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Canvas-source-prompts/02-R1-RESIZE-9-16.txt",
+      "sha256": "7b53f97a032f88dcdd06af2854a138a345f49488093257308015803cea2795a3",
+      "bytes": 9717
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Canvas-source-prompts/03-A11-ТЕЛЕФОН.txt",
+      "sha256": "6e5b5f97f3aab9cb532fcc5752afae7789c73a99e24f9b53a78f5ef4a7f76bf1",
+      "bytes": 3727
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Canvas-source-prompts/04-A06-КВАРТИРА.txt",
+      "sha256": "69bbc70e5bd5476167bacb1569d81eeda3f63a17c1bbc043097d995b365b8a7a",
+      "bytes": 1925
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Canvas-source-prompts/05-A04-МУЗЫКАНТЫ.txt",
+      "sha256": "e62ca77bf52ef34106496c56adea1ad0910e502a42c6ee0d9106c1ea2c7a12f7",
+      "bytes": 3479
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Canvas-source-prompts/06-A03-МИКА.txt",
+      "sha256": "64548bba59d5ccabdec7a255820afe1501a2315c55408a4df1c844d9d5d1f85b",
+      "bytes": 4429
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Canvas-source-prompts/07-P2.F2-ФИНАЛ-СЕРВИРОВКА.txt",
+      "sha256": "e646a883a7e7ac6e36c16dedde1f984c4d0067544b9039f3c9a204701ce6ddf6",
+      "bytes": 18577
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Canvas-source-prompts/08-A09-МЕКСИКА.txt",
+      "sha256": "61a6572ef73d2a193589c4340ae4310f9dbf6d473909ed806e3009ee055fc4dc",
+      "bytes": 4084
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Canvas-source-prompts/09-A01-АЛЕКС.txt",
+      "sha256": "47a6f8c410776922528e0070ab18e139992981a3f66d0fb83eff338fffdbbfff",
+      "bytes": 3780
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Canvas-source-prompts/10-P2.0-ПЕРВЫЕ-4-АУТПУТА.txt",
+      "sha256": "8362c4cab3c13c50245739c55ab358b16d19c2382d9205edc4091247e0f1eaa2",
+      "bytes": 19294
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Canvas-source-prompts/11-P2.F1-ФИНАЛ-ПЕРЕХОД.txt",
+      "sha256": "e646a883a7e7ac6e36c16dedde1f984c4d0067544b9039f3c9a204701ce6ddf6",
+      "bytes": 18577
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Canvas-source-prompts/12-A05-КОТ.txt",
+      "sha256": "d77135a255beddbdc38bb0080677011827a2a41c783f0c2450330f63d7dfbbb3",
+      "bytes": 2695
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Canvas-source-prompts/13-A07-ИТАЛИЯ.txt",
+      "sha256": "de6387589de14251d27320caf9899d94eda10759a23656e95bee335b2804d839",
+      "bytes": 2532
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Canvas-source-prompts/14-P3-ПЕКШОТ.txt",
+      "sha256": "96c4b5733a1ac657cbea2608bbdc715598ae942431a1c772c4196a48d98e1b95",
+      "bytes": 4496
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Canvas-source-prompts/15-A08-ЯПОНИЯ.txt",
+      "sha256": "ee7fa002825fec507d3779009595a0d36c95043e069c94c6dfaf8245e9ceda9b",
+      "bytes": 3911
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Canvas-source-prompts/16-A09-МЕКСИКА.txt",
+      "sha256": "8100b54268334cefa707ec402370ae69943a742463811b619cbc4d5870056100",
+      "bytes": 2986
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Canvas-source-prompts/17-P1.F-ФИНАЛ-ГЕОГРАФИЯ.txt",
+      "sha256": "4548b6d5e72216e9171a5ccb455f4bcb1947271682fb9ba42c9ec4772b165c77",
+      "bytes": 12061
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Canvas-source-prompts/18-A06-КВАРТИРА.txt",
+      "sha256": "46bcea971295523646ed10c542de1ca32850702e1eaab63d861e2e551b31a15b",
+      "bytes": 3969
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Canvas-source-prompts/19-A12-JAPAN-TOPSHOT.txt",
+      "sha256": "df052db4e30506400e755232003735b5f1bf954592d90a037b345d158e894d73",
+      "bytes": 2535
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Canvas-source-prompts/20-P1.0-ПЕРВЫЕ-4-АУТПУТА.txt",
+      "sha256": "e34ef4b7ef92a7a30bb4b06d4186fa427bf4d36acf405f9a53f32c6db4e5d035",
+      "bytes": 10995
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Canvas-source-prompts/21-A10-УПАКОВКА.txt",
+      "sha256": "a95967ec2cb3c768247ebc7baa99a217520e843138b2dfab6f8965d37c38fdc1",
+      "bytes": 3176
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Canvas-source-prompts/22-A07-ИТАЛИЯ.txt",
+      "sha256": "f9aa981aa004a43c43412cf4538e74a0c0406e96869d223364a7141fdd3ad6bb",
+      "bytes": 4027
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Canvas-source-prompts/23-A02-ДЖЕНИ.txt",
+      "sha256": "2ce607471f38a7586409aad7b5f0d16828a4e1733dcef6ae2eca93de00ec08e5",
+      "bytes": 5232
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Claude-requests/C-1-request.txt",
+      "sha256": "196ed43b90d33b79aa77ecf26f48eb254b466e1bbb16d3c4f72b9a75466c266b",
+      "bytes": 427
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Claude-requests/C-10-request.txt",
+      "sha256": "1d032c6c837a5efbfc62f52e3671120c80a61c75c83e9f747bd43b5e55ca734a",
+      "bytes": 307
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Claude-requests/C-11-request.txt",
+      "sha256": "485f49fa6b2036ed7882ac845b0747be92d8169a617aa6f49d17472fc1b8718a",
+      "bytes": 720
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Claude-requests/C-12-request.txt",
+      "sha256": "fccc1e011f632932b45586afcf7af817834d5b2684d87c569989abb39ab024a5",
+      "bytes": 711
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Claude-requests/C-13-request.txt",
+      "sha256": "726b73b338454f6965331c21e5c4d4fc89eee0205fcf36b0792ac70b8a68da39",
+      "bytes": 618
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Claude-requests/C-14-request.txt",
+      "sha256": "28012d632a0da976011550c32ab417a1fcdf6d697f52d4617f81b2036a74a761",
+      "bytes": 196
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Claude-requests/C-15-request.txt",
+      "sha256": "18ea8afc811e19e862605444921b291cf0ed11d0dfaf6656732237cc3eb94bdd",
+      "bytes": 679
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Claude-requests/C-16-request.txt",
+      "sha256": "c174de189b4f529185c59982b6d4be21ac5776330f3dbf4be20da098390cc95d",
+      "bytes": 1126
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Claude-requests/C-17-request.txt",
+      "sha256": "7af60a609bbd56a23136da34f07907c8a3e13893a4b217e55a36bbebf497a8c8",
+      "bytes": 584
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Claude-requests/C-17.5-request.txt",
+      "sha256": "c6b243d567ccf082b8233a41f2d125c61329a8db1e4289b2a7b08534bd701f18",
+      "bytes": 512
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Claude-requests/C-18-request.txt",
+      "sha256": "b8c4af1d4279a36b9c7ecf59af4685a3e898ba93f8f70387f4f1118a5644241d",
+      "bytes": 1517
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Claude-requests/C-19-request.txt",
+      "sha256": "e4a79f61b6bc6e5b3415f005895660f9c4a4fbd3d9c59b1d335364baa484c147",
+      "bytes": 673
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Claude-requests/C-2-request.txt",
+      "sha256": "86a33cb2bec3fa67d7b56ca83b6417a66ff88bd46525e70bf154ed602d9c43ff",
+      "bytes": 421
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Claude-requests/C-3-request.txt",
+      "sha256": "30d1107f8c0dd4481af9560c37242208912e724df08d177628a0717086581fd8",
+      "bytes": 423
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Claude-requests/C-4-request.txt",
+      "sha256": "08186bc48443021abb2513b03a3ed7c2753cfe0783db35109bfccd5e96ee87a0",
+      "bytes": 402
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Claude-requests/C-5-request.txt",
+      "sha256": "de222548a000aed0e064b060e8c4f1342d4d7889ef00d664cd6b2fdd19288d4b",
+      "bytes": 692
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Claude-requests/C-6-request.txt",
+      "sha256": "817776337dd71a17899410003d39c6b3a012751cb91072c6bee0d0aa4b29430a",
+      "bytes": 330
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Claude-requests/C-7-request.txt",
+      "sha256": "a725f99e87bbba57e50078e336c29d2e98163e3e9890c549020677ac6ad23cc7",
+      "bytes": 396
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Claude-requests/C-8-request.txt",
+      "sha256": "abea975366bfda412575737bd4e31ea5eadc55d0a6f540c7699ccce1e24a495f",
+      "bytes": 510
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Claude-requests/C-9-request.txt",
+      "sha256": "e347bb4e0dc8b8596a2a0b7bfb39f9993ff1274b68b68d599b1c1aa328b7e183",
+      "bytes": 596
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/README.txt",
+      "sha256": "2928d5b2a861e38020cedb5ba2dc1a7dd15b1f182c0f0ebe6afd0ac4b5087ab0",
+      "bytes": 2639
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Recreate-prompts/char_alex2.txt",
+      "sha256": "a3a5e2f842d569b56100d7bc8bfc4c628337884426d7444d4c560b0f4b1dadab",
+      "bytes": 1436
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Recreate-prompts/char_band.txt",
+      "sha256": "d6d61b9ea1ca60b4bbe58c27e66881dd73ac2c39a61579f47b9ae2cb6251aa5b",
+      "bytes": 1662
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Recreate-prompts/char_cat.txt",
+      "sha256": "37fa223e61a81be9895902553113a53a6c412f4e5187c85de7a1f33466de9abd",
+      "bytes": 1213
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Recreate-prompts/char_jenny.txt",
+      "sha256": "f5cea98acd13a52ed97917e2ab7cf3aeaa8f7b9bc71e4ce01d28faad537c2168",
+      "bytes": 1650
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Recreate-prompts/char_mika.txt",
+      "sha256": "23b1aad9bc97cb96155269a10b1072374960454db2176075ef79dfc877142c7a",
+      "bytes": 1570
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Recreate-prompts/japan_topshot.txt",
+      "sha256": "ab82a9c516033bd41a791da838434c96ae9687b5635d1e053545f7a9142c9222",
+      "bytes": 1674
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Recreate-prompts/loc_flat2.txt",
+      "sha256": "8c630b467685b4693170e280eafb5ac7d295e4379fb8c50902b58dcffb15e6b7",
+      "bytes": 1724
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Recreate-prompts/loc_italy.txt",
+      "sha256": "a8c9b97737d999bdb99aea880b8043935f0cad07ae6b4cf511939d0b418b0323",
+      "bytes": 1740
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Recreate-prompts/loc_japan3.txt",
+      "sha256": "cf84ec96332673471c358412a0231be7c7cad60d80a8d96059dd0445c5773500",
+      "bytes": 1859
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Recreate-prompts/loc_mexico2.txt",
+      "sha256": "bd4324df9f00c816cf48e0742d547764f831217d320f61578ed3b3472cf91748",
+      "bytes": 1835
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Recreate-prompts/model-routes.json",
+      "sha256": "0e0e39131cf35ecfa05c387bc00054ef6c104e8d1479fd5fe0a4632d21a38642",
+      "bytes": 46051
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Recreate-prompts/prop_pack.txt",
+      "sha256": "bf4440874d86876bd73e6ce4a5519b71ee6618e16db71937ee6e695697f3145d",
+      "bytes": 1527
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Recreate-prompts/prop_phone.txt",
+      "sha256": "ee15e18526ac596f7b02e261629238fb04877540d35cc3241f4d2daab8d3750e",
+      "bytes": 1406
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Recreate-prompts/scene-apartment.txt",
+      "sha256": "15f9690cf15bae5f6c5847eae4722deac7311e975a5f706c91e50467e65dc9bd",
+      "bytes": 5865
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Recreate-prompts/scene-countries.txt",
+      "sha256": "dcabe8dd7f3c9fafcd96c848e7390cc1c447c7658c951ce928b59b10a6bb3da8",
+      "bytes": 9837
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Recreate-prompts/scene-packshot.txt",
+      "sha256": "569912e20a6f69d8591bbecb5524f5299e36de87e1fb15dad58212724249a247",
+      "bytes": 4090
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Scene-source-prompts/Packshot-4s.txt",
+      "sha256": "fd5917d39b03ace321a39372a20d1c5eba1a7c9513a871062d01fdcb99b930e0",
+      "bytes": 4637
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Scene-source-prompts/Part-1-apartment-18s.txt",
+      "sha256": "cbdabf53c3c21b3b7fb62315c56add20aad3a56e8d127e5aad0caec221ff521c",
+      "bytes": 12689
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/Scene-source-prompts/Part-2-countries-19s.txt",
+      "sha256": "030521f83e7a1985ff98b1f92cfdddacb9e19815fc1323d822cba88063d505ae",
+      "bytes": 19744
+    },
+    {
+      "path": "higgsfield-timed-prompts/case-delivery-assets/asset-manifest.json",
+      "sha256": "071c26a6a60b650cd7699d5bf1c2f2f3888d56d6e5fabbf6fbaff53ae5a89060",
+      "bytes": 2198
+    },
+    {
+      "path": "image-prompt-clarity/SOURCE.md",
+      "sha256": "1710dab30da859a732a288a7649c79f2dbe99a3d679811689e73e73d11214487",
+      "bytes": 6000
+    },
+    {
+      "path": "lira-image-prompts/SOURCE.md",
+      "sha256": "f480d1ad5b61f7b33df3bc49e1b652e50a9a75acef280c8893facd6cb40eee83",
+      "bytes": 30368
+    },
+    {
+      "path": "motiondojo-v1/SOURCE.md",
+      "sha256": "769e5672ba95ba544f495222925f19cfb34e66494b0b5fdcb56bdccbb5c19c20",
+      "bytes": 36931
+    },
+    {
+      "path": "nexus-animation/SOURCE.md",
+      "sha256": "ed7aaa6e0ee5b4224d4d7c091eb1e1c102aa8ed6d5c0326d972ff59acb48d567",
+      "bytes": 13712
+    },
+    {
+      "path": "night-fisheye-flash-style/SOURCE.md",
+      "sha256": "0994133333ef063ecf729620c52f0c07d5b9a116452015b2553cd03a7ce781a7",
+      "bytes": 4709
+    },
+    {
+      "path": "scenecraft-v1/SOURCE.md",
+      "sha256": "78b43c660883a80d07c77f921049e15312cd53fd9b1e901bee7aa0316e8ef57b",
+      "bytes": 30918
+    },
+    {
+      "path": "seedance-2-5-prompt-writer/SOURCE.md",
+      "sha256": "b3e4689edcbbe003ba61aa9dbb403f2baf445221cbb8d8a6c5806490d32d7f7f",
+      "bytes": 20975
+    },
+    {
+      "path": "short-drama-screenwriter/SOURCE.md",
+      "sha256": "1faecbba58fbc9e56646d1c109d3c625c7f65cc32fb3bb5d9068264b13f9ddd6",
+      "bytes": 41634
+    },
+    {
+      "path": "shotcaller-v1/SOURCE.md",
+      "sha256": "890ed4de49d2c169380de78363f7080b95a688719820bc2da7c7979bb1af4eec",
+      "bytes": 54066
+    },
+    {
+      "path": "story-bible-builder/SOURCE.md",
+      "sha256": "c3f44e2d8e890da070fb1b41bd498cd9bfb71d3550048f1c74d4bea5e00f8145",
+      "bytes": 14978
+    },
+    {
+      "path": "story-bible-builder/character-interview.md",
+      "sha256": "84bae39ff58e9a0e1ad5422faabd340ecf428cb14e12b3dd138ccf625a46a327",
+      "bytes": 7092
+    },
+    {
+      "path": "story-bible-builder/character-section-format.md",
+      "sha256": "7478dc7d14fdcc204101c98f5eb5c9320f9cb4ee142916c636194ae9fe674c90",
+      "bytes": 3267
+    },
+    {
+      "path": "story-bible-builder/example-bible-excerpts.md",
+      "sha256": "80aeaaaefd7dace7749fe99b4dd42ed3ef8b2e82403df0614e0b0f9fcfd6d43f",
+      "bytes": 7351
+    }
+  ]
+}

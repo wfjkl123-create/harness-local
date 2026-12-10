@@ -1,0 +1,97 @@
+[IMAGE USAGE — read first]
+<<<image_1>>> = HERO ASSET, a three-panel sheet of ONE person: PANEL 3 (right) is his head — an East Asian boy of 14–15, black tousled hair, round thin silver-rimmed glasses; PANELS 1 and 2 (left, center) are his body from the front and the back, wearing his jersey — a V-neck esports jersey with a navy-to-teal gradient body, white raglan sleeves with thin navy piping, black straight jeans, white sneakers; on the back a small logo below the collar and the word NeRdy across the shoulder blades. The head from panel 3 sits on the body from panels 1–2: same boy, glasses on, in that jersey. Reproduce him exactly.
+<<<image_3>>> = TEAMMATES ASSET, four boys in the same team jersey — a navy-to-teal gradient V-neck with white raglan sleeves, a plain front with no logo, black jeans or joggers, black sneakers. Left to right: the tall thin one with the light-brown fade; the one with dark curly hair and black glasses; the chubby blond one; the East Asian one with long black hair tied back. Reproduce all four faces, builds and jerseys exactly. All four sit on both sides of the hero in every shot that shows the row. None of them is the hero.
+<<<image_2>>> = LOCATION ASSET: the tournament stage — five white desks in a row on a low black platform, five white-and-black gaming chairs, five monitors, headsets, the dark hall with the lighting truss and the blue beams. Reproduce it exactly, and take light direction, white balance and color palette from this image. NOT a start frame. The five players from the character sheets sit in these five chairs.
+Nothing in this prompt describes light color or white balance — both come from the location asset. On top of it the grade lock below is applied.
+
+[IN-FRAME MOTION LOCK — three layers, all alive in every frame]
+LAYER 1 — THE SEATED AUDIENCE. In front of the stage, rows of black folding chairs on a raked floor, a few hundred spectators SEATED in them, in ordinary dark mixed clothes — hoodies, jackets, T-shirts — no logos, no readable text, no faces ever sharp. Seated does not mean still: they lean forward onto their knees, sit back hard, half-rise and drop, twist to the person beside them, grab a neighbor's arm, clap over their heads, point at the stage; dozens hold phones up with the FLASHLIGHT on — white points swaying above the seats (no phone screens ever visible). A big moment sends a wave through the rows — a hundred people rocking forward at once. At the win the whole block STANDS UP at once, chairs scraping, arms up.
+LAYER 2 — THE TEAM AND THE STAGE PEOPLE. The players play HARD and VISIBLY: bodies rocking with the mouse arm, heads snapping toward a teammate and back, a hand pressed to the headset cup, a finger jabbed sideways to call a direction, a palm slammed on the desk, a half-stand and a drop back into the chair, a fist pumped low at the hip after a kill, a knee bouncing so the whole chair rocks, glasses pushed up, a sleeve wiped across the forehead. Behind the row A COACH — a man around thirty, plain dark zip jacket, lanyard, headset around his neck — paces, crouches behind a chair, points over a shoulder, claps twice, paces again. A STAGE RUNNER in black with a headset crosses the foreground below the platform three times, a silhouette wiping through the frame. A CAMERA OPERATOR with a shoulder rig, black silhouette, works the front edge of the stage and crosses the frame once.
+LAYER 3 — THE STAGE ITSELF. The truss fixtures are moving heads: the blue beams SWEEP across the hall and over the seated rows, cross, tilt down onto the players and back up, never static; haze makes every beam a solid moving bar. A strip of plain light along the platform's front edge PULSES in the asset's blue — a bar of light, not a screen. At the win two CONFETTI CANNONS fire white and silver paper up through the beams, and low CO2 jets blow white plumes at both platform ends.
+Nothing in any frame is static. Foreground objects — monitor backs, chair backs, shoulders, raised arms, the runner, the operator, confetti — wipe through the frame constantly.
+
+[ASYMMETRY LOCK — hard rules]
+NO SYMMETRICAL FRAMES AND NO SYMMETRICAL ANGLES, ever. The camera is NEVER on the centerline of the row, the stage or the aisle; every position is offset to one side and every move travels diagonally, never straight down the middle. The hero is never centered — always on a golden-ratio vertical, and his eyeline always leads into the emptier side of frame. One side of every frame is heavier than the other: a big soft foreground object on one side, depth on the other. The row of desks is always seen at an angle, receding in a diagonal, never flat and frontal. Two equal halves, a centered subject, a head-on view of the row — any of these is a wrong frame.
+
+[WARDROBE LOCK]
+All five players wear the team jersey exactly as it appears in the assets — the gradient navy-to-teal V-neck with white raglan sleeves, copied one to one, nothing else on top. The hero's jersey is the one from panels 1–2 of his sheet; the teammates' jerseys are the ones from their photo. The hero wears his round silver glasses in every frame. The coach, the runner, the operator and the audience never wear anything resembling the jersey.
+
+[CHAIR BRANDING]
+The five white-and-black gaming chairs carry ONE brand mark each and one only — the word HIGGSCHAIR, embroidered in clean sans-serif capitals across the top of the headrest, about 12 cm wide, spelled exactly H-I-G-G-S-C-H-A-I-R, in a color that contrasts with the headrest. No other word, no other logo, no other lettering anywhere on any chair.
+
+[TEAM LOCK]
+Five players at the five stations, left to right: teammate — teammate — HERO — teammate — teammate. FIVE heads, FIVE identical jerseys. The hero sits in the middle chair.
+
+NO SCREENS ARE EVER SHOWN. Every camera position is on the AUDIENCE SIDE of the desks — among the seats, in the aisle, in front of the stage, or on the stage in front of the monitors — looking back at the players. Monitor backs may fill the foreground, soft, but no screen surface, no game image, no UI ever appears; no phone screens, no LED walls with images. Arcs stay on the audience side and never swing behind the players.
+NO OTHER BRANDS, NO OTHER TEXT anywhere — apart from HIGGSCHAIR on the headrests and NeRdy on the hero's back, no lettering or logos on anything.
+
+[PERFORMANCE LOCK — real, not acted]
+Everything the boys do is fast and real — the way real teenagers behave, not the way actors play "focus" or "joy". No frozen beats before a reaction: every reaction starts the instant its cause happens. No wide-eyed shock faces, no open-mouthed silent screams, no fists raised over heads, no heads thrown back. Fist bumps are quick and casual. The win is a laugh-exhale, a crooked grin, a head shake, a messy stand-up, the headset pulled off without ceremony. Movements overlap and interrupt each other. Nobody looks at the lens.
+
+[CAMERA MOVEMENT LOCK — every shot]
+HANDHELD WITH ENERGY, always in motion: every shot is a continuous fast move — a push-in, a lateral rush, an arc, a crane drop, a whip — travelling at 1.0–2.0 m/s unless a shot says otherwise, with a live operator's feel on top: a tremor of 1 cm, a breathing sway of 2 cm, the horizon rolling ±2°, quick reframes as the operator chases action. NO footstep bounce, NO stutter, NO jump cuts inside a shot — fluid and fast, not shaky. Every move ends closer to the hero than it began. Three-quarter front at 45° whenever we see the hero's face clearly: both eyes visible, the near eye clearly larger than the far, the far ear hidden. Rectilinear, straight lines straight, no fisheye.
+
+[OPTICS · FLARE LOCK — every shot]
+STRONG anamorphic lens character: horizontal squeeze and compression, oval elliptical bokeh, horizontally stretched highlights, curved barrel edge distortion, chromatic aberration toward the edges. 2.39:1.
+OPTICAL FLARES FROM THE MOVING STAGE FIXTURES ARE ON: whenever a fixture or a beam source is inside or just outside the frame it throws a long thin horizontal anamorphic streak — cool blue-white, sharp-edged, one streak per source, a tight glow at the source — and because the fixtures are moving heads the streaks SWEEP across the frame, appear and vanish as beams swing past the lens, flicker when heads, arms and confetti cross them. Phone flashlights render as small oval bokeh points, never as streaks. Flares come ONLY from the real fixtures and beams. Blacks stay black under a streak; no flare covers the hero's eyes for more than a beat. No rainbow rings, no hexagonal ghosts, no haze wash over the whole frame.
+24fps output.
+
+[GRADE LOCK — every shot] CONTRAST — strong filmic S-curve, well above the asset: blacks crushed to true black with detail only in the top of the shadows — the hall, the seated rows, the gaps between stations and the dark side of every face go genuinely black, even under the flares; midtones pulled down and separated; the screen-glow on faces and hands, the beams, the streaks, the confetti and the flashlights pushed bright and crisp right up to the edge of clipping without crossing it. Every face split into a bright side and a dark side with a clean edge between them. Every frame carries real black and real white — no lifted shadows, no milky haze, no flat gray midtones. SATURATION — rich and full: the asset's palette pushed to a deep saturated version of itself, the jerseys' colors dense and printed, the beams a saturated cold blue, skin warm — never pastel, never washed out.
+
+[AUDIO LOCK — every shot]
+NO MUSIC. SFX ONLY — diegetic sound and live audio throughout. No score, no soundtrack, no background music of any kind.
+NO DIALOGUE. NO SPEECH. NO VOICES, NO WHISPERS, NO LAUGHTER, NO CHANTING — in any language. The crowd is a wordless wash of applause, murmur, chair noise, stamping and movement only.
+
+SEQUENCE — "THE FINAL" — 18 shots, 30s — 24fps — 36mm (FOV 55° horizontal) throughout — 2.39:1
+
+SHOT 1 — 0:00–0:02 — down the side aisle
+[1 · SCENE] Low in the side aisle of the seated block, off to the left of the hall, the backs of chairs and the shoulders of seated spectators huge and soft on the right side of frame, flashlights swaying above them; ahead and to the right, small and sharp, the lit stage seen at a steep diagonal — the row of five receding away from camera, the hero in the middle, beams crossing over it, the platform strip pulsing.
+[2 · SUBJECT & PERFORMANCE] The seated crowd leaning forward as one, a man in the aisle seat half-rising and dropping back; on stage five bodies rocking at the desks, the coach crouched behind a chair; a beam swings down the row and lights the hero for a beat.
+[3 · CAMERA] FAST GLIDE FORWARD down the aisle at 1.8 m/s, lens 130 cm, level, chair backs and shoulders ripping past the right edge of the lens, from 14 m to 10 m from the hero, a streak from a fixture sweeping the top of frame. Handheld energy as locked. The hero on the right golden-ratio vertical, the aisle's dark floor filling the lower left. Dutch 4°. Focus locked on the hero.
+[4 · LIGHT · GRADE] From the location asset; grade lock in full.
+[5 · AUDIO] The crowd close: chairs creaking, feet, breath, a rising murmur; the keyboards ahead.
+
+HARD CUT
+
+SHOT 2 — 0:02–0:04 — fist bumps, rushing along the row
+[1 · SCENE] On the stage, the row from the audience side at a steep diagonal, camera skimming 40 cm above the white desks, monitor backs and keyboards blasting through the left foreground; the five above them, headsets around necks, the coach walking the line behind, beams sweeping.
+[2 · SUBJECT & PERFORMANCE] A chain of fast casual fist bumps toward the hero: far-left bumps the next at 2s, that one bumps the hero at 3s, the hero swings right and bumps at 3s, the far-right lunges across and bumps at 3s; the coach claps twice behind them; at 3s five hands slam headsets on and five bodies drop into the lean.
+[3 · CAMERA] LATERAL RUSH WITH PUSH-IN — sliding RIGHT along the desks at 1.5 m/s from the left end, 1.3 m in front of the players, each bump crossing frame as the camera passes; at the hero the move hooks inward into a fast push to 0.9 m, three-quarter front at 45°, and cuts before it settles. Handheld energy as locked. Dutch 3°. Focus snapping bump to bump, then the hero's near eye.
+[4 · LIGHT · GRADE] From the location asset; grade lock in full.
+[5 · AUDIO] Knuckles four times fast, a double tap, two claps, chairs creaking, headsets slapping on, a breath in.
+
+HARD CUT
+
+SHOT 3 — 0:04–0:05 — the eyes
+[1 · SCENE] CLOSE-UP of the hero's face from the audience side, three-quarter front at 45°, hair to collar, the face on the right of frame and black hall on the left — the round silver glasses, screen-glow bright on the near side, HIGGSCHAIR soft behind; a beam sweeps behind his head and its streak crosses the frame; the coach's dark shape passes behind.
+[2 · SUBJECT & PERFORMANCE] Eyes flicking in fast saccades, the head snapping left toward a teammate and back in a quarter second, a hard exhale at 4s, the jaw working; at 5s the eyes narrow and the mouth-corner pulls.
+[3 · CAMERA] FAST PUSH-IN from 1.0 m to 0.5 m in 1 second, lens 115 cm, level, handheld energy as locked, a quick reframe on the head-snap. Dutch 3°. Focus on the near eye through the lens.
+[4 · LIGHT · GRADE] From the location asset; grade lock in full.
+[5 · AUDIO] Breath close and fast; keys and mouse hammering below; the crowd swelling.
+
+HARD CUT
+
+SHOT 4 — 0:05–0:06 — the mouse
+[1 · SCENE] Tight on the hero's desk from the audience side, angled along the desk edge: the right hand on the mouse on the left of frame, the pad's empty space and the keyboard's corner on the right, the white sleeve dragging, the monitor back soft at the top; the runner's black legs wipe the far background.
+[2 · SUBJECT & PERFORMANCE] Fast strafes — 4 cm left, 4 cm right, twice — then a hard flick right at 6s and a click, the whole forearm moving.
+[3 · CAMERA] FAST PUSH-IN from 0.7 m to 0.35 m, lens 15 cm above the desk, 10° down, panning with the flick, handheld energy as locked. Dutch 4°. Focus on the fingers.
+[4 · LIGHT · GRADE] From the location asset; grade lock in full.
+[5 · AUDIO] Mouse ripping across the pad, the click, the crowd loud.
+
+MATCH CUT — on the click: right index finger on the mouse button → left fingers on the keys, same scale
+
+SHOT 5 — 0:06–0:07 — the keys
+[1 · SCENE] The left hand on the keyboard from the audience side, low, the key rows raking away diagonally to the upper right, a beam sweeping across the white desk behind the hand.
+[2 · SUBJECT & PERFORMANCE] Fingers hammering a four-key cluster, the thumb slamming the long bar twice, the wrist lifting and dropping; the hand jumps to a second cluster at 7s.
+[3 · CAMERA] FAST PUSH-IN from 0.6 m to 0.3 m, lens 12 cm above the desk, 8° down, entering diagonally along the rows, handheld energy as locked. The hand on the right golden-ratio vertical. Dutch 4°. Focus on the fingertips.
+[4 · LIGHT · GRADE] From the location asset; grade lock in full.
+[5 · AUDIO] Keys clattering hard, the space bar twice, the roar building.
+
+HARD CUT
+
+SHOT 6 — 0:07–0:08 — the call
+[1 · SCENE] Medium on the hero from the audience side, three-quarter front at 45°, the left teammate large and soft in the left foreground, the hero on the right golden-ratio vertical, HIGGSCHAIR behind his head, beams sweeping.
+[2 · SUBJECT & PERFORMANCE] At 7s the hero's left hand comes off the keys and jabs two fingers sideways toward the left teammate — a direction call — and slaps back onto the keys at 7s; the left teammate nods hard and lunges into his screen; at 8s the hero presses his right hand flat against the headset cup for a beat, listening, then back to the mouse; his whole upper body rocks forward.
+[3 · CAMERA] FAST PUSH-IN from 1.6 m to 0.9 m, lens 110 cm, level, a quick reframe following the hand jab, handheld energy as locked. Dutch 3°. Focus on the hero's face; the teammate soft.
+[4 · LIGHT · GRADE] From the location asset; grade lock in full.
+[5 · AUDIO] The hand slapping back onto the keys, the headset cup pressed, keys and mice, the crowd.

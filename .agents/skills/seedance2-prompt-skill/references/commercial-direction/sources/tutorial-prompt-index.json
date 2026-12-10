@@ -1,0 +1,194 @@
+[
+  {
+    "number": 1,
+    "nearestHeading": "Character Sheet: The Goalkeeper",
+    "rootNode": 39,
+    "characters": 3839,
+    "file": "tutorial-prompts/prompt-01.txt",
+    "sha256": "c971489bf166f3f566413ebf827f6f89f768ca80a99d3214a3106c77b3b99288"
+  },
+  {
+    "number": 2,
+    "nearestHeading": "The Logo",
+    "rootNode": 45,
+    "characters": 1119,
+    "file": "tutorial-prompts/prompt-02.txt",
+    "sha256": "e810843376c03c9167b717e43e6a030f509fe7b0f63576d841fb73d26a5e61f8"
+  },
+  {
+    "number": 3,
+    "nearestHeading": "Clothes: The Match Kit",
+    "rootNode": 54,
+    "characters": 2476,
+    "file": "tutorial-prompts/prompt-03.txt",
+    "sha256": "ba0056557133f96bd2c5c9cf4e89da97aba8c582fdafa1acca1719dc143da816"
+  },
+  {
+    "number": 4,
+    "nearestHeading": "Prop: The Knee Brace",
+    "rootNode": 61,
+    "characters": 2253,
+    "file": "tutorial-prompts/prompt-04.txt",
+    "sha256": "029c4cdff1e9f570a01025cd3866ffaee5443eb8188759aa26184ef3beb71d2a"
+  },
+  {
+    "number": 5,
+    "nearestHeading": "Setup — The Clinic and His Home",
+    "rootNode": 84,
+    "characters": 9836,
+    "file": "tutorial-prompts/prompt-05.txt",
+    "sha256": "aea6a42bd2a9d395063d2aeefdee7acc21267fdf2104cb9ec752d6378bac0578"
+  },
+  {
+    "number": 6,
+    "nearestHeading": "Setup — Paint the Mural Into the Street",
+    "rootNode": 91,
+    "characters": 9147,
+    "file": "tutorial-prompts/prompt-06.txt",
+    "sha256": "1daa7f4dab01cbdafbe954794295b4238d72c2447dd0f66c0d21c3b632b09729"
+  },
+  {
+    "number": 7,
+    "nearestHeading": "Setup — The Street",
+    "rootNode": 99,
+    "characters": 4227,
+    "file": "tutorial-prompts/prompt-07.txt",
+    "sha256": "f0126a7b04d135fe74f03a6882d4349a8cbf2c5c6bfba4263708e6eda8b95c13"
+  },
+  {
+    "number": 8,
+    "nearestHeading": "Problem — Build the Training Field",
+    "rootNode": 107,
+    "characters": 5358,
+    "file": "tutorial-prompts/prompt-08.txt",
+    "sha256": "7fa1d8eae1052f46a23b3b1e26a78bc45c5d6e816ad4bdcedf604d2ac2f08b1b"
+  },
+  {
+    "number": 9,
+    "nearestHeading": "Problem — Film the Warm-up Yourself",
+    "rootNode": 114,
+    "characters": 2295,
+    "file": "tutorial-prompts/prompt-09.txt",
+    "sha256": "d7dc79016f5732729695b2a48973a009ff8d3265f8d124a2ab2608f576bbfee1"
+  },
+  {
+    "number": 10,
+    "nearestHeading": "Problem — The Fall at the Cone",
+    "rootNode": 122,
+    "characters": 13112,
+    "file": "tutorial-prompts/prompt-10.txt",
+    "sha256": "e70e2482c28c807f17a6d4a660a67073320c4a43c55e6191979bea0505b8c8a9"
+  },
+  {
+    "number": 11,
+    "nearestHeading": "Choice — The Tunnel and the Changing Room",
+    "rootNode": 132,
+    "characters": 12632,
+    "file": "tutorial-prompts/prompt-11.txt",
+    "sha256": "b8081dc188e136d8aa2e5afc8313f0551ccd268c09a7aec417b4f1ebf2836e94"
+  },
+  {
+    "number": 12,
+    "nearestHeading": "Resolution — The Match",
+    "rootNode": 140,
+    "characters": 8454,
+    "file": "tutorial-prompts/prompt-12.txt",
+    "sha256": "a85e9e21b7b64ef48ba37837955dea56ea29e927272abcfd8492adf7db174139"
+  },
+  {
+    "number": 13,
+    "nearestHeading": "Setup — Match Cut and Dinner",
+    "rootNode": 152,
+    "characters": 2006,
+    "file": "tutorial-prompts/prompt-13.txt",
+    "sha256": "6293bb88d2bb7ebfb4148b4f8065096fb86ef71d9b5c1121cd54a89d196950dd"
+  },
+  {
+    "number": 14,
+    "nearestHeading": "Problem — The Locker Room",
+    "rootNode": 162,
+    "characters": 20287,
+    "file": "tutorial-prompts/prompt-14.txt",
+    "sha256": "b4837be13d2eeb76ce086f62d1a067adf0ea45814f0d8a125e48674dbc26c05d"
+  },
+  {
+    "number": 15,
+    "nearestHeading": "Choice — Practice",
+    "rootNode": 170,
+    "characters": 6537,
+    "file": "tutorial-prompts/prompt-15.txt",
+    "sha256": "bec1aa7ce3b65993f9608db4b4997870a8bbfb254e75b9ffcbdccb00ab3383f1"
+  },
+  {
+    "number": 16,
+    "nearestHeading": "Choice — The Argument",
+    "rootNode": 178,
+    "characters": 1582,
+    "file": "tutorial-prompts/prompt-16.txt",
+    "sha256": "504990e7af8b97cd26d3a9ff5e24fd08a772d2b458fd43caf9f56d356eb0b464"
+  },
+  {
+    "number": 17,
+    "nearestHeading": "Resolution — The Battle",
+    "rootNode": 187,
+    "characters": 2429,
+    "file": "tutorial-prompts/prompt-17.txt",
+    "sha256": "39a3179c3060fa1adb3df2977fa19405905606e7230ae902df60da040d6704da"
+  },
+  {
+    "number": 18,
+    "nearestHeading": "Block 1 — The Classroom",
+    "rootNode": 200,
+    "characters": 16267,
+    "file": "tutorial-prompts/prompt-18.txt",
+    "sha256": "5774b553b69147fbe70c3e97939ab978a9694d39d1b408d2233fe6acc931f339"
+  },
+  {
+    "number": 19,
+    "nearestHeading": "Block 2 — Home",
+    "rootNode": 207,
+    "characters": 8705,
+    "file": "tutorial-prompts/prompt-19.txt",
+    "sha256": "d485c11d5626566eab48d5cde701c485b173ade7dffd9cbd724defe8c7f273f5"
+  },
+  {
+    "number": 20,
+    "nearestHeading": "Problem — The NERD Note",
+    "rootNode": 214,
+    "characters": 5212,
+    "file": "tutorial-prompts/prompt-20.txt",
+    "sha256": "261b89c72efa14c3178f18830327244a0194861fc64186e51dc1b864f745ae42"
+  },
+  {
+    "number": 21,
+    "nearestHeading": "Block 3 — The Locker",
+    "rootNode": 222,
+    "characters": 7280,
+    "file": "tutorial-prompts/prompt-21.txt",
+    "sha256": "c2b9a392866b377cf4307fb1aa51f3880df28e581fc721e1949906b99f0bec08"
+  },
+  {
+    "number": 22,
+    "nearestHeading": "Extra Scene — The Gaming Room",
+    "rootNode": 227,
+    "characters": 33253,
+    "file": "tutorial-prompts/prompt-22.txt",
+    "sha256": "43951cc1ac86b4eb0fd673a8ad03ac9b7a84196c5770480fe3d767a794e51ecd"
+  },
+  {
+    "number": 23,
+    "nearestHeading": "Choice — The Nerdy23 Jersey",
+    "rootNode": 237,
+    "characters": 14796,
+    "file": "tutorial-prompts/prompt-23.txt",
+    "sha256": "5c3d80b422bb7fc4bade9519445b76a5e2e7073fa473ad38693e248798d28aed"
+  },
+  {
+    "number": 24,
+    "nearestHeading": "Resolution — The Tournament",
+    "rootNode": 245,
+    "characters": 16072,
+    "file": "tutorial-prompts/prompt-24.txt",
+    "sha256": "fcd45f3ecd757786921457e8523744120c1234fa72d07fc1e5cdf2455a160325"
+  }
+]

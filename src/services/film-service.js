@@ -1019,12 +1019,13 @@ async function runBgTrack(runner, transcriber, args) {
  * 原片镜头地图（生产经验第 36 条）：硬切在哪、每个镜头固定还是运镜、切点前后是不是同一机位，
  * 加上每段对应原片哪几秒。之后 A 类的 film show 按它检查提示词，film bg 按它量成片背景。
  */
-export async function filmShots(root, { source, sourceStart = 0, sourceEnd, segments, transcript }, { runner = runProcess, transcriber = localTranscriber(), media = ffmpegMedia } = {}) {
+export async function filmShots(root, { source, sourceStart = 0, sourceEnd, segments, transcript, manualCuts, manualCutsEvidence }, { runner = runProcess, transcriber = localTranscriber(), media = ffmpegMedia } = {}) {
   await loadLedger(root);
   if (!source) throw new Error('--source is required: the original video');
   const src = resolve(source);
   if (!existsSync(src)) throw new Error(`找不到原片 ${source}`);
   const windows = parseWindows(segments);
+  const extra = parseManualCuts(manualCuts, manualCutsEvidence);
   if (transcriber.python !== 'python3' && !existsSync(transcriber.python)) throw new Error(`本地环境不在：${transcriber.python}（见 tools/asr-whisper/README.md）`);
   const dir = join(root, 'film', 'shots');
   await mkdir(dir, { recursive: true });
@@ -1038,8 +1039,9 @@ export async function filmShots(root, { source, sourceStart = 0, sourceEnd, segm
   // 同机位跳剪只有人物在跳，10 帧/秒会漏（2026-11-29 圣诞客厅原片漏了 12.93、15.33 两处），按原片帧率（最多 30）检测。
   const fps = Math.min(30, Math.max(10, Math.round(info.fps) || 30));
   const gray = (await media.decodeFrames(clip, { width, height, fps })).frames;
-  const cuts = detectShots(gray, fps, info.duration).cuts.filter(c => c.time > 0.2 && c.time < info.duration - 0.2).map(c => Math.round((c.time + sourceStart) * 1000) / 1000);
+  const detected = detectShots(gray, fps, info.duration).cuts.filter(c => c.time > 0.2 && c.time < info.duration - 0.2).map(c => Math.round((c.time + sourceStart) * 1000) / 1000);
   const end = sourceStart + info.duration;
+  const cuts = mergeCuts(detected, extra.filter(t => t > sourceStart + 0.2 && t < end - 0.2));
   const track = await runBgTrack(runner, transcriber, ['track', src, '--start', String(sourceStart), '--end', String(end), '--step', '0.25', '--cuts', cuts.join(',')]);
   const map = buildShotMap({ cuts, track });
   let transcriptRel;
@@ -1058,10 +1060,10 @@ export async function filmShots(root, { source, sourceStart = 0, sourceEnd, segm
   const sourceSha256 = await sha256File(src);
   await withProjectLock(root, async () => {
     const fresh = await loadLedger(root);
-    fresh.shotMap = { file: rel(root, join(dir, 'shot-map.json')), md: rel(root, join(dir, 'shot-map.md')), source: src, sourceSha256, start: sourceStart, end: Math.round(end * 1000) / 1000, windows, transcript: transcriptRel, at: now() };
+    fresh.shotMap = { ...(extra.length ? { manualCuts: extra, manualCutsEvidence } : {}), file: rel(root, join(dir, 'shot-map.json')), md: rel(root, join(dir, 'shot-map.md')), source: src, sourceSha256, start: sourceStart, end: Math.round(end * 1000) / 1000, windows, transcript: transcriptRel, at: now() };
     await save(root, fresh);
   });
-  await log(root, { event: 'shots', cuts: map.cuts, setups: map.setups, windows });
+  await log(root, { event: 'shots', cuts: map.cuts, setups: map.setups, windows, ...(extra.length ? { manualCuts: extra, manualCutsEvidence } : {}) });
   return {
     kind: 'film_shots', cuts: map.cuts, setups: map.setups,
     shots: map.shots.map(s => ({ index: s.index, start: s.start, end: s.end, setup: s.setup, camera: CAMERA_LABEL[s.camera], cut: s.cutFromPrevious ? (s.cutFromPrevious.sameSetup ? '同机位跳剪' : '换机位') : null })),
@@ -1071,11 +1073,29 @@ export async function filmShots(root, { source, sourceStart = 0, sourceEnd, segm
 }
 
 /**
+ * 手动补切点（生产经验第 50、51 条）：自动检测在整条手持快跑、同机位换衣跳剪时会漏。
+ * 只收助手逐帧核实过的切点，必须写明怎么核实的（帧号前后画面、帧差），记进账本和日志。
+ */
+export function parseManualCuts(value, evidence) {
+  if (value === undefined || value === null || value === '') return [];
+  const cuts = String(value).split(',').map(x => x.trim()).filter(Boolean).map(Number);
+  if (!cuts.length || cuts.some(t => !Number.isFinite(t) || t < 0)) throw new Error('--cuts 要写成逗号分隔的原片秒数，例如 "2.57,16.73"');
+  if (typeof evidence !== 'string' || evidence.trim().length < 10) throw new Error('--cuts 必须配 --cuts-evidence，写明每个切点怎么逐帧核实的（前后帧画面、帧差）');
+  return [...new Set(cuts.map(t => Math.round(t * 1000) / 1000))].sort((a, b) => a - b);
+}
+
+export function mergeCuts(detected, manual) {
+  const out = [...detected];
+  for (const t of manual) if (!out.some(c => Math.abs(c - t) < 0.15)) out.push(t);
+  return out.sort((a, b) => a - b);
+}
+
+/**
  * 量背景（生产经验第 36 条）。
  * --images：同一机位的关键帧，第一张是底图；每张背景相对底图的缩放、位移，超了就不合格（film show 会拦）。
  * 不给 --images：量这一段成片的背景运动，和原片同一段比；再和同机位的上一段成片开头比。
  */
-export async function filmBg(root, { segment, images }, { runner = runProcess, transcriber = localTranscriber() } = {}) {
+export async function filmBg(root, { segment, images, pairs = false, statement }, { runner = runProcess, transcriber = localTranscriber() } = {}) {
   const ledger = await loadLedger(root);
   const key = assertSegmentKey(segment);
   if (!ledger.shotMap) throw new Error('先 film shots 出原片镜头地图');
@@ -1089,12 +1109,19 @@ export async function filmBg(root, { segment, images }, { runner = runProcess, t
     if (images.length < 2) throw new Error('--images 至少两张：第一张是底图，后面是要比的关键帧');
     const files = images.map(f => resolve(f));
     for (const f of files) if (!existsSync(f)) throw new Error(`找不到图 ${f}`);
-    const result = await runBgTrack(runner, transcriber, ['compare', ...files]);
-    const judged = judgeKeyframes(result.rows.map((r, i) => ({ ...r, name: rel(root, files[i + 1]) })));
+    // --pairs（用户看过总表同意）：段内有跳剪、取景本来就变时，每张关键帧只和它自己那一秒的原片帧比。
+    if (pairs) {
+      if (files.length % 2) throw new Error('--pairs 要成对给图：原片帧 关键帧 原片帧 关键帧 …');
+      if (!statement?.trim()) throw new Error('--pairs 要 --statement 写用户同意逐帧对原片比的原话');
+    }
+    const raw = [];
+    if (pairs) for (let i = 0; i < files.length; i += 2) raw.push({ ...(await runBgTrack(runner, transcriber, ['compare', files[i], files[i + 1]])).rows[0], name: rel(root, files[i + 1]) });
+    else raw.push(...(await runBgTrack(runner, transcriber, ['compare', ...files])).rows.map((r, i) => ({ ...r, name: rel(root, files[i + 1]) })));
+    const judged = judgeKeyframes(raw);
     const rows = judged.rows.map(({ item, ...r }) => r);
-    const record = { decision: judged.decision, base: rel(root, files[0]), rows, files: await Promise.all(files.map(async f => ({ file: rel(root, f), sha256: await sha256File(f) }))), at: now() };
+    const record = { decision: judged.decision, base: pairs ? 'pairs' : rel(root, files[0]), ...(pairs ? { pairs: { statement: statement.trim() } } : {}), rows, files: await Promise.all(files.map(async f => ({ file: rel(root, f), sha256: await sha256File(f) }))), at: now() };
     const mdFile = join(dir, `${key}-keyframes-${stamp}.md`);
-    await writeFile(mdFile, [`# ${key} 关键帧背景（底图 ${record.base}）`, '', `结论：${judged.decision === 'pass' ? '都对得上' : '有对不上的'}`, '',
+    await writeFile(mdFile, [`# ${key} 关键帧背景（${pairs ? `逐张对自己那一秒的原片帧；用户：“${statement.trim()}”` : `底图 ${record.base}`}）`, '', `结论：${judged.decision === 'pass' ? '都对得上' : '有对不上的'}`, '',
       '| 关键帧 | 缩放 | 位移 dx/dy（% 画宽/高） | 特征点 | 结论 |', '|---|---|---|---|---|',
       ...rows.map(r => `| ${r.name} | ${r.scale ?? '—'} | ${r.dx ?? '—'} / ${r.dy ?? '—'} | ${r.inliers ?? 0} | ${r.ok ? '对得上' : r.problem} |`), ''].join('\n'));
     await withProjectLock(root, async () => { const fresh = await loadLedger(root); fresh.keyframes = { ...(fresh.keyframes ?? {}), [key]: record }; await save(root, fresh); });

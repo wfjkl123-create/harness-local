@@ -1,0 +1,4 @@
+interface:
+  display_name: "Seedance 2.x 提示词导演"
+  short_description: "导演式 Seedance 提示词，人物对白强制通过表演语义硬门"
+  default_prompt: "Use $seedance2-prompt to turn my idea or reference material into a Seedance 2.0/2.5 prompt, following its current task routes, adaptive control level, source authority, prompt-purity rules, and applicable validation gates."

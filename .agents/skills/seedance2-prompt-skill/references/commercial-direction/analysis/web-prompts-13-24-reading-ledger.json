@@ -1,0 +1,110 @@
+[
+  {
+    "case": 13,
+    "file": "outputs/commercial-skills-study-20261102/sources/tutorial-prompts/prompt-13.txt",
+    "characters": 2006,
+    "lines": 11,
+    "sha256": "6293bb88d2bb7ebfb4148b4f8065096fb86ef71d9b5c1121cd54a89d196950dd",
+    "readCoverage": "full saved text",
+    "audioVisualReviewed": false
+  },
+  {
+    "case": 14,
+    "file": "outputs/commercial-skills-study-20261102/sources/tutorial-prompts/prompt-14.txt",
+    "characters": 20287,
+    "lines": 104,
+    "sha256": "b4837be13d2eeb76ce086f62d1a067adf0ea45814f0d8a125e48674dbc26c05d",
+    "readCoverage": "full saved text",
+    "audioVisualReviewed": false
+  },
+  {
+    "case": 15,
+    "file": "outputs/commercial-skills-study-20261102/sources/tutorial-prompts/prompt-15.txt",
+    "characters": 6537,
+    "lines": 56,
+    "sha256": "bec1aa7ce3b65993f9608db4b4997870a8bbfb254e75b9ffcbdccb00ab3383f1",
+    "readCoverage": "full saved text",
+    "audioVisualReviewed": false
+  },
+  {
+    "case": 16,
+    "file": "outputs/commercial-skills-study-20261102/sources/tutorial-prompts/prompt-16.txt",
+    "characters": 1582,
+    "lines": 13,
+    "sha256": "504990e7af8b97cd26d3a9ff5e24fd08a772d2b458fd43caf9f56d356eb0b464",
+    "readCoverage": "full saved text",
+    "audioVisualReviewed": false
+  },
+  {
+    "case": 17,
+    "file": "outputs/commercial-skills-study-20261102/sources/tutorial-prompts/prompt-17.txt",
+    "characters": 2429,
+    "lines": 11,
+    "sha256": "39a3179c3060fa1adb3df2977fa19405905606e7230ae902df60da040d6704da",
+    "readCoverage": "full saved text",
+    "audioVisualReviewed": false
+  },
+  {
+    "case": 18,
+    "file": "outputs/commercial-skills-study-20261102/sources/tutorial-prompts/prompt-18.txt",
+    "characters": 16267,
+    "lines": 42,
+    "sha256": "5774b553b69147fbe70c3e97939ab978a9694d39d1b408d2233fe6acc931f339",
+    "readCoverage": "full saved text",
+    "audioVisualReviewed": false
+  },
+  {
+    "case": 19,
+    "file": "outputs/commercial-skills-study-20261102/sources/tutorial-prompts/prompt-19.txt",
+    "characters": 8705,
+    "lines": 53,
+    "sha256": "d485c11d5626566eab48d5cde701c485b173ade7dffd9cbd724defe8c7f273f5",
+    "readCoverage": "full saved text",
+    "audioVisualReviewed": false
+  },
+  {
+    "case": 20,
+    "file": "outputs/commercial-skills-study-20261102/sources/tutorial-prompts/prompt-20.txt",
+    "characters": 5212,
+    "lines": 37,
+    "sha256": "261b89c72efa14c3178f18830327244a0194861fc64186e51dc1b864f745ae42",
+    "readCoverage": "full saved text",
+    "audioVisualReviewed": false
+  },
+  {
+    "case": 21,
+    "file": "outputs/commercial-skills-study-20261102/sources/tutorial-prompts/prompt-21.txt",
+    "characters": 7280,
+    "lines": 42,
+    "sha256": "c2b9a392866b377cf4307fb1aa51f3880df28e581fc721e1949906b99f0bec08",
+    "readCoverage": "full saved text",
+    "audioVisualReviewed": false
+  },
+  {
+    "case": 22,
+    "file": "outputs/commercial-skills-study-20261102/sources/tutorial-prompts/prompt-22.txt",
+    "characters": 33253,
+    "lines": 253,
+    "sha256": "43951cc1ac86b4eb0fd673a8ad03ac9b7a84196c5770480fe3d767a794e51ecd",
+    "readCoverage": "full saved text",
+    "audioVisualReviewed": false
+  },
+  {
+    "case": 23,
+    "file": "outputs/commercial-skills-study-20261102/sources/tutorial-prompts/prompt-23.txt",
+    "characters": 14796,
+    "lines": 385,
+    "sha256": "5c3d80b422bb7fc4bade9519445b76a5e2e7073fa473ad38693e248798d28aed",
+    "readCoverage": "full saved text",
+    "audioVisualReviewed": false
+  },
+  {
+    "case": 24,
+    "file": "outputs/commercial-skills-study-20261102/sources/tutorial-prompts/prompt-24.txt",
+    "characters": 16072,
+    "lines": 97,
+    "sha256": "fcd45f3ecd757786921457e8523744120c1234fa72d07fc1e5cdf2455a160325",
+    "readCoverage": "full saved text",
+    "audioVisualReviewed": false
+  }
+]

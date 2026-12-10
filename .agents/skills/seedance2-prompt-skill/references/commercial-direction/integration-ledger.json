@@ -1,0 +1,446 @@
+[
+  {
+    "id": "R01",
+    "topic": "先写情绪变化、可见动作和必须保住的人物/产品细节",
+    "disposition": "合并到已有职责",
+    "owner": "ref49"
+  },
+  {
+    "id": "R02",
+    "topic": "保留已定创意，只问改变场面的关键问题",
+    "disposition": "沿用已有，原文完整保留",
+    "owner": "现有对话协作约定 / ai-video-qa-rework-brief"
+  },
+  {
+    "id": "R03",
+    "topic": "不为加长提示词而加人、对白、道具或机位",
+    "disposition": "合并到已有职责",
+    "owner": "ref49"
+  },
+  {
+    "id": "R04",
+    "topic": "要求、生成结果和验证结果分开",
+    "disposition": "沿用已有，原文完整保留",
+    "owner": "现有对话协作约定 / ai-video-qa-rework-brief"
+  },
+  {
+    "id": "R05",
+    "topic": "按属性分配参考图职责",
+    "disposition": "合并到已有职责",
+    "owner": "ref49"
+  },
+  {
+    "id": "R06",
+    "topic": "区分锁定项和自由项",
+    "disposition": "合并到已有职责",
+    "owner": "ref49"
+  },
+  {
+    "id": "R07",
+    "topic": "参考冲突明确谁优先",
+    "disposition": "合并到已有职责",
+    "owner": "ref49"
+  },
+  {
+    "id": "R08",
+    "topic": "服装颜色偏好不能重设计商品",
+    "disposition": "合并到已有职责",
+    "owner": "ref49"
+  },
+  {
+    "id": "R09",
+    "topic": "只指出识别所需的关键细节",
+    "disposition": "合并到已有职责",
+    "owner": "ref49"
+  },
+  {
+    "id": "R10",
+    "topic": "素材按场景需要准备",
+    "disposition": "合并到已有职责",
+    "owner": "人物默认方法 / ref44"
+  },
+  {
+    "id": "R11",
+    "topic": "相邻房间要能接得上",
+    "disposition": "合并到已有职责",
+    "owner": "scene-coverage-and-local-edit.md"
+  },
+  {
+    "id": "R12",
+    "topic": "未知空间是设计选择，不是假装发现的事实",
+    "disposition": "合并到已有职责",
+    "owner": "scene-coverage-and-local-edit.md"
+  },
+  {
+    "id": "R13",
+    "topic": "先排人，再排相机",
+    "disposition": "合并到已有职责",
+    "owner": "ref49"
+  },
+  {
+    "id": "R14",
+    "topic": "两人之间的动作轴与进出方向",
+    "disposition": "合并到已有职责",
+    "owner": "ref49"
+  },
+  {
+    "id": "R15",
+    "topic": "背景人、重要物件先定位",
+    "disposition": "合并到已有职责",
+    "owner": "ref49"
+  },
+  {
+    "id": "R16",
+    "topic": "草图颜色标签必须对应人物",
+    "disposition": "合并到已有职责",
+    "owner": "ref49"
+  },
+  {
+    "id": "R17",
+    "topic": "草图通常不管脸、衣服与画风",
+    "disposition": "合并到已有职责",
+    "owner": "ref49"
+  },
+  {
+    "id": "R18",
+    "topic": "对白包含说者、原句、听者、回应和可见反应",
+    "disposition": "合并到已有职责",
+    "owner": "ref49"
+  },
+  {
+    "id": "R19",
+    "topic": "保持语言和定稿措辞",
+    "disposition": "合并到已有职责",
+    "owner": "ref49"
+  },
+  {
+    "id": "R20",
+    "topic": "对白和反应都占时间",
+    "disposition": "合并到已有职责",
+    "owner": "ref49"
+  },
+  {
+    "id": "R21",
+    "topic": "提示词按职责组织，写开始—行动—变化—结束",
+    "disposition": "合并到已有职责",
+    "owner": "ref49"
+  },
+  {
+    "id": "R22",
+    "topic": "机位必须让关键动作看得见",
+    "disposition": "合并到已有职责",
+    "owner": "ref49"
+  },
+  {
+    "id": "R23",
+    "topic": "相机路径不能穿过身体和墙",
+    "disposition": "合并到已有职责",
+    "owner": "ref49"
+  },
+  {
+    "id": "R24",
+    "topic": "切镜承接肢体、道具、视线、运动方向和惯性",
+    "disposition": "合并到已有职责",
+    "owner": "ref44"
+  },
+  {
+    "id": "R25",
+    "topic": "配角主次和同时任务数量",
+    "disposition": "合并到已有职责",
+    "owner": "ref49"
+  },
+  {
+    "id": "R26",
+    "topic": "按实际缺陷选择返工工具",
+    "disposition": "合并到已有职责",
+    "owner": "ref36"
+  },
+  {
+    "id": "R27",
+    "topic": "不把执行失败说成漏写，不把组合修改说成单因果",
+    "disposition": "合并到已有职责",
+    "owner": "ref36"
+  },
+  {
+    "id": "R28",
+    "topic": "交付完整可用的新版本，保留成功部分",
+    "disposition": "沿用已有，原文完整保留",
+    "owner": "现有对话协作约定 / ai-video-qa-rework-brief"
+  },
+  {
+    "id": "D01",
+    "topic": "舞蹈专项的职责与来源",
+    "disposition": "合并到已有职责",
+    "owner": "dance-use.md + 完整 dance-direction 原文"
+  },
+  {
+    "id": "D02",
+    "topic": "先分复现还是原创编舞",
+    "disposition": "合并到已有职责",
+    "owner": "dance-use.md + 完整 dance-direction 原文"
+  },
+  {
+    "id": "D03",
+    "topic": "说明看了哪段，不假装看过",
+    "disposition": "合并到已有职责",
+    "owner": "dance-use.md + 完整 dance-direction 原文"
+  },
+  {
+    "id": "D04",
+    "topic": "区分人体动作、镜头运动与剪辑速度",
+    "disposition": "合并到已有职责",
+    "owner": "dance-use.md + 完整 dance-direction 原文"
+  },
+  {
+    "id": "D05",
+    "topic": "不确定脚步写机械过程并标未知",
+    "disposition": "合并到已有职责",
+    "owner": "dance-use.md + 完整 dance-direction 原文"
+  },
+  {
+    "id": "D06",
+    "topic": "动作词汇用部位＋方向＋幅度＋终点",
+    "disposition": "合并到已有职责",
+    "owner": "dance-use.md + 完整 dance-direction 原文"
+  },
+  {
+    "id": "D07",
+    "topic": "动作密度经验值",
+    "disposition": "保留完整原文，条件适配",
+    "owner": "dance-use.md + 完整 dance-direction 原文 + adaptation.md"
+  },
+  {
+    "id": "D08",
+    "topic": "跳跃、转身、地板动作留完整过程",
+    "disposition": "合并到已有职责",
+    "owner": "dance-use.md + 完整 dance-direction 原文 + ref32"
+  },
+  {
+    "id": "D09",
+    "topic": "六项动作短句",
+    "disposition": "合并到已有职责",
+    "owner": "dance-use.md + 完整 dance-direction 原文 + ref32"
+  },
+  {
+    "id": "D10",
+    "topic": "跳跃的前后过程",
+    "disposition": "合并到已有职责",
+    "owner": "dance-use.md + 完整 dance-direction 原文 + ref32"
+  },
+  {
+    "id": "D11",
+    "topic": "滑步和地板动作的接触关系",
+    "disposition": "合并到已有职责",
+    "owner": "dance-use.md + 完整 dance-direction 原文 + ref32"
+  },
+  {
+    "id": "D12",
+    "topic": "开场就在跳，切走仍在跳",
+    "disposition": "保留完整原文，条件适配",
+    "owner": "dance-use.md + 完整 dance-direction 原文 + adaptation.md"
+  },
+  {
+    "id": "D13",
+    "topic": "排除机械顿挫",
+    "disposition": "保留完整原文，条件适配",
+    "owner": "dance-use.md + 完整 dance-direction 原文 + adaptation.md"
+  },
+  {
+    "id": "D14",
+    "topic": "避免用走跑代替舞蹈",
+    "disposition": "保留完整原文，条件适配",
+    "owner": "dance-use.md + 完整 dance-direction 原文 + adaptation.md"
+  },
+  {
+    "id": "D15",
+    "topic": "不默认芭蕾、杂技和翻腾",
+    "disposition": "保留完整原文，条件适配",
+    "owner": "dance-use.md + 完整 dance-direction 原文 + adaptation.md"
+  },
+  {
+    "id": "D16",
+    "topic": "承重脚不无缘无故打滑",
+    "disposition": "保留完整原文，条件适配",
+    "owner": "dance-use.md + 完整 dance-direction 原文 + adaptation.md"
+  },
+  {
+    "id": "D17",
+    "topic": "不做原地循环或完全重复",
+    "disposition": "保留完整原文，条件适配",
+    "owner": "dance-use.md + 完整 dance-direction 原文 + adaptation.md"
+  },
+  {
+    "id": "D18",
+    "topic": "不甩头、不摸脸头发配饰",
+    "disposition": "保留完整原文，条件适配",
+    "owner": "dance-use.md + 完整 dance-direction 原文 + adaptation.md"
+  },
+  {
+    "id": "D19",
+    "topic": "不新增舞伴或人群",
+    "disposition": "保留完整原文，条件适配",
+    "owner": "dance-use.md + 完整 dance-direction 原文 + adaptation.md"
+  },
+  {
+    "id": "D20",
+    "topic": "默认不笑、不看镜头",
+    "disposition": "保留完整原文，条件适配",
+    "owner": "dance-use.md + 完整 dance-direction 原文 + adaptation.md"
+  },
+  {
+    "id": "D21",
+    "topic": "舞者、鞋、场地、动作参考分工及优先级",
+    "disposition": "合并到已有职责",
+    "owner": "dance-use.md + 完整 dance-direction 原文"
+  },
+  {
+    "id": "D22",
+    "topic": "用整数秒组织",
+    "disposition": "保留完整原文，条件适配",
+    "owner": "dance-use.md + 完整 dance-direction 原文 + adaptation.md"
+  },
+  {
+    "id": "D23",
+    "topic": "完整提示词模板",
+    "disposition": "保留完整原文，条件适配",
+    "owner": "dance-use.md + 完整 dance-direction 原文 + adaptation.md"
+  },
+  {
+    "id": "D24",
+    "topic": "镜头要容纳全身与接触点",
+    "disposition": "合并到已有职责",
+    "owner": "dance-use.md + 完整 dance-direction 原文"
+  },
+  {
+    "id": "D25",
+    "topic": "切点继承朝向、支撑脚、地面位置和惯性",
+    "disposition": "合并到已有职责",
+    "owner": "dance-use.md + 完整 dance-direction 原文 + ref44"
+  },
+  {
+    "id": "D26",
+    "topic": "声音独立，音乐是提案不是结果",
+    "disposition": "合并到已有职责",
+    "owner": "dance-use.md + 完整 dance-direction 原文"
+  },
+  {
+    "id": "D27",
+    "topic": "输出四件事与具体复查",
+    "disposition": "合并到已有职责",
+    "owner": "dance-use.md + 完整 dance-direction 原文"
+  },
+  {
+    "id": "D28",
+    "topic": "指出哪一秒失败，保留成功动作，只做最小修改",
+    "disposition": "合并到已有职责",
+    "owner": "dance-use.md + 完整 dance-direction 原文 + ref36"
+  },
+  {
+    "id": "V01",
+    "topic": "Groove / bounce：有重心的律动",
+    "disposition": "完整保留，舞蹈命中时使用",
+    "owner": "dance-direction 原文 Movement vocabulary 十项"
+  },
+  {
+    "id": "V02",
+    "topic": "Side step：侧步",
+    "disposition": "完整保留，舞蹈命中时使用",
+    "owner": "dance-direction 原文 Movement vocabulary 十项"
+  },
+  {
+    "id": "V03",
+    "topic": "Cross-open：交叉再打开",
+    "disposition": "完整保留，舞蹈命中时使用",
+    "owner": "dance-direction 原文 Movement vocabulary 十项"
+  },
+  {
+    "id": "V04",
+    "topic": "Quarter-turn：四分之一转身",
+    "disposition": "完整保留，舞蹈命中时使用",
+    "owner": "dance-direction 原文 Movement vocabulary 十项"
+  },
+  {
+    "id": "V05",
+    "topic": "Low drop：低位下沉",
+    "disposition": "完整保留，舞蹈命中时使用",
+    "owner": "dance-direction 原文 Movement vocabulary 十项"
+  },
+  {
+    "id": "V06",
+    "topic": "Arm sweep：扫臂",
+    "disposition": "完整保留，舞蹈命中时使用",
+    "owner": "dance-direction 原文 Movement vocabulary 十项"
+  },
+  {
+    "id": "V07",
+    "topic": "Torso release：躯干打开",
+    "disposition": "完整保留，舞蹈命中时使用",
+    "owner": "dance-direction 原文 Movement vocabulary 十项"
+  },
+  {
+    "id": "V08",
+    "topic": "Hit：节拍上的顿点",
+    "disposition": "完整保留，舞蹈命中时使用",
+    "owner": "dance-direction 原文 Movement vocabulary 十项"
+  },
+  {
+    "id": "V09",
+    "topic": "Glide：有支撑的滑移",
+    "disposition": "完整保留，舞蹈命中时使用",
+    "owner": "dance-direction 原文 Movement vocabulary 十项"
+  },
+  {
+    "id": "V10",
+    "topic": "Freeze：活的定点",
+    "disposition": "完整保留，舞蹈命中时使用",
+    "owner": "dance-direction 原文 Movement vocabulary 十项"
+  },
+  {
+    "id": "T01",
+    "topic": "ACTIVE INPUTS：实际输入",
+    "disposition": "完整保留，当前模板承接职责",
+    "owner": "dance-direction 原文模板 + ref49 / dance-use.md"
+  },
+  {
+    "id": "T02",
+    "topic": "STRUCTURE：成片结构",
+    "disposition": "完整保留，当前模板承接职责",
+    "owner": "dance-direction 原文模板 + ref49 / dance-use.md"
+  },
+  {
+    "id": "T03",
+    "topic": "INTENT：表演意图",
+    "disposition": "完整保留，当前模板承接职责",
+    "owner": "dance-direction 原文模板 + ref49 / dance-use.md"
+  },
+  {
+    "id": "T04",
+    "topic": "CHOREOGRAPHY：编舞",
+    "disposition": "完整保留，当前模板承接职责",
+    "owner": "dance-direction 原文模板 + ref49 / dance-use.md"
+  },
+  {
+    "id": "T05",
+    "topic": "CAMERA：拍摄方式",
+    "disposition": "完整保留，当前模板承接职责",
+    "owner": "dance-direction 原文模板 + ref49 / dance-use.md"
+  },
+  {
+    "id": "T06",
+    "topic": "SHOT：逐镜动作",
+    "disposition": "完整保留，当前模板承接职责",
+    "owner": "dance-direction 原文模板 + ref49 / dance-use.md"
+  },
+  {
+    "id": "T07",
+    "topic": "AUDIO：声音",
+    "disposition": "完整保留，当前模板承接职责",
+    "owner": "dance-direction 原文模板 + ref49 / dance-use.md"
+  },
+  {
+    "id": "T08",
+    "topic": "检查与下一步",
+    "disposition": "完整保留，当前模板承接职责",
+    "owner": "dance-direction 原文模板 + ref49 / dance-use.md"
+  }
+]

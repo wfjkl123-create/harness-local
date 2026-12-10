@@ -1,0 +1,293 @@
+[1] paragraph The full step-by-step is on YouTube: How to Create a Cinematic Sports Ad With Seedance 2.5 (Full Tutorial) All the clips below come from that tutorial, and the prompts are included!
+
+[3] paragraph What does it take for an AI ad to feel like a real short film? I spent 72 hours finding out with Claude and Higgsfield Cinema Studio: three heroes (a goalkeeper, a dancer and a schoolboy) in one sportswear commercial. Here's the finished ad first, then the full workflow: every prompt and the takes I used in the final cut.
+
+[6] paragraph I make a commercial like this in three steps: assets, scenes and editing. This post follows them in order and also includes the scenes I skip in the video. At the end, I break down what the whole ad cost.
+
+[7] heading Before You Start
+
+[8] paragraph Build every character, outfit, prop and location as an Element before you write any scene. Use the same @ names in Claude and in Higgsfield: when you paste Claude's prompt into Cinema Studio, the matching Elements attach themselves.
+
+[9] paragraph I keep everything in one Cinema Studio project, with a folder for each hero.
+
+[10] heading The Skills
+
+[11] paragraph Two skill files are below as .md: Directing Workflow and Dance Direction.
+
+[12] paragraph Directing Workflow: turns a short scene request and your references into a shot plan and a full video prompt, with the shots, camera moves and acting.
+
+[13] paragraph Dance Direction: turns a dance clip or a written choreography brief into real steps (support foot, weight shifts, arms) inside the video prompt, so you can ask for specific moves instead of "make her dance".
+
+[18] paragraph To add a skill in Claude, open Customize → Skills, upload the .md file and switch it on. Then mention the skill in your request. You won't need the skills for the assets; they come in with the scenes.
+
+[19] heading Element Names
+
+[20] paragraph Save each approved asset under its name and use these exact names in Claude and Higgsfield.
+
+[22] paragraph The reference images archive has the character sheets, outfits, props and locations from this project. Use them to follow along, or swap in your own character and clothes.
+
+[25] heading The Plan: Four Beats for Three Heroes
+
+[26] paragraph This ad jumps between three heroes, so I build it on a four-beat script: setup, problem, choice, resolution. Every scene I generate gets one of those jobs. That decides how I split each story into blocks and, later, how I cut them together.
+
+[27] paragraph Take the goalkeeper: his fall in training is the problem, and the save in the final match is the resolution, so they're two separate blocks. In the edit, the save sits right next to the other two heroes' resolutions.
+
+[28] heading Step One: Assets
+
+[29] paragraph What it does: turns the story into reusable Elements (characters, outfits, props and locations) before any scene is generated.
+
+[30] paragraph Start with a shot list. It tells you which characters, clothes and locations each hero actually needs.
+
+[33] paragraph Every asset follows the same loop: I describe it to Claude in a few lines, Claude writes the full prompt, and I generate it in Cinema Studio. When the asset is approved, I save it as an Element with an @ name and give Claude the same image under the same name.
+
+[34] heading Character Sheet: The Goalkeeper
+
+[35] paragraph What it does: creates the goalkeeper's base character sheet, with one large portrait and headless front and back body views on a gray background.
+
+[36] paragraph Use this same sheet layout for every character; it keeps the face consistent from scene to scene. I run it in Soul Cinema, my go-to model for people because it keeps real skin texture, generate four options and keep the face that looks like a real person, not a model. Save it as @char_gk_main1.
+
+[40] heading The Logo
+
+[41] paragraph What it does: creates the brand mark, simple enough to read on a shirt or a shoe.
+
+[42] paragraph I use GPT Image 2 for clean, flat graphics and generate four options. Pick one wide, open shape: thin double outlines turn into noise at chest size. Save it as @prop_logo, so every outfit uses this exact mark instead of a new one.
+
+[46] heading Clothes: The Match Kit
+
+[47] paragraph What it does: dresses the approved goalkeeper in the green match kit while keeping his face and body.
+
+[48] paragraph Attach: @char_gk_main1 (his character sheet) and @outfit_match1 (the kit, front and back). I run the edit in Seedream 5.0 Pro: it changes the clothes and keeps the face. Check the crest, black panels, number and C logo against the outfit sheet, then save the result as @char_goalkeeper_match.
+
+[55] paragraph For your own product, shoot it front and back. That's how the model gets the cut, the print and the logo right.
+
+[56] heading Prop: The Knee Brace
+
+[57] paragraph What it does: creates a clean prop sheet of the knee brace he later cuts off: front and back at three-quarter angles, at the same scale.
+
+[58] paragraph Keep the brace hollow, with no leg or mannequin inside, so the model treats it as an object it can put on any leg. Save it as @prop_bandage.
+
+[62] heading The Kit With the Brace
+
+[63] paragraph What it does: makes a second version of the match kit with the brace on his right knee, for the changing-room scene.
+
+[64] paragraph Attach: @char_goalkeeper_match and @prop_bandage, and run the edit in Seedream 5.0 Pro. Save it as @char_goalkeeper_changingroom; keep the version without the brace for the match.
+
+[67] heading The Dancer and the Schoolboy
+
+[68] paragraph What it does: builds the other two heroes with the same two moves: approve the face on a clean sheet, then dress each look with an edit.
+
+[71] paragraph I bring in each look when a scene needs it. All their sheets are in the reference images archive above.
+
+[72] heading Step Two — Direct the Scenes
+
+[73] paragraph I write the scene prompts with my Directing Workflow skill from the download at the top. It turns a short scene description into a shot plan: shots, camera moves, timing and acting. Load it once in Claude (Customize → Skills → upload the file → switch it on), then mention it in your request.
+
+[74] paragraph I split every story into blocks. One block is one prompt, and one prompt can hold several scenes. I run each prompt a few times and cut the best moments from different takes together. Every hero's story follows four beats: setup, problem, choice and resolution.
+
+[75] heading The Goalkeeper
+
+[76] paragraph An injured goalkeeper has one last big match and a knee that might not hold. His story takes five blocks. The clinic, his home and the street are the setup. Training is the problem. The tunnel and the changing room are his choice. The match is the resolution.
+
+[77] heading Setup — The Clinic and His Home
+
+[78] paragraph What it does: introduces him and his injury with two scenes in one prompt. At the clinic the doctor explains the damage, and at home he pulls the knee brace on.
+
+[79] paragraph Attach: @loc_doctor, @loc_home, @char_goalkeeper_doctor (his everyday clothes), @char_goalkeeper_home and @prop_bandage (the knee brace).
+
+[80] paragraph Tip: if a pose matters, open with a static wide shot. Then the model sees him standing at the table before the camera moves in. If the first frame is too close, the model has to guess the pose.
+
+[85] heading Setup — Paint the Mural Into the Street
+
+[86] paragraph What it does: builds his mural into the street location with one image edit, so it looks the same in every shot.
+
+[87] paragraph Attach: the empty street under the bridge (@loc_street) and the mural (@prop_grafiti). The edit puts the mural on the near pier and hangs an old lamp above it. The lamp has the same warm colour as the street lamps, so the light on the mural matches the street. Everything else stays untouched.
+
+[92] heading Setup — The Street
+
+[93] paragraph What it does: he walks past a mural of himself just as a vandal sprays "Reformar-se VELHO!" (Portuguese for "Retire, old man") across it.
+
+[94] paragraph Attach: @char_goalkeeper_doctor and @loc_street_edit.
+
+[95] paragraph Tip: let the timing tell the story. A car passes, the mural appears behind it, and the vandal is just finishing the tag. Then cut to a slow push-in on his face with no big reaction.
+
+[100] heading Problem — Build the Training Field
+
+[101] paragraph What it does: creates the training ground where his comeback falls apart, with the colour grade chosen before generating.
+
+[102] paragraph I shoot the pitch diagonally from one corner. The three-quarter angle gives the model the depth of the field and a clear line to run. It's blue hour with every floodlight off: dark, but bright enough to see the space.
+
+[103] paragraph In Cinema Studio: Image → Soul Cinema, then pick a HEX colour preset before you generate. I use The Morning After Rain: a cold sky, neutral shadows and no purple cast, so the field matches the rest of the film.
+
+[108] heading Problem — Film the Warm-up Yourself
+
+[109] paragraph What it does: gives the warm-up a real rhythm by taking the movement from a phone clip I filmed myself.
+
+[110] paragraph Tip: if you need a specific move, film it. A clip shows the rhythm better than words can. In mine, his right knee comes up high on every other stride.
+
+[111] paragraph Attach: in Claude, add the clip along with @char_goalkeeper_training1, @char_goalkeeper_training2 and @loc_pitch, and say the clip is only for the movement. In Cinema Studio, pick Seedance 2.5 and add the clip next to the images as a video asset. There it's called @Video 1.
+
+[115] heading Problem — The Fall at the Cone
+
+[116] paragraph What it does: stages the drill so the fall reads as his knee giving out, not a trip, then cuts to the coach watching.
+
+[117] paragraph Attach: @char_goalkeeper_training1, @char_goalkeeper_training2, @char_coach, @loc_pitch and @Video 1. Spell out the order: he sprints to the cone, plants his right foot and starts to turn, then the knee gives way. He drops onto his left side, rolls onto his back and grabs his knee. Then a wide shot from the bench: the coach stands with his arms folded and watches.
+
+[118] paragraph Tip: for long prompts, render 480p drafts first. They're cheaper and faster, and good enough to judge movement and framing. Finalize only the takes you'll use in 1080p. For sweat, one line is enough: "sweat at the hairline."
+
+[123] heading Choice — The Tunnel and the Changing Room
+
+[124] paragraph What it does: puts two scenes in one prompt. In the tunnel the coach tells him management wants to replace him. In the changing room he cuts off the knee brace.
+
+[125] paragraph Attach: @loc_pitch_corridor, @loc_dressingroom, @char_coach, @char_goalkeeper_training2, @char_goalkeeper_changingroom and the blocking sketch @diagram_coach, which goes last.
+
+[128] paragraph Tip: when placement matters, draw it. A rough sketch with two figures fixes where each man stands and which way he faces. The faces, clothes, light and colour still come from the character and location assets.
+
+[133] heading Resolution — The Match
+
+[134] paragraph What it does: shows his comeback in one prompt: the walk-out from the tunnel, the shot, the save, the counterattack and his reaction.
+
+[135] paragraph Attach: @char_goalkeeper_match (no knee brace), @char_team_home, @char_team_opponent, @loc_match and @prop_ball. Anything that appears more than once gets its own asset, so the kits and players stay the same in every take. The crowd is already in the stadium asset.
+
+[136] paragraph Tip: that's a lot of story for 22 seconds, so write a detailed request. Name every beat in order, from the walk-out to the final smile and raised finger.
+
+[141] paragraph One hero down, two to go. The other two follow the same four beats, so their sections move faster.
+
+[142] heading The Dancer: From Ballet Class to the Battle
+
+[143] paragraph My second hero is a ballet dancer who wants to do hip-hop, and her family doesn't get it. Her story uses the same four steps as the goalkeeper's: the setup is a match cut and a family dinner, the problem is the locker room, the choice is practice plus an argument with her dad, and the resolution is a dance battle.
+
+[144] paragraph Every character sheet, outfit and location named below is in the reference-images download at the top.
+
+[145] heading Setup — Match Cut and Dinner
+
+[146] paragraph What it does: Opens on a facial match cut from the ballet studio to the bridge, then cuts to a silent dinner where she sits next to her dad and her mom glances at her once.
+
+[147] paragraph Attach: her ballet, streetwear and home character sheets, both parents, the earbuds, and three locations: the studio, the bridge and the dining room.
+
+[148] paragraph Tell the camera where the shot ends. Name the first frame, the single move and the final framing: start on her empty chair, push in as she sits, and end on her face with her dad's shoulder at the edge. I seat her mother at the other end of the table so the distance between them shows.
+
+[153] heading Problem — The Locker Room
+
+[154] paragraph What it does: Shows her alone on the locker-room bench after ballet class, reading negative comments under her dance video while the video plays on her phone.
+
+[155] paragraph First, generate what plays on the screen: a six-second vertical clip of her dancing on the bridge. Attach it in Cinema Studio as a video asset, next to the phone, her ballet character sheet, the bridge and the locker room.
+
+[158] paragraph In the prompt, give the clip one job: it's the screen content and plays only inside the display. The room, the phone and her face each come from their own asset.
+
+[163] heading Choice — Practice
+
+[164] paragraph What it does: Shows her practicing despite the comments in eight seconds: four shots on the bridge and four in the studio, with a different outfit in each place.
+
+[165] paragraph Attach: her streetwear and studio character sheets, the bridge, the studio, the sneakers and the earbuds.
+
+[166] paragraph Use the Dance Direction skill, the second skill in the download at the top. It turns real dance videos into named steps, like two side steps, a quarter-turn and a low drop. You ask for specific moves instead of "make her dance", then check each move in the result. Ask for one connected phrase, not walking mixed with dancing, or she may break into a run.
+
+[171] heading Choice — The Argument
+
+[172] paragraph What it does: She walks to her room with her dad following. He says two lines, she answers "I'll take care of myself," and only then closes the door.
+
+[173] paragraph Attach: her home character sheet, her father and the hallway.
+
+[174] paragraph In dialogue, give every line to one person and tie the action to the end of a line. "She closes the door only after finishing her line" keeps the door from cutting her off.
+
+[179] heading Resolution — The Battle
+
+[180] paragraph What it does: Resolves her story in three parts: her footwork in the center of the circle, her friends lifting her after the win, and her dad watching from the crowd as a small smile appears.
+
+[181] paragraph Attach: the venue, which already brings the crowd, her battle look with the cream sneakers and the C logo, and separate character sheets for the opponent, the judge and her father in his battle outfit.
+
+[182] paragraph In a crowded scene, direct the edges as well as the center. Say where every secondary character stays: the opponent outside the far edge of the circle, the judge seated. This keeps the center clear and her feet visible. Give each person and object its own asset slot.
+
+[185] paragraph Keep the push-in on her father. His reaction closes the family story, which would otherwise end at the closed bedroom door.
+
+[188] heading The Schoolboy
+
+[189] paragraph A quiet kid gets called a nerd. With him, the hard part is text: a word on a note and a name on a jersey both have to come out exactly right. His story is five blocks across the same four beats: school and home, the note, the jersey walk and the tournament.
+
+[190] heading Setup — School and Home
+
+[191] paragraph What it does: shows two sides of his life, school and home, with one scene each.
+
+[192] paragraph Same face and glasses in both, two outfits: the navy hoodie for school (@char_boy_hoodie) and the grey sweatshirt for home (@char_schoolboy_everyday).
+
+[193] paragraph Tip: keep him at a three-quarter angle, never frontal. I generated the bedroom from the corner of the room, so the angle is already built into the location. In the classroom, I lock that angle in the prompt instead.
+
+[194] heading Block 1 — The Classroom
+
+[195] paragraph What it does: opens behind him at the last desk, then cuts to a low three-quarter push-in on him, alone in a silent class.
+
+[196] paragraph Attach: image 1 — @char_boy_hoodie; image 2 — @loc_classroom.
+
+[201] heading Block 2 — Home
+
+[202] paragraph What it does: shows him bored at his desk until his mom appears in the doorway, and he turns back to his notebook.
+
+[203] paragraph Attach: image 1 — @char_schoolboy_everyday; image 2 — @loc_schoolboy_bedroom. The camera is a slow dolly push-in from the window corner, with his mom soft in the background and no dialogue.
+
+[208] heading Problem — The NERD Note
+
+[209] paragraph What it does: creates the note as its own prop asset, so the word NERD reads exactly right in every shot.
+
+[210] paragraph Tip: text is where video models slip. Always start a written word from an image asset, never from a description inside the video prompt. It's only an image, so I run eight in one batch and keep the cleanest one.
+
+[215] heading Block 3 — The Locker
+
+[216] paragraph What it does: walks him up to his locker, then cuts to a close-up of the note as his hand reaches for it.
+
+[217] paragraph Attach: image 1 — @loc_school_hallway; image 2 — @char_boy_hoodie; image 3 — @prop_note_nerd.
+
+[218] paragraph Tip: keep the note visible on the locker during the approach, so the close-up lands. No reaction face: his eyes find the note mid-step, and his walk slows to a stop.
+
+[223] heading Extra Scene — The Gaming Room
+
+[224] paragraph What it does: a 30-second training session in a dark computer club, where he drills one move until it's perfect. This scene isn't covered in the video breakdown.
+
+[225] paragraph Attach: @loc_lan_room and @char_boy_hoodie; the prompt calls them by name. The game never appears on a screen: the camera stays on the monitors' side, so the game shows up only as light on his face and a reflection in his eyes. Nobody watches him; it's only him and his hands.
+
+[228] heading Choice — The Nerdy23 Jersey
+
+[229] paragraph What it does: walks him back through the school in his esports jersey. “Nerd” was a label they stuck on him; Nerdy23 is the gamertag he picked.
+
+[232] paragraph Attach: image 1 — @char_boy_hoodie for his identity; image 2 — @outfit_nerdy23; image 3 — @loc_school_hallway. Start behind him so we can read Nerdy23, track backward in front of him, and end on the students noticing him.
+
+[233] paragraph Tip: check the back print against the outfit sheet on every take. If the lettering drifts, run the same prompt again; it already spells Nerdy23 and asks for the exact capitalization. Keep the print flat, with no glow and nothing covering it, and only he wears the jersey.
+
+[238] heading Resolution — The Tournament
+
+[239] paragraph What it does: puts him on a big stage with stage lights and his team in matching jerseys, building to the win.
+
+[240] paragraph Attach: image 1 — @char_boy_jersey; image 2 — @loc_esports_tournament; image 3 — @char_teammates.
+
+[241] paragraph Tip: give the team one sheet with all four teammates in the same jersey. Without it, the model fills the stage with random extras. I set the batch size to 2 and cut from both takes: the wide shot, his face and the arena from the first, the headset, the hands and the smile from the second.
+
+[248] paragraph At school, he was alone. Now he's part of a team.
+
+[249] heading Step Three — Editing
+
+[250] paragraph What it does: cuts the three stories into one film, switching heroes when they hit the same beat.
+
+[251] paragraph Make each story work on its own first. Intercutting won't save a weak story; it only hides the flaws for a few seconds. Then give every cut a clear reason: matching beats.
+
+[252] paragraph A setup matches a setup. In the first 17 seconds, we meet all three: the ballet studio, the doctor and the classroom.
+
+[255] paragraph A problem matches a problem. The goalkeeper falls, then we cut to the ball hitting the boy in the gym.
+
+[258] paragraph A choice matches a choice. He cuts off the brace, the boy puts on his jersey and she picks up the sneakers: three decisions, back to back.
+
+[259] paragraph A resolution matches a resolution: the stadium, the tournament and the battle. At the peak, his fingers on the keyboard cut to her feet on the floor.
+
+[262] paragraph Another one from the resolution: the ball in the goalkeeper's gloves, then the schoolboy's hand on the mouse.
+
+[265] paragraph Cut on the details you generated: the knee brace, the jersey and the shoes. Those close-ups keep the clothes and gear part of the action.
+
+[268] paragraph Toward the end, bring the payoffs together: the save, the tournament, the battle and the reactions. Then end on the packshot. By then the C on the goalkeeper's kit and on her sneakers already means something.
+
+[270] heading Quality and Cost
+
+[271] paragraph This project cost up to about 8,500 credits, counting the takes I didn't use: about 100 for preparation, 3,900 for the goalkeeper, 2,500 for the dancer and 2,000 for the schoolboy. A real shoot with three casts, a stadium and a dance battle would cost hundreds of thousands. If you make a commercial like this for a brand, put the credits into the production budget.
+
+[272] paragraph The whole project took 72 hours. What I'd take into the next one: approach the story as a director. Before you generate anything, know how that shot makes the story work.
+
+[273] heading Ready to Make Your Own?
+
+[274] paragraph Every prompt, asset and both skills from this project are in this post. Start with one character and one piece of your own clothing, then give your hero the four beats: setup, problem, choice, resolution. If you get stuck, jump into the Discord to get help and share what you're making.
