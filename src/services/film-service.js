@@ -1,3 +1,4 @@
+import { listProjectDirs } from './film-book-service.js';
 import { appendFile, copyFile, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
@@ -920,7 +921,7 @@ export async function filmVerdict(root, { segment, accepted, statement, selfChec
  * approximate count of quoted user decisions in 项目卡/创作笔记).
  */
 export async function filmStats(projectsRoot) {
-  const dirs = (await readdir(projectsRoot, { withFileTypes: true })).filter(d => d.isDirectory());
+  const dirs = (await listProjectDirs(projectsRoot)).map(name => ({ name }));
   const projects = []; const byModel = {};
   for (const d of dirs) {
     const root = join(projectsRoot, d.name);

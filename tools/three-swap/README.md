@@ -20,6 +20,8 @@
 | 10 | 质检：5fps 条带和胸前放大条带；声音偏移、口型偏移、速度 | `qc.sh`、`aoff.mjs`、`lipoff.mjs`、`vscale.mjs` | 否 |
 | 11 | 按原片时间轴拼成片，同时出左右对比 | `node tools/three-swap/splice.mjs <项目> work/final/plan.json` | 否 |
 
+整批交付后跑一次 `node src/cli.js film book`，看这批提交几次、失败几次、每秒片子生成几秒。
+
 ## 各文件
 
 - `lib.sh`：进入项目、切到项目画布（没有就建），提供 `key`、`up`、`kf`。`kf` 的模型、比例、清晰度可用 `KF_MODEL`、`KF_RATIO`、`KF_QUALITY` 改。

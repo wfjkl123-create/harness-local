@@ -1159,3 +1159,11 @@ The command claims the approval before calling the external model. Any interrupt
 - **超过 MAGI-2 图片上限按时间均匀挑**：`film kf-pick --project <目录> --from <秒> --to <秒> --fixed <脸+产品卡+场景等固定图数> [--max 10] [--fix]`，在段内等距取目标时刻、各取最近的一张，首尾都覆盖；输出 `largestGapSec` 供核对，不再从中间删（1126-1 S1 曾空 7 秒）。补段帧（fixOnly）只在 `--fix` 时参与。
 - **原片传不上 LibTV**：`film mosaic --project <目录> --source <原片> [--start] [--end] [--block 24] [--frames "1.2,3.4"] [--upload]` 出整帧 24 像素马赛克视频（无声）和马赛克截帧；路线是马赛克视频上传 → 画布提深度 → 深度 + 关键帧 + 原声，第一步就走这条，不先试纯分镜法。传不上换更大的块，不换更细的。马赛克截帧只当姿势取景参考，提示词写明成品清晰、不带马赛克。
 - **体检“逐句表演”只认标题行**：以“逐句表演”开头的行（可带 `#`、`**`、`【`）才算这一节；正文里提到这四个字不再被当成标题。
+
+## 片子账本（2026-12-09）
+
+`node src/cli.js film book` 汇总所有项目的视频提交、失败、生成秒数、返修、一次过的段和用时，写到 `projects/_片子账本.md` 和 `.csv`。只读日志，不联网、不改项目；每交付一批跑一次。
+
+- 只看某天以后：`--since 2026-12-01`。
+- 折算积分：LibTV 命令行不给每次扣的积分，要自备单价表 `--prices <单价.json>`，形如 `{"HappyWan 480P": 每秒积分, "Higgsfield happy_wan": 每秒积分}`，名字照报表“按模型”那列；结果是估算。
+- 哪些数不准，写在报表末尾。

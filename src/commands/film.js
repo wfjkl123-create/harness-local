@@ -1,5 +1,6 @@
 import { resolve } from 'node:path';
 import { option } from './args.js';
+import { filmBook } from '../services/film-book-service.js';
 import { filmKeyframe, filmKeyframeCheck, filmKeyframePick, filmMosaic } from '../services/film-keyframe-service.js';
 import { filmStart, filmShow, filmAdopt, filmReview, filmBudget, filmAutopilot, filmApprove, filmSubmit, filmReconcile, filmFetch, filmSplice, filmCheck, filmCard, filmClip, filmListen, filmWords, filmVerdict, filmStatus, filmStats, filmAsset, filmShots, filmBg, filmBgUserPass } from '../services/film-service.js';
 
@@ -34,7 +35,8 @@ export const FILM_USAGE = `剧情/复刻片的主路径（每一步都自动记�
   film verdict   --project <目录> --segment <段名> --accept|--reject --statement "<用户原话>" [--words-heard] [--bg-seen]   记采用前必须先 film card 和 film words（没过的要用户听过）
   film verdict   --project <目录> --segment <段名> --reject --self-check --statement "<自查发现的问题>"
   film status    --project <目录>
-  film stats     [--projects <项目总目录，默认 projects>]                    各项目首次通过率、按模型的采用率、用户花的精力`;
+  film stats     [--projects <项目总目录，默认 projects>]                    各项目首次通过率、按模型的采用率、用户花的精力
+  film book      [--projects <项目总目录>] [--since 2026-12-01] [--out <报表.md>] [--prices <单价.json>]   片子账本：每条片的提交、失败、生成秒数、返修、一次过和用时，写出 md 和 csv；单价表形如 {"HappyWan 480P": 每秒积分}`;
 
 function listAfter(args, flag) {
   const at = args.indexOf(flag);
@@ -56,6 +58,10 @@ export async function runFilm(args, { libtv } = {}) {
   const [action, ...rest] = args;
   if (!action || action === 'help' || action === '--help') return { usage: FILM_USAGE };
   if (action === 'stats') return filmStats(resolve(option(rest, 'projects', { required: false }) ?? 'projects'));
+  if (action === 'book') {
+    const [out, prices] = ['out', 'prices'].map(name => option(rest, name, { required: false }));
+    return filmBook(resolve(option(rest, 'projects', { required: false }) ?? 'projects'), { since: option(rest, 'since', { required: false }), out: out && resolve(out), pricesFile: prices && resolve(prices) });
+  }
   const root = resolve(option(rest, 'project'));
   const segment = () => option(rest, 'segment');
   const deps = libtv ? [libtv] : [];
