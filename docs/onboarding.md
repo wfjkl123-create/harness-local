@@ -8,6 +8,7 @@
 |---|---|---|
 | 规则、经验、代码、模板、knowledge | 本仓库 | `git pull` / 提交推送 |
 | Skill（seedance2-prompt、cinematography 等） | 本仓库 `.agents/skills/` | 第 5 步挂一次，之后跟着 `git pull` |
+| 原片三换批处理脚本 | 本仓库 `tools/three-swap/`（用法见其 README） | 同上 |
 | 用户协作偏好（汇报、审包、返修、审图） | `docs/rules/working-preferences.md` | 同上 |
 | 账号登录（LibTV、Higgsfield、GitHub） | 各自电脑 | 各自登录，**不拷贝别人的** |
 | 共享素材（产品卡、模特人物板、批次共享资产） | 共享网盘目录 | 第 6 步 |

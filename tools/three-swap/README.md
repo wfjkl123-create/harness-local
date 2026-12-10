@@ -1,0 +1,38 @@
+# three-swap：原片三换批处理工具
+
+把 1209 批（8 条内衣换款口播，HappyWan）实际用过的脚本整理成通用版，换人、换产品、换背景的 A 类片都能用。规则仍以 `docs/rules/quick-intake.md` 默认设置、`docs/rules/production-lessons.md`（先读第 36 条，再读 50、51 条）和根目录 `CLAUDE.md` 的付费授权底线为准；脚本只把做法固定下来，不放宽授权。
+
+所有 `.sh` 在 Git Bash 里跑，第一个参数 `<项目>` 可以是项目目录路径或 `projects/` 下的目录名；设了 `BATCH=<批次目录>` 时，也可以写批次 `projects.txt` 里的编号（每行 `<编号> <项目目录名>`）。
+
+## 一条片的流程
+
+| 步骤 | 做什么 | 工具 | 花钱 |
+|---|---|---|---|
+| 1 | 建项目、转写原片、测镜头地图、切段 | `node src/cli.js intake-video`、`film words`、`film shots`（漏测的切点用 `--cuts`） | 否 |
+| 2 | 上传原片段、产品卡、人物卡 | `source tools/three-swap/lib.sh <项目>` 后 `up <名> <文件>` | 否 |
+| 3 | 截原片帧存 `work/kf/src-<秒>.png`，图生图出关键帧 `K-<秒>` | `kf K-<秒> <提示词文件> src-<秒> 产品卡-…` | 图片，照常出 |
+| 4 | 原片帧和关键帧上下对照给人看 | `pair.sh <项目> <秒...>` | 否 |
+| 5 | 写提示词：先调用 seedance2-prompt Skill，再用 `prompt.mjs` 的 `build()` 写 `prompts/<段>.src.txt` | 项目里的一次性脚本，例子见 `projects/_共享资产-1209批/p1.mjs` | 否 |
+| 6 | 建视频节点、登记资产、出审核包 | `build.sh <项目> <段> <时长>` | 否 |
+| 7 | 背景门：原片有跳剪、整段比对误报时，逐对比 | `bgpairs.sh <项目> <段> "<用户同意原话>"` | 否 |
+| 8 | 授权后提交 | `submit.sh <项目> <段...>`（或 `film autopilot` / `film approve --auto` 后提交） | **是** |
+| 9 | LibTV 拦下或原片传不上的几秒，改走 Higgsfield 2–4 秒小段 | `hfrun.sh <项目>` | **是**，先授权 |
+| 10 | 质检：5fps 条带和胸前放大条带；声音偏移、口型偏移、速度 | `qc.sh`、`aoff.mjs`、`lipoff.mjs`、`vscale.mjs` | 否 |
+| 11 | 按原片时间轴拼成片，同时出左右对比 | `node tools/three-swap/splice.mjs <项目> work/final/plan.json` | 否 |
+
+## 各文件
+
+- `lib.sh`：进入项目、切到项目画布（没有就建），提供 `key`、`up`、`kf`。`kf` 的模型、比例、清晰度可用 `KF_MODEL`、`KF_RATIO`、`KF_QUALITY` 改。
+- `build.sh`：`@@名@@` 换成节点；默认 HappyWan、mixed2video、480P、9:16、声音开，可用 `VIDEO_MODEL`、`VIDEO_MODE`、`VIDEO_RES`、`VIDEO_RATIO` 改。资产说明默认按名字前缀判断（`人物-`/`E-` 人物，`产品卡-` 产品，`K` 关键帧，原片类不登记），项目里放 `work/asset-notes.txt`（每行 `<前缀>|<character|product|scene>|<说明>`）可覆盖。
+- `submit.sh`：逐段 `film submit`。已有任务号的段不会重提；没拿到任务号的先 `film reconcile`，不要再跑本脚本。
+- `hfrun.sh`：输入格式写在文件头。已有任务号只续等，被判 nsfw 或失败就停，不自动重试。
+- `splice.mjs`：plan 格式写在文件头。生成片短了靠拉长画面或 `hold` 停帧；**声音只用生成音轨，缺的用该片末尾底噪补，绝不补原片声音**。不给 `file` 的片段整段用原片，会写进 notes，交付说明要注明。拉长超过 10% 会提示。贴图文件格式：`{"baseWidth":1080,"stickers":[{"png","x","y","w","h","fromFrame","toFrame"}]}`（坐标按原片像素）。
+- `prompt.mjs`：提示词骨架和逐句表演（从 `work/transcript.json` 取）。产品描述放批次自己的 JSON，用 `loadProducts` 读。
+- `pair.sh`、`bgpairs.sh`、`qc.sh`、`aoff.mjs`、`lipoff.mjs`、`vscale.mjs`、`nodeurl.js`：见各文件头注释。
+
+## 1209 批里学到、脚本没法替你做的
+
+- 穿在外衣里的帧别绑正面产品卡，印花会被画到领口外（1209-1）。
+- 快动作里原片的颜色会透出来，关键帧要更密（每 1–1.2 秒一张）。
+- Higgsfield 编辑模式最短 2 秒，结果比原片短约 0.1 秒、有时整体快约 6%；先用 `vscale.mjs` 看是截短还是压缩，再定拉长或停帧。
+- 编辑模式改不了动作，也去不掉原片里烧进去的模糊。
