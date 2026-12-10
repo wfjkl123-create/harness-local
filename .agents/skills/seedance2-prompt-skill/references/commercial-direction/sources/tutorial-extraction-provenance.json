@@ -1,0 +1,29 @@
+{
+  "sourcePage": "https://higgsfield.ai/@adilinthewildtempo/blogs/how-to-create-a-cinematic-sports-ad-with-seedance-2-5-full-tutorial-youtube-guide",
+  "sourceHtml": "tutorial-page.html",
+  "sourcePostId": "c110759f-9883-4481-81f6-c416a021d61e",
+  "sourceContentUrl": "https://cdn.higgsfield.ai/blog/c60bf9df-af96-4126-8d79-a9f954afc8fe.bin",
+  "publishedAt": "2026-10-30T13:13:09.981Z",
+  "updatedAt": "2026-11-01T10:37:24.761Z",
+  "binaryBytes": 337190,
+  "binarySha256": "8ad5a967c5ca18ee6ccae8ea69020624b38ad9dc3821bb399c2279e46c7b26eb",
+  "format": "Yjs update; root is Y.XmlText with Lexical nodes",
+  "rootNodes": 278,
+  "blogPromptBlocks": 24,
+  "mediaItems": 64,
+  "mediaTypeCounts": {
+    "video": 36,
+    "image": 25,
+    "file": 3
+  },
+  "links": 6,
+  "fulltextCharacters": 248984,
+  "extraction": "Y.applyUpdate into doc.get(root,Y.XmlText), recurse visible surviving Yjs children in order, extract blog-prompt.__prompt and carousel JSON. Deleted historical Yjs items are not represented as live content.",
+  "limits": [
+    "The first visible-text scrape only held navigation; use decoded files instead.",
+    "All 278 root nodes and source attributes retained in decoded-tree.json; Markdown is a reading projection.",
+    "Media URLs indexed, but this extraction did not play videos or listen to audio.",
+    "Author assertions are source claims; not independent verification of performance, costs or platform behavior.",
+    "Decode script requires yjs; installed with npm --ignore-scripts in isolated /tmp/commercial-yjs-decoder."
+  ]
+}

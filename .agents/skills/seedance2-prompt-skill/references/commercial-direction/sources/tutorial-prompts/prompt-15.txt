@@ -1,0 +1,56 @@
+ACTIVE INPUTS
+<<<image_1>>> = HEROINE OF SCENE 1: exact face, hair, body proportions and outfit, excluding original footwear and ear accessories. Do not inherit expression, pose, background or lighting.
+<<<image_5>>> = HEROINE OF SCENE 2: exact face, hair, body proportions and outfit, excluding original footwear and ear accessories. Do not inherit expression, pose, background or lighting.
+<<<image_2>>> = LOCATION OF SCENE 1: the bridge / street. Preserve its real geometry, surfaces, objects, palette, time of day and lighting.
+<<<image_6>>> = LOCATION OF SCENE 2: the studio. Preserve its real geometry, surfaces, objects, palette, time of day and lighting.
+<<<image_4>>> = exact matching footwear worn by both heroines throughout. Preserve silhouette, materials, colors, laces, soles and existing branding.
+<<<image_3>>> = two tiny true-wireless in-ear earbuds, naturally fitted, one in each ear of each heroine. Exact asset design and color. No wires, headband, over-ear cups or case.
+
+STRUCTURE
+8 seconds, exactly 8 shots, 7 hard cuts. TWO SCENES: Scene 1 — <<<image_1>>> dancing in <<<image_2>>>, 0–4s, four shots. Hard cut at 4s. Scene 2 — <<<image_5>>> dancing in <<<image_6>>>, 4–8s, four shots. Each heroine appears only in her own scene, each location only in its own scene. Exactly one person on screen at any time.
+
+INTENT
+One determined hip-hop dancer per scene, already mid-phrase in the first frame of her scene. She dances to win: concentrated eyes, neutral lips, controlled effort. No smile, half-smile, smirk or flirtatious expression. Natural breathing and blinking. She never looks into the camera or touches her face, hair or earbuds. <<<image_4>>> on her feet and <<<image_3>>> in both ears in every frame, the earbuds naturally visible whenever the angle allows.
+
+CHOREOGRAPHY
+Classic street-dance vocabulary: grounded bounce, quick weight exchanges, shoulder-led turns, expressive torso angles and broad connected arm sweeps — an original solo phrase for each heroine. Cross-open footwork, a compact quarter-turn, a low lateral drop, a rising torso release. Arms counterbalance the feet; shoulders and ribs lead changes of direction. Internal rhythm about 112 BPM, no audible beat. Athletic energy, generous amplitude, soft knees, every movement flowing into the next. No robotic jerks, head whips, ballet poses, acrobatics or disconnected posing. No partners, extra people, cars or crowds.
+
+CAMERA — FAST PHYSICAL PUSH-IN / PULL-OUT
+Eight distinct setups. Within each scene, alternate FAST PUSH IN and FAST PULL OUT. Every shot starts with the camera already moving at speed: most of the approach or retreat within the first second, then controlled braking while still moving until the cut. Strong visible changes of perspective and subject size. Wide setups travel about 0.6–1.2 m, details about 0.2–0.35 m. Fixed focal length within a shot; the camera moves only along the optical axis. No pan, tilt, orbit, sideways tracking, roll, handheld shake or digital zoom. Angles and heights change only through cuts. Hands and feet stay inside full-body frames. Within each scene, match supporting foot, body position and movement phase across cuts; the detail shot shows part of the same continuing choreography.
+
+SCENE 1 — <<<image_1>>> — <<<image_2>>> — 0–4s
+
+0–1s — SHOT 1 — FRONT-RIGHT FULL BODY, 35mm — FAST PUSH IN
+Already mid-phrase, she opens her stance and rises from the low groove through a connected chest-to-hip release; arms travel upward on a broad diagonal, softly bent.
+
+1–2s — SHOT 2 — FRONT-LEFT MEDIUM-WIDE, 50mm — FAST PULL OUT
+The diagonal reach continues into a torso rebound to the opposite side. Frame head, hips and both hands. Large, deliberate movement, fluid shoulders and elbows.
+
+2–3s — SHOT 3 — LOW REAR THREE-QUARTER FULL BODY, 28mm — FAST PUSH IN
+Two compact lateral steps link into a quarter-turn; she drops low and reopens her arms. Approach strongly from knee height. Cut mid-transfer without breaking the phrase.
+
+3–4s — SHOT 4 — DISTANT BIRD'S-EYE EXTREME WIDE, 18mm — FAST VERTICAL PULL OUT
+Cut directly to an already high, distant camera looking straight down — the only overhead shot of the film. She occupies about 8–12% of frame height in a broad view of the same bridge / street. Withdraw vertically along the optical axis, no rotation, no tilt, never through structures. The transfer continues into an open step, a broad arm sweep and another grounded rebound; she keeps dancing to the cut, no pose.
+
+SCENE 2 — <<<image_5>>> — <<<image_6>>> — 4–8s
+
+4–5s — SHOT 5 — LOW REAR-RIGHT FOOTWORK DETAIL, 50mm — FAST PULL OUT
+Hard cut to the studio. Already mid-phrase, recovering from a low lateral step: the free foot gathers, crosses lightly and begins to open again. Retreat from both <<<image_4>>> — lifted heel, believable traction, no sliding a loaded foot.
+
+5–6s — SHOT 6 — FRONT-RIGHT FULL BODY, 35mm — FAST PUSH IN
+She opens her stance and rises from the low groove through a connected chest-to-hip release; arms travel upward on a broad diagonal, softly bent.
+
+6–7s — SHOT 7 — FRONT-LEFT MEDIUM-WIDE, 50mm — FAST PULL OUT
+The diagonal reach continues into a torso rebound to the opposite side. Frame head, hips and both hands. Large, deliberate movement, fluid shoulders and elbows.
+
+7–8s — SHOT 8 — LOW REAR THREE-QUARTER FULL BODY, 28mm — FAST PUSH IN
+Two compact lateral steps link into a quarter-turn; she drops low and reopens her arms. Approach strongly from knee height. She keeps dancing through the final frame, mid-transfer. No final pose or celebration. Hard end at 8s.
+
+CONTINUITY, IMAGE AND AUDIO
+Each scene uses a clear area of its location, within one step of its center; landmarks, lighting and colors preserved across all angles. Add nothing: no equipment, mirrors, haze or decorative lights beyond what the assets show. On rough surfaces, lift the unloaded foot instead of sliding it. Photoreal cinematic sports film, natural skin and fabric, subtle grain, soft highlight roll-off, 24 fps feel, believable motion blur. Normal speed, no slow motion or speed ramps. Preserve the selected aspect ratio. Stable identity and anatomy in each scene; <<<image_4>>> remain fitted, <<<image_3>>> secure; reflections match the dancer exactly.
+
+[Music] None — an external track will be added later. No headphone leakage, no audible counting.
+[Ambience] Scene 1: the street. Scene 2: the studio.
+[Sound design] Breathing, fabric and articulate sneaker contact.
+[Dialogue] None.
+No captions, titles, added logos or watermark. Preserve existing asset branding.

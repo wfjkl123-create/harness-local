@@ -1,0 +1,11 @@
+Create a 6-second photorealistic warm-up sequence: three shots, hard cuts, real speed, no slow motion. Location @loc_pitch, the small municipal stadium at blue hour before sunrise: pitch, stand and hillside town in soft, even blue twilight under a pale lilac-blue sky, floodlights off, no sunlight, no fog or haze. The goalkeeper is @char_goalkeeper_training1: his face, curly hair and build, the dark teal long-sleeve training top with black sleeves, black shorts, white socks, white boots, goalkeeper gloves and the grey knee brace on his RIGHT knee, the same in every shot. @char_goalkeeper_training2 is the same man: use it only to confirm his face and the brace from more angles, never its lime bib. He is alone and never looks into the camera.
+
+@Video 1 is a MOVEMENT REFERENCE ONLY. Take from it exactly how he moves: a light forward jog in a steady rhythm where, on every other stride, the RIGHT KNEE is driven up high, to hip height, the lower leg hanging loose, then the foot lands and the jog continues; the left leg keeps low, ordinary strides. Take nothing else from the clip: not its person, clothes, room, light or camera. Ignore the walking at its start.
+
+SHOT 1 (0–3s): 24mm, camera at grass level, blades of grass in the foreground. He starts far away on the pitch and jogs straight toward the camera with the move from @Video 1, while the camera rushes low toward him, rising slightly, then slows and settles in front of him, framing him from the knees up as his right knee comes up. He stays in frame the whole time.
+
+SHOT 2 (3–4.5s): 50mm, close on his legs from a low three-quarter front angle, tracking with him: the right knee in its grey brace rises high, the left boot lands on the grass, a couple of footballs soft on the grass behind him.
+
+SHOT 3 (4.5–6s): 50mm close-up of his face in three-quarter view, the camera moving with him as he keeps jogging, his head bobbing lightly with the rhythm. Brows drawn, jaw set, mouth closed, breathing through his nose, eyes fixed ahead on the grass. Not at the camera.
+
+Modern cinema film look, clean and crisp, natural skin, readable dark clothes, no halation, no bloom, no lens flare. Sound: breath, boots on grass, birds, the distant town. No music, no text, no logos, no watermark, no other people, no fall, no cone drill.

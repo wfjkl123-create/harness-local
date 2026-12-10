@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "sourceAuthority": "official-online-primary_word-cross-check",
+  "officialOnline": {
+    "title": "【即梦】Seedance 2.5 使用手册",
+    "url": "https://bytedance.larkoffice.com/wiki/RXh5ww6EqighMdkVTMccm2d4n7e",
+    "capturedAt": "2026-08-07T10:12:13.168Z",
+    "modifiedLabelObserved": "08月06日",
+    "outlineItems": 33,
+    "officialLeafRecords": 1338,
+    "officialTextCharacters": 108063,
+    "officialPromptCodeBlocks": 72,
+    "staticImageTokens": 220,
+    "staticImagesReviewed": 220,
+    "uniqueStaticImageSha256": 198,
+    "duplicateStaticImageGroups": 16,
+    "videoNodes": 142,
+    "downloadedVideos": 142,
+    "videosHumanVisuallyReviewed": 142,
+    "uniqueVideoSha256": 126,
+    "duplicateVideoGroups": 12,
+    "videoDurationTotalSeconds": 2457.616,
+    "videosWithAudio": 132,
+    "videosWithoutAudio": 10,
+    "commentsExcludedFromOfficialBody": {
+      "inlineThreads": 47,
+      "globalContainers": 1
+    },
+    "evidenceArchive": "/Volumes/WD_BLACK/AI学习文件/提升词-harness/workbench/seedance25-skill-build"
+  },
+  "wordCrossCheck": {
+    "path": "/Users/wangfan/Downloads/【即梦】Seedance 2.5 使用手册.docx",
+    "sha256": "76b500ff1212d8a5ba5c6899c081b851a751dd153a20aade62cce90138b9c665",
+    "sizeBytes": 373317682,
+    "renderedPages": 97,
+    "pagesVisuallyReviewed": 97,
+    "mediaParts": 198,
+    "mediaVisuallyReviewed": 198,
+    "imageReferences": 220,
+    "embeddedVideo": 0,
+    "embeddedAudio": 0,
+    "oleObjects": 0,
+    "renderLimitation": "LibreOffice rendering showed extensive missing Chinese glyphs; page geometry and images were reviewable, but Chinese typography fidelity was not accepted as verified. OOXML text and the online page remain the text authorities."
+  },
+  "countingCorrection": {
+    "discardedCount": 231,
+    "reason": "The count came from the last virtualized DOM snapshot and was incomplete.",
+    "canonicalCount": 1338,
+    "canonicalMethod": "Accumulated full-scroll registry of non-empty content-bearing leaf records, including all 220 static image blocks."
+  },
+  "evidenceLevels": [
+    "official_explicit",
+    "official_case_demonstration",
+    "visual_audit_observation",
+    "director_inference"
+  ],
+  "compactSkillCatalogs": {
+    "staticImages": "seedance25-official-image-catalog.jsonl (220 rows)",
+    "officialPromptCases": "seedance25-official-prompt-case-catalog.jsonl (72 rows)",
+    "videoNodes": "seedance25-official-video-cases.jsonl (142 rows)"
+  }
+}

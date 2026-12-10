@@ -1,0 +1,53 @@
+[IMAGE USAGE — read first]
+<<<image_1>>> = CHARACTER SHEET: identity, face, hair AND wardrobe of the boy — reproduce him exactly, dressed exactly as in the asset.
+<<<image_2>>> = LOCATION ASSET: his bedroom — the desk pushed against the wall under the big window with the blinds, the monitor standing in front of the window, the PC tower and the black desk lamp on the left end of the desk, the black racing-style chair with the red piping, the bookshelf to the right of the desk, the white louvered closet doors on the right wall, the bed with the plaid blanket, the dark wood floor and the rug. Reproduce it exactly and take light direction, white balance and color palette from this image. NOT a start frame. He sits at this desk FACING THE WINDOW. The room's door is in the wall BEHIND him, opposite the window, out of the asset's frame.
+THE CHAIR'S BRANDING: the black racing chair carries ONE brand mark and one only — the word HIGGSCHAIR, embroidered in clean white sans-serif capitals across the top of the headrest, about 12 cm wide, spelled exactly H-I-G-G-S-C-H-A-I-R. No other word, no other logo, no other lettering anywhere on the chair — not on the backrest, not on the wings, not on the seat, not on the base. This is the only text allowed in the entire frame.
+THE POSTERS on the wall right of the window are replaced with plain abstract prints — color fields and shapes, NO letters, NO words. The corkboard keeps only photos and blank scraps, no writing.
+Nothing in this prompt describes light direction or color — both come from the location asset. On top of it the grade below is applied HARD.
+ADDITIONS: on the desk, in front of the keyboard, an open notebook and textbook, a pen. OUTSIDE THE WINDOW — the ordinary view from the asset: green trees, a yard, daylight.
+
+[NO OTHER BRANDS · NO OTHER TEXT LOCK]
+Apart from HIGGSCHAIR on the chair's headrest, no logos, no brand names, no lettering, no readable text anywhere in the frame — not on the monitor, the tower, the keyboard, the walls, the clothes, the books. Every other surface is clean of writing.
+
+THE MOTHER — no asset: an East Asian woman around forty, clearly his mother — the same almond eye shape and straight brows as the boy, the same nose bridge, the same oval face and mouth, black hair tied back loosely, a soft plain knit cardigan over a T-shirt. She never enters the room.
+
+[THREE-QUARTER ANGLE LOCK — the most important rule of this shot]
+The boy is seen in a THREE-QUARTER FRONT view, 45° — NOT frontal, NOT profile. He faces the window; the camera stands in the LEFT corner by the window, beside the lamp and the PC tower, 45° off the line between his face and the window, so his gaze passes well to the side of the lens and his nose points 45° away from it. Checks that must hold in every frame: both eyes visible, the near eye clearly larger than the far eye; the near cheek and jaw wider than the far side; the far ear hidden behind the head; the tip of the nose inside the outline of the far cheek, never crossing it; his shoulders turned 45° to the lens, one shoulder clearly closer to camera than the other. If both eyes look the same size, the frame is wrong.
+
+[CAMERA MOVEMENT LOCK]
+NO HANDHELD. NO SHAKE OF ANY KIND. Dolly track: one perfectly smooth mechanical move — soft ease-in, constant slow glide, soft ease-out. NO tremor, NO judder, NO sway, NO micro-jitter, NO snaps, NO reframing. Horizon locked at the specified Dutch angle. A rail shot.
+
+[GRADE LOCK]
+CONTRAST — strong filmic S-curve, well above the asset: blacks crushed to true black with detail only in the top of the shadows — the back of the room, the doorway behind him and the room side of his face go genuinely dark; midtones pulled down and separated; the window's daylight on his face, his hands and the notebook pushed bright and crisp right up to the edge of clipping without crossing it. His face split cleanly into a bright window side and a dark room side with a defined edge between them. Every frame carries real black and real white — no lifted shadows, no milky haze, no flat gray midtones.
+SATURATION — rich and full: the asset's palette pushed to a deep saturated version of itself — skin dense and warm, the wood and the plaid blanket printed and solid, the chair's red piping vivid, the green outside the window deep — never pastel, never washed out.
+
+SHOT — "STARING OUT THE WINDOW" — one continuous shot, 5s — 24fps — 28mm (FOV 65° horizontal), rectilinear
+
+[SCENE LOCK]
+Afternoon in his room from <<<image_2>>>. The camera stands in the LEFT corner by the window, the window's edge and the blinds just entering the right side of frame, the daylight coming in from the right and lighting the near side of his face. The room opens behind him toward the left of frame: the dark floor, the foot of the bed, and the open door in the back wall beyond his far shoulder, a dim hallway through it.
+SILENCE — nobody speaks, in any language; his lips move without a sound, hers stay closed.
+
+[1 · SCENE]
+Three-quarter front on the boy from the window corner: the desk's near edge running diagonally across the lower frame with the notebook and pen, the monitor's dark side edge soft at the far right, the daylight from the right raking across his face and hands; the black chair's tall backrest rising behind his shoulders with HIGGSCHAIR readable on the headrest above his head; behind that, the room falling into deep shadow and the open doorway on the left third of the background, small, the hallway beyond nearly black.
+
+[2 · SUBJECT & PERFORMANCE]
+<<<image_1>>>, 14–15, bored. Chin in his left palm, elbow on the desk, the pen idle in his right hand, body slumped 15° in the chair, his whole body turned toward the window — 45° away from the camera.
+0–3s — he stares out the window, off to the right of frame, well past the lens, at nothing: eyes unfocused, drifting a few degrees at a time as if following something small outside, lips moving in a silent idle count; at 2s a long bored exhale through the nose lifts his shoulders and drops them. He never looks at the camera.
+3–4s — in the doorway behind him his mother steps into view from the hallway and stops: a shoulder against the door frame, arms folded, head tilted two degrees, face level and patient, lips closed, eyes on him. She says nothing.
+4–5s — he feels it: his eyes come into focus, his head turns over his far shoulder toward the door, away from camera; half a second of eye contact, no startle; he turns back toward the desk, straightens up, the hand comes off his chin, both forearms settle on the desk, his eyes drop to the notebook and the pen starts moving in short strokes — his face now angled down at the page, still three-quarter to the lens. She stays in the doorway, watching, to the cut.
+
+[3 · CAMERA]
+DOLLY PUSH-IN on rails — one continuous glide toward him for the full 5 seconds along the 45° line: from 1.6 m to 1.0 m from his face, ease-in over the first half second, constant slow speed, ease-out over the last half second; the frame tightening from a medium shot (the top of the headrest to his hips, desk edge at the bottom) to a medium close-up (headrest top to his chest). The 45° angle is held for the whole move — the dolly never swings around toward his front. Zero shake. Horizon locked.
+Lens at his seated eye height, 110 cm, level.
+Frame, asymmetric throughout: he on the right golden-ratio vertical, facing out of frame to the right toward the window; the doorway with his mother on the left third of the background in deep shadow; the dark room between them. Dutch 2°, held constant.
+Focus on his near eye the whole shot; his mother in the doorway readable but soft, never sharp.
+
+[4 · OPTICS · LIGHT · GRADE]
+Light direction, white balance and color palette from the location asset; contrast and saturation as locked above.
+STRONG anamorphic lens character: horizontal squeeze and compression, oval elliptical bokeh, horizontally stretched highlights, curved barrel edge distortion, chromatic aberration toward the edges. NO lens flares, NO light streaks, NO floating bokeh circles. 2.39:1.
+24fps output.
+
+[5 · AUDIO]
+NO MUSIC. SFX ONLY — diegetic sound and live audio throughout. No score, no soundtrack, no background music of any kind.
+NO DIALOGUE, NO SPEECH, NO VOICES — in any language. Ambient sound only.
+Afternoon room tone: a wall clock ticking, the PC tower's fan idling, faint birds, a car passing beyond the window. 0–3s: his slow breathing, the long exhale at 2s. 3s: soft slippers in the hallway, stopping; a faint rustle of her cardigan against the door frame. 4–5s: the chair creaking as he turns and straightens, forearms settling on the desk, the pen beginning to scratch in short strokes to the cut.

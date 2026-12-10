@@ -1,0 +1,253 @@
+ONE LOCATION · ONE TIME — LOCK. The entire 30 seconds happen in ONE room: the computer club of @loc_lan_room. No other location ever appears. One continuous moment in time: the same light state in every shot, exactly as in @loc_lan_room — a dark, windowless room, no daylight, no windows, no lamps; the monitors are the only light and they light everything, the walls and ceiling falling off into darkness. The time of day never changes, the light never changes, the room never changes. Every cut is a new angle inside this same room at this same moment.
+
+THE GAME IS NEVER SHOWN AS A SCREEN. The camera is always on the MONITORS' SIDE of the desks, looking back at him: the dark backs of the monitors may sit in the foreground, soft, but no screen surface, no interface, no game image ever appears. The game exists only in two ways: as the COLOR and steadiness of the light his monitor throws onto his face, hands and keyboard — a cool blue-white glow, steady, brightening one step for a fraction of a second on every shot he fires — and as the REFLECTION of the screen in his EYES on the eye close-ups: the whole glowing rectangle of the monitor curved across each iris and the wet surface of the eye, with light and shapes MOVING inside it — the reflection slides when he turns, flashes white for two frames when he fires, settles to a steady glow between fights. The reflection reads as a living screen in his eyes, never as readable text or interface; it is the only place the game is ever visible. Nothing else in this prompt describes the game.
+
+ONLY HIM. This is a sequence about one boy playing. Nobody reacts to him: no coach, no watchers, no one looking over, no exchanged glances, no nods, no applause. The other players in the room are background — heads down in their own headsets, their own light on their faces, never turning toward him, never looking up. The camera never cuts to another person's face. Every shot is him, his hands, his eyes, or the room with him in it.
+
+LENS — 36mm-equivalent on EVERY shot, FOV 55° horizontal, rectilinear, straight lines straight. Inserts on hands and eyes are the same lens brought close — 25–40 cm from the subject — with the background falling away soft.
+
+HANDHELD, NO STABILIZER, IN EVERY SHOT — the camera is in an operator's hands the whole time: a continuous fine tremor visible in every frame, breathing sway of 1–2 cm while standing, footstep judder of 2–3 cm whenever the operator moves, the horizon rolling ±2° and never sitting level, small visible reframing corrections when the subject drifts. On the close inserts the tremor is magnified: the frame breathes on a fingertip, a knuckle, a lash. Nothing is ever smooth or locked off.
+
+NO SYMMETRICAL FRAMES. Every frame off-center: the subject on a golden-ratio vertical or intersection, one side heavier than the other, the hands never centered on the desk.
+
+EVERY SHOT IS A PUSH-IN — AND THE PUSH-INS ARE FAST. The camera LUNGES toward its subject: a quick step or a hard lean that covers most of its distance in the first half of the shot and brakes hard, the frame overshooting a centimeter and settling. Never a pull-back, never static, never a slow glide — the camera moves the way he moves: fast in, dead stop.
+
+DYNAMIC CUTTING. 19 shots in 30 seconds — most shots 1–2 s, the inserts the shortest. EVERY CUT IS A NEW ANGLE AND A NEW SIZE: wide → mouse → face → eyes → keys → across the table → hands from above — never two consecutive shots from the same side of the room, the same height or the same size. The rhythm is: wide shot, insert, face, insert, insert, wide — the eyes, the keys and the mouse come back again and again, each time from a new angle. Only two shots are long: the eye hold before the big shot and the face after it.
+
+[IMAGE USAGE — read first]
+@char_boy_hoodie = CHARACTER SHEET: identity, face, hair AND WARDROBE of the boy — and ONLY the boy. Reproduce him exactly in every shot, dressed exactly as in the asset — the navy hoodie from the character sheet; do not change his clothes. Nobody else in the sequence wears his clothes or resembles him. The only addition: a black over-ear gaming headset.
+@loc_lan_room = THE ONLY LOCATION ASSET: the computer club — a small dark windowless room, low ceiling, bare gray walls, a dark door in the far wall; two long rows of black desks facing each other down the middle, five PC stations per row, black monitors, keyboards, mice on large dark mousepads, black gaming chairs. Reproduce its architecture, furniture and materials exactly, and take light direction, white balance, exposure and color palette from this image for every shot: the monitors are the light, the walls and ceiling fall off dark. NOT a start frame. The room is empty in the asset — the people in it are described below.
+Nothing in this prompt describes light direction or color — both come from @loc_lan_room. The only thing added on top is contrast (see optics lock). The desks hold only what is in the asset: monitors, keyboards, mice, mousepads, cables — no props, no keychains, no bottles, no phones.
+
+THE CLUB — locked: the room of @loc_lan_room, a TRAINING SESSION, not a tournament. Four other players at stations along his row and across the table, each in his own practice, headsets on, heads down, never looking at him. Nobody stands, nobody watches, no coach. A working room.
+
+[BACKGROUND CAST LOCK — background only, never in close-up, never reacting]
+To his RIGHT — a white American boy, 16, short blond hair, a black zip hoodie over a white T-shirt. To his LEFT — an East Asian boy, 15, straight black hair pushed back by his headset, a plain grey sweatshirt. ACROSS the table — a Black American boy, 17, short twists, a dark green bomber jacket. ACROSS, one seat over — a Latina girl, 16, dark high ponytail, a red plaid flannel shirt open over a white tee. Four people besides the hero, no two dressed alike, nobody dressed like the boy, nobody resembling him; the same four people in every shot where they appear; each stays in his own light, eyes on his own screen, for all 30 seconds.
+
+SEQUENCE — "NERD · TRAINING" — 19 shots, 30s — 24fps — one location, the computer club: a kid who is very, very good, drilling one move until it is perfect — hold the corner, counter-strafe, one flick, one shot — sharp, every time
+
+[SEQUENCE LOCK]
+@char_boy_hoodie, 14–15. Dressed exactly as in the character sheet, headset on. He sits at the station second from the near end of his row: right hand on the mouse, left on the keyboard, forearms on the desk, torso leaning 10° forward, eyes on the monitor 60 cm away; the monitor's cool blue-white light is on him in every shot; the monitor itself is never shown.
+HE PLAYS SHARP — cool, but every movement is a strike. Nothing drifts: the hands SNAP from one position to the next and stop dead, like a drum hit — mouse flicks of 4–8 cm that finish in two frames, keys HIT not pressed, the fingers bouncing off them. The head jerks a centimeter toward each new target and freezes. The torso rocks — a hard lean into the screen on the fight, a quick drop back against the chair after the kill, the chair creaking under it. Between rounds the gestures are big and fast and sure: the right hand whips off the mouse, shakes out once in the air and slaps back down into the grip; the headset cup gets knocked half a centimeter with one hard knuckle; the shoulders roll once, hard, and drop. The feet stay planted — all the energy is above the desk. No grimace, no anger — he never misses, so there is nothing to be angry about. This is intensity, not frustration: the look of someone who hits every shot and knows it.
+HIS FACE IS LEGIBLE — every emotion readable in quick, real muscle changes, never posed: FOCUS = the eyes narrow a millimeter, the brows draw down a hair, the lips close and press, the jaw sets, the head drops a centimeter toward the screen. A KILL = a quick one-sided smirk snapping the mouth up on the near side, a sharp exhale through the nose that jolts the chest, one eyebrow flicking up and down; sometimes the tongue punching into the cheek for a second; sometimes a sharp single nod. CONFIDENCE between rounds = the face loosens all at once, the lips part, the eyes soften, a quick tilt of the head, a nod to himself. ANTICIPATION before the big one = the lips press flat, the nostrils widen on a breath, the eyes stop moving, the whole body stops. THE LANDING = the head snaps back, the eyes close for a second, the mouth opens on a long exhale, then a real smile — brief, to himself, teeth not showing — that fades in two seconds into calm. He is enjoying this, and it shows — to nobody but himself.
+Face still ONLY in the two locked moments — the eye hold (shot 14) and the flick (shot 15) — where everything stops dead before the strike.
+THE ENDING IS NOT A CELEBRATION. No fists, no shout. A hard shove back from the desk, the brief smile to himself, the long exhale — then the chair pulled back in with one sharp pull, the mouse slapped to center, the hands landing in the starting position — the next repetition already beginning as the sequence ends. Work, done well, and he knows it.
+HANDS: five fingers on every hand, anatomically correct; the right hand in a claw grip on the mouse — index and middle fingers on the two buttons, thumb on the side, wrist floating a centimeter above the pad; the left hand on the keyboard with the index, middle and ring fingers on three adjacent keys, the thumb resting on the spacebar.
+Dutch angle 2–4° on every shot. Cuts are hard cuts.
+
+[OPTICS LOCK — every shot]
+Light direction, white balance, exposure and color palette: from @loc_lan_room, identical in every shot; the screen light cool blue-white.
+CONTRAST — hard and contrasty: rich dense blacks, deep clean shadows, midtones held back, highlights bright and crisp but never clipping; the monitor's glow on his face and hands the brightest thing in the room, his face lit from one side only by the steady light of his screen; real blacks in every frame.
+STRONG anamorphic lens character: horizontal squeeze and compression, oval elliptical bokeh, horizontally stretched highlights, curved barrel edge distortion, chromatic aberration toward the edges. NO lens flares, NO light streaks, NO floating bokeh circles. 2.39:1.
+24fps output.
+
+[AUDIO LOCK]
+NO MUSIC. SFX ONLY — diegetic sound and live audio throughout. No score, no soundtrack, no background music of any kind.
+NO DIALOGUE, NO SPEECH, NO COMMENTARY — in any language; nobody in the room speaks. The room: four other keyboards and mice far and soft, chairs creaking, PC fans, tiny game sound leaking from headsets — unidentifiable, small. His keys and mouse are the loudest things in the room — hard, percussive. No outside sound — the room is sealed.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SHOT 1 — THE ROOM · FAR END, HIGH — 0–2s
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[1 · SCENE] The computer club of @loc_lan_room from the far end, the camera on the monitors' side so every monitor shows its dark back: two rows of PC stations facing each other, five players in headsets lit from the front by their screens, heads down. He is at the station second from the near end, headset on, leaning hard into his light — the only one moving fast.
+[2 · SUBJECT] Leaning into the screen, the FOCUS face, hands striking in short fast bursts. At 1s his head JERKS left a centimeter and freezes; at 1s the right hand whips off the mouse, shakes out once in the air and slaps back down; at 2s the torso rocks back against the chair and straight forward again. The others don't move except for their hands.
+[3 · CAMERA] 36mm. Handheld from the far end of the room, HIGH — lens 2.2 m, just under the low ceiling, tilted down 18° — a fast walking lunge from 6 m to 4.2 m along his row, three quick steps with 2–3 cm jolts, braking hard at 2s and settling, monitor backs passing dark in the foreground. Dutch 3°. Asymmetric: he on the left golden-ratio vertical, the rows receding right. Focus on him.
+[4 · LIGHT] As in @loc_lan_room, screen light cool blue-white; contrast as locked.
+[5 · AUDIO] Five keyboards and mice, PC fans, chairs; tiny game sound leaking from headsets; his mouse slapping down at 1s, the chair creak at 2s.
+
+HARD CUT
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SHOT 2 — MOUSE · DESK LEVEL — 2–3s
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[1 · SCENE] Close on his right hand on a black gaming mouse, the large dark pad with a scuffed edge, the monitor's glow falling on the hand from beyond the frame's edge.
+[2 · SUBJECT] Claw grip, five fingers, tendons standing up. At 2s the hand SNAPS 6 cm left and stops dead in two frames; at 3s snaps back 4 cm right, stops dead; at 3s the hand LIFTS the mouse, swings it 10 cm in the air and SLAMS it back to center — the pad jumps. Cut on the slam.
+[3 · CAMERA] 36mm brought close. Handheld, lens 10 cm above the desk, 30° off the mouse's axis — fast lunge from 35 cm to 22 cm in the first half-second, braking hard, the tremor magnified on the knuckles. Dutch 4°. Asymmetric: the hand on the left golden-ratio vertical, the empty pad across the right. Focus on the knuckles.
+[4 · LIGHT] As in @loc_lan_room, screen light cool blue-white; contrast as locked.
+[5 · AUDIO] Two hard scrapes, the lift, the slam — loud.
+
+HARD CUT
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SHOT 3 — HIS FACE · THE FIRST KILL — 3–5s
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[1 · SCENE] Medium close-up from the monitor side, three-quarter front, the dark back edge of his monitor soft at the frame's left, the room black behind him.
+[2 · SUBJECT] The FOCUS face, the head jerking a centimeter with each target. At 4s the screen's light on his face brightens a step — one shot — and the whole body REACTS: the head snaps back 3 cm, the torso drops against the chair, and the KILL face hits — a one-sided smirk snapping the mouth up, one eyebrow flicking, a sharp exhale that jolts the chest. At 4s he rocks straight back into the screen and the smirk is gone, the eyes already on the next corner.
+[3 · CAMERA] 36mm. Handheld, 45° off his facing direction, lens 120 cm, fast lunge from 1.0 m to 0.65 m, braking at 4s just before the kill. Dutch 3°. Asymmetric: he on the right golden-ratio vertical, the monitor's dark edge left. Focus on his eyes.
+[4 · LIGHT] As in @loc_lan_room, screen light cool blue-white; contrast as locked.
+[5 · AUDIO] One tiny shot leaking from his headset; the chair creaking as he drops back; his sharp exhale.
+
+HARD CUT
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SHOT 4 — EYES · THE GAME IN THEM — 5–6s
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[1 · SCENE] Extreme close-up on his eyes and the bridge of his nose, the headset band at the top edge. The screen is REFLECTED in both eyes — a glowing blue-white rectangle curved across each iris and the wet surface of the eye, light and dark shapes moving inside it as the view swings — a living screen in his eyes, no readable text.
+[2 · SUBJECT] The eyes SNAP to a corner, lock, snap to the next — four times in a second, each a hard stop, the reflection sliding across the irises with each snap; at 5s the reflection flashes white for two frames — he fired — and the lids tighten; at 5s a quick, pleased blink and the brows settle back down.
+[3 · CAMERA] 36mm brought close. Handheld, 40° off his facing direction, lens at his eye height, fast lunge from 40 cm to 28 cm, braking hard, the operator's breathing visible as the frame drifting on the lashes. Dutch 3°. Asymmetric: the near eye on the right golden-ratio intersection. Focus on the near iris and the reflection in it.
+[4 · LIGHT] As in @loc_lan_room, screen light cool blue-white; contrast as locked.
+[5 · AUDIO] His breath through the nose, fast; the mouse scraping below frame; the room far.
+
+HARD CUT
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SHOT 5 — KEYS · THE STRAFE — 6–7s
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[1 · SCENE] Close on his left hand on a mechanical keyboard, the monitor's light on the key edges, the pad's edge in the lower corner.
+[2 · SUBJECT] A counter-strafe HIT, not pressed — ring, index, ring — three strikes in under a second, the fingers bouncing off the keys, the keycaps popping back; at 6s the thumb SLAMS the spacebar once and the whole hand lifts 2 cm off the board and drops back into position, dead still.
+[3 · CAMERA] 36mm brought close. Handheld, lens 12 cm above the desk at the keyboard's near corner, looking along the rows — fast lunge from 30 cm to 20 cm, braking hard, the frame overshooting and settling. Dutch 3°. Asymmetric: the fingers on the right golden-ratio vertical, the key rows running off left.
+[4 · LIGHT] As in @loc_lan_room, screen light cool blue-white; contrast as locked.
+[5 · AUDIO] CLACK, CLACK, CLACK — the spacebar's hard THOCK — then nothing.
+
+HARD CUT
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SHOT 6 — ACROSS THE TABLE — 7–8s
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[1 · SCENE] From the OPPOSITE row, behind the Black boy in the green bomber: his shoulder, twists and headset large and soft in the right foreground, never turning, the back of his monitor dark, and beyond the gap between the two rows of monitor backs — the hero, directly across, lit by his own screen, framed between two black monitor backs.
+[2 · SUBJECT] The hero through the gap: leaning hard into the screen, the FOCUS face, the head jerking to targets; at 7s the light on his face brightens a step — another one — and he DROPS back against the chair, the tongue punching into his cheek, one sharp nod to himself; at 8s he launches straight forward again, the right hand whipping off the mouse, shaking out, slapping back down, the face loosening into the CONFIDENCE look. The boy in the foreground keeps playing, head down.
+[3 · CAMERA] 36mm. Handheld from behind the opposite chair, lens 130 cm, fast lunge from 1.6 m to 1.0 m toward the gap, braking hard, the foreground shoulder sliding out of the right edge. Dutch 3°. Asymmetric: the hero on the left golden-ratio vertical in the gap, the monitor backs heavy right. Focus through the gap on his face.
+[4 · LIGHT] As in @loc_lan_room, screen light cool blue-white; contrast as locked — monitor backs black, his face the one lit thing in the gap.
+[5 · AUDIO] The foreground player's keyboard close; the room; the hero's chair creaking as he drops back, his mouse slap across the table.
+
+HARD CUT
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SHOT 7 — MOUSE · FROM THE OTHER SIDE — 8–9s
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[1 · SCENE] Close on the right hand on the mouse from the far side of the pad this time — the hand coming toward the lens, the keyboard's edge soft behind it.
+[2 · SUBJECT] Three tiny 5 mm snaps — holding the corner — then at 9s one hard 8 cm flick toward the lens and the index finger hits once, the wrist stopping dead, the forearm jolting.
+[3 · CAMERA] 36mm brought close. Handheld, lens 8 cm above the desk, fast lunge from 30 cm to 20 cm, braking hard. Dutch 4°. Asymmetric: the hand on the right golden-ratio vertical, the dark pad running off left. Focus on the index finger.
+[4 · LIGHT] As in @loc_lan_room, screen light cool blue-white; contrast as locked.
+[5 · AUDIO] Three small scrapes, one hard scrape, one sharp CLICK.
+
+HARD CUT
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SHOT 8 — HANDS FROM ABOVE — 9–11s
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[1 · SCENE] Straight down from above his desk — lens 70 cm above the desktop, tilted down 60° — both hands in frame: the left on the keyboard at the top-left, the right on the mouse at the lower-right, the dark pad between them, the top of his head and the headset band entering the bottom edge; the monitor's light rakes across the desk from the top of frame, the monitor itself out of frame.
+[2 · SUBJECT] The two hands in violent counter-rhythm — keys hammered, the mouse snapping in 6 cm arcs with dead stops; at 10s the right hand lifts the mouse, swings it and SLAMS it back to center; at 11s the left hand lifts off the board, the fingers snap wide once, and drop back onto the keys.
+[3 · CAMERA] 36mm. Handheld from above, fast lunge from 70 cm to 45 cm, braking hard, the tremor on both hands. Dutch 4°. Asymmetric: the mouse hand on the lower-right golden-ratio intersection, the keyboard hand upper-left. Focus on the mouse hand.
+[4 · LIGHT] As in @loc_lan_room, screen light cool blue-white; contrast as locked.
+[5 · AUDIO] Keys and mouse hammering together, the slam at 10s.
+
+HARD CUT
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SHOT 9 — EYES · TRACKING — 11–12s
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[1 · SCENE] Extreme close-up on the eyes from the OTHER side of his face this time, the far eye nearer the lens, the screen's reflection curved across both irises — a glowing rectangle with shapes sliding through it.
+[2 · SUBJECT] The eyes track one thing moving — a smooth slide left to right across both irises in under a second, the reflection sliding with it, the head turning a few millimeters behind the eyes; at 12s the reflection flashes white — a shot — and the eyes jump back to center and lock; at 12s the brows slam down a hair. FOCUS.
+[3 · CAMERA] 36mm brought close. Handheld, 40° off axis on the opposite side, lens at his eye height, fast lunge from 40 cm to 26 cm, braking hard, the frame breathing on the lashes. Dutch 2°. Asymmetric: the near eye on the LEFT golden-ratio intersection. Focus on the near iris.
+[4 · LIGHT] As in @loc_lan_room, screen light cool blue-white; contrast as locked.
+[5 · AUDIO] His breath; one tiny shot in the headset; the mouse below frame.
+
+HARD CUT
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SHOT 10 — PROFILE · ALONG THE DESK — 12–13s
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[1 · SCENE] Low along his desk from the near end of the row — lens 20 cm above the desktop — the mouse hand large and soft in the foreground, his face in sharp profile beyond it, lit from the front by the unseen monitor at the left edge of frame, the row of dark monitor backs receding behind him.
+[2 · SUBJECT] The profile jerks a centimeter toward each target; at 13s the light on the face brightens a step and the head snaps back, the chest jolting on a sharp exhale, the one-sided smirk visible in profile; at 13s the right hand in the foreground whips up, shakes out hard twice in the light, and slaps down into the grip at 13s; the head drops back toward the screen.
+[3 · CAMERA] 36mm. Handheld, low, fast lunge from 80 cm to 50 cm along the desk edge, braking hard, the foreground hand swelling. Dutch 3°. Asymmetric: the face on the right golden-ratio vertical, the hand heavy lower-left. Focus on the face, the hand soft.
+[4 · LIGHT] As in @loc_lan_room, screen light cool blue-white; contrast as locked — his profile a lit edge against black.
+[5 · AUDIO] The exhale; the hand shaking out, the slap into the grip; the room's clatter.
+
+HARD CUT
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SHOT 11 — KEYS · FROM THE OTHER SIDE — 13–14s
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[1 · SCENE] Close on the left hand on the keyboard from the opposite side of the desk this time, the key rows receding right.
+[2 · SUBJECT] The same counter-strafe — ring, index, ring — three HARD strikes in under a second, identical to the last time, the fingers bouncing off, the thumb SLAMMING the spacebar. Machine-even, machine-hard.
+[3 · CAMERA] 36mm brought close. Handheld, lens 12 cm above the desk, fast lunge from 30 cm to 20 cm, braking hard. Dutch 3°. Asymmetric: the fingers on the left golden-ratio vertical.
+[4 · LIGHT] As in @loc_lan_room, screen light cool blue-white; contrast as locked.
+[5 · AUDIO] Three hard strikes, the spacebar's THOCK; the room.
+
+HARD CUT
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SHOT 12 — ALONG THE DESKS · FLOOR LEVEL — 14–16s
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[1 · SCENE] From the near end of his row, very low — lens 40 cm above the floor, just under the desk tops — looking along the row: chair legs, the players' knees and sneakers, the monitors' light spilling over the desk edges above.
+[2 · SUBJECT] Two stations in, his legs are the only still ones in the row: both feet planted flat, knees still, while the blond's knee beside him bounces and the Asian boy's foot taps — but above the desk line his chair ROCKS: at 15s it tips back hard on its base and at 15s slams forward again, the casters jumping a centimeter.
+[3 · CAMERA] 36mm. Handheld, low, fast lunge from 2.5 m to 1.5 m along the row under the desk line, two quick steps, braking hard. Dutch 4°. Asymmetric: his planted feet on the right golden-ratio vertical, the chair legs receding left. Focus on his feet and the chair base.
+[4 · LIGHT] As in @loc_lan_room, screen light cool blue-white; contrast as locked — the floor black, the knees rim-lit from the spill above.
+[5 · AUDIO] The neighbors' sneakers tapping, the chair base creaking back and slamming forward, casters knocking; the room's clatter from above.
+
+HARD CUT
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SHOT 13 — HIM · FROM THE WALL — 16–17s
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[1 · SCENE] From the bare wall behind his row, past the dark edge of a black gaming chair soft in the left foreground: the hero at his station in three-quarter from behind-side, the glow of the unseen monitor on his face, the empty aisle behind him.
+[2 · SUBJECT] The hero whips his right hand off the mouse, shakes it out hard twice in the air and slaps it back into the grip; one hard knuckle knocks the headset cup half a centimeter; at 17s he takes one big breath that lifts the shoulders and DROPS them, and the ANTICIPATION face sets in — the lips press flat, the nostrils widen, the head drops a centimeter toward the screen; at 17s the eyes lock on a point and the whole body stops dead — the first stillness in the sequence.
+[3 · CAMERA] 36mm. Handheld, lens 150 cm, fast lunge from 2.0 m to 1.3 m past the chair toward the hero, braking hard at 17s — the camera stops when he stops. Dutch 3°. Asymmetric: the chair heavy on the left, the hero on the right golden-ratio vertical. Focus on the hero.
+[4 · LIGHT] As in @loc_lan_room, screen light cool blue-white; contrast as locked.
+[5 · AUDIO] The hand shaking out, the slap of the grip, the knuckle on the headset; the big breath; the room thinning.
+
+HARD CUT
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SHOT 14 — EYES · THE HOLD — 17–20s
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[1 · SCENE] Extreme close-up on his eyes — lashes, the headset band at the top edge — the screen reflected in both irises, a steady glowing rectangle, and for once NOTHING moves inside it: a still frame of light in his eyes.
+[2 · SUBJECT] Everything stops. After all the motion — nothing. The eyes lock on one point and hold. No blink. The brows drawn down, the lids lowered a millimeter — the hunter's squint. At 20s one small shape MOVES inside the reflection — crossing the glowing rectangle in his eye — and the pupils widen a fraction and the lower lids tighten. The target has shown itself.
+[3 · CAMERA] 36mm brought close. Handheld, 40° off axis, lens at his eye height — the ONE slow push-in of the sequence, 35 cm to 25 cm over the full 3 seconds, the tremor the only motion. Dutch 2°. Asymmetric: the near eye on the right golden-ratio intersection. Focus on the near iris and the reflection in it.
+[4 · LIGHT] As in @loc_lan_room, screen light cool blue-white; contrast as locked.
+[5 · AUDIO] The room thins; his breath stops at 19s; a single tiny footstep in the headset; the fans.
+
+HARD CUT
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SHOT 15 — THE FLICK — 20–21s
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[1 · SCENE] Close on the right hand on the mouse, the monitor's light on it from beyond the frame.
+[2 · SUBJECT] Stillness for half a second — then at 21s the hand EXPLODES 6 cm left in one motion and the index finger hits once, inside two frames, the wrist stopping dead, the tendons standing up, the whole forearm jolting with the stop. The light on the hand flashes one step brighter and settles. Hold. Cut on the hold.
+[3 · CAMERA] 36mm brought close. Handheld, low, 10 cm above the desk, fast lunge from 30 cm to 22 cm in the first half-second, dead still by 21s — the camera is stopped when the hand fires. Dutch 4°. Asymmetric: the hand starting on the right golden-ratio vertical, ending center-left after the snap. Focus on the index finger.
+[4 · LIGHT] As in @loc_lan_room, screen light cool blue-white; contrast as locked.
+[5 · AUDIO] Silence, then the hard scrape and one sharp CLICK at 21s; a single tiny shot in the headset.
+
+HARD CUT
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SHOT 16 — THE SHOVE BACK · FAR END, LOW — 21–23s
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[1 · SCENE] From the far end of the room again but LOW this time — lens 90 cm, between the two rows, the monitor backs rising dark on both sides like walls — the hero's lit face small at the end of the corridor of monitors, the other players' heads down on both sides.
+[2 · SUBJECT] The light on his face brightens a step and settles — and he SHOVES back from the desk: both hands hit the desk edge, the chair rolls back 20 cm, his head tips back, the arms drop to his sides. Nobody else looks up; four heads stay down in their own light.
+[3 · CAMERA] 36mm. Handheld, low, fast lunge from 5 m to 3.5 m down the corridor between the monitor backs, two hard steps, braking as he shoves back. Dutch 3°. Asymmetric: the hero on the left golden-ratio vertical, the monitor backs heavy right. Focus on him.
+[4 · LIGHT] As in @loc_lan_room, screen light cool blue-white; contrast as locked.
+[5 · AUDIO] The chair rolling back, the casters; the room's clatter continuing unchanged.
+
+HARD CUT
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SHOT 17 — HIS FACE · THE LANDING — 23–26s
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[1 · SCENE] Close on his face from the three-quarter front angle, the head tipped back against the chair, the dark edge of the monitor's back soft at the frame's left, the room black behind him.
+[2 · SUBJECT] The LANDING face: at 23s the eyes close for one full second; the mouth opens on a long exhale that empties the chest; at 24s the eyes snap open and a real smile arrives — brief, to himself, teeth not showing, the cheeks lifting, the eyes creasing at the corners — and holds for two seconds; at 25s he snaps forward off the chair back toward the screen, the smile gone, the lips closed, the eyes already sliding to the next corner.
+[3 · CAMERA] 36mm brought close. Handheld, 45° off axis, lens at his eye height, fast lunge from 60 cm to 40 cm in the first second, then the frame swaying with the operator's breath. Dutch 3°. Asymmetric: his face on the right golden-ratio vertical.
+[4 · LIGHT] As in @loc_lan_room, screen light cool blue-white; contrast as locked.
+[5 · AUDIO] His long exhale; the chair creaking as he snaps forward; the room's clatter.
+
+HARD CUT
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SHOT 18 — EYES · BACK IN — 26–27s
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[1 · SCENE] Extreme close-up on the eyes, the screen's reflection sliding back into both irises as the head comes forward — the glowing rectangle growing, settling, shapes moving inside it again.
+[2 · SUBJECT] The eyes still soft from the smile for a quarter-second — then at 26s they narrow a millimeter, the brows draw down, the reflection steadies: FOCUS, back on. At 27s the eyes snap to a corner and lock.
+[3 · CAMERA] 36mm brought close. Handheld, 40° off axis, lens at his eye height, fast lunge from 40 cm to 28 cm, braking hard. Dutch 3°. Asymmetric: the near eye on the right golden-ratio intersection. Focus on the near iris.
+[4 · LIGHT] As in @loc_lan_room, screen light cool blue-white; contrast as locked.
+[5 · AUDIO] His breath settling, fast and even; the room.
+
+HARD CUT
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SHOT 19 — RESET · AGAIN — 27–30s
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[1 · SCENE] Close on the desk from the side, low: the near edge of the desk, the dark pad and the cables, the keyboard beyond, the monitor's light on everything from beyond the frame; the room dark behind.
+[2 · SUBJECT] At 27s the chair is YANKED back in — his torso and arms sweep into frame as the chair hits the desk; the right hand grabs the mouse, lifts it and SLAMS it to the center of the pad; the left hand drops onto the keyboard, the fingers snap wide once, and land on the three keys. At 28s the right hand whips up, shakes out once in the light, and slaps down into the claw grip at 29s. A beat later, two fast 5 mm snaps of the mouse — holding the corner again. The hands go dead still. The next repetition has begun. Hold to 30s.
+[3 · CAMERA] 36mm brought close. Handheld, lens 15 cm above the desk, 30° off the desk's edge — fast lunge from 50 cm to 30 cm across both hands in the first second as the chair comes in, braking hard, then the tremor on the knuckles. Dutch 4°. Asymmetric: the right hand large on the left golden-ratio vertical, the keyboard hand receding right. Focus on the right hand.
+[4 · LIGHT] As in @loc_lan_room, screen light cool blue-white; contrast as locked.
+[5 · AUDIO] The chair hitting the desk, the mouse slam, the keys landing, the hand slapping into the grip, two sharp scrapes; the room steady; his breathing fast and even. Hold to 30s.

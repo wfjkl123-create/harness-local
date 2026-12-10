@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://www.youtube.com/",
+    "text": "How to Create a Cinematic Sports Ad With Seedance 2.5 (Full Tutorial)"
+  },
+  {
+    "url": "https://higgsfield.ai/cinema-studio",
+    "text": "Cinema Studio"
+  },
+  {
+    "url": "https://higgsfield.ai/generate?imageModel=soul_cinematic",
+    "text": "Soul Cinema"
+  },
+  {
+    "url": "https://higgsfield.ai/generate?imageModel=imagegen_2_0",
+    "text": "GPT Image"
+  },
+  {
+    "url": "https://higgsfield.ai/generate?imageModel=seedream_v5_pro",
+    "text": "Seedream 5.0 Pro"
+  },
+  {
+    "url": "https://higgsfield.ai/generate?videoModel=seedance_2_5",
+    "text": "Seedance 2.5"
+  }
+]

@@ -1,0 +1,587 @@
+[
+  {
+    "path": "sources/dance-direction (1).md",
+    "bytes": 6860,
+    "sha256": "e8d8ee683bb8a757d319bb6593277af51425ed1a224e927f158427ed25618065"
+  },
+  {
+    "path": "sources/decode-tutorial-yjs.cjs",
+    "bytes": 2365,
+    "sha256": "95c4d62e4bdf0133edc7c6b921316298c80341003cef4db4b9f524a40bdad9c1"
+  },
+  {
+    "path": "sources/directing-workflow (1).md",
+    "bytes": 5575,
+    "sha256": "779e10950cc2a6cec403cc5ec21080435db73c9e45f1ad6e96c197c4bc6d4f32"
+  },
+  {
+    "path": "sources/prompt-extraction-verification.json",
+    "bytes": 237,
+    "sha256": "2276972b8fa254dd043f79cecae917a752b49a9881bf17644517f120d5628e55"
+  },
+  {
+    "path": "sources/spec-commercial-reference-images-complete.zip",
+    "bytes": 12517794,
+    "sha256": "a3fda3e6211a72fe0dea0edde883ad176861c90df6d546a92eb049c375703b91"
+  },
+  {
+    "path": "sources/tutorial-content.bin",
+    "bytes": 337190,
+    "sha256": "8ad5a967c5ca18ee6ccae8ea69020624b38ad9dc3821bb399c2279e46c7b26eb"
+  },
+  {
+    "path": "sources/tutorial-decoded-tree.json",
+    "bytes": 372559,
+    "sha256": "46d73d99159950b6b0cfad33dcad4996de052912a2baf6956bb92bdeafaced3c"
+  },
+  {
+    "path": "sources/tutorial-extraction-provenance.json",
+    "bytes": 1555,
+    "sha256": "2362672c857096f323176e5e79685a78f696a3fad77eb5ee3a7912ac9e765dcf"
+  },
+  {
+    "path": "sources/tutorial-fulltext-decoded.md",
+    "bytes": 255148,
+    "sha256": "9496612f7ce95e25b091738da92f55bcac32edfbe08fd3523048d20d14f93a75"
+  },
+  {
+    "path": "sources/tutorial-links-decoded.json",
+    "bytes": 646,
+    "sha256": "62c5244e91164201090f7546ee7fe554182063735abae89f1e3fe6799f1769a3"
+  },
+  {
+    "path": "sources/tutorial-links-media.json",
+    "bytes": 19352,
+    "sha256": "efb7450eec8c7415807156ee6545d104afbbf61db9d3e647b75e9194bd0c551c"
+  },
+  {
+    "path": "sources/tutorial-media-decoded.json",
+    "bytes": 31249,
+    "sha256": "a646dad9de8be658d4ccb0df4133e1b7920fad7aeb33466d7376122e008568a1"
+  },
+  {
+    "path": "sources/tutorial-page.html",
+    "bytes": 99534,
+    "sha256": "8e44aa4f4714d0835f41a1fce4ec84b83534e6d0f8b440e696561e9b58c4e42a"
+  },
+  {
+    "path": "sources/tutorial-prompt-index.json",
+    "bytes": 6042,
+    "sha256": "bedbaaa81d9a3e3a6c214f07d344501bd11204bb66968e568bd5e9902b193f74"
+  },
+  {
+    "path": "sources/tutorial-prompts/prompt-01.txt",
+    "bytes": 3855,
+    "sha256": "c971489bf166f3f566413ebf827f6f89f768ca80a99d3214a3106c77b3b99288"
+  },
+  {
+    "path": "sources/tutorial-prompts/prompt-02.txt",
+    "bytes": 1127,
+    "sha256": "e810843376c03c9167b717e43e6a030f509fe7b0f63576d841fb73d26a5e61f8"
+  },
+  {
+    "path": "sources/tutorial-prompts/prompt-03.txt",
+    "bytes": 2496,
+    "sha256": "ba0056557133f96bd2c5c9cf4e89da97aba8c582fdafa1acca1719dc143da816"
+  },
+  {
+    "path": "sources/tutorial-prompts/prompt-04.txt",
+    "bytes": 2267,
+    "sha256": "029c4cdff1e9f570a01025cd3866ffaee5443eb8188759aa26184ef3beb71d2a"
+  },
+  {
+    "path": "sources/tutorial-prompts/prompt-05.txt",
+    "bytes": 9902,
+    "sha256": "aea6a42bd2a9d395063d2aeefdee7acc21267fdf2104cb9ec752d6378bac0578"
+  },
+  {
+    "path": "sources/tutorial-prompts/prompt-06.txt",
+    "bytes": 9213,
+    "sha256": "1daa7f4dab01cbdafbe954794295b4238d72c2447dd0f66c0d21c3b632b09729"
+  },
+  {
+    "path": "sources/tutorial-prompts/prompt-07.txt",
+    "bytes": 4247,
+    "sha256": "f0126a7b04d135fe74f03a6882d4349a8cbf2c5c6bfba4263708e6eda8b95c13"
+  },
+  {
+    "path": "sources/tutorial-prompts/prompt-08.txt",
+    "bytes": 5394,
+    "sha256": "7fa1d8eae1052f46a23b3b1e26a78bc45c5d6e816ad4bdcedf604d2ac2f08b1b"
+  },
+  {
+    "path": "sources/tutorial-prompts/prompt-09.txt",
+    "bytes": 2301,
+    "sha256": "d7dc79016f5732729695b2a48973a009ff8d3265f8d124a2ab2608f576bbfee1"
+  },
+  {
+    "path": "sources/tutorial-prompts/prompt-10.txt",
+    "bytes": 13210,
+    "sha256": "e70e2482c28c807f17a6d4a660a67073320c4a43c55e6191979bea0505b8c8a9"
+  },
+  {
+    "path": "sources/tutorial-prompts/prompt-11.txt",
+    "bytes": 12707,
+    "sha256": "b8081dc188e136d8aa2e5afc8313f0551ccd268c09a7aec417b4f1ebf2836e94"
+  },
+  {
+    "path": "sources/tutorial-prompts/prompt-12.txt",
+    "bytes": 8520,
+    "sha256": "a85e9e21b7b64ef48ba37837955dea56ea29e927272abcfd8492adf7db174139"
+  },
+  {
+    "path": "sources/tutorial-prompts/prompt-13.txt",
+    "bytes": 2024,
+    "sha256": "6293bb88d2bb7ebfb4148b4f8065096fb86ef71d9b5c1121cd54a89d196950dd"
+  },
+  {
+    "path": "sources/tutorial-prompts/prompt-14.txt",
+    "bytes": 20493,
+    "sha256": "b4837be13d2eeb76ce086f62d1a067adf0ea45814f0d8a125e48674dbc26c05d"
+  },
+  {
+    "path": "sources/tutorial-prompts/prompt-15.txt",
+    "bytes": 6641,
+    "sha256": "bec1aa7ce3b65993f9608db4b4997870a8bbfb254e75b9ffcbdccb00ab3383f1"
+  },
+  {
+    "path": "sources/tutorial-prompts/prompt-16.txt",
+    "bytes": 1600,
+    "sha256": "504990e7af8b97cd26d3a9ff5e24fd08a772d2b458fd43caf9f56d356eb0b464"
+  },
+  {
+    "path": "sources/tutorial-prompts/prompt-17.txt",
+    "bytes": 2433,
+    "sha256": "39a3179c3060fa1adb3df2977fa19405905606e7230ae902df60da040d6704da"
+  },
+  {
+    "path": "sources/tutorial-prompts/prompt-18.txt",
+    "bytes": 16436,
+    "sha256": "5774b553b69147fbe70c3e97939ab978a9694d39d1b408d2233fe6acc931f339"
+  },
+  {
+    "path": "sources/tutorial-prompts/prompt-19.txt",
+    "bytes": 8803,
+    "sha256": "d485c11d5626566eab48d5cde701c485b173ade7dffd9cbd724defe8c7f273f5"
+  },
+  {
+    "path": "sources/tutorial-prompts/prompt-20.txt",
+    "bytes": 5244,
+    "sha256": "261b89c72efa14c3178f18830327244a0194861fc64186e51dc1b864f745ae42"
+  },
+  {
+    "path": "sources/tutorial-prompts/prompt-21.txt",
+    "bytes": 7388,
+    "sha256": "c2b9a392866b377cf4307fb1aa51f3880df28e581fc721e1949906b99f0bec08"
+  },
+  {
+    "path": "sources/tutorial-prompts/prompt-22.txt",
+    "bytes": 36820,
+    "sha256": "43951cc1ac86b4eb0fd673a8ad03ac9b7a84196c5770480fe3d767a794e51ecd"
+  },
+  {
+    "path": "sources/tutorial-prompts/prompt-23.txt",
+    "bytes": 14867,
+    "sha256": "5c3d80b422bb7fc4bade9519445b76a5e2e7073fa473ad38693e248798d28aed"
+  },
+  {
+    "path": "sources/tutorial-prompts/prompt-24.txt",
+    "bytes": 16294,
+    "sha256": "fcd45f3ecd757786921457e8523744120c1234fa72d07fc1e5cdf2455a160325"
+  },
+  {
+    "path": "sources/tutorial-prompts-decoded.json",
+    "bytes": 233886,
+    "sha256": "1da916c027af03f59d3d42db32e2177bf814102f8d725eab75d0b6642602c2f0"
+  },
+  {
+    "path": "sources/tutorial-prose-only.txt",
+    "bytes": 22373,
+    "sha256": "ccf83c0cfb578ac886e59d5e5720b7aa0d2e8ef12174ca181161e98dba94b7c9"
+  },
+  {
+    "path": "sources/tutorial-visible-text.txt",
+    "bytes": 471,
+    "sha256": "fa6fd467471d98fbaea4ded3cae815174233e99cf841028a4107e2e466bb892a"
+  },
+  {
+    "path": "sources/web-attachment-comparison.json",
+    "bytes": 313,
+    "sha256": "307271227d2d43a365002c1cb4a2263b2407e1b11d11d634e7dac5888ded915b"
+  },
+  {
+    "path": "sources/web-dance-direction.md",
+    "bytes": 6860,
+    "sha256": "e8d8ee683bb8a757d319bb6593277af51425ed1a224e927f158427ed25618065"
+  },
+  {
+    "path": "sources/web-directing-workflow.md",
+    "bytes": 5575,
+    "sha256": "779e10950cc2a6cec403cc5ec21080435db73c9e45f1ad6e96c197c4bc6d4f32"
+  },
+  {
+    "path": "sources/web-zip-comparison.json",
+    "bytes": 281,
+    "sha256": "b8c4d7a3ca665c6df180872d05afc4505b696adff8f6546242130503f4b6354c"
+  },
+  {
+    "path": "assets/char_boy_hoodie.webp",
+    "bytes": 160570,
+    "sha256": "645d5daa58cf99d8798e97b87ce0d2f387eacb35efd5f59614eef8391623f16f"
+  },
+  {
+    "path": "assets/char_boy_jersey.webp",
+    "bytes": 159422,
+    "sha256": "4f777531b3a5bc227f80b5c6ee5d8b3b611ba7c8a4f05918c2c355cf427fe0ab"
+  },
+  {
+    "path": "assets/char_coach.webp",
+    "bytes": 184610,
+    "sha256": "0fe2ac533b7cf936167eddb0f31aaef552723d9b3350636d97dedcb440f91f13"
+  },
+  {
+    "path": "assets/char_dance_judge.webp",
+    "bytes": 100288,
+    "sha256": "33c2d310ae317b6e585004747484eaed4638c7956aac41fbdf9614ab61c3a6f9"
+  },
+  {
+    "path": "assets/char_dance_opponent.webp",
+    "bytes": 373358,
+    "sha256": "4cb8eb32046ef54d96314531bdbb078c8bad5e68f5761d3cc4ecd778d7201b40"
+  },
+  {
+    "path": "assets/char_dancer_ballet.webp",
+    "bytes": 123066,
+    "sha256": "90341f6c7a1cd0d2d46c63c328074c73b383d3ffc6f1bdd117e074ca4b8fef7f"
+  },
+  {
+    "path": "assets/char_dancer_battle.webp",
+    "bytes": 122240,
+    "sha256": "5771620e99edb9189a3fac2e7fbce81a8469a6ab72b5a079346ad15252501cb4"
+  },
+  {
+    "path": "assets/char_dancer_father.webp",
+    "bytes": 474042,
+    "sha256": "1669c4dc52ee4ea0c327da4e44ccad188c43d71e77210479b7741e1c26085eb7"
+  },
+  {
+    "path": "assets/char_dancer_home.webp",
+    "bytes": 169114,
+    "sha256": "c96879711d0f6e6b7160e6e0743579c308f700172d272c985f24a191b6e6f8bb"
+  },
+  {
+    "path": "assets/char_dancer_mother.webp",
+    "bytes": 439802,
+    "sha256": "0a867ef5dbcd5b46ccb9815895e453a3c3a3be99046705f7c381125e8f9ee2a1"
+  },
+  {
+    "path": "assets/char_dancer_street.webp",
+    "bytes": 148780,
+    "sha256": "1efad36d82660437c4b439a75d04e825127fbcd68b8de879c6b827d4ba010f2e"
+  },
+  {
+    "path": "assets/char_gk_main1.webp",
+    "bytes": 171898,
+    "sha256": "22b2b4c5a51d9b139ad6381f8dcaf1187d4733553faeb07f0011bac1771e243f"
+  },
+  {
+    "path": "assets/char_goalkeeper_casual.webp",
+    "bytes": 191102,
+    "sha256": "665e8da31c1f81be8a68f47ff842178593d2eedbbc43f1a8d4016553973c9cf0"
+  },
+  {
+    "path": "assets/char_goalkeeper_home.webp",
+    "bytes": 161630,
+    "sha256": "0b57f865035815c54b6ad210995c0fe89247a7b93739b283f7da21c4ba5dbbf8"
+  },
+  {
+    "path": "assets/char_goalkeeper_match.webp",
+    "bytes": 188810,
+    "sha256": "45f2ba3b0dcc9b52373b81d0f7e5e80daf84f88423245a28f38b0ad008ae6b62"
+  },
+  {
+    "path": "assets/char_goalkeeper_training_bib.webp",
+    "bytes": 191316,
+    "sha256": "fd8f162f1ffa7916fc184d13e671635d201c0729fe0decd782eb56a9e84aff39"
+  },
+  {
+    "path": "assets/char_schoolboy_everyday.webp",
+    "bytes": 38076,
+    "sha256": "d69f811f0c2429bfd34bb948db98357514a6c8ebca998d0163482d42560aeb1b"
+  },
+  {
+    "path": "assets/char_schoolboy_hoodie.webp",
+    "bytes": 160570,
+    "sha256": "645d5daa58cf99d8798e97b87ce0d2f387eacb35efd5f59614eef8391623f16f"
+  },
+  {
+    "path": "assets/char_team_home.webp",
+    "bytes": 237132,
+    "sha256": "46c89a6f5211ca5bfa6f714a774f0a0a7b4684a23af7f51eda3ed1c82dafd6ff"
+  },
+  {
+    "path": "assets/char_team_opponent.webp",
+    "bytes": 188446,
+    "sha256": "332fcc34e62821321c6858085affbdb474862d8cf6c58f466220969ed7650f8a"
+  },
+  {
+    "path": "assets/char_teammates.webp",
+    "bytes": 36686,
+    "sha256": "b7dd3bddf3b3573b8569a2dff2546bde1a26165fd9f30d2d6f475b6f991b842e"
+  },
+  {
+    "path": "assets/goalkeeper_casting_01.webp",
+    "bytes": 187650,
+    "sha256": "a6fda18766cfcfe52225ee2739baf943abc308f0237d9dccff912fa265809d8b"
+  },
+  {
+    "path": "assets/goalkeeper_casting_02.webp",
+    "bytes": 143652,
+    "sha256": "1ce0188197b156f78abd11f02ab2cee8aec53f0982c446db82459d0239e5f4a8"
+  },
+  {
+    "path": "assets/goalkeeper_casting_03.webp",
+    "bytes": 157176,
+    "sha256": "93cf122dc1ac759aa2631be1968e99d0764ff402cd858db9d55960305b293097"
+  },
+  {
+    "path": "assets/jersey_nerdy23_final.webp",
+    "bytes": 130642,
+    "sha256": "5254a78ffb17b6df7e418fc07576633b8500ce349bb5875a022e31492ea81348"
+  },
+  {
+    "path": "assets/loc_ballet_studio_final.webp",
+    "bytes": 89762,
+    "sha256": "0785b70234d565be2cc69406c61192ccc333d97a967cb852ffb29b8fc2b22e3d"
+  },
+  {
+    "path": "assets/loc_classroom.webp",
+    "bytes": 42728,
+    "sha256": "e264eb7b981d8d200a0d0c6e9e20af35f07d962c371958dd62a123c3e755951a"
+  },
+  {
+    "path": "assets/loc_clinic.webp",
+    "bytes": 112384,
+    "sha256": "b2589fce2d9df7b6677db9beae46025fe7ca57ccccbc8f6b21b448c2e57389f7"
+  },
+  {
+    "path": "assets/loc_dance_battle.webp",
+    "bytes": 786580,
+    "sha256": "b84b6f568d76a596e579ad00d3110a69b204b31d2ae2b88a6a52f615e2d77e2d"
+  },
+  {
+    "path": "assets/loc_dance_bridge.webp",
+    "bytes": 166052,
+    "sha256": "4b412e572943079df2ca06ec5235d7750625c8d0c498df650cb731c4b4c1658d"
+  },
+  {
+    "path": "assets/loc_dance_practice_studio.webp",
+    "bytes": 65334,
+    "sha256": "04c6b24ccbc82246dad10cac58573a1334ab14659876c5d657b446c2f38fff8e"
+  },
+  {
+    "path": "assets/loc_dancer_home_hallway.webp",
+    "bytes": 570202,
+    "sha256": "6438bd8146716a4bc67af508e332add0b96245c8f8db197da29278e23829e66b"
+  },
+  {
+    "path": "assets/loc_dancer_locker_room.webp",
+    "bytes": 27576,
+    "sha256": "c102b716632cf1d0b6330eb0f61bcd5c1e5fb18c6017d2f918252629405bc9d5"
+  },
+  {
+    "path": "assets/loc_dining_room.webp",
+    "bytes": 88468,
+    "sha256": "7d01fe2d6a196fb84e692b8b1e3ee02af2a1a80e972cfac7e587e4526a4c4d93"
+  },
+  {
+    "path": "assets/loc_esports_tournament.webp",
+    "bytes": 24062,
+    "sha256": "b40971b8d466a599262781632ee69ceaa67a099a485d091b8e4351160e0b2506"
+  },
+  {
+    "path": "assets/loc_goalkeeper_changing_room.webp",
+    "bytes": 152266,
+    "sha256": "667a6792884c52bc96f7284aeb2987fcbae46c7a1ae91e36d6bec13faaf8c9fd"
+  },
+  {
+    "path": "assets/loc_goalkeeper_tunnel.webp",
+    "bytes": 44152,
+    "sha256": "45bde7a791fcf2b06445fb4a24f554069d152dd0d87fe8f52f049445b32c4e38"
+  },
+  {
+    "path": "assets/loc_home.webp",
+    "bytes": 155702,
+    "sha256": "20b7819b2dc6ba06fd9d2b48a9e014d6057c778b85e10d808d897e7e82e44c2e"
+  },
+  {
+    "path": "assets/loc_lan_room.webp",
+    "bytes": 27250,
+    "sha256": "e490dd0724be2d1766f35a75b7c3e2c3663f0785d4d692611fdeeb528d9f9228"
+  },
+  {
+    "path": "assets/loc_match.webp",
+    "bytes": 84594,
+    "sha256": "a848fc7431023be4b2080ceb9ca2847e9536307e35785206e8bac42d7e1d822a"
+  },
+  {
+    "path": "assets/loc_pitch_morning_after_rain.webp",
+    "bytes": 118048,
+    "sha256": "a75cf73bf0ec870126ba93f314451b9b1392722b727a28cc1775eea9532edc7c"
+  },
+  {
+    "path": "assets/loc_pitch_twilight_fable.webp",
+    "bytes": 107708,
+    "sha256": "f2da05c20c6c1adb88835ea3a2c3dc4ed9891ac1eeb78a7b94f7d94529eea5a6"
+  },
+  {
+    "path": "assets/loc_school_hallway.webp",
+    "bytes": 144352,
+    "sha256": "40fc46037265fd61ab5f29f7c4ae5fccea597b9df71d504cf1c612059df5bbd5"
+  },
+  {
+    "path": "assets/loc_schoolboy_bedroom.webp",
+    "bytes": 26524,
+    "sha256": "22bb27b6dbd40e41b6e24aab93d10b912ece525bf7843cd64bd3ccc3a02d4234"
+  },
+  {
+    "path": "assets/logo_c.webp",
+    "bytes": 14536,
+    "sha256": "1cd50f640a18538051f7ab0ca02302e01294577cd14d7f932052059d8aee2979"
+  },
+  {
+    "path": "assets/logo_double_outline.webp",
+    "bytes": 9564,
+    "sha256": "4d52fd5c6b5681586242d3b397946b3e465b6e65253dd9f40170e00173b7a782"
+  },
+  {
+    "path": "assets/logo_exploration.webp",
+    "bytes": 11864,
+    "sha256": "25ba9746b815c33c7530d7aadf49b2e9761c45166ab3f11fd8b2069520319f6b"
+  },
+  {
+    "path": "assets/outfit_dancer_battle.webp",
+    "bytes": 111630,
+    "sha256": "32d61fb9a2c7bc8e3d83e47233cf1e64e95ea718ad970394144fbba1c03879de"
+  },
+  {
+    "path": "assets/outfit_match1.webp",
+    "bytes": 116768,
+    "sha256": "dd9e13eaae6ea15c150f5f032d2ee03909ef2d490a71aa6cbb447e1cf8a3c817"
+  },
+  {
+    "path": "assets/outfit_nerdy23.webp",
+    "bytes": 184718,
+    "sha256": "1cdf30e8991519d2e1244550b34174b2844f4fae1100ba4543711c6d12a32f63"
+  },
+  {
+    "path": "assets/prop_ball.webp",
+    "bytes": 259508,
+    "sha256": "94e45f7802da1b0e5b520f95f297cce3e244a0eca683b3db2ef3e0d37a9a3f2c"
+  },
+  {
+    "path": "assets/prop_dancer_battle_sneakers.webp",
+    "bytes": 727768,
+    "sha256": "26f389edd6a6d293fac1142881686d52c101fb79471f840a34d3df1ce57c5fbb"
+  },
+  {
+    "path": "assets/prop_knee_brace.webp",
+    "bytes": 127458,
+    "sha256": "8da98a9ab4032a564bd8c06e6ea254e56839253ae3f3771bfc46faba3f7a265a"
+  },
+  {
+    "path": "assets/prop_nerd_note.webp",
+    "bytes": 26932,
+    "sha256": "792405e84d85914a20b5c88660d70ab4355ae59e4df50f9031ac8b413062554a"
+  },
+  {
+    "path": "assets/prop_phone.webp",
+    "bytes": 169966,
+    "sha256": "cc71d04decf6692b5380897c281d95d150c789960bd689e736a88c805bba5c2e"
+  },
+  {
+    "path": "assets/ref_tunnel_blocking.webp",
+    "bytes": 25408,
+    "sha256": "ccb11215d8082c3c6f19dfa30309213ad59af03d4258afef4541f72015bd0665"
+  },
+  {
+    "path": "assets/reference_126345931fd700ae.webp",
+    "bytes": 144774,
+    "sha256": "e0a2b77c7893f17a0af0eb7b263a89e7423c2d4632220373f60ac2a353454281"
+  },
+  {
+    "path": "assets/reference_2299a7ad49a27ffe.webp",
+    "bytes": 510940,
+    "sha256": "9f21cf21c7865387ba2e67d4c526501a064e137b292bdef4422df1a2bc535d19"
+  },
+  {
+    "path": "assets/reference_22a6df873d2032a7.webp",
+    "bytes": 188810,
+    "sha256": "45f2ba3b0dcc9b52373b81d0f7e5e80daf84f88423245a28f38b0ad008ae6b62"
+  },
+  {
+    "path": "assets/reference_2dcc3a272e97afcb.webp",
+    "bytes": 168326,
+    "sha256": "136a0afea2fc63800504678036e148c5e4030a0f9c8a33aae23a57aa6c84f264"
+  },
+  {
+    "path": "assets/reference_3ba96f3eb6edfe2d.webp",
+    "bytes": 194992,
+    "sha256": "49c165bc1e2e10defdfafb53875f6b006003c9fca54ab30bb55ed57ab7dd2308"
+  },
+  {
+    "path": "assets/reference_43a53952a642f35e.webp",
+    "bytes": 148780,
+    "sha256": "1efad36d82660437c4b439a75d04e825127fbcd68b8de879c6b827d4ba010f2e"
+  },
+  {
+    "path": "assets/reference_54f33e1b504699ae.webp",
+    "bytes": 327428,
+    "sha256": "0b895f5cc8f69feb95fb726a48330c547bcd3b66dc011de08dd53fb4e2e6d082"
+  },
+  {
+    "path": "assets/reference_6a5bfb293b5a2c7a.webp",
+    "bytes": 123066,
+    "sha256": "90341f6c7a1cd0d2d46c63c328074c73b383d3ffc6f1bdd117e074ca4b8fef7f"
+  },
+  {
+    "path": "assets/reference_6b455a4423744e0a.webp",
+    "bytes": 153668,
+    "sha256": "c8a4106a0ade683ae9335eaeafd185bf0b1e2379eb098d971c0c95eacf38699a"
+  },
+  {
+    "path": "assets/reference_6cc5a492abad8c1f.webp",
+    "bytes": 186712,
+    "sha256": "821b32ffef9d6eb566a2c8e48414cbcfe679a2c43e548430048bcbfeca84016a"
+  },
+  {
+    "path": "assets/reference_710bb5c033f80b01.webp",
+    "bytes": 191784,
+    "sha256": "544dc22611de845c11daf234e1eedbe45325ca452480da90b4467ef833106ac6"
+  },
+  {
+    "path": "assets/reference_9af43142dd3cfbc2.webp",
+    "bytes": 148780,
+    "sha256": "1efad36d82660437c4b439a75d04e825127fbcd68b8de879c6b827d4ba010f2e"
+  },
+  {
+    "path": "assets/reference_be6ee86b33499157.webp",
+    "bytes": 181756,
+    "sha256": "001a4c13bb59de05dc710fb33dda5010e09cf35e08db656bb5191327eed98f5f"
+  },
+  {
+    "path": "assets/reference_eb166ec63a9c2d67.webp",
+    "bytes": 26932,
+    "sha256": "792405e84d85914a20b5c88660d70ab4355ae59e4df50f9031ac8b413062554a"
+  },
+  {
+    "path": "assets/reference_ecb8a5528f73fcf9.webp",
+    "bytes": 113472,
+    "sha256": "e0567f3723dc2968fb93bf3914b613f09d48d62393d5ecd26215efdf9ef2d3a3"
+  },
+  {
+    "path": "assets/reference_f74334036e9a448a.webp",
+    "bytes": 435932,
+    "sha256": "fd0bc3b2688a68a0d83b319d337ed1977dd4dfd4e22e7a7761c95580c7bc3270"
+  }
+]

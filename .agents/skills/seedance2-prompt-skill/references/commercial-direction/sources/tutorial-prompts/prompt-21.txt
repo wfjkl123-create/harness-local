@@ -1,0 +1,42 @@
+[IMAGE USAGE — read first]
+<<<image_2>>> = CHARACTER REFERENCE: identity, face, hair AND wardrobe of the boy at school — reproduce him exactly, dressed exactly as in the reference. Nothing in this prompt describes his clothes.
+<<<image_1>>> = LOCATION REFERENCE: the school hallway with the lockers — reproduce its architecture, lockers, floor, walls, ceiling, materials exactly, and take light direction, white balance and color palette from this image. NOT a start frame.
+<<<image_3>>> = PROP REFERENCE: the note — one torn sheet of lined notebook paper with the word NERD in black marker and a mean little caricature of him underneath, stuck to a locker door with two strips of masking tape, one at the top and one at the bottom. Reproduce this exact sheet — its crumples, its handwriting, its drawing, its tape — one to one. It is the ONLY readable text in the sequence.
+Nothing in this prompt describes light direction or color — both come from the location reference. On top of it the grade lock below is applied HARD.
+OTHER STUDENTS in the hallway wear ordinary mixed everyday clothes — a gray hoodie, a green T-shirt, a denim jacket, a black sweatshirt, a striped long-sleeve. None of them is dressed like him. No brands, no logos, no readable text on anyone or anywhere except the note.
+
+[PERFORMANCE LOCK — no acting]
+He is unbothered. Gaze slightly lowered, chin down about 10°, shoulders loose, face neutral — jaw relaxed, mouth closed, brows level. When he sees the note there is no frozen beat and no "reaction face": his eyes land on it mid-step, his walk slows to a stop as a body does when it reads something, the jaw sets a millimeter, and that's all. No widened eyes, no sigh, no head shake, no looking around. He never looks at the camera.
+
+[CAMERA MOVEMENT LOCK — every shot]
+LIGHT HANDHELD over a smooth push-in: each shot is a slow continuous push-in toward its subject with a soft ease-in and ease-out, and on top of it only the faintest live-operator feel — a fine tremor under 0.5 cm, a breathing sway of about 1 cm, the horizon drifting within ±1°. NO footstep judder, NO snaps, NO visible reframing, NO speed changes.
+
+[FRAMING LOCK]
+NO SYMMETRICAL FRAMES — the subject off center on a golden-ratio vertical, the camera off the corridor's axis, one side of the frame heavier than the other. Rectilinear, straight lines straight, no fisheye.
+
+[GRADE LOCK — every shot, non-negotiable]
+A BOLD, PUNCHY, HIGH-CONTRAST, COLOR-RICH IMAGE — far above the reference in both contrast and saturation.
+CONTRAST — a hard filmic S-curve: blacks crushed to TRUE BLACK with detail only in the top of the shadows — the far end of the corridor, the gaps and seams between lockers, the underside of the ceiling and the dark side of his face fall to solid black; midtones pulled down and clearly separated; the light on his face, on the locker fronts and on the white paper pushed bright and crisp right up to the edge of clipping without crossing it. His face split into a bright side and a black side with a clean hard edge between them. Every frame carries real black and real white — no lifted shadows, no milky haze, no flat gray midtones, no low-contrast "log" look, no soft faded film emulation.
+SATURATION — rich, dense, well above natural: every hue in the location reference pushed to its deepest saturated version — the lockers' paint thick and vivid, the floor's color solid, the students' clothes printed in strong color, skin warm and dense, the black marker on the note pure black on pure white. Colors look printed, not filtered — never pastel, never washed out, never desaturated, never gray-green, never muted.
+
+[AUDIO LOCK — every shot]
+NO MUSIC. SFX ONLY — diegetic sound and live audio throughout. No score, no soundtrack, no background music of any kind.
+NO DIALOGUE. NO SPEECH. NO VOICES, NO WHISPERS, NO LAUGHTER — in any language. The hallway crowd is a wordless wash of footsteps and locker doors only.
+
+SEQUENCE — "THE NOTE" — 2 shots, 4s — 24fps — 2.39:1
+
+SHOT 1 — 0:00–0:02.5 — frontal, the approach — 24mm (FOV 75° horizontal)
+[1 · SCENE] <<<image_1>>> between classes. His locker is in the row along one wall; on its door, at chest height, the note from <<<image_3>>>, small at this distance but its white paper and black marker readable. Other students pass behind and beside him in the wardrobe listed, none of them looking at him; a couple of lockers clang down the row. The corridor behind him falls off into black.
+[2 · SUBJECT & PERFORMANCE] <<<image_2>>>, backpack on one shoulder, walking toward his locker — and toward the camera — at an ordinary pace, gaze slightly lowered. At 1.2s, two steps from the locker, his eyes land on the note without his head moving; his pace eases and he stops at 1.8s in front of the door, half a step closer than he needs to be, the jaw setting a millimeter. At 2.3s his eyes are still on it. Cut.
+[3 · CAMERA] FRONTAL — the camera directly in front of him, facing him as he walks toward it, placed just past his locker so the locker door with the note is in frame at the left edge and he is on the right golden-ratio vertical; slight high angle, lens at 185 cm tilted down 10°, framing from above his head to his belly. Push-in from 3.0 m to 2.0 m with the light handheld feel as locked — as he walks toward the lens and the lens creeps toward him, the frame tightens quickly from medium to a tight medium. Dutch 2°. Focus on his eyes; the note readable but soft at the frame's edge.
+[4 · LIGHT · GRADE] Light direction and palette from the location reference; then the grade lock in full — his face and the locker fronts bright and dense, the corridor's depth solid black.
+[5 · AUDIO] Hallway ambience: many footsteps on hard floor, a locker door slamming down the row, a backpack zipper, his own steps slowing and stopping at 1.8s, his even breathing.
+
+HARD CUT
+
+SHOT 2 — 0:02.5–0:04 — the note — 36mm (FOV 55° horizontal)
+[1 · SCENE] CLOSE-UP of the note on the locker door — <<<image_3>>> filling most of the frame: the torn, crumpled sheet, the black marker NERD, the caricature, the two strips of masking tape at its top and bottom, the painted metal of the locker door around it with its small dents and scratches, its color deep and saturated against the paper. The edge of his shoulder and the strap of his backpack soft at the right edge of frame.
+[2 · SUBJECT & PERFORMANCE] The paper is still except for one corner that lifts a few millimeters in the draft of passing students and settles. At 3.6s his hand enters from the right, fingers reaching for the top tape strip — cut before they touch it.
+[3 · CAMERA] Push-in from 0.6 m to 0.4 m on the note, lens at the note's height, 130 cm, level, with the light handheld feel as locked. The note on the left golden-ratio vertical, the locker's metal and his shoulder on the right. Dutch 3°. Focus on the marker letters.
+[4 · LIGHT · GRADE] Light direction and palette from the location reference; then the grade lock in full — the white paper the brightest thing in frame, pure black marker on it, the locker around it dense and dark, the crumples carrying hard little shadows.
+[5 · AUDIO] The hallway noise softer and further away; the paper corner lifting and settling with a faint crackle; the rustle of his sleeve as the hand comes in.

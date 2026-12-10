@@ -1,0 +1,11 @@
+Photorealistic live-action sequence, real time, three shots, hard cuts only. Preserve each character’s identity from the supplied assets.
+
+SHOT 1 — BALLET STUDIO. Use the ballet character and studio assets. Close three-quarter view of her face. She holds still and slowly closes her eyes. The camera makes a very slow backward move.
+
+SHOT 2 — BRIDGE. Hard cut on fully closed eyes. Match her facial scale, head angle, eye position, and placement in the frame. Use the streetwear character, bridge, and white earbud assets. Continue the same slow camera movement. She opens her eyes and exhales. No morphing or dissolve.
+
+SHOT 3 — DINNER. Hard cut to the dining room. Use the three family character sheets and the dining-room asset. Father sits at the far short end of the table. His daughter takes the first chair on his right; her mother sits at the other end of the table. Begin with both parents eating and the daughter’s chair empty. She enters through the white door carrying her plate, sets it down, and sits. Father continues eating without looking up. Mother gives one brief look, then returns to her food.
+
+CAMERA — Begin at seated eye level above the empty near half of the table, aimed at the daughter’s empty chair from the first frame. As she enters, make one continuous straight physical push toward that chair. Keep the camera orientation fixed: do not pan toward the door, track her route, orbit, or zoom. Continue moving closer after she sits. End in a tight medium close-up of her face and shoulders, slightly left of center, with the top of her plate and fork hand visible below. Keep her father’s shoulder and arm softly visible at the right edge. The mother leaves the frame only through cropping as the camera advances. Hold this closer composition at the end.
+
+Quiet, restrained performances; no dialogue. Keep the assets separate between scenes. Earbuds appear only on the bridge. Preserve the dining room’s layout and lighting. No additional people, text, subtitles, or watermarks.
