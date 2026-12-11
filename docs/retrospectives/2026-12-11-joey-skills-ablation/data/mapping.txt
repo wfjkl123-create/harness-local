@@ -1,0 +1,6 @@
+S1 plus3
+S2 base1
+S3 base2
+S4 plus1
+S5 base3
+S6 plus2
