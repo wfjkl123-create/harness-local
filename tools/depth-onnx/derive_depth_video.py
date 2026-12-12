@@ -15,8 +15,10 @@ Usage:
 from __future__ import annotations
 # BLOCKED-LOCAL-VIDEO-MODEL（2026-11-26 用户明令）：禁止在本地生成深度视频。
 # 深度视频一律在 LibTV 画布点“深度动作捕捉”生成，见 docs/rules/production-lessons.md 第 3 条。
-import sys as _blocked_sys
-_blocked_sys.exit("已禁用：禁止本地生成深度视频，改用 LibTV。见 docs/rules/production-lessons.md 第 3 条。")
+# 2026-12-11 用户单次放行：“在本地做深度视频把，但是不要吃满我的cpu和内存”。只有设了 DEPTH_LOCAL_USER_OK 才放行。
+import os as _blocked_os, sys as _blocked_sys
+if not _blocked_os.environ.get("DEPTH_LOCAL_USER_OK"):
+    _blocked_sys.exit("已禁用：禁止本地生成深度视频，改用 LibTV。见 docs/rules/production-lessons.md 第 3 条。")
 
 
 import argparse
@@ -88,6 +90,7 @@ def main() -> int:
     ap.add_argument('--metadata', required=True)
     ap.add_argument('--low', type=float, default=1.0)
     ap.add_argument('--high', type=float, default=99.0)
+    ap.add_argument('--threads', type=int, default=0, help='CPU threads for inference (0 = onnxruntime default)')
     a = ap.parse_args()
     src, model, out, meta = Path(a.input), Path(a.model), Path(a.output), Path(a.metadata)
     for p in (out, meta):
@@ -98,7 +101,11 @@ def main() -> int:
     info = probe(src)
     w, h = info['width'], info['height']
     mw, mh = model_size(w, h)
-    sess = ort.InferenceSession(str(model), providers=['CPUExecutionProvider'])
+    so = ort.SessionOptions()
+    if a.threads > 0:
+        so.intra_op_num_threads = a.threads
+        so.inter_op_num_threads = 1
+    sess = ort.InferenceSession(str(model), sess_options=so, providers=['CPUExecutionProvider'])
     in_name = sess.get_inputs()[0].name
 
     depths = []
@@ -107,14 +114,15 @@ def main() -> int:
         x = (np.asarray(img, dtype=np.float32) / 255.0 - MEAN) / STD
         x = x.transpose(2, 0, 1)[None]
         d = sess.run(None, {in_name: x})[0][0]
-        depths.append(d.astype(np.float32))
+        depths.append(d.astype(np.float16))
         if len(depths) % 25 == 0:
             print(f'[depth] pass1 {len(depths)}/{info["frames"]}', file=sys.stderr, flush=True)
     if len(depths) != info['frames']:
         raise RuntimeError(f'frame count mismatch: decoded {len(depths)} vs probed {info["frames"]}')
 
     stack = np.stack(depths)
-    lo, hi = np.percentile(stack, [a.low, a.high])
+    del depths
+    lo, hi = np.percentile(stack[::3, ::4, ::4].astype(np.float32), [a.low, a.high])  # subsample: bounded memory
     if not hi > lo:
         raise RuntimeError('degenerate depth range')
 
