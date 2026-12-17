@@ -6,7 +6,7 @@ import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { ffmpegAvailable } from '../../src/adapters/ffmpeg-media.js';
-import { filmStart, filmShow, filmAdopt, filmReview, filmBudget, filmAutopilot, filmApprove, filmSubmit, filmReconcile, filmFetch, filmSplice, filmCheck, filmCard, filmClip, filmListen, filmWords, filmShots, parseManualCuts, mergeCuts, filmVerdict, filmStatus, filmStats, filmAsset, filmBgUserPass, keyframeGateFinding, libtvCli } from '../../src/services/film-service.js';
+import { filmSwap, filmShotSkip, filmOwnClip, filmBindCheck, filmStart, filmShow, filmAdopt, filmReview, filmBudget, filmAutopilot, filmApprove, filmSubmit, filmReconcile, filmFetch, filmSplice, filmCheck, filmCard, filmClip, filmListen, filmWords, filmShots, parseManualCuts, dropFalseCuts, mergeCuts, filmVerdict, filmStatus, filmStats, filmAsset, filmBgUserPass, keyframeGateFinding, libtvCli } from '../../src/services/film-service.js';
 import { cardTemplate } from '../../src/domain/film-card.js';
 import { runFilm } from '../../src/commands/film.js';
 
@@ -919,6 +919,9 @@ test('镜头地图门: A-kind show blocks without a shot map, then checks cuts, 
       '- 0.5–3 秒：因为想让大胸观众觉得被说中，她直视镜头，眉头微皱、嘴角下撇，语气拖长带点自嘲。',
       '- 4–8 秒：她想安慰观众，回头看镜头，笑着挑眉，语速加快、声音上扬，手指拉起肩带。'
     ].join('\n');
+    const undeclared = await filmShow(root, { segment: 'S1' }, libtv);
+    assert.deepEqual(undeclared.preflight.findings.filter(f => f.level === 'BLOCK').map(f => f.code), ['swap_person_undeclared']);
+    await filmSwap(root, { person: 'no', statement: '只换产品' });
     const good = await filmShow(root, { segment: 'S1' }, libtv);
     assert.equal(good.preflight.pass, true, JSON.stringify(good.preflight.findings));
     assert.ok(good.preflight.findings.some(f => f.code === 'keyframes_unchecked'), 'keyframes not measured yet only warns');
@@ -970,6 +973,14 @@ test('film shots takes frame-checked manual cuts only with evidence, and records
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
 
+test('film shots drops a refuted cut only with evidence and only where one was detected (2026-12-14)', () => {
+  assert.throws(() => parseManualCuts('8.87', undefined, '--not-cuts'), /--not-cuts-evidence/);
+  assert.deepEqual(dropFalseCuts([4.4, 8.867, 12], []), { kept: [4.4, 8.867, 12], removed: [] });
+  assert.deepEqual(dropFalseCuts([4.4, 8.867, 12], [8.87]), { kept: [4.4, 12], removed: [8.867] });
+  assert.throws(() => dropFalseCuts([4.4, 12], [8.87]), /检测到 0 个切点/);
+  assert.throws(() => dropFalseCuts([8.8, 8.9], [8.87]), /检测到 2 个切点/);
+});
+
 test('a close-up whose room cannot be measured passes only on the user\'s own words; a measured mismatch never does (2026-12-04)', async () => {
   const { dir, root } = await project();
   try {
@@ -997,5 +1008,104 @@ test('a close-up whose room cannot be measured passes only on the user\'s own wo
     const f = keyframeGateFinding('R3', JSON.parse(await readFile(ledgerFile, 'utf8')).keyframes.R3);
     assert.equal(f.level, 'WARN');
     assert.match(f.message, /保持近景，我看图放行/);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+/** Person-swap project with two shots (0–4, 4–12 s), K-1.0 registered, and node v-1 binding one video. */
+async function swapProject(root, libtv, { color = 0 } = {}) {
+  const prompt = '固定机位，镜头全程不动。同一机位跳剪。4 秒硬切。';
+  await filmStart(root, { title: 't', kind: 'A' });
+  await mkdir(join(root, 'film', 'shots'), { recursive: true }); await mkdir(join(root, 'kf'), { recursive: true });
+  await writeFile(join(root, 'film/shots/shot-map.json'), JSON.stringify({ start: 0, end: 12, cuts: [4], setups: 1, shots: [{ index: 1, start: 0, end: 4, setup: 1, camera: 'fixed' }, { index: 2, start: 4, end: 12, setup: 1, camera: 'fixed', cutFromPrevious: { sameSetup: true } }] }));
+  const ledger = JSON.parse(await readFile(join(root, 'film/ledger.json'), 'utf8'));
+  ledger.shotMap = { file: 'film/shots/shot-map.json', windows: { S1: { start: 0, end: 12 } } };
+  await writeFile(join(root, 'film/ledger.json'), JSON.stringify(ledger));
+  for (const n of ['K-1.0.png', 'K-5.5.png', 'K4.png']) await writeFile(join(root, 'kf', n), n);
+  await filmAsset(root, { node: 'i-1', role: 'character', file: 'kf/K-1.0.png' });
+  const rb = readback('v-1', { prompt });
+  rb.data.params.videoList = [{ nodeId: 'v-9', label: '参考', url: 'https://x/ref.mp4', durationSec: 12 }];
+  libtv.nodes.set('v-1', rb);
+  libtv.videoColor = async () => { if (color === null) throw new Error('timeout'); return color; };
+  await filmSwap(root, { person: 'yes', statement: '换脸' });
+  const codes = async () => (await filmShow(root, { segment: 'S1', node: 'v-1' }, libtv)).preflight.findings.filter(f => f.level === 'BLOCK').map(f => f.code);
+  return { rb, codes };
+}
+
+test('换人的片: a colour video is refused, a depth video passes, an unreadable one is never assumed safe (复盘 2026-12-16)', async () => {
+  for (const [color, expected] of [[42, 'swap_person_binds_source'], [null, 'bound_video_unmeasured'], [0, undefined]]) {
+    const { dir, root } = await project();
+    try {
+      const { codes } = await swapProject(root, fakeLibtv(), { color });
+      assert.deepEqual((await codes()).filter(c => c.startsWith('swap_') || c.startsWith('bound_')), expected ? [expected] : []);
+    } finally { await rm(dir, { recursive: true, force: true }); }
+  }
+});
+
+test('换人的片: our own generated clip may be bound, a source cut cannot be registered as one', async () => {
+  const { dir, root } = await project();
+  try {
+    const { codes } = await swapProject(root, fakeLibtv(), { color: 42 });
+    await mkdir(join(root, 'film/outputs/S0'), { recursive: true });
+    await writeFile(join(root, 'film/outputs/S0/a.mp4'), 'own'); await writeFile(join(root, 'src.mp4'), 'source');
+    await assert.rejects(filmOwnClip(root, { node: 'v-9', file: 'src.mp4', note: '嘴型参考' }), /原片切段不能登记/);
+    await filmOwnClip(root, { node: 'v-9', file: 'film/outputs/S0/a.mp4', note: 'S0 成片，嘴型参考' });
+    assert.ok(!(await codes()).includes('swap_person_binds_source'));
+    await writeFile(join(root, 'film/outputs/S0/b.mp4'), 'own b');
+    const check = () => filmBindCheck(root, { segment: 'S1', images: ['kf/K-1.0.png', 'kf/K-5.5.png'], videos: ['film/outputs/S0/b.mp4'] }, { videoColor: async () => 42 });
+    assert.equal((await check()).pass, false);
+    await filmOwnClip(root, { file: 'film/outputs/S0/b.mp4', note: '小云雀包用，没有节点' });
+    assert.equal((await check()).pass, true);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('换人的片: every source shot needs its own picture; a running number is not a second; a skip needs a reason', async () => {
+  const { dir, root } = await project();
+  try {
+    const { rb, codes } = await swapProject(root, fakeLibtv());
+    assert.ok((await codes()).includes('shot_image_missing'), 'shot 2 has no picture');
+    rb.data.params.imageList.push({ nodeId: 'i-2', label: 'K4', url: 'https://x/2.png', width: 1536, height: 2048 });
+    await filmAsset(root, { node: 'i-2', role: 'character', file: 'kf/K4.png' });
+    assert.ok((await codes()).includes('shot_image_missing'), 'K4 is the fourth picture, not second 4');
+    await filmAsset(root, { node: 'i-2', role: 'character', file: 'kf/K4.png', t: 6 });
+    assert.ok(!(await codes()).includes('shot_image_missing'));
+    rb.data.params.imageList.pop();
+    await assert.rejects(filmShotSkip(root, { shot: 2, note: '' }), /--note/);
+    await assert.rejects(filmShotSkip(root, { shot: 9, note: '空镜，没有人也没有产品' }), /没有第 9 镜/);
+    await filmShotSkip(root, { shot: 2, note: '空镜，没有人也没有产品' });
+    assert.ok(!(await codes()).includes('shot_image_missing'));
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('film bindcheck applies the same two checks to a 小云雀 package of local files', async () => {
+  const { dir, root } = await project();
+  try {
+    await swapProject(root, fakeLibtv());
+    await writeFile(join(root, 'ref.mp4'), 'x');
+    const deps = { videoColor: async () => 42 };
+    const bad = await filmBindCheck(root, { segment: 'S1', images: ['kf/K-1.0.png'], videos: ['ref.mp4'] }, deps);
+    assert.deepEqual([bad.pass, bad.findings.map(f => f.code)], [false, ['swap_person_binds_source', 'shot_image_missing']]);
+    assert.equal((await filmBindCheck(root, { segment: 'S1', images: ['kf/K-1.0.png', 'kf/K-5.5.png'] }, deps)).pass, true);
+    assert.equal((await filmBindCheck(root, { segment: 'S9', images: ['kf/K-1.0.png'] }, deps)).findings[0].code, 'shot_window_missing');
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('film fetch never records another canvas’s clip: the node task must be the ledger task (1211-9, 1212-3, 1214-10, 1215-1b)', async () => {
+  const { dir, root } = await project();
+  try {
+    const libtv = fakeLibtv(); libtv.nodes.set('v-1', readback('v-1'));
+    await filmStart(root, { title: 't', kind: 'B' });
+    const shown = await filmShow(root, { segment: 'S1', node: 'v-1' }, libtv);
+    await pass(root, 'S1');
+    await filmApprove(root, { segment: 'S1', fingerprint: shown.fingerprint, statement: '同意' });
+    const { taskId } = await filmSubmit(root, { segment: 'S1' }, libtv);
+    const before = await readFile(join(root, 'film/ledger.json'), 'utf8');
+    for (const other of [{ taskId: '9999', status: 2 }, null]) {
+      libtv.nodes.get('v-1').data.taskInfo = other;
+      await assert.rejects(filmFetch(root, { segment: 'S1' }, libtv), /不是同一个任务/);
+    }
+    assert.deepEqual(libtv.calls.download, []);
+    assert.equal(await readFile(join(root, 'film/ledger.json'), 'utf8'), before, 'ledger untouched');
+    libtv.nodes.get('v-1').data.taskInfo = { taskId, status: 2 };
+    assert.equal((await filmFetch(root, { segment: 'S1' }, libtv)).outcome, 'done');
   } finally { await rm(dir, { recursive: true, force: true }); }
 });

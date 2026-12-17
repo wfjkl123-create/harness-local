@@ -47,12 +47,12 @@ export async function probeVideo(path) {
 }
 
 /** Decode every stored frame (no duplicates/drops) scaled to `width`. */
-export async function decodeFrames(path, { width, height, pixelFormat = 'gray', fps } = {}) {
+export async function decodeFrames(path, { width, height, pixelFormat = 'gray', fps, limit } = {}) {
   const channels = pixelFormat === 'gray' ? 1 : 3;
   const filters = [`scale=${width}:${height}:flags=area`];
   if (fps) filters.unshift(`fps=${fps}`);
   const sync = fps ? [] : ['-fps_mode', 'passthrough'];
-  const raw = await run('ffmpeg', ['-v', 'error', '-nostdin', '-i', path, '-vf', filters.join(','), ...sync,
+  const raw = await run('ffmpeg', ['-v', 'error', '-nostdin', '-i', path, '-vf', filters.join(','), ...sync, ...(limit ? ['-frames:v', String(limit)] : []),
     '-f', 'rawvideo', '-pix_fmt', pixelFormat === 'gray' ? 'gray' : 'rgb24', '-']);
   const size = width * height * channels;
   const frames = [];

@@ -2,11 +2,15 @@ import { resolve } from 'node:path';
 import { option } from './args.js';
 import { filmBook } from '../services/film-book-service.js';
 import { filmKeyframe, filmKeyframeCheck, filmKeyframePick, filmMosaic } from '../services/film-keyframe-service.js';
-import { filmStart, filmShow, filmAdopt, filmReview, filmBudget, filmAutopilot, filmApprove, filmSubmit, filmReconcile, filmFetch, filmSplice, filmCheck, filmCard, filmClip, filmListen, filmWords, filmVerdict, filmStatus, filmStats, filmAsset, filmShots, filmBg, filmBgUserPass } from '../services/film-service.js';
+import { filmSwap, filmShotSkip, filmOwnClip, filmBindCheck, filmStart, filmShow, filmAdopt, filmReview, filmBudget, filmAutopilot, filmApprove, filmSubmit, filmReconcile, filmFetch, filmSplice, filmCheck, filmCard, filmClip, filmListen, filmWords, filmVerdict, filmStatus, filmStats, filmAsset, filmShots, filmBg, filmBgUserPass } from '../services/film-service.js';
 
 export const FILM_USAGE = `剧情/复刻片的主路径（每一步都自动记账到 <项目>/film/，并更新 项目卡.md 的段落进度）：
   film start     --project <目录> --title <片名> --kind A|B|C|D [--libtv-project <画布UUID>] [--watermark true|false] [--no-asset-gate（只给老项目）] [--no-shot-gate（只给老项目）]
-  film shots     --project <目录> --source <原片> --segments "S1:0-12.9,S2:12.9-22.2" [--source-start <秒>] [--source-end <秒>] [--transcript <转写.json>] [--cuts "2.57,16.73" --cuts-evidence "<逐帧核实：前后帧画面、帧差>"]   A 类先出原片镜头地图（自动检测漏掉的切点用 --cuts 补，只补逐帧核实过的）：硬切、固定还是运镜、是不是同一机位；film show 按它查提示词（生产经验第 36 条）
+  film swap      --project <目录> --person yes|no --statement "<用户需求原话>"   A 类必填：换不换人。换人的片绑了彩色视频（原片）、或有镜头没配图，film show / film submit 会拦
+  film shot-skip --project <目录> --shot <镜头号> --note "<为什么不需要图>"   某一镜确实不需要画面图
+  film own-clip  --project <目录> [--node <v-…，小云雀的包不用写>] --file <本项目成片> --note "<哪一段、做什么用>"   自己生成的片子当参考（例：嘴型）才允许绑进换人片
+  film bindcheck --project <目录> --segment <段名> --images <图…> [--videos <视频…>]   不走 LibTV 的包（小云雀）提交前做同样两项检查，只查不提交
+  film shots     --project <目录> --source <原片> --segments "S1:0-12.9,S2:12.9-22.2" [--source-start <秒>] [--source-end <秒>] [--transcript <转写.json>] [--cuts "2.57,16.73" --cuts-evidence "<逐帧核实：前后帧画面、帧差>"]   A 类先出原片镜头地图（自动检测漏掉的切点用 --cuts 补，只补逐帧核实过的；误报的用 --not-cuts "8.87" --not-cuts-evidence "<逐帧核实>" 排除）：硬切、固定还是运镜、是不是同一机位；film show 按它查提示词（生产经验第 36 条）
   film bg        --project <目录> --segment <段名> [--images <底图> <关键帧> ...] [--pairs --statement <用户原话>] [--user-pass --statement <用户原话>]   量背景：给 --images 量关键帧相对底图；不给就量这段成片的背景运动和接缝，A 类采用前必须过；近景量不出来、用户看图放行时用 --user-pass；段内跳剪取景变、用户同意逐帧对原片比时用 --pairs（图成对：原片帧 关键帧 …）
   film mosaic    --project <目录> --source <原片> [--start <秒>] [--end <秒>] [--block 24] [--frames "1.2,3.4"] [--upload]   原片传不上 LibTV（审核）：出整帧 24 像素马赛克视频（无声，提深度用）和马赛克截帧（关键帧姿势参考）；路线：马赛克视频上传 → 画布提深度 → 深度+关键帧+原声（生产经验第 39 条）
   film kf        --project <目录> --name <帧名> --t <原片秒> --prompt-file <提示词.txt> --refs <参考节点...> [--base] [--fix-only] [--model "Seedream 5.5"] [--ratio 9:16] [--quality 2K]   出一张关键帧：只认节点自己的 data.url，空节点报错不下载；记 work/kf/plan.json（加锁合并，并行不丢条目）
@@ -16,7 +20,7 @@ export const FILM_USAGE = `剧情/复刻片的主路径（每一步都自动记�
   film adopt     --project <目录> --segment <段名> --node <已生成的节点> --note "<怎么生成的、授权原话>"   把账本外已生成的段记进来
   film review    --project <目录> --segment <段名> --verdict pass|fail --file <审查记录.md> --reviewer "<谁审的>"   每版提示词都要先过对抗式审查
   film budget    --project <目录> --extra <0-5> [--segments <计划段数>] --statement "<用户原话>"   设一次返修额度：总提交数最多 段数+extra，每段可自动返修 1 次
-  film asset     --project <目录> --node <图片节点> --role character|product|scene --file <本地图> [--built --note '<怎么构建的 / 复用哪个已构建资产>']   登记绑进视频的图；人物和产品没 --built 时 film show 报 BLOCK（用户 2026-11-26：人物图、产品图一律重新构建，除非用已构建好的图）
+  film asset     --project <目录> --node <图片节点> --role character|product|scene --file <本地图> [--t <对应原片第几秒；文件名是 K-9.8 这样的不用写>] [--built --note '<怎么构建的 / 复用哪个已构建资产>']   登记绑进视频的图；人物和产品没 --built 时 film show 报 BLOCK（用户 2026-11-26：人物图、产品图一律重新构建，除非用已构建好的图）
   film autopilot --project <目录> --segments <计划段数> [--extra 2] --statement "<用户把整条交给助手的原话>"   简单复刻全权：开工时授权一次
   film approve   --project <目录> --segment <段名> --auto [--reason "<返修原因>"]   全权片：审查+体检通过、不短于10秒后自己授权
   film approve   --project <目录> --segment <段名>|all --fingerprint <指纹> --statement "<用户原话>"
@@ -71,8 +75,12 @@ export async function runFilm(args, { libtv } = {}) {
       if (watermark !== undefined && !['true', 'false'].includes(watermark)) throw new Error('--watermark must be true or false');
       return filmStart(root, { title: option(rest, 'title'), kind: option(rest, 'kind'), libtvProject: option(rest, 'libtv-project', { required: false }), watermark: watermark === 'true', assetGate: !rest.includes('--no-asset-gate'), shotGate: !rest.includes('--no-shot-gate') });
     }
-    case 'asset': return filmAsset(root, { node: option(rest, 'node'), role: option(rest, 'role'), file: option(rest, 'file'), built: rest.includes('--built'), note: option(rest, 'note', { required: false }) });
-    case 'shots': return filmShots(root, { source: option(rest, 'source'), sourceStart: seconds(rest, 'source-start') ?? 0, sourceEnd: seconds(rest, 'source-end'), segments: option(rest, 'segments'), transcript: option(rest, 'transcript', { required: false }), manualCuts: option(rest, 'cuts', { required: false }), manualCutsEvidence: option(rest, 'cuts-evidence', { required: false }) });
+    case 'asset': return filmAsset(root, { node: option(rest, 'node'), role: option(rest, 'role'), file: option(rest, 'file'), built: rest.includes('--built'), note: option(rest, 'note', { required: false }), t: seconds(rest, 't') });
+    case 'swap': return filmSwap(root, { person: option(rest, 'person'), statement: option(rest, 'statement') });
+    case 'shot-skip': return filmShotSkip(root, { shot: Number(option(rest, 'shot')), note: option(rest, 'note') });
+    case 'own-clip': return filmOwnClip(root, { node: option(rest, 'node', { required: false }), file: option(rest, 'file'), note: option(rest, 'note') });
+    case 'bindcheck': return filmBindCheck(root, { segment: segment(), images: listAfter(rest, '--images'), videos: listAfter(rest, '--videos') });
+    case 'shots': return filmShots(root, { source: option(rest, 'source'), sourceStart: seconds(rest, 'source-start') ?? 0, sourceEnd: seconds(rest, 'source-end'), segments: option(rest, 'segments'), transcript: option(rest, 'transcript', { required: false }), manualCuts: option(rest, 'cuts', { required: false }), manualCutsEvidence: option(rest, 'cuts-evidence', { required: false }), falseCuts: option(rest, 'not-cuts', { required: false }), falseCutsEvidence: option(rest, 'not-cuts-evidence', { required: false }) });
     case 'bg': {
       if (rest.includes('--user-pass')) return filmBgUserPass(root, { segment: segment(), statement: option(rest, 'statement') });
       const at = rest.indexOf('--images');

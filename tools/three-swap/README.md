@@ -11,6 +11,7 @@
 | 1 | 建项目、转写原片、测镜头地图、切段 | `node src/cli.js intake-video`、`film words`、`film shots`（漏测的切点用 `--cuts`） | 否 |
 | 2 | 上传原片段、产品卡、人物卡 | `source tools/three-swap/lib.sh <项目>` 后 `up <名> <文件>` | 否 |
 | 3 | 截原片帧存 `work/kf/src-<秒>.png`，图生图出关键帧 `K-<秒>` | `kf K-<秒> <提示词文件> src-<秒> 产品卡-…` | 图片，照常出 |
+| 3.5 | 写明换不换人：`film swap --person yes\|no --statement "<需求原话>"`；关键帧按 `K-<原片秒>` 命名，每个镜头至少一张，缺了不放行 | `film swap` | 否 |
 | 4 | 原片帧和关键帧上下对照给人看 | `pair.sh <项目> <秒...>` | 否 |
 | 5 | 写提示词：先调用 seedance2-prompt Skill，再用 `prompt.mjs` 的 `build()` 写 `prompts/<段>.src.txt` | 项目里的一次性脚本，例子见 `projects/_共享资产-1209批/p1.mjs` | 否 |
 | 6 | 建视频节点、登记资产、出审核包 | `build.sh <项目> <段> <时长>` | 否 |
@@ -27,6 +28,7 @@
 - `lib.sh`：进入项目、切到项目画布（没有就建），提供 `key`、`up`、`kf`。`kf` 的模型、比例、清晰度可用 `KF_MODEL`、`KF_RATIO`、`KF_QUALITY` 改。
 - `build.sh`：`@@名@@` 换成节点；默认 HappyWan、mixed2video、480P、9:16、声音开，可用 `VIDEO_MODEL`、`VIDEO_MODE`、`VIDEO_RES`、`VIDEO_RATIO` 改。资产说明默认按名字前缀判断（`人物-`/`E-` 人物，`产品卡-` 产品，`K` 关键帧，原片类不登记），项目里放 `work/asset-notes.txt`（每行 `<前缀>|<character|product|scene>|<说明>`）可覆盖。
 - `submit.sh`：逐段 `film submit`。已有任务号的段不会重提；没拿到任务号的先 `film reconcile`，不要再跑本脚本。
+- `xyq.mjs`：小云雀提交一段。先过 `film bindcheck`（换人绑原片、缺镜头图），不带 `--approved "<用户原话>"` 只检查不提交；每段只提交一次。**别再从旧批次复制提交脚本**，旧脚本没有这道检查。
 - `hfrun.sh`：输入格式写在文件头。已有任务号只续等，被判 nsfw 或失败就停，不自动重试。
 - `splice.mjs`：plan 格式写在文件头。生成片短了靠拉长画面或 `hold` 停帧；**声音只用生成音轨，缺的用该片末尾底噪补，绝不补原片声音**。不给 `file` 的片段整段用原片，会写进 notes，交付说明要注明。拉长超过 10% 会提示。贴图文件格式：`{"baseWidth":1080,"stickers":[{"png","x","y","w","h","fromFrame","toFrame"}]}`（坐标按原片像素）。
 - `prompt.mjs`：提示词骨架和逐句表演（从 `work/transcript.json` 取）。产品描述放批次自己的 JSON，用 `loadProducts` 读。

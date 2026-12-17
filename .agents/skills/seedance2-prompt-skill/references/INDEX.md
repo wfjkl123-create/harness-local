@@ -39,7 +39,7 @@
 |---|---|
 | `cinematic-playbook/` | 剧情写作、人物表演、打斗、Anamorphic 四份完整方法（`full-skills/`）和中文导读 |
 | `commercial-direction/` | 广告导演与舞蹈完整原文、案例图；是 Harness `knowledge/cinematic-playbook/commercial-direction/` 的镜像，打包工具会比对两边一致，改时两边一起改 |
-| `external-skills/` | 20 个外部 Skill 原文存档（含 HappyWan 官方 happywan-pe） |
+| `external-skills/` | 21 个外部 Skill 原文存档（含 HappyWan 官方 happywan-pe、Seedance 2.5 官方 sd25-pe） |
 | `seedance20-v67/` | 上游 seedance-20 v6.7 全量快照 |
 | `harness-knowledge/` | 打包时从 Harness 复制的知识副本 |
 | `seedance25-official-*.jsonl` | Seedance 2.5 官方案例目录（按关键词 Grep） |

@@ -7,6 +7,7 @@ import { withProjectLock } from '../storage/project-lock.js';
 import { runProcess } from '../adapters/process-runner.js';
 import { preflightLibTvNode } from '../domain/libtv-node-preflight.js';
 import { assetGateFindings, withFindings, ASSET_ROLES } from '../domain/film-asset-gate.js';
+import { boundVideoFindings, shotImageFindings, keyframeTime, meanColor } from '../domain/film-bind-gate.js';
 import {
   FILM_KINDS, SEGMENT_STATUS, assertSegmentKey, nodePackage, packageFingerprint, batchFingerprint, batchCandidates,
   approvalProblem, submitGate, knownTaskIds, taskOutcome, statusTable, reworkProblem, submissionsUsed, autopilotProblem, MIN_GENERATION_SECONDS
@@ -64,8 +65,14 @@ export function libtvCli({ cwd, runner = runProcess } = {}) {
     createImageNode: (name, { refs = [], prompt, model, settings, libtvProject }) => call(['node', 'create', name, ...project(libtvProject), '-t', 'image',
       ...refs.flatMap(r => ['--left', r]), '-s', 'modeType=image2image', '-s', `model=${model}`, '-s', `settings=${JSON.stringify(settings)}`,
       '--prompt', prompt, '--run'], { json: false }),
+    videoColor: measureVideoColor,
     upload: (name, file, { libtvProject } = {}) => call(['upload', name, ...project(libtvProject), '-f', file], { json: false })
   };
+}
+
+/** Colour of up to 12 one-per-second thumbnails of a local file or the node's own media address. */
+export async function measureVideoColor(path, media = ffmpegMedia) {
+  return meanColor((await media.decodeFrames(path, { width: 32, height: 56, pixelFormat: 'rgb24', fps: 1, limit: 12 })).frames);
 }
 
 const now = () => new Date().toISOString();
@@ -112,12 +119,107 @@ async function readCurrent(root, ledger, seg, libtv, label) {
   await writeFile(file, `${JSON.stringify(readback, null, 2)}\n`);
   const pkg = nodePackage(readback);
   let preflight = preflightLibTvNode(readback);
-  if (ledger.assetGate) {
-    const manifest = existsSync(join(root, ASSETS)) ? await readJson(join(root, ASSETS)) : { assets: {} };
-    preflight = withFindings(preflight, assetGateFindings((readback?.data ?? readback)?.params?.imageList, manifest));
+  const params = (readback?.data ?? readback)?.params ?? {};
+  const manifest = await loadAssets(root);
+  if (ledger.assetGate) preflight = withFindings(preflight, assetGateFindings(params.imageList, manifest));
+  if (shotGateOn(ledger)) preflight = withFindings(preflight, await shotGateFindings(root, ledger, seg.key, String(params.prompt ?? '')));
+  // Only before a generation: reading a finished task back must not wait on media downloads.
+  if (shotGateOn(ledger) && ['show', 'presubmit'].includes(label)) {
+    const videos = ledger.swapPerson !== true ? [] : await Promise.all((params.videoList ?? []).map(async v => ({
+      label: `${v.nodeId ?? '?'} ${v.label ?? ''}`.trim(), ...(manifest.ownClips?.[v.nodeId] ? { own: true } : await colorOf(libtv.videoColor ?? measureVideoColor, v.url))
+    })));
+    const times = (params.imageList ?? []).map(i => keyframeTime(manifest.assets[i.nodeId]));
+    preflight = withFindings(preflight, await bindFindings(root, ledger, seg.key, { videos, times }));
   }
-  if (shotGateOn(ledger)) preflight = withFindings(preflight, await shotGateFindings(root, ledger, seg.key, String((readback?.data ?? readback)?.params?.prompt ?? '')));
   return { readback, pkg, fingerprint: packageFingerprint(pkg), preflight, file: rel(root, file) };
+}
+
+async function loadAssets(root) {
+  return existsSync(join(root, ASSETS)) ? readJson(join(root, ASSETS)) : { kind: 'film_assets_v1', assets: {} };
+}
+
+async function colorOf(measure, path) {
+  try { return { color: await measure(path) }; } catch (e) { return { color: null, error: String(e.message).slice(0, 120) }; }
+}
+
+/** 换人绑原片、缺镜头图（复盘 2026-12-16）。镜头地图缺失由镜头地图门报，这里不重复。 */
+async function bindFindings(root, ledger, key, { videos, times }) {
+  const findings = boundVideoFindings(ledger.swapPerson, videos);
+  const window = ledger.shotMap?.windows?.[key];
+  if (!window) return findings;
+  const { shots } = await readJson(join(root, ledger.shotMap.file));
+  return [...findings, ...shotImageFindings({ swapPerson: ledger.swapPerson, shots, window, times: times.filter(t => t !== null), untimed: times.filter(t => t === null).length, skips: ledger.shotSkips })];
+}
+
+/**
+ * The same two checks for a package that does not go through LibTV (小云雀): local files in, findings out.
+ * Nothing is submitted or approved here.
+ */
+export async function filmBindCheck(root, { segment, images = [], videos = [] }, { videoColor = measureVideoColor } = {}) {
+  const key = assertSegmentKey(segment);
+  const ledger = await loadLedger(root);
+  if (ledger.filmKind !== 'A') return { kind: 'film_bindcheck', segment: key, pass: true, findings: [], note: '只查 A 类原片三换' };
+  const findings = ledger.shotMap?.windows?.[key] ? [] : [{ level: 'BLOCK', code: 'shot_window_missing', message: `镜头地图里没有 ${key} 对应原片哪几秒：重跑 film shots，--segments 里加上 ${key}:<起>-<止>` }];
+  const manifest = await loadAssets(root);
+  const abs = f => resolve(root, f);
+  for (const f of [...images, ...videos]) if (!existsSync(abs(f))) throw new Error(`file not found: ${f}`);
+  const registered = new Map(Object.values(manifest.assets).map(a => [abs(a.file), a]));
+  const ownShas = new Set(Object.values(manifest.ownClips ?? {}).map(c => c.sha256));
+  const bound = ledger.swapPerson !== true ? [] : await Promise.all(videos.map(async f => ({ label: f, ...(ownShas.has(await sha256File(abs(f))) ? { own: true } : await colorOf(videoColor, abs(f))) })));
+  findings.push(...await bindFindings(root, ledger, key, { videos: bound, times: images.map(f => keyframeTime(registered.get(abs(f)) ?? { file: f })) }));
+  const pass = !findings.some(f => f.level === 'BLOCK');
+  await log(root, { event: 'bindcheck', segment: key, pass, blocks: findings.filter(f => f.level === 'BLOCK').map(f => f.code) });
+  return { kind: 'film_bindcheck', segment: key, pass, findings };
+}
+
+/** 这条 A 类片换不换人。写进账本，提交前的检查按它判断。 */
+export async function filmSwap(root, { person, statement }) {
+  if (!['yes', 'no'].includes(person)) throw new Error('--person must be yes or no');
+  if (typeof statement !== 'string' || !statement.trim()) throw new Error('--statement 必填：写用户需求原话');
+  return withProjectLock(root, async () => {
+    const ledger = await loadLedger(root);
+    if (ledger.filmKind !== 'A') throw new Error('film swap 只用于 A 类原片三换');
+    ledger.swapPerson = person === 'yes';
+    ledger.swapPersonStatement = { statement: statement.trim(), at: now() };
+    await save(root, ledger);
+    await log(root, { event: 'swap', person, statement: statement.trim() });
+    return { kind: 'film_swap', swapPerson: ledger.swapPerson, next: ledger.swapPerson ? '不绑原片；每个镜头一张图' : 'film shots' };
+  });
+}
+
+/** 某一镜确实不需要画面图（例：空镜、原片直接保留）：写明原因，重测镜头地图后切点变了就自动失效。 */
+export async function filmShotSkip(root, { shot, note }) {
+  if (typeof note !== 'string' || note.trim().length < 6) throw new Error('--note 必填：写清这一镜为什么不需要图');
+  return withProjectLock(root, async () => {
+    const ledger = await loadLedger(root);
+    if (!ledger.shotMap) throw new Error('先 film shots 出原片镜头地图');
+    const { shots } = await readJson(join(root, ledger.shotMap.file));
+    const s = shots.find(x => x.index === shot);
+    if (!s) throw new Error(`镜头地图里没有第 ${shot} 镜（共 ${shots.length} 镜）`);
+    const entry = { start: s.start, end: s.end, note: note.trim(), at: now() };
+    ledger.shotSkips = [...(ledger.shotSkips ?? []).filter(k => k.start !== s.start || k.end !== s.end), entry];
+    await save(root, ledger);
+    await log(root, { event: 'shot_skip', shot, ...entry });
+    return { kind: 'film_shot_skip', shot, ...entry };
+  });
+}
+
+/** 我们自己生成的片子（例：上一段成片当嘴型参考）允许绑进换人片：只收项目成片目录里的文件。 */
+export async function filmOwnClip(root, { node, file, note }) {
+  if (node !== undefined && !/^v-/.test(node)) throw new Error('--node must be a video node id (v-...)');
+  if (typeof note !== 'string' || !note.trim()) throw new Error('--note 必填：写这是哪一段成片、拿来做什么');
+  const abs = resolve(root, file);
+  if (!existsSync(abs)) throw new Error(`file not found: ${file}`);
+  if (!/^(film\/outputs|xyq|work\/final)\//.test(rel(root, abs))) throw new Error('只收本项目 film/outputs/、xyq/、work/final/ 里的成片；原片切段不能登记成自己的片子');
+  return withProjectLock(root, async () => {
+    const manifest = await loadAssets(root);
+    const entry = { file: rel(root, abs), sha256: await sha256File(abs), note: note.trim(), at: now() };
+    manifest.ownClips = { ...(manifest.ownClips ?? {}), [node ?? entry.sha256]: entry }; // 小云雀 files have no node
+    await mkdir(join(root, 'film'), { recursive: true });
+    await writeJsonAtomic(join(root, ASSETS), manifest);
+    await log(root, { event: 'own_clip', node: node ?? null, file: entry.file });
+    return { kind: 'film_own_clip', node: node ?? null, ...entry };
+  });
 }
 
 // 镜头地图门（生产经验第 36 条）：A 类原片三换，原片固定就固定、原片切才切、逐句表演写透。
@@ -578,6 +680,13 @@ export async function filmFetch(root, { segment, file, statement }, libtv = libt
   if (file !== undefined) return importManualFetch(root, ledger, seg, { file, statement }, libtv);
   if (!['submitted', 'ready_to_fetch', 'generated'].includes(seg.status)) throw new Error(`segment ${seg.key} is ${SEGMENT_STATUS[seg.status]}; nothing to fetch`);
   const current = await readCurrent(root, ledger, seg, libtv, 'fetch');
+  // Same node name on another canvas answers just as happily: 1211-9 (12-11), 1212-3 and 1214-10 (12-15) and
+  // 1215-1b (12-15) were all recorded with another film's clip because the CLI default canvas had moved.
+  const nodeTask = current.pkg.taskInfo?.taskId ?? null;
+  if (seg.taskId && nodeTask !== seg.taskId) {
+    await log(root, { event: 'fetch_refused', segment: seg.key, taskId: seg.taskId, nodeTask });
+    throw new Error(`读到的任务是 ${nodeTask ?? '无'}，账本里 ${seg.key} 是 ${seg.taskId}：不是同一个任务，没有下载，账本没改。多半读错了画布：在项目目录里先 libtv project use <film/canvas.json 里的画布 UUID>，再 film fetch；不要重提`);
+  }
   const outcome = taskOutcome(current.pkg.taskInfo, current.pkg.outputs);
   let status = seg.status; let output = seg.output ?? null; let sha256 = seg.outputSha256 ?? null;
   if (outcome === 'failed') status = 'generation_failed';
@@ -989,7 +1098,7 @@ export async function filmStatus(root) {
  * built only with --built and a note saying how they were built (realism pipeline or
  * the built library asset reused); film show blocks anything else when assetGate is on.
  */
-export async function filmAsset(root, { node, role, file, built = false, note }) {
+export async function filmAsset(root, { node, role, file, built = false, note, t }) {
   if (typeof node !== 'string' || !/^i-/.test(node)) throw new Error('--node must be an image node id (i-...)');
   if (!Object.hasOwn(ASSET_ROLES, role)) throw new Error(`--role must be one of ${Object.keys(ASSET_ROLES).join(', ')}`);
   if (!file) throw new Error('--file is required (the local image uploaded to that node)');
@@ -999,7 +1108,7 @@ export async function filmAsset(root, { node, role, file, built = false, note })
   return withProjectLock(root, async () => {
     const path = join(root, ASSETS);
     const manifest = existsSync(path) ? await readJson(path) : { kind: 'film_assets_v1', assets: {} };
-    const entry = { role, built: role === 'scene' ? true : Boolean(built), file: rel(root, abs), sha256: await sha256File(abs), note: note ?? null, at: now() };
+    const entry = { role, built: role === 'scene' ? true : Boolean(built), file: rel(root, abs), sha256: await sha256File(abs), note: note ?? null, ...(t === undefined ? {} : { t }), at: now() };
     manifest.assets[node] = entry;
     await mkdir(join(root, 'film'), { recursive: true });
     await writeJsonAtomic(path, manifest);
@@ -1020,13 +1129,14 @@ async function runBgTrack(runner, transcriber, args) {
  * 原片镜头地图（生产经验第 36 条）：硬切在哪、每个镜头固定还是运镜、切点前后是不是同一机位，
  * 加上每段对应原片哪几秒。之后 A 类的 film show 按它检查提示词，film bg 按它量成片背景。
  */
-export async function filmShots(root, { source, sourceStart = 0, sourceEnd, segments, transcript, manualCuts, manualCutsEvidence }, { runner = runProcess, transcriber = localTranscriber(), media = ffmpegMedia } = {}) {
+export async function filmShots(root, { source, sourceStart = 0, sourceEnd, segments, transcript, manualCuts, manualCutsEvidence, falseCuts, falseCutsEvidence }, { runner = runProcess, transcriber = localTranscriber(), media = ffmpegMedia } = {}) {
   await loadLedger(root);
   if (!source) throw new Error('--source is required: the original video');
   const src = resolve(source);
   if (!existsSync(src)) throw new Error(`找不到原片 ${source}`);
   const windows = parseWindows(segments);
   const extra = parseManualCuts(manualCuts, manualCutsEvidence);
+  const refuted = parseManualCuts(falseCuts, falseCutsEvidence, '--not-cuts');
   if (transcriber.python !== 'python3' && !existsSync(transcriber.python)) throw new Error(`本地环境不在：${transcriber.python}（见 tools/asr-whisper/README.md）`);
   const dir = join(root, 'film', 'shots');
   await mkdir(dir, { recursive: true });
@@ -1042,7 +1152,9 @@ export async function filmShots(root, { source, sourceStart = 0, sourceEnd, segm
   const gray = (await media.decodeFrames(clip, { width, height, fps })).frames;
   const detected = detectShots(gray, fps, info.duration).cuts.filter(c => c.time > 0.2 && c.time < info.duration - 0.2).map(c => Math.round((c.time + sourceStart) * 1000) / 1000);
   const end = sourceStart + info.duration;
-  const cuts = mergeCuts(detected, extra.filter(t => t > sourceStart + 0.2 && t < end - 0.2));
+  const { kept, removed } = dropFalseCuts(detected, refuted);
+  const cuts = mergeCuts(kept, extra.filter(t => t > sourceStart + 0.2 && t < end - 0.2));
+  const corrections = { ...(extra.length ? { manualCuts: extra, manualCutsEvidence } : {}), ...(removed.length ? { falseCuts: removed, falseCutsEvidence } : {}) };
   const track = await runBgTrack(runner, transcriber, ['track', src, '--start', String(sourceStart), '--end', String(end), '--step', '0.25', '--cuts', cuts.join(',')]);
   const map = buildShotMap({ cuts, track });
   let transcriptRel;
@@ -1061,10 +1173,10 @@ export async function filmShots(root, { source, sourceStart = 0, sourceEnd, segm
   const sourceSha256 = await sha256File(src);
   await withProjectLock(root, async () => {
     const fresh = await loadLedger(root);
-    fresh.shotMap = { ...(extra.length ? { manualCuts: extra, manualCutsEvidence } : {}), file: rel(root, join(dir, 'shot-map.json')), md: rel(root, join(dir, 'shot-map.md')), source: src, sourceSha256, start: sourceStart, end: Math.round(end * 1000) / 1000, windows, transcript: transcriptRel, at: now() };
+    fresh.shotMap = { ...corrections, file: rel(root, join(dir, 'shot-map.json')), md: rel(root, join(dir, 'shot-map.md')), source: src, sourceSha256, start: sourceStart, end: Math.round(end * 1000) / 1000, windows, transcript: transcriptRel, at: now() };
     await save(root, fresh);
   });
-  await log(root, { event: 'shots', cuts: map.cuts, setups: map.setups, windows, ...(extra.length ? { manualCuts: extra, manualCutsEvidence } : {}) });
+  await log(root, { event: 'shots', cuts: map.cuts, setups: map.setups, windows, ...corrections });
   return {
     kind: 'film_shots', cuts: map.cuts, setups: map.setups,
     shots: map.shots.map(s => ({ index: s.index, start: s.start, end: s.end, setup: s.setup, camera: CAMERA_LABEL[s.camera], cut: s.cutFromPrevious ? (s.cutFromPrevious.sameSetup ? '同机位跳剪' : '换机位') : null })),
@@ -1077,12 +1189,25 @@ export async function filmShots(root, { source, sourceStart = 0, sourceEnd, segm
  * 手动补切点（生产经验第 50、51 条）：自动检测在整条手持快跑、同机位换衣跳剪时会漏。
  * 只收助手逐帧核实过的切点，必须写明怎么核实的（帧号前后画面、帧差），记进账本和日志。
  */
-export function parseManualCuts(value, evidence) {
+export function parseManualCuts(value, evidence, flag = '--cuts') {
   if (value === undefined || value === null || value === '') return [];
   const cuts = String(value).split(',').map(x => x.trim()).filter(Boolean).map(Number);
-  if (!cuts.length || cuts.some(t => !Number.isFinite(t) || t < 0)) throw new Error('--cuts 要写成逗号分隔的原片秒数，例如 "2.57,16.73"');
-  if (typeof evidence !== 'string' || evidence.trim().length < 10) throw new Error('--cuts 必须配 --cuts-evidence，写明每个切点怎么逐帧核实的（前后帧画面、帧差）');
+  if (!cuts.length || cuts.some(t => !Number.isFinite(t) || t < 0)) throw new Error(`${flag} 要写成逗号分隔的原片秒数，例如 "2.57,16.73"`);
+  if (typeof evidence !== 'string' || evidence.trim().length < 10) throw new Error(`${flag} 必须配 ${flag}-evidence，写明每个切点怎么逐帧核实的（前后帧画面、帧差）`);
   return [...new Set(cuts.map(t => Math.round(t * 1000) / 1000))].sort((a, b) => a - b);
+}
+
+/**
+ * 排除误报切点（用户 2026-12-14 看过确认单后同意）：快速转身、掉帧卡顿会被自动检测当成硬切。
+ * 只收逐帧核实过、并且检测确实报过的时刻；对不上就报错，避免写错秒数时悄悄放过真切点。
+ */
+export function dropFalseCuts(detected, refuted) {
+  const removed = refuted.map(t => {
+    const near = detected.filter(c => Math.abs(c - t) < 0.15);
+    if (near.length !== 1) throw new Error(`--not-cuts ${t} 秒附近 0.15 秒内检测到 ${near.length} 个切点，要正好 1 个；检测到的切点：${detected.join('、') || '无'}`);
+    return near[0];
+  });
+  return { kept: detected.filter(c => !removed.includes(c)), removed: [...new Set(removed)] };
 }
 
 export function mergeCuts(detected, manual) {

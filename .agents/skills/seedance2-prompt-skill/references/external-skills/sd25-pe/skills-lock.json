@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "sd25-pe": {
+      "computedHash": "5f83f2b62cc8b71ef508475db6d5272340d3bc491396be829c37e44225f69c4c",
+      "source": "arkdocs.tos-cn-beijing.volces.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://arkdocs.tos-cn-beijing.volces.com/skills/",
+      "wellKnownDigest": "sha256:de823de6dc053ad463a3a5ccd2b1a59bf65f06515ebd5badc12a351d59269f85"
+    }
+  },
+  "version": 2
+}

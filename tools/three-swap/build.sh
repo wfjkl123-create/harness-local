@@ -20,9 +20,10 @@ while read -r n; do [ -z "$n" ] && continue; rn=$(note_for "$n"); [ "$rn" = skip
   f=$(grep "^$n " work/nodes.txt | tail -1 | cut -d' ' -f3-); k=$(key "$n")
   grep -q "\"$k\"" film/assets.json 2>/dev/null || node "$CLI" film asset --project . --node "$k" --role "${rn%%|*}" --file "$f" --built --note "${rn#*|}" < /dev/null > /dev/null 2>&1 || echo "资产登记失败 $n"
 done < work/refs-$seg.txt
-name="视频-$seg-HW"; existing=$(_nk work/node-$seg.json)
+SND=(-s enableSound=on); [ -n "$NO_SOUND_PARAM" ] && SND=()  # MAGI-2 没有声音开关（本身出声）
+name="${NODE_NAME:-视频-$seg-HW}"; existing=$(_nk work/node-$seg.json)
 if [ -n "$existing" ]; then libtv node "$existing" --prompt "$(cat prompts/$seg.txt)" < /dev/null > work/node-update-$seg.json 2>&1
-else libtv node create "$name" -t video -s "model=${VIDEO_MODEL:-HappyWan}" -s "modeType=${VIDEO_MODE:-mixed2video}" -s "ratio=${VIDEO_RATIO:-9:16}" -s duration=$dur -s "resolution=${VIDEO_RES:-480P}" -s enableSound=on -s count=1 "${L[@]}" --prompt "$(cat prompts/$seg.txt)" < /dev/null > work/node-$seg.json 2>&1; fi
+else libtv node create "$name" -t video -s "model=${VIDEO_MODEL:-HappyWan}" -s "modeType=${VIDEO_MODE:-mixed2video}" -s "ratio=${VIDEO_RATIO:-9:16}" -s duration=$dur -s "resolution=${VIDEO_RES:-480P}" ${SND[@]} -s count=1 "${L[@]}" --prompt "$(cat prompts/$seg.txt)" < /dev/null > work/node-$seg.json 2>&1; fi
 [ -n "$(_nk work/node-$seg.json)" ] || { echo "$PROJ $seg 建节点失败：$(tail -c 400 work/node-$seg.json)"; exit 1; }
 node "$CLI" film show --project . --segment $seg --node "$name" < /dev/null > work/show-$seg.json 2>&1
 echo "$PROJ $seg 审核包：$(grep -oE '"(blocks|warns|fingerprint|verdict|ok)": *[^,]*' work/show-$seg.json | head -6 | tr '\n' ' ')"

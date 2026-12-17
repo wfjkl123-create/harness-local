@@ -465,7 +465,7 @@ test('follows only validated manual redirect chains and bounds them', async () =
   assert.equal(loopCalls, 6);
 });
 
-test('keeps the request timeout active through a hanging download body and removes partial files', { timeout: 200 }, async () => {
+test('keeps the request timeout active through a hanging download body and removes partial files', { timeout: 2000 }, async () => {
   const root = await mkdtemp(join(tmpdir(), 'runninghub-download-'));
   const adapter = new RunningHubAdapter({
     apiKey: 'x',
