@@ -23,7 +23,7 @@ node src/cli.js libtv-preflight --readback <项目>/work/.../readback-<节点>.j
 | BLOCK | 音频时长 1.7–30 秒 | src11 第 1a 段 |
 | BLOCK | 参考图宽高比 0.4–2.5，短边 ≥300px | 红唇口播 v2、卧室自拍 v4 |
 | BLOCK | 视频 ≤3、音频 ≤3；全能参考里的参考视频 ≤15 秒，视频编辑 ≤30 秒 | 平台上限 |
-| BLOCK | 生成时长按模型上限：Seedance 2.5（含 Flash、样片模式）≤30 秒，Wan 3.0 / Wan 3.0 Prime ≤30 秒，Seedance 2.0 VIP / Fast / Mini ≤15 秒，没登记的模型按 15 秒。数值取自 `libtv model <名称>` 的 schema（2026-11-17）。用户原话：“更新规则按模型上限” | 原来不分模型一律 15 秒，挡住了 20 秒的长段 |
+| BLOCK | 生成时长按模型上限，再统一封顶 20 秒：Seedance 2.5、Wan 3.0 / Prime、MAGI-2、HappyWan ≤20 秒，Seedance 2.0 VIP / Fast / Mini ≤15 秒，没登记的模型按 15 秒。以代码 `MODEL_MAX_DURATION_SEC` 为准。用户原话：“更新规则按模型上限”，后来“还是20秒，30秒如果错了，亏损太大” | 原来不分模型一律 15 秒，挡住了 20 秒的长段 |
 | WARN | 图片超过 9 张（2026-11-12 绑 12 张曾被受理，所以只提醒） | src08 第2段 kf |
 | BLOCK / WARN | 生成时长短于 4 秒（拦）；参考视频或参考音频短于 4 秒（提醒，合并成更长的一段）。用户 2026-11-12 原话：“这些违规原因都是因为参考视频的时长过短……最短是4秒” | src08 第 2a/2b 段 |
 | BLOCK | 提示词含 “todo”（平台当作 TODO 拦截） | 剧情西语台词 |
