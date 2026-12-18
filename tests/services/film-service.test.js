@@ -6,7 +6,7 @@ import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { ffmpegAvailable } from '../../src/adapters/ffmpeg-media.js';
-import { filmSwap, filmShotSkip, filmOwnClip, filmBindCheck, filmStart, filmShow, filmAdopt, filmReview, filmBudget, filmAutopilot, filmApprove, filmSubmit, filmReconcile, filmFetch, filmSplice, filmCheck, filmCard, filmClip, filmListen, filmWords, filmShots, parseManualCuts, dropFalseCuts, mergeCuts, filmVerdict, filmStatus, filmStats, filmAsset, filmBgUserPass, keyframeGateFinding, libtvCli } from '../../src/services/film-service.js';
+import { filmExternalSubmit, filmSwap, filmShotSkip, filmOwnClip, filmBindCheck, filmStart, filmShow, filmAdopt, filmReview, filmBudget, filmAutopilot, filmApprove, filmSubmit, filmReconcile, filmFetch, filmSplice, filmCheck, filmCard, filmClip, filmListen, filmWords, filmShots, parseManualCuts, dropFalseCuts, mergeCuts, filmVerdict, filmStatus, filmStats, filmAsset, filmBgUserPass, keyframeGateFinding, libtvCli } from '../../src/services/film-service.js';
 import { cardTemplate } from '../../src/domain/film-card.js';
 import { runFilm } from '../../src/commands/film.js';
 
@@ -499,11 +499,18 @@ test('whole-film approval binds every shown segment; a redo on the same node is 
     await assert.rejects(filmApprove(root, { segment: 'all', fingerprint: 'x', statement: '整条都提交' }), /整条授权/);
     const ok = await filmApprove(root, { segment: 'all', fingerprint: batch.fingerprint, statement: '整条都提交' });
     assert.deepEqual(ok.approved, ['S1', 'S2']);
+    const early = await filmSubmit(root, { segment: 'S2' }, libtv);
+    assert.equal(early.submitted, false); assert.match(early.reason, /先提交 S1/, 'whole-film approval goes in story order');
     await filmSubmit(root, { segment: 'S1' }, libtv);
+    const waiting = await filmSubmit(root, { segment: 'S2' }, libtv);
+    assert.match(waiting.reason, /还没出片/, 'the next segment waits for the previous result');
+    await filmFetch(root, { segment: 'S1' }, libtv);
+    const unchecked = await filmSubmit(root, { segment: 'S2' }, libtv);
+    assert.match(unchecked.reason, /还没检查/, 'and for that result to be checked');
+    await filmCheck(root, {}, fakeCompare);
     await filmSubmit(root, { segment: 'S2' }, libtv);
     assert.deepEqual(libtv.calls.run, ['v-1', 'v-2']);
 
-    await filmFetch(root, { segment: 'S1' }, libtv);
     await filmVerdict(root, { segment: 'S1', accepted: false, statement: '店员表情不对' });
     libtv.nodes.get('v-1').data.params.prompt = '她推门进来，店员皱眉。';
     const redo = await filmShow(root, { segment: 'S1' }, libtv);
@@ -579,8 +586,9 @@ test('rework budget: one self-approved redo per segment, never past segments + e
     const { batch } = await filmStatus(root);
     await filmApprove(root, { segment: 'all', fingerprint: batch.fingerprint, statement: '整条都提交' });
     await assert.rejects(filmApprove(root, { segment: 'S1', fingerprint: 'x', rework: true, reason: '脸不对' }), /指纹|授权/);
-    await filmSubmit(root, { segment: 'S1' }, libtv); await filmSubmit(root, { segment: 'S2' }, libtv);
-    await filmFetch(root, { segment: 'S1' }, libtv); await filmFetch(root, { segment: 'S2' }, libtv);
+    await filmSubmit(root, { segment: 'S1' }, libtv); await filmFetch(root, { segment: 'S1' }, libtv);
+    await filmCheck(root, {}, fakeCompare);
+    await filmSubmit(root, { segment: 'S2' }, libtv); await filmFetch(root, { segment: 'S2' }, libtv);
 
     await assert.rejects(filmVerdict(root, { segment: 'S1', accepted: true, statement: '我觉得行', selfCheck: true }), /采用要用户说/);
     await filmVerdict(root, { segment: 'S1', accepted: false, statement: '自查：店员换了人', selfCheck: true });
@@ -1107,5 +1115,65 @@ test('film fetch never records another canvas’s clip: the node task must be th
     assert.equal(await readFile(join(root, 'film/ledger.json'), 'utf8'), before, 'ledger untouched');
     libtv.nodes.get('v-1').data.taskInfo = { taskId, status: 2 };
     assert.equal((await filmFetch(root, { segment: 'S1' }, libtv)).outcome, 'done');
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('whole-film approval stops at a failed or rejected segment; the rest wait for the user (batch-authorization 退回条件)', async () => {
+  const { dir, root } = await project();
+  try {
+    const libtv = fakeLibtv();
+    libtv.nodes.set('v-1', readback('v-1')); libtv.nodes.set('v-2', readback('v-2', { prompt: '第二段' }));
+    await filmStart(root, { title: 't', kind: 'B' });
+    await filmShow(root, { segment: 'S1', node: 'v-1' }, libtv); await filmShow(root, { segment: 'S2', node: 'v-2' }, libtv);
+    await pass(root, 'S1'); await pass(root, 'S2');
+    const { batch } = await filmStatus(root);
+    await filmApprove(root, { segment: 'all', fingerprint: batch.fingerprint, statement: '整条都提交' });
+    await filmSubmit(root, { segment: 'S1' }, libtv); await filmFetch(root, { segment: 'S1' }, libtv);
+    await filmVerdict(root, { segment: 'S1', accepted: false, statement: '自查：店员换了人', selfCheck: true });
+    const stopped = await filmSubmit(root, { segment: 'S2' }, libtv);
+    assert.equal(stopped.submitted, false); assert.match(stopped.reason, /S1 不合格.*等用户决定/);
+    assert.deepEqual(libtv.calls.run, ['v-1']);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('full autonomy is refused for B and D films; only simple replication may be handed over', async () => {
+  for (const kind of ['B', 'D']) {
+    const { dir, root } = await project();
+    try {
+      await filmStart(root, { title: 't', kind });
+      await assert.rejects(filmAutopilot(root, { segments: 2, statement: '全权交给你' }), /不算简单复刻/);
+    } finally { await rm(dir, { recursive: true, force: true }); }
+  }
+  const { dir, root } = await project();
+  try {
+    await filmStart(root, { title: 't', kind: 'C' });
+    assert.equal((await filmAutopilot(root, { segments: 2, statement: '全权交给你' })).maxSubmissions, 4);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('an ordinary approval also refuses a take shorter than 10 s; a patch segment may be 4 s', async () => {
+  const { dir, root } = await project();
+  try {
+    const libtv = fakeLibtv();
+    const short = readback('v-1'); short.data.params.settings.duration = 6; libtv.nodes.set('v-1', short);
+    const patch = readback('v-2', { prompt: '补段' }); patch.data.params.settings.duration = 4; libtv.nodes.set('v-2', patch);
+    await filmStart(root, { title: 't', kind: 'B' });
+    const s1 = await filmShow(root, { segment: 'S1', node: 'v-1' }, libtv); await pass(root, 'S1');
+    await assert.rejects(filmApprove(root, { segment: 'S1', fingerprint: s1.fingerprint, statement: '可以' }), /不短于 10 秒/);
+    const fix = await filmShow(root, { segment: 'S1fix', node: 'v-2' }, libtv); await pass(root, 'S1fix');
+    assert.equal((await filmApprove(root, { segment: 'S1fix', fingerprint: fix.fingerprint, statement: '可以' })).scope, 'segment');
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('小云雀 takes are recorded in the ledger and count against the autopilot cap', async () => {
+  const { dir, root } = await project();
+  try {
+    await filmStart(root, { title: 't', kind: 'A', shotGate: false });
+    await filmAutopilot(root, { segments: 1, extra: 0, statement: '简单复刻全权' });
+    await assert.rejects(filmExternalSubmit(root, { tool: 'xyq', segment: 'S1', statement: ' ' }), /statement/);
+    const first = await filmExternalSubmit(root, { tool: 'xyq', segment: 'S1', statement: '这段转小云雀，可以' });
+    assert.equal(first.used, 1);
+    await assert.rejects(filmExternalSubmit(root, { tool: 'xyq', segment: 'S1', statement: '再来一次' }), /额度用完/);
+    assert.equal((await filmStatus(root)).autopilot.used, 1);
   } finally { await rm(dir, { recursive: true, force: true }); }
 });

@@ -119,6 +119,35 @@ export function approvalProblem(seg, fingerprint) {
   if (fingerprint !== seg.fingerprint) return `指纹不是刚展示的那一版（当前 ${seg.fingerprint.slice(0, 12)}）`;
   if (seg.review?.fingerprint !== seg.fingerprint) return '这一版提示词还没做对抗式审查（P15 第四节第 1 条）：先 film review 记下审查结论';
   if (seg.review.verdict !== 'pass') return '对抗式审查没通过：改提示词后重新 film show、film review';
+  return durationProblem(seg);
+}
+
+/** Every paid take is at least 10 s, patch takes (S1fix) at least 4 s (quick-intake 默认设置“长度”). Unknown durations are left to the preflight. */
+export function durationProblem(seg) {
+  if (seg?.duration === undefined || seg?.duration === null) return null;
+  const min = minSecondsFor(seg.key);
+  if (Number(seg.duration) >= min) return null;
+  return `这一段只有 ${seg.duration} 秒：${isPatchSegment(seg.key) ? '补段' : '每次生成'}不短于 ${min} 秒${isPatchSegment(seg.key) ? '' : '（只修几秒的补段请把段名写成 S1fix 这样，可以短到 4 秒）'}`;
+}
+
+const IN_FLIGHT = new Set(['submitting', 'submit_unknown', 'submitted', 'ready_to_fetch']);
+/**
+ * Whole-film approval submits in story order, one result checked before the next is sent
+ * (docs/rules/batch-authorization.md “每出一段先检查，再提交下一段”).  A failed or rejected earlier
+ * segment stops the rest until the user decides.  Returns null when this segment may go.
+ */
+export function batchOrderProblem(ledger, seg) {
+  if (seg?.approval?.scope !== 'batch') return null;
+  for (const key of ledger.order) {
+    if (key === seg.key) return null;
+    const prev = ledger.segments[key];
+    if (prev?.approval?.scope !== 'batch') continue;
+    if (prev.status === 'approved') return `整条授权按故事顺序提交：先提交 ${key}`;
+    if (IN_FLIGHT.has(prev.status)) return `${key} 还没出片：等它出片并检查过，再提交下一段`;
+    if (prev.status === 'generation_failed') return `${key} 生成失败：整条授权停在这里，剩下的段等用户决定`;
+    if (prev.status === 'rejected') return `${key} 不合格：整条授权停在这里，剩下的段等用户决定`;
+    if (prev.status === 'generated' && !(ledger.checks ?? []).some(c => c.outputs?.[key] === prev.output)) return `${key} 出片后还没检查：先 film check 对照原片和验收卡，再提交下一段`;
+  }
   return null;
 }
 
@@ -130,7 +159,8 @@ export function submissionsUsed(ledger) {
     used += (seg.history ?? []).filter(h => h.taskId).length;
     if (seg.taskId || ['approved', 'submitting', 'submit_unknown'].includes(seg.status)) used += 1;
   }
-  return used;
+  // Submissions made outside LibTV (小云雀) for this film count against the same cap.
+  return used + (ledger.externalSubmissions?.length ?? 0);
 }
 
 /**
@@ -174,8 +204,7 @@ export function autopilotProblem(ledger, seg, reason) {
   if (!auto) return '这条片没有开简单复刻全权（film autopilot）：要用户授权';
   const shown = approvalProblem(seg, seg?.fingerprint);
   if (shown) return shown;
-  const min = minSecondsFor(seg.key);
-  if (!(Number(seg.duration) >= min)) return `这一段只有 ${seg.duration ?? '?'} 秒：${isPatchSegment(seg.key) ? '补段' : '每次生成'}不短于 ${min} 秒${isPatchSegment(seg.key) ? '' : '（只修几秒的补段请把段名写成 S1fix 这样，可以短到 4 秒）'}`;
+  if (seg.duration === undefined || seg.duration === null) return '这一段的时长读不出来：全权模式要确认不短于 10 秒';
   const used = submissionsUsed(ledger);
   if (used >= auto.maxSubmissions) return `全权额度用完：这条片最多提交 ${auto.maxSubmissions} 次，已用 ${used} 次，停下问用户`;
   const runs = (seg.history ?? []).filter(h => h.taskId);

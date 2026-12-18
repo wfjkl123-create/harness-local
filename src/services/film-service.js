@@ -10,7 +10,7 @@ import { assetGateFindings, withFindings, ASSET_ROLES } from '../domain/film-ass
 import { boundVideoFindings, shotImageFindings, keyframeTime, meanColor } from '../domain/film-bind-gate.js';
 import {
   FILM_KINDS, SEGMENT_STATUS, assertSegmentKey, nodePackage, packageFingerprint, batchFingerprint, batchCandidates,
-  approvalProblem, submitGate, knownTaskIds, taskOutcome, statusTable, reworkProblem, submissionsUsed, autopilotProblem, MIN_GENERATION_SECONDS
+  approvalProblem, submitGate, knownTaskIds, taskOutcome, statusTable, reworkProblem, submissionsUsed, autopilotProblem, batchOrderProblem, MIN_GENERATION_SECONDS
 } from '../domain/film-ledger.js';
 import { runFilmCompare, writeStrip } from './film-compare-service.js';
 import { audioFindings, audioHints, listenSpans, listenMarkdown } from '../domain/film-listen.js';
@@ -449,6 +449,7 @@ export async function filmAutopilot(root, { segments, extra = 2, statement }) {
   if (!Number.isInteger(extra) || extra < 0 || extra > 5) throw new Error('--extra must be a whole number from 0 to 5');
   return withProjectLock(root, async () => {
     const ledger = await loadLedger(root);
+    if (['B', 'D'].includes(ledger.filmKind)) throw new Error(`${ledger.filmKind} 类（${FILM_KINDS[ledger.filmKind]}）不算简单复刻，不能开全权：照旧逐节点或整条授权（batch-authorization.md）`);
     if (ledger.autopilot) throw new Error(`这条片已经开了全权（最多 ${ledger.autopilot.maxSubmissions} 次），不能再改`);
     if (segments < ledger.order.length) throw new Error(`--segments 不能少于账本里已有的 ${ledger.order.length} 段`);
     ledger.autopilot = { segments, extra, maxSubmissions: segments + extra, statement: statement.trim(), at: now() };
@@ -513,10 +514,33 @@ export async function filmApprove(root, { segment, fingerprint, statement, rewor
   });
 }
 
+/**
+ * A paid submission made outside LibTV for this film (小云雀 via tools/three-swap/xyq.mjs).  Recorded in
+ * the ledger before the call so it counts against the autopilot / rework cap like any other take; refused
+ * once the cap is used up.  The user's quoted words are required: these takes are shown to the user first.
+ */
+export async function filmExternalSubmit(root, { tool, segment, statement }) {
+  if (typeof tool !== 'string' || !tool.trim()) throw new Error('tool is required');
+  if (typeof statement !== 'string' || !statement.trim()) throw new Error('statement must quote the user approving this take');
+  const key = assertSegmentKey(segment);
+  return withProjectLock(root, async () => {
+    const ledger = await loadLedger(root);
+    const cap = ledger.autopilot?.maxSubmissions ?? ledger.reworkBudget?.maxSubmissions;
+    const used = submissionsUsed(ledger);
+    if (cap !== undefined && used >= cap) throw new Error(`这条片的提交额度用完（最多 ${cap} 次，已用 ${used} 次，含小云雀）：停下问用户`);
+    ledger.externalSubmissions = [...(ledger.externalSubmissions ?? []), { tool: tool.trim(), segment: key, statement: statement.trim(), at: now() }];
+    await save(root, ledger);
+    await log(root, { event: 'external_submit', tool: tool.trim(), segment: key, statement: statement.trim() });
+    return { kind: 'film_external_submit', segment: key, used: used + 1, ...(cap !== undefined ? { maxSubmissions: cap } : {}) };
+  });
+}
+
 /** One paid submit per approval, after a fresh readback matches the approved fingerprint. */
 export async function filmSubmit(root, { segment }, libtv = libtvCli({ cwd: process.cwd() })) {
   const ledger = await loadLedger(root);
   const seg = segmentOf(ledger, segment);
+  const order = seg.status === 'approved' ? batchOrderProblem(ledger, seg) : null;
+  if (order) return { kind: 'film_submit', segment: seg.key, submitted: false, reason: order };
   const current = await readCurrent(root, ledger, seg, libtv, 'presubmit');
   const gate = submitGate(seg, { fingerprint: current.fingerprint, preflight: current.preflight, taskInfo: current.pkg.taskInfo });
   if (!gate.ok) {

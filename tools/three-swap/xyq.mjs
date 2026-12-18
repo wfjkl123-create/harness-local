@@ -6,7 +6,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { isAbsolute, join, resolve } from 'node:path';
-import { filmBindCheck } from '../../src/services/film-service.js';
+import { filmBindCheck, filmExternalSubmit } from '../../src/services/film-service.js';
 
 const args = process.argv.slice(2);
 const take = name => { const i = args.indexOf(name); return i === -1 ? undefined : args.splice(i, 2)[1]; };
@@ -44,6 +44,8 @@ if (!approved?.trim()) { console.log('检查通过，没有提交。取得用户
 
 const exe = process.env.PIPPIT_EXE ?? join(spawnSync('npm root -g', { shell: true, encoding: 'utf8' }).stdout.trim(), '@pippit-dev', 'cli', 'bin', process.platform === 'win32' ? 'pippit-tool-cli.exe' : 'pippit-tool-cli');
 if (!existsSync(exe)) fail(`找不到小云雀 CLI：${exe}（可用 PIPPIT_EXE 指定）`);
+// 记进 film 账本，和 LibTV 的提交算同一个额度（全权“段数+2”、返修额度）；额度用完就不提交。
+try { await filmExternalSubmit(root, { tool: 'xyq', segment: seg, statement: approved }); } catch (error) { fail(`没有提交：${error.message}`, 2); }
 mkdirSync(dir, { recursive: true });
 writeFileSync(record, JSON.stringify({ status: 'SUBMITTING', at: new Date().toISOString() }), { flag: 'wx' });
 writeFileSync(join(dir, '提示词.txt'), prompt);
