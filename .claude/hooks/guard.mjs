@@ -36,7 +36,7 @@ const DELETE_VERB = /(^|[;&|(]\s*|\s)(rm|rmdir|rd|del|erase|unlink|shred|Remove-
 
 const STATE_FILE = /(^|\/)project-state\.json$|\/reviews\/|(^|\/)film\/(ledger\.json|log\.jsonl)$|(^|\/)runs\/[^/]+\.json$/;
 const STATE_WRITE_SHELL = /(project-state\.json|[/\\]reviews[/\\]|film[/\\]ledger\.json|film[/\\]log\.jsonl)/i;
-const WRITE_VERB = /((^|[^0-9&=>-])>{1,2}\s*[^&\s>]|\bsed\s+-i\b|\|\s*tee\b|\bSet-Content\b|\bAdd-Content\b|\bOut-File\b|\bwriteFile|\bappendFile|(^|[;&|]\s*)(cp|mv)\s|\bCopy-Item\b|\bMove-Item\b)/i;
+const WRITE_VERB = /((^|\s)>{1,2}\s*[^&\s>]|\bsed\s+-i\b|\|\s*tee\b|\bSet-Content\b|\bAdd-Content\b|\bOut-File\b|\bwriteFile|\bappendFile|(^|[;&|]\s*)(cp|mv)\s|\bCopy-Item\b|\bMove-Item\b)/i;
 
 const HOOK_CONFIG = /(^|\/)\.claude\/(settings(\.local)?\.json|hooks\/)/;
 const GOVERNANCE = /(^|\/)(tests\/rule-governance\.test\.js|tests\/rule-consistency\.test\.js|docs\/rules\/migration\.json)$/;
