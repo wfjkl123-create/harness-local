@@ -1,4 +1,5 @@
-// 用法：node tools/three-swap/xyq.mjs <项目目录> <段> <秒> [--prompt-file <文件>] [--approved "<用户原话>"]
+// 用法：node tools/three-swap/xyq.mjs <项目目录> <段> <秒> [--prompt-file <文件>] [--task reference|edit] [--approved "<用户原话>"]
+// --task edit：编辑自己生成的片段（先 film own-clip 登记），默认 reference。
 // 小云雀（Seedance_2.5，参考生成，9:16，480p）提交一段。不带 --approved 只检查、列素材，不花积分。
 // 提交前强制过 film bindcheck（换人绑原片、缺镜头图）；每段只提交一次，xyq/<段>/submit.json 在就拒绝。
 // 提示词默认 prompts/<段>.src.txt，素材写 @@名@@，名字在 work/nodes.txt（<名> <节点> <文件>）或 work/local-refs.txt（<名> <文件>）。
@@ -9,10 +10,11 @@ import { filmBindCheck } from '../../src/services/film-service.js';
 
 const args = process.argv.slice(2);
 const take = name => { const i = args.indexOf(name); return i === -1 ? undefined : args.splice(i, 2)[1]; };
-const approved = take('--approved'); const promptFile = take('--prompt-file');
+const approved = take('--approved'); const promptFile = take('--prompt-file'); const task = take('--task') ?? 'reference';
 const [project, seg, dur] = args;
 const fail = (message, code = 1) => { console.error(message); process.exit(code); };
 if (!project || !/^[A-Za-z][A-Za-z0-9_-]*$/.test(seg ?? '') || !(Number(dur) >= 4 && Number(dur) <= 20)) fail('用法：xyq.mjs <项目目录> <段> <4–20 秒> [--prompt-file <文件>] [--approved "<用户原话>"]');
+if (!['reference', 'edit'].includes(task)) fail('--task 只能是 reference 或 edit');
 const root = resolve(project);
 
 const files = {};
@@ -46,7 +48,8 @@ mkdirSync(dir, { recursive: true });
 writeFileSync(record, JSON.stringify({ status: 'SUBMITTING', at: new Date().toISOString() }), { flag: 'wx' });
 writeFileSync(join(dir, '提示词.txt'), prompt);
 writeFileSync(join(dir, '素材.json'), JSON.stringify({ dur: Number(dur), approved: approved.trim(), ...media }, null, 1));
-const r = spawnSync(exe, ['generate-video', '--team-id', '0', '--model', 'Seedance_2.5', '--task-type', 'reference', '--ratio', '9:16', '--resolution', '480p', '--duration', dur,
+const r = spawnSync(exe, ['generate-video', '--team-id', '0', '--model', 'Seedance_2.5', '--task-type', task, '--resolution', '480p',
+  ...(task === 'edit' ? [] : ['--ratio', '9:16', '--duration', dur]), // 编辑的时长、画幅跟随输入片段，传了会被平台退回
   ...media.视频.flatMap(f => ['--video', f]), ...media.图片.flatMap(f => ['--image', f]), ...media.音频.flatMap(f => ['--audio', f]), '--prompt', prompt], { encoding: 'utf8', maxBuffer: 1e8 });
 writeFileSync(record, r.stdout?.trim() ? r.stdout : JSON.stringify({ status: 'UNKNOWN', at: new Date().toISOString() }));
 writeFileSync(join(dir, 'submit.err'), `${r.stderr ?? ''}${r.error ?? ''}`);
