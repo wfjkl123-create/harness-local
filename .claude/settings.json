@@ -14,7 +14,13 @@
       "PowerShell(gci env:*)",
       "PowerShell(dir env:*)",
       "PowerShell(ls env:*)",
-      "mcp__ai-engineer__code_2027_submit_application"
+      "mcp__ai-engineer__code_2027_submit_application",
+      "Edit(./.claude/settings.json)",
+      "Write(./.claude/settings.json)",
+      "Edit(./.claude/settings.local.json)",
+      "Write(./.claude/settings.local.json)",
+      "Edit(./.claude/hooks/**)",
+      "Write(./.claude/hooks/**)"
     ],
     "ask": [
       "Bash(*cli.js generate-libtv-video*--live*)",
@@ -38,6 +44,19 @@
             "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/verify-on-stop.mjs\"",
             "timeout": 400,
             "statusMessage": "核心文件有改动，正在运行 npm run verify…"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.mjs\"",
+            "timeout": 10,
+            "statusMessage": "检查付费、密钥、证据与状态文件…"
           }
         ]
       }

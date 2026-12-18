@@ -46,6 +46,7 @@ __pycache__/
 .claude/settings.local.json
 .claude/scheduled_tasks.lock
 .claude/hooks/.verify-stamp
+.claude/hooks/.verify-fail
 tools/depth-onnx/models/
 
 # 本地分割模型（约110MB，按 tools/person-parse 说明下载）

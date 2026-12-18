@@ -47,6 +47,8 @@
 | F9 | `quick-intake.md:46` | “不短于 10 秒”只在全权模式检查 | 普通 approve 也检查或体检 WARN |
 | F10 | `.claude/hooks/verify-on-stop.mjs:11` | WATCHED 漏 `apps/`、`tools/`、`knowledge/`；与本轮无关的失败会每轮挡一次 | 补目录；失败哈希不变时只提示 |
 
+> 2026-12-17 处理情况：F1（PreToolUse `guard.mjs` 规范化后对 `--live` / `libtv node --run` 返回 ask）、F2（B/D 类不能开全权）、F3（整条授权按顺序、上一段出片且 film check 过才提交下一段，失败或不合格停下）、F4（`filmExternalSubmit`：小云雀提交记账并计入额度）、F5（`.claude` 设置与 hook 加 deny，guard 也拦）、F6（项目状态、reviews、runs、film 账本禁止 Edit/Write 和 shell 写入；删项目文件要确认）、F7（`.env*` 通配、source、环境变量整份打印、凭据目录 deny）、F9（普通授权也查 10 秒下限，补段 4 秒）、F10（Stop hook 补 apps/tools/knowledge/.claude/hooks，失败后无改动不重跑，npm 没跑起来不当测试失败）已做，测试在 `tests/hooks/guard.test.js` 与 `tests/services/film-service.test.js`。F8 的三个审计命令已一并进 ask（是否收费待用户确认，可再放开）。仍拦不全：变量拼出来的命令、写进脚本再跑的付费调用；hook 返回 ask 在 bypass 模式下是否仍弹窗未实测。
+
 ## 后精简：重复、过时补丁、代码里看得到的内容
 
 - 重复最严重：对话里展示生成包的清单写了 7 处；480p 写了 6+ 处；“先调 seedance2-prompt”写了 3 处且都用“必须”；“不停车”在 P10 写了 3 遍；汇报规则、简单复刻路由、先查再问各 3 处。各留一个出处，其余改链接。
