@@ -2,11 +2,12 @@ import { resolve } from 'node:path';
 import { option } from './args.js';
 import { filmBook } from '../services/film-book-service.js';
 import { filmKeyframe, filmKeyframeCheck, filmKeyframePick, filmMosaic } from '../services/film-keyframe-service.js';
-import { filmSwap, filmShotSkip, filmOwnClip, filmBindCheck, filmStart, filmShow, filmAdopt, filmReview, filmBudget, filmAutopilot, filmApprove, filmSubmit, filmReconcile, filmFetch, filmSplice, filmCheck, filmCard, filmClip, filmListen, filmWords, filmVerdict, filmStatus, filmStats, filmAsset, filmShots, filmBg, filmBgUserPass } from '../services/film-service.js';
+import { filmSwap, filmSourceRejected, filmShotSkip, filmOwnClip, filmBindCheck, filmStart, filmShow, filmAdopt, filmReview, filmBudget, filmAutopilot, filmApprove, filmSubmit, filmReconcile, filmFetch, filmSplice, filmCheck, filmCard, filmClip, filmListen, filmWords, filmVerdict, filmStatus, filmStats, filmAsset, filmShots, filmBg, filmBgUserPass } from '../services/film-service.js';
 
 export const FILM_USAGE = `剧情/复刻片的主路径（每一步都自动记账到 <项目>/film/，并更新 项目卡.md 的段落进度）：
   film start     --project <目录> --title <片名> --kind A|B|C|D [--libtv-project <画布UUID>] [--watermark true|false] [--no-asset-gate（只给老项目）] [--no-shot-gate（只给老项目）]
-  film swap      --project <目录> --person yes|no --statement "<用户需求原话>"   A 类必填：换不换人。换人的片绑了彩色视频（原片）、或有镜头没配图，film show / film submit 会拦
+  film swap      --project <目录> --person yes|no --statement "<用户需求原话>"   A 类记下换不换人（换人也照样绑原片）
+  film source-rejected --project <目录> --segment <段> --note "<LibTV 原始报错>"   这段原片过不了审核才不绑原片；复刻没绑原片 film show / film submit 会拦，不绑原片的段每个镜头要配图
   film shot-skip --project <目录> --shot <镜头号> --note "<为什么不需要图>"   某一镜确实不需要画面图
   film own-clip  --project <目录> [--node <v-…，小云雀的包不用写>] --file <本项目成片> --note "<哪一段、做什么用>"   自己生成的片子当参考（例：嘴型）才允许绑进换人片
   film bindcheck --project <目录> --segment <段名> --images <图…> [--videos <视频…>]   不走 LibTV 的包（小云雀）提交前做同样两项检查，只查不提交
@@ -77,6 +78,7 @@ export async function runFilm(args, { libtv } = {}) {
     }
     case 'asset': return filmAsset(root, { node: option(rest, 'node'), role: option(rest, 'role'), file: option(rest, 'file'), built: rest.includes('--built'), note: option(rest, 'note', { required: false }), t: seconds(rest, 't') });
     case 'swap': return filmSwap(root, { person: option(rest, 'person'), statement: option(rest, 'statement') });
+    case 'source-rejected': return filmSourceRejected(root, { segment: option(rest, 'segment'), note: option(rest, 'note') });
     case 'shot-skip': return filmShotSkip(root, { shot: Number(option(rest, 'shot')), note: option(rest, 'note') });
     case 'own-clip': return filmOwnClip(root, { node: option(rest, 'node', { required: false }), file: option(rest, 'file'), note: option(rest, 'note') });
     case 'bindcheck': return filmBindCheck(root, { segment: segment(), images: listAfter(rest, '--images'), videos: listAfter(rest, '--videos') });

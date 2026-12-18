@@ -7,7 +7,7 @@ import { withProjectLock } from '../storage/project-lock.js';
 import { runProcess } from '../adapters/process-runner.js';
 import { preflightLibTvNode } from '../domain/libtv-node-preflight.js';
 import { assetGateFindings, withFindings, ASSET_ROLES } from '../domain/film-asset-gate.js';
-import { boundVideoFindings, shotImageFindings, keyframeTime, meanColor } from '../domain/film-bind-gate.js';
+import { boundVideoFindings, shotImageFindings, keyframeTime, meanColor, isSourceVideo } from '../domain/film-bind-gate.js';
 import {
   FILM_KINDS, SEGMENT_STATUS, assertSegmentKey, nodePackage, packageFingerprint, batchFingerprint, batchCandidates,
   approvalProblem, submitGate, knownTaskIds, taskOutcome, statusTable, reworkProblem, submissionsUsed, autopilotProblem, batchOrderProblem, MIN_GENERATION_SECONDS
@@ -125,7 +125,7 @@ async function readCurrent(root, ledger, seg, libtv, label) {
   if (shotGateOn(ledger)) preflight = withFindings(preflight, await shotGateFindings(root, ledger, seg.key, String(params.prompt ?? '')));
   // Only before a generation: reading a finished task back must not wait on media downloads.
   if (shotGateOn(ledger) && ['show', 'presubmit'].includes(label)) {
-    const videos = ledger.swapPerson !== true ? [] : await Promise.all((params.videoList ?? []).map(async v => ({
+    const videos = await Promise.all((params.videoList ?? []).map(async v => ({
       label: `${v.nodeId ?? '?'} ${v.label ?? ''}`.trim(), ...(manifest.ownClips?.[v.nodeId] ? { own: true } : await colorOf(libtv.videoColor ?? measureVideoColor, v.url))
     })));
     const times = (params.imageList ?? []).map(i => keyframeTime(manifest.assets[i.nodeId]));
@@ -142,13 +142,13 @@ async function colorOf(measure, path) {
   try { return { color: await measure(path) }; } catch (e) { return { color: null, error: String(e.message).slice(0, 120) }; }
 }
 
-/** 换人绑原片、缺镜头图（复盘 2026-12-16）。镜头地图缺失由镜头地图门报，这里不重复。 */
+/** 复刻一律绑原片；没绑原片（原片过不了审核）才逐镜要图（用户 2026-12-18，仅限复刻）。镜头地图缺失由镜头地图门报，这里不重复。 */
 async function bindFindings(root, ledger, key, { videos, times }) {
-  const findings = boundVideoFindings(ledger.swapPerson, videos);
+  const findings = boundVideoFindings(videos, ledger.sourceRejected?.[key] ?? null);
   const window = ledger.shotMap?.windows?.[key];
   if (!window) return findings;
   const { shots } = await readJson(join(root, ledger.shotMap.file));
-  return [...findings, ...shotImageFindings({ swapPerson: ledger.swapPerson, shots, window, times: times.filter(t => t !== null), untimed: times.filter(t => t === null).length, skips: ledger.shotSkips })];
+  return [...findings, ...shotImageFindings({ sourceBound: videos.some(isSourceVideo), shots, window, times: times.filter(t => t !== null), untimed: times.filter(t => t === null).length, skips: ledger.shotSkips })];
 }
 
 /**
@@ -165,7 +165,7 @@ export async function filmBindCheck(root, { segment, images = [], videos = [] },
   for (const f of [...images, ...videos]) if (!existsSync(abs(f))) throw new Error(`file not found: ${f}`);
   const registered = new Map(Object.values(manifest.assets).map(a => [abs(a.file), a]));
   const ownShas = new Set(Object.values(manifest.ownClips ?? {}).map(c => c.sha256));
-  const bound = ledger.swapPerson !== true ? [] : await Promise.all(videos.map(async f => ({ label: f, ...(ownShas.has(await sha256File(abs(f))) ? { own: true } : await colorOf(videoColor, abs(f))) })));
+  const bound = await Promise.all(videos.map(async f => ({ label: f, ...(ownShas.has(await sha256File(abs(f))) ? { own: true } : await colorOf(videoColor, abs(f))) })));
   findings.push(...await bindFindings(root, ledger, key, { videos: bound, times: images.map(f => keyframeTime(registered.get(abs(f)) ?? { file: f })) }));
   const pass = !findings.some(f => f.level === 'BLOCK');
   await log(root, { event: 'bindcheck', segment: key, pass, blocks: findings.filter(f => f.level === 'BLOCK').map(f => f.code) });
@@ -183,7 +183,22 @@ export async function filmSwap(root, { person, statement }) {
     ledger.swapPersonStatement = { statement: statement.trim(), at: now() };
     await save(root, ledger);
     await log(root, { event: 'swap', person, statement: statement.trim() });
-    return { kind: 'film_swap', swapPerson: ledger.swapPerson, next: ledger.swapPerson ? '不绑原片；每个镜头一张图' : 'film shots' };
+    return { kind: 'film_swap', swapPerson: ledger.swapPerson, next: '照样绑原片（换人也绑）；图默认只要首尾帧，快切或原片过不了审核再加' };
+  });
+}
+
+/** 这一段原片过不了审核（LibTV 拒收或生成被拦），只好不绑原片：记下原始报错，提交检查才放行深度视频或关键帧 + 原声。 */
+export async function filmSourceRejected(root, { segment, note }) {
+  const key = assertSegmentKey(segment);
+  if (typeof note !== 'string' || note.trim().length < 6) throw new Error('--note 必填：写 LibTV 在哪一步拒的、原始报错');
+  return withProjectLock(root, async () => {
+    const ledger = await loadLedger(root);
+    if (ledger.filmKind !== 'A') throw new Error('film source-rejected 只用于 A 类复刻');
+    const entry = { note: note.trim(), at: now() };
+    ledger.sourceRejected = { ...(ledger.sourceRejected ?? {}), [key]: entry };
+    await save(root, ledger);
+    await log(root, { event: 'source_rejected', segment: key, ...entry });
+    return { kind: 'film_source_rejected', segment: key, ...entry, next: '不绑原片的段：深度视频或关键帧 + 原声，每个镜头配一张图' };
   });
 }
 

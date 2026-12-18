@@ -1,7 +1,7 @@
 // 用法：node tools/three-swap/xyq.mjs <项目目录> <段> <秒> [--prompt-file <文件>] [--task reference|edit] [--approved "<用户原话>"]
 // --task edit：编辑自己生成的片段（先 film own-clip 登记），默认 reference。
 // 小云雀（Seedance_2.5，参考生成，9:16，480p）提交一段。不带 --approved 只检查、列素材，不花积分。
-// 提交前强制过 film bindcheck（换人绑原片、缺镜头图）；每段只提交一次，xyq/<段>/submit.json 在就拒绝。
+// 提交前强制过 film bindcheck（没绑原片、原片被拒的段缺镜头图）；每段只提交一次，xyq/<段>/submit.json 在就拒绝。
 // 提示词默认 prompts/<段>.src.txt，素材写 @@名@@，名字在 work/nodes.txt（<名> <节点> <文件>）或 work/local-refs.txt（<名> <文件>）。
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
