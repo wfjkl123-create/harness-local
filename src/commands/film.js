@@ -2,11 +2,13 @@ import { resolve } from 'node:path';
 import { option } from './args.js';
 import { filmBook } from '../services/film-book-service.js';
 import { filmKeyframe, filmKeyframeCheck, filmKeyframePick, filmMosaic } from '../services/film-keyframe-service.js';
-import { filmSwap, filmSourceRejected, filmShotSkip, filmOwnClip, filmBindCheck, filmStart, filmShow, filmAdopt, filmReview, filmBudget, filmAutopilot, filmApprove, filmSubmit, filmReconcile, filmFetch, filmSplice, filmCheck, filmCard, filmClip, filmListen, filmWords, filmVerdict, filmStatus, filmStats, filmAsset, filmShots, filmBg, filmBgUserPass } from '../services/film-service.js';
+import { filmSwap, filmSourceRejected, filmDepthRoute, filmExtraSubmit, filmShotSkip, filmOwnClip, filmBindCheck, filmStart, filmShow, filmAdopt, filmReview, filmBudget, filmAutopilot, filmApprove, filmSubmit, filmReconcile, filmFetch, filmSplice, filmCheck, filmCard, filmClip, filmListen, filmWords, filmVerdict, filmStatus, filmStats, filmAsset, filmShots, filmBg, filmBgUserPass } from '../services/film-service.js';
 
 export const FILM_USAGE = `剧情/复刻片的主路径（每一步都自动记账到 <项目>/film/，并更新 项目卡.md 的段落进度）：
   film start     --project <目录> --title <片名> --kind A|B|C|D [--libtv-project <画布UUID>] [--watermark true|false] [--no-asset-gate（只给老项目）] [--no-shot-gate（只给老项目）]
   film swap      --project <目录> --person yes|no --statement "<用户需求原话>"   A 类记下换不换人（换人也照样绑原片）
+  film extra-submit --project <目录> --segments S1,S2 --statement "<用户原话>"   额度用完后用户点名追加，每段 1 次（小云雀）
+  film depth-route --project <目录> --segment <段> --statement "<用户原话>"   用户点名走深度路线时放行不绑原片
   film source-rejected --project <目录> --segment <段> --note "<LibTV 原始报错>"   这段原片过不了审核才不绑原片；复刻没绑原片 film show / film submit 会拦，不绑原片的段每个镜头要配图
   film shot-skip --project <目录> --shot <镜头号> --note "<为什么不需要图>"   某一镜确实不需要画面图
   film own-clip  --project <目录> [--node <v-…，小云雀的包不用写>] --file <本项目成片> --note "<哪一段、做什么用>"   自己生成的片子当参考（例：嘴型）才允许绑进换人片
@@ -20,9 +22,9 @@ export const FILM_USAGE = `剧情/复刻片的主路径（每一步都自动记�
   film show      --project <目录> --segment <段名> [--node <LibTV视频节点>]    读回节点+平台体检，写出完整生成包给用户看
   film adopt     --project <目录> --segment <段名> --node <已生成的节点> --note "<怎么生成的、授权原话>"   把账本外已生成的段记进来
   film review    --project <目录> --segment <段名> --verdict pass|fail --file <审查记录.md> --reviewer "<谁审的>"   每版提示词都要先过对抗式审查
-  film budget    --project <目录> --extra <0-5> [--segments <计划段数>] --statement "<用户原话>"   设一次返修额度：总提交数最多 段数+extra，每段可自动返修 1 次
+  film budget    --project <目录> --extra <次数> [--segments <计划段数>] --statement "<用户原话>"   设一次返修额度：总提交数最多 段数+extra，每段可自动返修 1 次
   film asset     --project <目录> --node <图片节点> --role character|product|scene --file <本地图> [--t <对应原片第几秒；文件名是 K-9.8 这样的不用写>] [--built --note '<怎么构建的 / 复用哪个已构建资产>']   登记绑进视频的图；人物和产品没 --built 时 film show 报 BLOCK（用户 2026-11-26：人物图、产品图一律重新构建，除非用已构建好的图）
-  film autopilot --project <目录> --segments <计划段数> [--extra 2] --statement "<用户把整条交给助手的原话>"   简单复刻全权：开工时授权一次
+  film autopilot --project <目录> --segments <计划段数> [--extra <段数>] --statement "<用户把整条交给助手的原话>"   简单复刻全权：开工时授权一次
   film approve   --project <目录> --segment <段名> --auto [--reason "<返修原因>"]   全权片：审查+体检通过、不短于10秒后自己授权
   film approve   --project <目录> --segment <段名>|all --fingerprint <指纹> --statement "<用户原话>"
   film approve   --project <目录> --segment <段名> --fingerprint <指纹> --rework --reason "<自查哪里不合格>"   额度内的返修
@@ -78,6 +80,8 @@ export async function runFilm(args, { libtv } = {}) {
     }
     case 'asset': return filmAsset(root, { node: option(rest, 'node'), role: option(rest, 'role'), file: option(rest, 'file'), built: rest.includes('--built'), note: option(rest, 'note', { required: false }), t: seconds(rest, 't') });
     case 'swap': return filmSwap(root, { person: option(rest, 'person'), statement: option(rest, 'statement') });
+    case 'extra-submit': return filmExtraSubmit(root, { segments: option(rest, 'segments')?.split(','), statement: option(rest, 'statement') });
+    case 'depth-route': return filmDepthRoute(root, { segment: option(rest, 'segment'), statement: option(rest, 'statement') });
     case 'source-rejected': return filmSourceRejected(root, { segment: option(rest, 'segment'), note: option(rest, 'note') });
     case 'shot-skip': return filmShotSkip(root, { shot: Number(option(rest, 'shot')), note: option(rest, 'note') });
     case 'own-clip': return filmOwnClip(root, { node: option(rest, 'node', { required: false }), file: option(rest, 'file'), note: option(rest, 'note') });
@@ -121,7 +125,7 @@ export async function runFilm(args, { libtv } = {}) {
     }
     case 'autopilot': {
       const extra = option(rest, 'extra', { required: false });
-      return filmAutopilot(root, { segments: Number(option(rest, 'segments')), extra: extra === undefined ? 2 : Number(extra), statement: option(rest, 'statement') });
+      return filmAutopilot(root, { segments: Number(option(rest, 'segments')), extra: extra === undefined ? undefined : Number(extra), statement: option(rest, 'statement') });
     }
     case 'approve': {
       if (rest.includes('--auto')) return filmApprove(root, { segment: segment(), fingerprint: option(rest, 'fingerprint', { required: false }), auto: true, reason: option(rest, 'reason', { required: false }) });

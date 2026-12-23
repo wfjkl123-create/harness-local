@@ -7,10 +7,10 @@ import { withProjectLock } from '../storage/project-lock.js';
 import { runProcess } from '../adapters/process-runner.js';
 import { preflightLibTvNode } from '../domain/libtv-node-preflight.js';
 import { assetGateFindings, withFindings, ASSET_ROLES } from '../domain/film-asset-gate.js';
-import { boundVideoFindings, shotImageFindings, keyframeTime, meanColor, isSourceVideo } from '../domain/film-bind-gate.js';
+import { boundVideoFindings, replicationMethodFindings, shotImageFindings, keyframeTime, meanColor, isSourceVideo } from '../domain/film-bind-gate.js';
 import {
   FILM_KINDS, SEGMENT_STATUS, assertSegmentKey, nodePackage, packageFingerprint, batchFingerprint, batchCandidates,
-  approvalProblem, submitGate, knownTaskIds, taskOutcome, statusTable, reworkProblem, submissionsUsed, autopilotProblem, batchOrderProblem, MIN_GENERATION_SECONDS
+  approvalProblem, submitGate, knownTaskIds, taskOutcome, statusTable, reworkProblem, submissionsUsed, autopilotProblem, batchOrderProblem, segmentTakes, MIN_GENERATION_SECONDS
 } from '../domain/film-ledger.js';
 import { runFilmCompare, writeStrip } from './film-compare-service.js';
 import { audioFindings, audioHints, listenSpans, listenMarkdown } from '../domain/film-listen.js';
@@ -131,7 +131,24 @@ async function readCurrent(root, ledger, seg, libtv, label) {
     const times = (params.imageList ?? []).map(i => keyframeTime(manifest.assets[i.nodeId]));
     preflight = withFindings(preflight, await bindFindings(root, ledger, seg.key, { videos, times }));
   }
+  if (isReplication(ledger) && ['show', 'presubmit'].includes(label)) {
+    preflight = withFindings(preflight, replicationMethodFindings({
+      videos: (params.videoList ?? []).filter(v => !manifest.ownClips?.[v.nodeId]).length,
+      storyboards: (params.imageList ?? []).filter(i => keyframeTime(manifest.assets[i.nodeId]) !== null).length
+    }));
+  }
   return { readback, pkg, fingerprint: packageFingerprint(pkg), preflight, file: rel(root, file) };
+}
+
+/** A/B/C are replications; shotGate:false is the A-kind opt-out for ledgers without source gates. */
+function isReplication(ledger) {
+  return ['A', 'B', 'C'].includes(ledger.filmKind) && ledger.shotGate !== false;
+}
+
+/** A replication may give every segment its one redo (user 2026-12-22 “放宽上限”); originals keep 0–5. */
+function checkExtra(ledger, extra, planned) {
+  const max = ledger.filmKind === 'D' ? 5 : Math.max(5, planned);
+  if (!Number.isInteger(extra) || extra < 0 || extra > max) throw new Error(`--extra must be a whole number from 0 to ${max}`);
 }
 
 async function loadAssets(root) {
@@ -144,7 +161,7 @@ async function colorOf(measure, path) {
 
 /** 复刻一律绑原片；没绑原片（原片过不了审核）才逐镜要图（用户 2026-12-18，仅限复刻）。镜头地图缺失由镜头地图门报，这里不重复。 */
 async function bindFindings(root, ledger, key, { videos, times }) {
-  const findings = boundVideoFindings(videos, ledger.sourceRejected?.[key] ?? null);
+  const findings = boundVideoFindings(videos, ledger.sourceRejected?.[key] ?? ledger.depthRoute?.[key] ?? null);
   const window = ledger.shotMap?.windows?.[key];
   if (!window) return findings;
   const { shots } = await readJson(join(root, ledger.shotMap.file));
@@ -158,7 +175,13 @@ async function bindFindings(root, ledger, key, { videos, times }) {
 export async function filmBindCheck(root, { segment, images = [], videos = [] }, { videoColor = measureVideoColor } = {}) {
   const key = assertSegmentKey(segment);
   const ledger = await loadLedger(root);
-  if (ledger.filmKind !== 'A') return { kind: 'film_bindcheck', segment: key, pass: true, findings: [], note: '只查 A 类原片三换' };
+  if (ledger.filmKind === 'D') return { kind: 'film_bindcheck', segment: key, pass: true, findings: [], note: '只查复刻（A、B、C 类）' };
+  if (ledger.filmKind !== 'A') {
+    const registeredB = new Map(Object.values((await loadAssets(root)).assets).map(a => [resolve(root, a.file), a]));
+    for (const f of [...images, ...videos]) if (!existsSync(resolve(root, f))) throw new Error(`file not found: ${f}`);
+    const findingsB = replicationMethodFindings({ videos: videos.length, storyboards: images.filter(f => keyframeTime(registeredB.get(resolve(root, f)) ?? { file: f }) !== null).length });
+    return { kind: 'film_bindcheck', segment: key, pass: !findingsB.length, findings: findingsB };
+  }
   const findings = ledger.shotMap?.windows?.[key] ? [] : [{ level: 'BLOCK', code: 'shot_window_missing', message: `镜头地图里没有 ${key} 对应原片哪几秒：重跑 film shots，--segments 里加上 ${key}:<起>-<止>` }];
   const manifest = await loadAssets(root);
   const abs = f => resolve(root, f);
@@ -199,6 +222,21 @@ export async function filmSourceRejected(root, { segment, note }) {
     await save(root, ledger);
     await log(root, { event: 'source_rejected', segment: key, ...entry });
     return { kind: 'film_source_rejected', segment: key, ...entry, next: '不绑原片的段：深度视频或关键帧 + 原声，每个镜头配一张图' };
+  });
+}
+
+/** 用户自己点名走深度路线（不是平台拒收）：引用原话，提交检查才放行不绑原片。 */
+export async function filmDepthRoute(root, { segment, statement }) {
+  const key = assertSegmentKey(segment);
+  if (typeof statement !== 'string' || statement.trim().length < 4) throw new Error('--statement 必填：引用用户点名深度路线的原话');
+  return withProjectLock(root, async () => {
+    const ledger = await loadLedger(root);
+    if (ledger.filmKind !== 'A') throw new Error('film depth-route 只用于 A 类复刻');
+    const entry = { userRoute: statement.trim(), at: now() };
+    ledger.depthRoute = { ...(ledger.depthRoute ?? {}), [key]: entry };
+    await save(root, ledger);
+    await log(root, { event: 'depth_route', segment: key, ...entry });
+    return { kind: 'film_depth_route', segment: key, ...entry };
   });
 }
 
@@ -438,7 +476,6 @@ export async function filmReview(root, { segment, verdict, file, reviewer }) {
  */
 export async function filmBudget(root, { extra, statement, segments }) {
   if (typeof statement !== 'string' || !statement.trim()) throw new Error('--statement must quote what the user said');
-  if (!Number.isInteger(extra) || extra < 0 || extra > 5) throw new Error('--extra must be a whole number from 0 to 5');
   if (segments !== undefined && (!Number.isInteger(segments) || segments < 1 || segments > 20)) throw new Error('--segments must be a whole number from 1 to 20');
   return withProjectLock(root, async () => {
     const ledger = await loadLedger(root);
@@ -447,6 +484,7 @@ export async function filmBudget(root, { extra, statement, segments }) {
     const planned = segments ?? ledger.order.length;
     if (!planned) throw new Error('还没有段落：先 film show 第一段，或用 --segments 写明整条片计划几段');
     if (planned < ledger.order.length) throw new Error(`--segments 不能少于账本里已有的 ${ledger.order.length} 段`);
+    checkExtra(ledger, extra, planned);
     ledger.reworkBudget = { segments: planned, extra, maxSubmissions: planned + extra, statement: statement.trim(), at: now() };
     await save(root, ledger);
     await log(root, { event: 'budget', ...ledger.reworkBudget });
@@ -458,12 +496,12 @@ export async function filmBudget(root, { extra, statement, segments }) {
  * Simple replication on full autonomy: the user authorizes the whole film once at intake
  * (route, planned segments, submission cap), quoted.  Set once; cannot be raised later.
  */
-export async function filmAutopilot(root, { segments, extra = 2, statement }) {
+export async function filmAutopilot(root, { segments, extra = segments, statement }) {
   if (typeof statement !== 'string' || !statement.trim()) throw new Error('--statement must quote the user handing this film over');
   if (!Number.isInteger(segments) || segments < 1 || segments > 20) throw new Error('--segments must be the planned segment count, 1 to 20');
-  if (!Number.isInteger(extra) || extra < 0 || extra > 5) throw new Error('--extra must be a whole number from 0 to 5');
   return withProjectLock(root, async () => {
     const ledger = await loadLedger(root);
+    checkExtra(ledger, extra, segments);
     if (['B', 'D'].includes(ledger.filmKind)) throw new Error(`${ledger.filmKind} 类（${FILM_KINDS[ledger.filmKind]}）不算简单复刻，不能开全权：照旧逐节点或整条授权（batch-authorization.md）`);
     if (ledger.autopilot) throw new Error(`这条片已经开了全权（最多 ${ledger.autopilot.maxSubmissions} 次），不能再改`);
     if (segments < ledger.order.length) throw new Error(`--segments 不能少于账本里已有的 ${ledger.order.length} 段`);
@@ -471,7 +509,7 @@ export async function filmAutopilot(root, { segments, extra = 2, statement }) {
     await save(root, ledger);
     await log(root, { event: 'autopilot', ...ledger.autopilot });
     return { kind: 'film_autopilot', ...ledger.autopilot,
-      note: `每段过审查、体检、不短于 ${MIN_GENERATION_SECONDS} 秒后用 film approve --auto 自己授权；每段最多返修 1 次；总数到上限、同段第二次不合格就停下问用户` };
+      note: `每段过审查、体检、不短于 ${MIN_GENERATION_SECONDS} 秒后用 film approve --auto 自己授权；每段最多返修 1 次；总数到上限、同段返修后还错就先空着做下一段，全部做完一起给用户看` };
   });
 }
 
@@ -542,11 +580,59 @@ export async function filmExternalSubmit(root, { tool, segment, statement }) {
     const ledger = await loadLedger(root);
     const cap = ledger.autopilot?.maxSubmissions ?? ledger.reworkBudget?.maxSubmissions;
     const used = submissionsUsed(ledger);
-    if (cap !== undefined && used >= cap) throw new Error(`这条片的提交额度用完（最多 ${cap} 次，已用 ${used} 次，含小云雀）：停下问用户`);
+    // One redo per replication segment, LibTV and 小云雀 takes counted together; only a user-named extra-submit goes past it.
+    if (cap !== undefined && ledger.filmKind !== 'D' && segmentTakes(ledger, key) >= 2 && !(ledger.extraGrants ?? []).some(g => g.segment === key)) {
+      throw new Error(`${key} 已经返修过一次：先空着，接着做下一段，全部做完后一起给用户看`);
+    }
+    if (cap !== undefined && used >= cap) {
+      const grants = (ledger.extraGrants ?? []).filter(g => g.segment === key);
+      const spent = grants.length ? (ledger.externalSubmissions ?? []).filter(x => x.segment === key && !x.voided && x.at >= grants[0].at).length : 0;
+      if (spent >= grants.length) throw new Error(`这条片的提交额度用完（最多 ${cap} 次，已用 ${used} 次，含小云雀）：停下问用户；用户点名追加后用 film extra-submit 记录`);
+    }
     ledger.externalSubmissions = [...(ledger.externalSubmissions ?? []), { tool: tool.trim(), segment: key, statement: statement.trim(), at: now() }];
     await save(root, ledger);
     await log(root, { event: 'external_submit', tool: tool.trim(), segment: key, statement: statement.trim() });
     return { kind: 'film_external_submit', segment: key, used: used + 1, ...(cap !== undefined ? { maxSubmissions: cap } : {}) };
+  });
+}
+
+/** 额度用完后，用户点名给某几段各追加 1 次小云雀提交。原上限不变，必须引用用户原话。 */
+export async function filmExtraSubmit(root, { segments, statement }) {
+  if (typeof statement !== 'string' || !statement.trim()) throw new Error('--statement 必填：引用用户同意追加的原话');
+  const keys = [...new Set((segments ?? []).map(assertSegmentKey))];
+  if (!keys.length) throw new Error('--segments 必填：写明追加哪几段');
+  return withProjectLock(root, async () => {
+    const ledger = await loadLedger(root);
+    const cap = ledger.autopilot?.maxSubmissions ?? ledger.reworkBudget?.maxSubmissions;
+    if (cap === undefined || submissionsUsed(ledger) < cap) throw new Error('额度还没用完，不需要追加');
+    if ((ledger.extraGrants ?? []).some(g => g.statement === statement.trim())) throw new Error('这句原话已经用过，不能重复追加');
+    const at = now();
+    ledger.extraGrants = [...(ledger.extraGrants ?? []), ...keys.map(segment => ({ segment, statement: statement.trim(), at }))];
+    await save(root, ledger);
+    await log(root, { event: 'extra_submit', segments: keys, statement: statement.trim() });
+    return { kind: 'film_extra_submit', segments: keys, each: 1 };
+  });
+}
+
+/**
+ * An external attempt that never became a task (reference upload failed) gives its quota back.
+ * All three must hold: the CLI itself said nothing was submitted, no run id came back, and the
+ * caller checked the credit ledger. The entry stays in the ledger with the evidence.
+ */
+export async function filmExternalVoid(root, { segment, cliOutput, submitRecord, ledgerCheck, at }) {
+  const key = assertSegmentKey(segment);
+  if (!/未提交生成/.test(cliOutput ?? '')) throw new Error('命令行没有明确说“未提交生成”，不能作废');
+  if (/"run_?id"\s*:\s*"[^"]+"/i.test(submitRecord ?? '')) throw new Error('已经拿到任务号，不能作废');
+  if (typeof ledgerCheck !== 'string' || !ledgerCheck.trim()) throw new Error('要写明积分流水核对结果');
+  return withProjectLock(root, async () => {
+    const ledger = await loadLedger(root);
+    const open = (ledger.externalSubmissions ?? []).filter(x => x.segment === key && !x.voided);
+    const entry = at ? open.find(x => x.at === at) : open.at(-1);
+    if (!entry) throw new Error(`${key} 没有可作废的提交记录`);
+    entry.voided = { at: now(), reason: 'not_submitted', ledgerCheck: ledgerCheck.trim(), cliOutput: cliOutput.trim().slice(0, 2000) };
+    await save(root, ledger);
+    await log(root, { event: 'external_void', segment: key, submittedAt: entry.at, ledgerCheck: ledgerCheck.trim() });
+    return { kind: 'film_external_void', segment: key, used: submissionsUsed(ledger) };
   });
 }
 

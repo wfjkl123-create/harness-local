@@ -36,10 +36,20 @@ export function boundVideoFindings(videos, sourceRejected = null) {
   const list = videos ?? [];
   const out = list.filter(v => !v.own && typeof v.color !== 'number').map(v => ({ level: 'BLOCK', code: 'bound_video_unmeasured', message: `这条视频读不出画面，没法确认是原片还是深度视频：重跑一次${v.error ? `（${v.error}）` : ''}`, ref: v.label ?? '' }));
   if (list.some(isSourceVideo) || out.length) return out;
+  if (sourceRejected?.userRoute) return [{ level: 'WARN', code: 'depth_route_by_user', message: `没绑原片，用户指定深度路线：“${sourceRejected.userRoute}”；交包时写明` }];
   if (sourceRejected) return [{ level: 'WARN', code: 'source_rejected', message: `没绑原片，已记原片过不了审核：${sourceRejected.note}；交包时写明` }];
   if (list.some(v => !v.own)) return [{ level: 'BLOCK', code: 'source_replaced_by_depth', message: '复刻要绑原片；只绑了深度视频。原片确实过不了审核，先 film source-rejected --segment <段> --note "<LibTV 原始报错>" 记下来' }];
   if (list.length) return [{ level: 'WARN', code: 'source_only_own_clip', message: '只绑了我们自己生成的片子，没绑原片：补段、改嘴型可以这样，其他情况把原片绑上' }];
   return [{ level: 'BLOCK', code: 'source_not_bound', message: '复刻要绑原片（原片切段，换人也一样）；原片确实过不了审核，先 film source-rejected --segment <段> --note "<LibTV 原始报错>" 记下来' }];
+}
+
+/**
+ * 复刻只许原片、深度视频、分镜图或其组合（用户 2026-12-22：“不允许纯文字”）。
+ * videos: bound videos that are not our own clips; storyboards: images registered to a source second.
+ */
+export function replicationMethodFindings({ videos = 0, storyboards = 0 }) {
+  if (videos || storyboards) return [];
+  return [{ level: 'BLOCK', code: 'replication_method_missing', message: '复刻只许原片上传、深度视频、分镜法：这个包一样都没绑（只有文字或产品卡、人物卡不算）。绑原片或深度视频，或绑分镜图并用 film asset --t 登记对应原片第几秒' }];
 }
 
 /** Source second of a keyframe: registered --t first, else the file name K-9.8.png / K-13.0d.png.  K4.png is a running number, not a second. */

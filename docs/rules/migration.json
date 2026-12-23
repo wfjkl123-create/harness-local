@@ -138,10 +138,10 @@
       "sha256": "9157ca91c459d52803bae5f3eed60b29a75583b4d0586a64e1c1074120448151"
     },
     "docs/rules/production/P12.md": {
-      "date": "2026-11-04",
-      "authorization": "用户授权解决创作误拦、重复确认和流程死锁；实质放宽历史泛化限制，保留来源、费用和精确节点授权",
+      "date": "2026-12-22",
+      "authorization": "用户授权解决创作误拦、重复确认和流程死锁；实质放宽历史泛化限制，保留来源、费用和精确节点授权；用户 2026-12-22“以后做复刻视频，禁止一条条做，全都给我并行去做”：复刻片不提供串行选项",
       "previousPath": "docs/rules/archive/2026-11-04-rule-deadlock-repair/docs/rules/production/P12.md",
-      "sha256": "7dfae8bbca8da0fe73b4e15c36849510973dfb13ef9981d2d4c92ff823a3bc28"
+      "sha256": "d4716fba8dbfa11f1e04bbd02b637214395ce6ff34e99a1de669291b0af9474d"
     },
     "docs/rules/production/P03.md": {
       "date": "2026-11-17",

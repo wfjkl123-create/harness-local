@@ -1,3 +1,4 @@
+import { autopilotProblem } from '../../src/domain/film-ledger.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -6,7 +7,7 @@ import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { ffmpegAvailable } from '../../src/adapters/ffmpeg-media.js';
-import { filmExternalSubmit, filmSwap, filmSourceRejected, filmShotSkip, filmOwnClip, filmBindCheck, filmStart, filmShow, filmAdopt, filmReview, filmBudget, filmAutopilot, filmApprove, filmSubmit, filmReconcile, filmFetch, filmSplice, filmCheck, filmCard, filmClip, filmListen, filmWords, filmShots, parseManualCuts, dropFalseCuts, mergeCuts, filmVerdict, filmStatus, filmStats, filmAsset, filmBgUserPass, keyframeGateFinding, libtvCli } from '../../src/services/film-service.js';
+import { filmExternalSubmit, filmExternalVoid, filmDepthRoute, filmExtraSubmit, filmSwap, filmSourceRejected, filmShotSkip, filmOwnClip, filmBindCheck, filmStart, filmShow, filmAdopt, filmReview, filmBudget, filmAutopilot, filmApprove, filmSubmit, filmReconcile, filmFetch, filmSplice, filmCheck, filmCard, filmClip, filmListen, filmWords, filmShots, parseManualCuts, dropFalseCuts, mergeCuts, filmVerdict, filmStatus, filmStats, filmAsset, filmBgUserPass, keyframeGateFinding, libtvCli } from '../../src/services/film-service.js';
 import { cardTemplate } from '../../src/domain/film-card.js';
 import { runFilm } from '../../src/commands/film.js';
 
@@ -20,7 +21,7 @@ function readback(node, { prompt = '她推门进来。', taskInfo = null, url = 
       params: {
         prompt, model: 'Wan 3.0 Prime', modeType: 'mixed2video', count: 1,
         imageList: [{ nodeId: 'i-1', label: '人物板', url: 'https://x/1.png', width: 1536, height: 2048 }],
-        videoList: [], audioList: [{ nodeId: 'a-1', label: '原声', url: audioUrl, durationSec: 8 }],
+        videoList: [{ nodeId: 'v-src', label: '原片', url: 'https://x/src.mp4' }], audioList: [{ nodeId: 'a-1', label: '原声', url: audioUrl, durationSec: 8 }],
         settings: { ratio: '9:16', resolution: '480p', duration: 12, enableSound: 'on', extendPrompt: false }
       },
       ...(taskInfo ? { taskInfo } : {})
@@ -485,12 +486,29 @@ test('a node that already carries an unknown task is only followed, not resubmit
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
 
-test('whole-film approval binds every shown segment; a redo on the same node is allowed after rejection', async () => {
+test('a replication submits its whole-film approval in parallel, without waiting for earlier segments', async () => {
   const { dir, root } = await project();
   try {
     const libtv = fakeLibtv();
     libtv.nodes.set('v-1', readback('v-1')); libtv.nodes.set('v-2', readback('v-2', { prompt: '第二段' }));
     await filmStart(root, { title: 't', kind: 'B' });
+    await filmShow(root, { segment: 'S1', node: 'v-1' }, libtv);
+    await filmShow(root, { segment: 'S2', node: 'v-2' }, libtv);
+    await pass(root, 'S1'); await pass(root, 'S2');
+    const { batch } = await filmStatus(root);
+    await filmApprove(root, { segment: 'all', fingerprint: batch.fingerprint, statement: '整条都提交' });
+    await filmSubmit(root, { segment: 'S2' }, libtv);
+    await filmSubmit(root, { segment: 'S1' }, libtv);
+    assert.deepEqual(libtv.calls.run, ['v-2', 'v-1']);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('whole-film approval binds every shown segment; a redo on the same node is allowed after rejection', async () => {
+  const { dir, root } = await project();
+  try {
+    const libtv = fakeLibtv();
+    libtv.nodes.set('v-1', readback('v-1')); libtv.nodes.set('v-2', readback('v-2', { prompt: '第二段' }));
+    await filmStart(root, { title: 't', kind: 'D' });
     await filmShow(root, { segment: 'S1', node: 'v-1' }, libtv);
     await filmShow(root, { segment: 'S2', node: 'v-2' }, libtv);
     await pass(root, 'S1'); await pass(root, 'S2');
@@ -906,6 +924,7 @@ test('镜头地图门: A-kind show blocks without a shot map, then checks cuts, 
   try {
     const libtv = fakeLibtv();
     libtv.nodes.set('v-1', readback('v-1', { prompt: '她站在客厅里讲解。6 秒硬切到背面。镜头缓慢推近。' }));
+    libtv.nodes.get('v-1').data.params.videoList = [];
     await filmStart(root, { title: 't', kind: 'A' });
     const bare = await filmShow(root, { segment: 'S1', node: 'v-1' }, libtv);
     assert.ok(bare.preflight.findings.some(f => f.code === 'shot_map_missing'));
@@ -928,7 +947,7 @@ test('镜头地图门: A-kind show blocks without a shot map, then checks cuts, 
       '- 4–8 秒：她想安慰观众，回头看镜头，笑着挑眉，语速加快、声音上扬，手指拉起肩带。'
     ].join('\n');
     const unbound = await filmShow(root, { segment: 'S1' }, libtv);
-    assert.deepEqual([...new Set(unbound.preflight.findings.filter(f => f.level === 'BLOCK').map(f => f.code))], ['source_not_bound', 'shot_image_missing']);
+    assert.deepEqual([...new Set(unbound.preflight.findings.filter(f => f.level === 'BLOCK').map(f => f.code))], ['source_not_bound', 'shot_image_missing', 'replication_method_missing']);
     libtv.nodes.get('v-1').data.params.videoList = [{ nodeId: 'v-9', label: '原片', url: 'https://x/ref.mp4', durationSec: 12 }];
     libtv.videoColor = async () => 42;
     const good = await filmShow(root, { segment: 'S1' }, libtv);
@@ -1128,12 +1147,12 @@ test('film fetch never records another canvas’s clip: the node task must be th
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
 
-test('whole-film approval stops at a failed or rejected segment; the rest wait for the user (batch-authorization 退回条件)', async () => {
+test('an original story still stops a whole-film approval at a failed or rejected segment (batch-authorization 退回条件)', async () => {
   const { dir, root } = await project();
   try {
     const libtv = fakeLibtv();
     libtv.nodes.set('v-1', readback('v-1')); libtv.nodes.set('v-2', readback('v-2', { prompt: '第二段' }));
-    await filmStart(root, { title: 't', kind: 'B' });
+    await filmStart(root, { title: 't', kind: 'D' });
     await filmShow(root, { segment: 'S1', node: 'v-1' }, libtv); await filmShow(root, { segment: 'S2', node: 'v-2' }, libtv);
     await pass(root, 'S1'); await pass(root, 'S2');
     const { batch } = await filmStatus(root);
@@ -1185,5 +1204,62 @@ test('小云雀 takes are recorded in the ledger and count against the autopilot
     assert.equal(first.used, 1);
     await assert.rejects(filmExternalSubmit(root, { tool: 'xyq', segment: 'S1', statement: '再来一次' }), /额度用完/);
     assert.equal((await filmStatus(root)).autopilot.used, 1);
+    const said = '参考素材上传失败，未提交生成：';
+    await assert.rejects(filmExternalVoid(root, { segment: 'S1', cliOutput: '超时', ledgerCheck: '无新任务' }), /未提交生成/);
+    await assert.rejects(filmExternalVoid(root, { segment: 'S1', cliOutput: said, submitRecord: '{"run_id":"skill_x"}', ledgerCheck: '无新任务' }), /任务号/);
+    await assert.rejects(filmExternalVoid(root, { segment: 'S1', cliOutput: said, submitRecord: '{}', ledgerCheck: ' ' }), /流水/);
+    assert.equal((await filmExternalVoid(root, { segment: 'S1', cliOutput: said, submitRecord: '{"status":"UNKNOWN"}', ledgerCheck: '无新任务' })).used, 0);
+    assert.equal((await filmExternalSubmit(root, { tool: 'xyq', segment: 'S1', statement: '重提' })).used, 1);
   } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('film depth-route: the user choosing depth lifts the source-binding block', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'film-depth-'));
+  const root = join(dir, 'p');
+  try {
+    await filmStart(root, { title: 't', kind: 'A', shotGate: false, assetGate: false });
+    await assert.rejects(filmDepthRoute(root, { segment: 'S1', statement: ' ' }), /原话/);
+    assert.equal((await filmDepthRoute(root, { segment: 'S1', statement: '深度视频可以走本地' })).userRoute, '深度视频可以走本地');
+    const { boundVideoFindings } = await import('../../src/domain/film-bind-gate.js');
+    assert.equal(boundVideoFindings([], { userRoute: '走深度' })[0].code, 'depth_route_by_user');
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('film extra-submit: a named user grant allows one more take per segment, no more', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'film-extra-'));
+  const root = join(dir, 'p');
+  try {
+    await filmStart(root, { title: 't', kind: 'A', shotGate: false, assetGate: false });
+    await filmAutopilot(root, { segments: 1, extra: 0, statement: '全权' });
+    const go = segment => filmExternalSubmit(root, { tool: 'xyq', segment, statement: 'ok' });
+    await assert.rejects(filmExtraSubmit(root, { segments: ['S1'], statement: '加一次' }), /还没用完/);
+    await go('S1');
+    await assert.rejects(go('S1'), /额度用完/);
+    await filmExtraSubmit(root, { segments: ['S1'], statement: '加一次' });
+    await assert.rejects(go('S2'), /额度用完/);
+    await go('S1');
+    await assert.rejects(go('S1'), /额度用完/);
+    await assert.rejects(filmExtraSubmit(root, { segments: ['S1'], statement: '加一次' }), /已经用过/);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('复刻不许纯文字：B 类没绑原片、深度视频或分镜图就拦 (用户 2026-12-22)', async () => {
+  const { dir, root } = await project();
+  try {
+    const libtv = fakeLibtv();
+    const bare = readback('v-1'); bare.data.params.videoList = [];
+    libtv.nodes.set('v-1', bare);
+    await filmStart(root, { title: 't', kind: 'B' });
+    const shown = await filmShow(root, { segment: 'S1', node: 'v-1' }, libtv);
+    assert.equal(shown.preflight.pass, false);
+    assert.match(JSON.stringify(shown.preflight.findings), /replication_method_missing/);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('a failed generation may use the one automatic redo; a second failure leaves the segment blank (用户 2026-12-22)', () => {
+  const failed = { taskId: 't1', status: 'generation_failed' };
+  const seg = history => ({ key: 'S1', status: 'shown', fingerprint: 'f', duration: 10, preflight: { pass: true }, review: { fingerprint: 'f', verdict: 'pass' }, history });
+  const ledger = { order: [], segments: {}, autopilot: { maxSubmissions: 5 } };
+  assert.equal(autopilotProblem(ledger, seg([failed]), '生成失败'), null);
+  assert.match(autopilotProblem(ledger, seg([failed, { ...failed, taskId: 't2' }]), '又失败'), /先空着/);
 });

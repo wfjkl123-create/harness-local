@@ -135,9 +135,11 @@ const IN_FLIGHT = new Set(['submitting', 'submit_unknown', 'submitted', 'ready_t
  * Whole-film approval submits in story order, one result checked before the next is sent
  * (docs/rules/batch-authorization.md “每出一段先检查，再提交下一段”).  A failed or rejected earlier
  * segment stops the rest until the user decides.  Returns null when this segment may go.
+ * Replications (A/B/C) are exempt: the user ordered them submitted in parallel (2026-12-22,
+ * docs/rules/working-preferences.md), so only original stories (D) queue.
  */
 export function batchOrderProblem(ledger, seg) {
-  if (seg?.approval?.scope !== 'batch') return null;
+  if (seg?.approval?.scope !== 'batch' || ['A', 'B', 'C'].includes(ledger.filmKind)) return null;
   for (const key of ledger.order) {
     if (key === seg.key) return null;
     const prev = ledger.segments[key];
@@ -160,8 +162,18 @@ export function submissionsUsed(ledger) {
     if (seg.taskId || ['approved', 'submitting', 'submit_unknown'].includes(seg.status)) used += 1;
   }
   // Submissions made outside LibTV (小云雀) for this film count against the same cap.
-  return used + (ledger.externalSubmissions?.length ?? 0);
+  return used + (ledger.externalSubmissions ?? []).filter(x => !x.voided).length; // voided = confirmed never submitted
 }
+
+/** Paid takes one segment has had, on LibTV and outside it. */
+export function segmentTakes(ledger, key) {
+  const seg = ledger.segments?.[key];
+  const libtv = (seg?.history ?? []).filter(h => h.taskId).length + (seg?.taskId ? 1 : 0);
+  return libtv + (ledger.externalSubmissions ?? []).filter(x => x.segment === key && !x.voided).length;
+}
+
+/** A run the one automatic redo may answer: judged unacceptable, or the platform failed or blocked it (user 2026-12-22). */
+const needsRedo = run => run.verdict?.accepted === false || run.status === 'generation_failed';
 
 /**
  * A redo the assistant may approve on its own, inside the budget the user set
@@ -174,8 +186,8 @@ export function reworkProblem(ledger, seg, reason) {
   if (typeof reason !== 'string' || !reason.trim()) return '--reason 要写清这一段自查哪里不合格';
   const runs = (seg?.history ?? []).filter(h => h.taskId);
   if (!runs.length) return '这一段还没生成过，不是返修：用正常授权';
-  if (runs.at(-1).verdict?.accepted !== false) return '上一版还没判为不合格（film verdict --reject），不能返修';
-  if (runs.length > 1) return '这一段已经返修过一次：再改要用户单独授权';
+  if (!needsRedo(runs.at(-1))) return '上一版还没判为不合格（film verdict --reject），也不是生成失败，不能返修';
+  if (runs.length > 1) return '这一段已经返修过一次：先空着，接着做下一段，全部做完后一起给用户看';
   const used = submissionsUsed(ledger);
   if (used >= budget.maxSubmissions) return `返修额度用完：这条片最多提交 ${budget.maxSubmissions} 次，已用 ${used} 次`;
   return null;
@@ -206,12 +218,13 @@ export function autopilotProblem(ledger, seg, reason) {
   if (shown) return shown;
   if (seg.duration === undefined || seg.duration === null) return '这一段的时长读不出来：全权模式要确认不短于 10 秒';
   const used = submissionsUsed(ledger);
-  if (used >= auto.maxSubmissions) return `全权额度用完：这条片最多提交 ${auto.maxSubmissions} 次，已用 ${used} 次，停下问用户`;
+  if (used >= auto.maxSubmissions) return `全权额度用完：这条片最多提交 ${auto.maxSubmissions} 次，已用 ${used} 次，这一段先空着，全部做完后一起给用户看`;
   const runs = (seg.history ?? []).filter(h => h.taskId);
+  if (segmentTakes(ledger, seg.key) >= 2) return '这一段已经返修过一次：先空着，接着做下一段，全部做完后一起给用户看';
   if (!runs.length) return null;
   if (typeof reason !== 'string' || !reason.trim()) return '返修要用 --reason 写清自查哪里不合格';
-  if (runs.at(-1).verdict?.accepted !== false) return '上一版还没判为不合格（film verdict --reject --self-check），不能返修';
-  if (runs.length > 1) return '这一段已经返修过一次：再不合格停下问用户';
+  if (!needsRedo(runs.at(-1))) return '上一版还没判为不合格（film verdict --reject --self-check），也不是生成失败，不能返修';
+  if (runs.length > 1) return '这一段已经返修过一次：先空着，接着做下一段，全部做完后一起给用户看';
   return null;
 }
 
