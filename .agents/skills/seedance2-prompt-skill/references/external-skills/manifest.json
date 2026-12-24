@@ -22,7 +22,8 @@
     "story-bible-builder": "story-bible-builder.zip",
     "ecommerce-detail-30page-case": "V3-30页详情提示词_文案_润微研究_参考图_技能.zip（仅文本）",
     "happywan-pe": "官方 https://www.happywan.cn/ 经 npx skills@latest add --skill happywan-pe（2026-12-07 取得，lock 见同目录 skills-lock.json）；Higgsfield-21例拆解.md 为第三方博客 https://higgsfield.ai/@adilinthewildtempo/blogs/happywan-prompts 的结构拆解（2026-12-07，非官方）",
-    "happywan-clay-render": "官方 https://www.happywan.cn/ 经 npx skills@latest add --skill happywan-clay-render（2026-12-07 取得，lock 见同目录 skills-lock.json）"
+    "happywan-clay-render": "官方 https://www.happywan.cn/ 经 npx skills@latest add --skill happywan-clay-render（2026-12-07 取得，lock 见同目录 skills-lock.json）",
+    "sd25-pe": "官方火山方舟 https://arkdocs.tos-cn-beijing.volces.com/skills/ 经 npx skills@latest add --skill sd25-pe（0.1.1，2026-12-16 取得，lock 见同目录 skills-lock.json）"
   },
   "files": [
     {
@@ -634,6 +635,11 @@
       "path": "scenecraft-v1/SOURCE.md",
       "sha256": "78b43c660883a80d07c77f921049e15312cd53fd9b1e901bee7aa0316e8ef57b",
       "bytes": 30918
+    },
+    {
+      "path": "sd25-pe/SOURCE.md",
+      "sha256": "ee04557ba9a1c9f5517b574e24fc73d0022b22254373074db4c11f3d0635ea57",
+      "bytes": 69727
     },
     {
       "path": "seedance-2-5-prompt-writer/SOURCE.md",

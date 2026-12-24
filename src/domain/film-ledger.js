@@ -111,7 +111,7 @@ export function batchCandidates(ledger) {
   return ledger.order.map(key => ledger.segments[key]).filter(seg => seg.status === 'shown');
 }
 
-export function approvalProblem(seg, fingerprint) {
+export function approvalProblem(seg, fingerprint, kind) {
   if (!seg) return '没有这一段';
   if (seg.status === 'submit_unknown') return '上一次提交结果不明，先 reconcile，不能新授权';
   if (seg.status !== 'shown') return `这一段现在是「${SEGMENT_STATUS[seg.status] ?? seg.status}」，要先 film show 展示当前生成包`;
@@ -119,6 +119,37 @@ export function approvalProblem(seg, fingerprint) {
   if (fingerprint !== seg.fingerprint) return `指纹不是刚展示的那一版（当前 ${seg.fingerprint.slice(0, 12)}）`;
   if (seg.review?.fingerprint !== seg.fingerprint) return '这一版提示词还没做对抗式审查（P15 第四节第 1 条）：先 film review 记下审查结论';
   if (seg.review.verdict !== 'pass') return '对抗式审查没通过：改提示词后重新 film show、film review';
+  return durationProblem(seg, kind);
+}
+
+/** Every paid take is at least 10 s; patch takes (S1fix) and 原片三换 segments (1–3 shots each) at least 4 s (quick-intake 默认设置“长度”). Unknown durations are left to the preflight. */
+export function durationProblem(seg, kind) {
+  if (seg?.duration === undefined || seg?.duration === null) return null;
+  const min = minSecondsFor(seg.key, kind);
+  if (Number(seg.duration) >= min) return null;
+  return `这一段只有 ${seg.duration} 秒：${isPatchSegment(seg.key) ? '补段' : '每次生成'}不短于 ${min} 秒${min === MIN_PATCH_SECONDS ? '' : '（只修几秒的补段请把段名写成 S1fix 这样，可以短到 4 秒）'}`;
+}
+
+const IN_FLIGHT = new Set(['submitting', 'submit_unknown', 'submitted', 'ready_to_fetch']);
+/**
+ * Whole-film approval submits in story order, one result checked before the next is sent
+ * (docs/rules/batch-authorization.md “每出一段先检查，再提交下一段”).  A failed or rejected earlier
+ * segment stops the rest until the user decides.  Returns null when this segment may go.
+ * Replications (A/B/C) are exempt: the user ordered them submitted in parallel (2026-12-22,
+ * docs/rules/working-preferences.md), so only original stories (D) queue.
+ */
+export function batchOrderProblem(ledger, seg) {
+  if (seg?.approval?.scope !== 'batch' || ['A', 'B', 'C'].includes(ledger.filmKind)) return null;
+  for (const key of ledger.order) {
+    if (key === seg.key) return null;
+    const prev = ledger.segments[key];
+    if (prev?.approval?.scope !== 'batch') continue;
+    if (prev.status === 'approved') return `整条授权按故事顺序提交：先提交 ${key}`;
+    if (IN_FLIGHT.has(prev.status)) return `${key} 还没出片：等它出片并检查过，再提交下一段`;
+    if (prev.status === 'generation_failed') return `${key} 生成失败：整条授权停在这里，剩下的段等用户决定`;
+    if (prev.status === 'rejected') return `${key} 不合格：整条授权停在这里，剩下的段等用户决定`;
+    if (prev.status === 'generated' && !(ledger.checks ?? []).some(c => c.outputs?.[key] === prev.output)) return `${key} 出片后还没检查：先 film check 对照原片和验收卡，再提交下一段`;
+  }
   return null;
 }
 
@@ -130,8 +161,35 @@ export function submissionsUsed(ledger) {
     used += (seg.history ?? []).filter(h => h.taskId).length;
     if (seg.taskId || ['approved', 'submitting', 'submit_unknown'].includes(seg.status)) used += 1;
   }
-  return used;
+  // Submissions made outside LibTV (小云雀) for this film count against the same cap.
+  return used + (ledger.externalSubmissions ?? []).filter(x => !x.voided).length; // voided = confirmed never submitted
 }
+
+/** Paid takes one segment has had, on LibTV and outside it. */
+export function segmentTakes(ledger, key) {
+  const seg = ledger.segments?.[key];
+  const libtv = (seg?.history ?? []).filter(h => h.taskId).length + (seg?.taskId ? 1 : 0);
+  return libtv + (ledger.externalSubmissions ?? []).filter(x => x.segment === key && !x.voided).length;
+}
+
+/**
+ * One approval for the whole film on 小云雀 (user 2026-12-24 “一条片批准一次”; docs/rules/batch-authorization.md):
+ * either the autopilot opened after that date, or an approval given after every package was shown.
+ * Each segment gets its shown package once, plus one redo with a stated reason.  Null when allowed.
+ */
+export function filmWideProblem(ledger, key, { fingerprint, reason } = {}) {
+  const wide = ledger.autopilot?.coversXyq ? null : ledger.externalApproval;
+  if (!ledger.autopilot?.coversXyq && !wide) return '这条片还没有整条授权：把每一段的提交包都给用户看过，再用 --approve-film "<用户原话>" 记一次';
+  if (wide && !wide.items[key]) return `整条授权里没有 ${key}：这一段要单独给用户看`;
+  const takes = segmentTakes(ledger, key);
+  if (takes >= 2) return `${key} 已经返修过一次：先空着，接着做下一段，全部做完后一起给用户看`;
+  if (takes === 1) return typeof reason === 'string' && reason.trim() ? null : `${key} 已经提交过一次：返修要用 --rework "<哪里不合格>" 写清原因`;
+  if (wide && wide.items[key] !== fingerprint) return `${key} 的提交包和用户看过的不一样（提示词、素材或时长变了）：重新给用户看`;
+  return null;
+}
+
+/** A run the one automatic redo may answer: judged unacceptable, or the platform failed or blocked it (user 2026-12-22). */
+const needsRedo = run => run.verdict?.accepted === false || run.status === 'generation_failed';
 
 /**
  * A redo the assistant may approve on its own, inside the budget the user set
@@ -144,8 +202,8 @@ export function reworkProblem(ledger, seg, reason) {
   if (typeof reason !== 'string' || !reason.trim()) return '--reason 要写清这一段自查哪里不合格';
   const runs = (seg?.history ?? []).filter(h => h.taskId);
   if (!runs.length) return '这一段还没生成过，不是返修：用正常授权';
-  if (runs.at(-1).verdict?.accepted !== false) return '上一版还没判为不合格（film verdict --reject），不能返修';
-  if (runs.length > 1) return '这一段已经返修过一次：再改要用户单独授权';
+  if (!needsRedo(runs.at(-1))) return '上一版还没判为不合格（film verdict --reject），也不是生成失败，不能返修';
+  if (runs.length > 1) return '这一段已经返修过一次：先空着，接着做下一段，全部做完后一起给用户看';
   const used = submissionsUsed(ledger);
   if (used >= budget.maxSubmissions) return `返修额度用完：这条片最多提交 ${budget.maxSubmissions} 次，已用 ${used} 次`;
   return null;
@@ -160,7 +218,8 @@ export const MIN_GENERATION_SECONDS = 10;
  */
 export const MIN_PATCH_SECONDS = 4;
 export const isPatchSegment = key => /fix|patch|补/i.test(String(key ?? ''));
-export const minSecondsFor = key => (isPatchSegment(key) ? MIN_PATCH_SECONDS : MIN_GENERATION_SECONDS);
+/** A 类原片三换一段只放 1–3 个镜头，段长跟镜头走，只守 4 秒下限（用户 2026-12-24 点头“默认用原片糊脸加短段”）。 */
+export const minSecondsFor = (key, kind) => (kind === 'A' || isPatchSegment(key) ? MIN_PATCH_SECONDS : MIN_GENERATION_SECONDS);
 
 /**
  * Simple replication on full autonomy (docs/rules/batch-authorization.md, 简单复刻全权): the user
@@ -172,17 +231,17 @@ export const minSecondsFor = key => (isPatchSegment(key) ? MIN_PATCH_SECONDS : M
 export function autopilotProblem(ledger, seg, reason) {
   const auto = ledger.autopilot;
   if (!auto) return '这条片没有开简单复刻全权（film autopilot）：要用户授权';
-  const shown = approvalProblem(seg, seg?.fingerprint);
+  const shown = approvalProblem(seg, seg?.fingerprint, ledger.filmKind);
   if (shown) return shown;
-  const min = minSecondsFor(seg.key);
-  if (!(Number(seg.duration) >= min)) return `这一段只有 ${seg.duration ?? '?'} 秒：${isPatchSegment(seg.key) ? '补段' : '每次生成'}不短于 ${min} 秒${isPatchSegment(seg.key) ? '' : '（只修几秒的补段请把段名写成 S1fix 这样，可以短到 4 秒）'}`;
+  if (seg.duration === undefined || seg.duration === null) return `这一段的时长读不出来：全权模式要确认不短于 ${minSecondsFor(seg.key, ledger.filmKind)} 秒`;
   const used = submissionsUsed(ledger);
-  if (used >= auto.maxSubmissions) return `全权额度用完：这条片最多提交 ${auto.maxSubmissions} 次，已用 ${used} 次，停下问用户`;
+  if (used >= auto.maxSubmissions) return `全权额度用完：这条片最多提交 ${auto.maxSubmissions} 次，已用 ${used} 次，这一段先空着，全部做完后一起给用户看`;
   const runs = (seg.history ?? []).filter(h => h.taskId);
+  if (segmentTakes(ledger, seg.key) >= 2) return '这一段已经返修过一次：先空着，接着做下一段，全部做完后一起给用户看';
   if (!runs.length) return null;
   if (typeof reason !== 'string' || !reason.trim()) return '返修要用 --reason 写清自查哪里不合格';
-  if (runs.at(-1).verdict?.accepted !== false) return '上一版还没判为不合格（film verdict --reject --self-check），不能返修';
-  if (runs.length > 1) return '这一段已经返修过一次：再不合格停下问用户';
+  if (!needsRedo(runs.at(-1))) return '上一版还没判为不合格（film verdict --reject --self-check），也不是生成失败，不能返修';
+  if (runs.length > 1) return '这一段已经返修过一次：先空着，接着做下一段，全部做完后一起给用户看';
   return null;
 }
 

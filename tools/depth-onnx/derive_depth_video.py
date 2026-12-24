@@ -13,14 +13,7 @@ Usage:
       --output OUT.mp4 --metadata OUT.json
 """
 from __future__ import annotations
-# BLOCKED-LOCAL-VIDEO-MODEL（2026-11-26 用户明令）：禁止在本地生成深度视频。
-# 深度视频一律在 LibTV 画布点“深度动作捕捉”生成，见 docs/rules/production-lessons.md 第 3 条。
-# 2026-12-11 用户单次放行：“在本地做深度视频把，但是不要吃满我的cpu和内存”。只有设了 DEPTH_LOCAL_USER_OK 才放行。
-import os as _blocked_os, sys as _blocked_sys
-if not _blocked_os.environ.get("DEPTH_LOCAL_USER_OK"):
-    _blocked_sys.exit("已禁用：禁止本地生成深度视频，改用 LibTV。见 docs/rules/production-lessons.md 第 3 条。")
-
-
+# 2026-12-22 用户放开本地深度：“深度视频可以走本地，但是不要把我的cpu吃满”。限 3 线程、最低优先级，一次跑一段。
 import argparse
 import hashlib
 import json
@@ -92,6 +85,15 @@ def main() -> int:
     ap.add_argument('--high', type=float, default=99.0)
     ap.add_argument('--threads', type=int, default=0, help='CPU threads for inference (0 = onnxruntime default)')
     a = ap.parse_args()
+    a.threads = min(a.threads or 3, 3)
+    if sys.platform == 'win32':  # 最低优先级并限 3 个核，ffmpeg 子进程继承
+        import ctypes
+        k = ctypes.windll.kernel32
+        k.GetCurrentProcess.restype = ctypes.c_void_p
+        k.SetPriorityClass.argtypes = [ctypes.c_void_p, ctypes.c_uint32]
+        k.SetProcessAffinityMask.argtypes = [ctypes.c_void_p, ctypes.c_size_t]
+        k.SetPriorityClass(k.GetCurrentProcess(), 0x40)
+        k.SetProcessAffinityMask(k.GetCurrentProcess(), 0b111)
     src, model, out, meta = Path(a.input), Path(a.model), Path(a.output), Path(a.metadata)
     for p in (out, meta):
         if p.exists():

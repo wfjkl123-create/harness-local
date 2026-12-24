@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "生成包查看页",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["D:/harness-projects-live/projects/_共享资产-1129批/pkg-server.mjs", "4700"],
+      "port": 4700
+    }
+  ]
+}

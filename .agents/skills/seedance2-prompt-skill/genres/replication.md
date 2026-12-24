@@ -10,7 +10,7 @@
 
 - 流程与模板：Harness `docs/rules/recipe-a-keyframe-swap.md`、`templates/recipe-a/video-prompt.txt`；当前流水线见 `docs/rules/production-lessons.md` 第 36 条。
 - `film shots` 出原片镜头地图，`film show` 会拦切镜、机位和逐句表演缺项，`film bg` 量背景缩放和位移。
-- 路由开工就定：只换产品或背景 → 绑原片；要换人 → 深度视频 + 关键帧（不绑原片视频，否则脸会长回原博主）。
+- 路由开工就定（用户 2026-12-24，仅限复刻，见仓库 docs/rules/lessons/replication.md 第 2 节）：默认绑糊脸原片，换人也绑，一段 1–3 个镜头，图片默认只用首尾帧；人或房间照抄原片、或过不了审核，换深度视频 + 每个镜头一张图。提交前跑 `film residue` 查残留和共用坑表。
 
 ## 节奏默认
 

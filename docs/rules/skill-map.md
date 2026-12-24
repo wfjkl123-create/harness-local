@@ -33,6 +33,7 @@
 | `tvc-director` | 并入 `seedance-tvc-director`（2026-11-17 早些时候） | 同题 |
 | `happywan-pe`（HappyWan 官方，2026-12-07 接入） | 原文存 `seedance2-prompt/references/external-skills/happywan-pe/SOURCE.md`，由 `models/happywan.md`（原 ref 54）路由；模型是 HappyWan 时自动读，不用输入 `/happywan-pe` | 单独安装会成为第二个提示词入口；官方写法覆盖我们的通用格式，Harness 底线和提交包不变；更新方法见 ref 54 §6；官方《模型使用指南》精读存同目录 `官方使用指南精读.md` |
 | `happywan-clay-render`（HappyWan 官方白模预演，2026-12-07 接入） | 原文存 `seedance2-prompt/references/external-skills/happywan-clay-render/SOURCE.md`，由 `models/happywan.md`（原 ref 54）§5 路由 | 只在要做白模、或运镜和站位用文字和图控不住时用；它出白模视频，提示词仍由 `seedance2-prompt` 写 |
+| `sd25-pe`（Seedance 2.5 官方，2026-12-16 接入） | 原文存 `seedance2-prompt/references/external-skills/sd25-pe/SOURCE.md`，由 `models/seedance-2.5.md` 路由；模型是 Seedance 2.5 时自动读卡，编辑、延长、关键帧、宫格、白模时通读原文 | 单独安装会成为第二个提示词入口，且原文要求每个会话自动联网更新自己；改为手动更新，方法见该模型卡 |
 
 备份：`~/skill-backups/2026-11-17-merge-similar/`（本次）、`~/skill-backups/2026-11-17-tvc-director-merge/`。`libtv-review-and-rewrite` 原在仓库 `.agents/skills/`，Claude 看不到；现已在 `~/.claude/skills/` 建链接。
 
