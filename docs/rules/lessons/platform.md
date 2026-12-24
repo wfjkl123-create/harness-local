@@ -49,4 +49,4 @@
 | Kling 4.5 Preview | LibTV 上只有文字或 1 到 2 张首尾帧，不能绑原片视频和原声，不做一比一复刻 |
 | HappyWan | 写法见 seedance2-prompt 的 happywan 卡和 [three-swap](../../../tools/three-swap/README.md) |
 
-OpenCV 自动糊脸会漏，不能用来去身份。〔23〕
+OpenCV 自动糊脸会漏，不能单靠它去身份：糊完看拼图逐格查，漏的手工补。〔23〕

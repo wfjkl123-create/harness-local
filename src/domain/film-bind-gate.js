@@ -5,6 +5,11 @@
 // depth or keyframes + original audio carry the shot — or a fast cut needs hard control.  This replaced
 // the 2026-12-16 rule below (换人不绑原片、每镜一张图), kept as history.
 //
+// 2026-12-24 user (“按这五条改”): depth and storyboard are open routes.  Until then depth passed only after
+// a recorded moderation refusal, and on 2026-12-22 that lock pushed the assistant into cutting people out
+// and pasting new rooms (抠图) on three films, 1,884 credits, all redone.  What must be replaced may not stay
+// in the reference either: see replication-residue.js.
+//
 // Why (user 2026-12-16, 一周返工复盘): “换人的段不绑原片” had been written down since 2026-11-29, yet the
 // 1214 batch bound the original on 小云雀 for 1214-1, 1214-7b and 1214-9, and the original blogger's
 // face came back in all three.  In the same batch keyframes were dropped to fit an image cap
@@ -28,19 +33,34 @@ export function isSourceVideo(v) {
 }
 
 /**
- * 复刻（A 类）一律绑原片（用户 2026-12-18，仅限复刻）。只有原片过不了审核，才改用深度视频或关键帧 + 原声。
+ * 复刻（A 类）走哪条路（用户 2026-12-24 点头）：默认绑糊脸原片；人或房间照抄原片、或原片过不了审核，换深度 + 分镜。
+ * 深度、分镜都是用户给的正式路线，不用先登记“原片被拒”或用户原话才放行；登记过的原因照样写进提醒。
  * videos: [{ label, color, own }] — own = registered as our own generated clip.
- * sourceRejected: { note } recorded by film source-rejected, or null.
+ * reason: { note } from film source-rejected, { userRoute } from film depth-route, or null.
+ * storyboards: images tied to a source second.
  */
-export function boundVideoFindings(videos, sourceRejected = null) {
+export function boundVideoFindings(videos, reason = null, { storyboards = 0 } = {}) {
   const list = videos ?? [];
   const out = list.filter(v => !v.own && typeof v.color !== 'number').map(v => ({ level: 'BLOCK', code: 'bound_video_unmeasured', message: `这条视频读不出画面，没法确认是原片还是深度视频：重跑一次${v.error ? `（${v.error}）` : ''}`, ref: v.label ?? '' }));
   if (list.some(isSourceVideo) || out.length) return out;
-  if (sourceRejected?.userRoute) return [{ level: 'WARN', code: 'depth_route_by_user', message: `没绑原片，用户指定深度路线：“${sourceRejected.userRoute}”；交包时写明` }];
-  if (sourceRejected) return [{ level: 'WARN', code: 'source_rejected', message: `没绑原片，已记原片过不了审核：${sourceRejected.note}；交包时写明` }];
-  if (list.some(v => !v.own)) return [{ level: 'BLOCK', code: 'source_replaced_by_depth', message: '复刻要绑原片；只绑了深度视频。原片确实过不了审核，先 film source-rejected --segment <段> --note "<LibTV 原始报错>" 记下来' }];
+  if (reason?.userRoute) return [{ level: 'WARN', code: 'depth_route_by_user', message: `没绑原片，用户指定深度路线：“${reason.userRoute}”；交包时写明` }];
+  if (reason) return [{ level: 'WARN', code: 'source_rejected', message: `没绑原片，已记原片过不了审核：${reason.note}；交包时写明` }];
+  if (list.some(v => !v.own)) return [{ level: 'WARN', code: 'depth_route', message: '走深度视频路线：交包时写明为什么不用糊脸原片（人或房间照抄了原片，还是过不了审核）' }];
   if (list.length) return [{ level: 'WARN', code: 'source_only_own_clip', message: '只绑了我们自己生成的片子，没绑原片：补段、改嘴型可以这样，其他情况把原片绑上' }];
-  return [{ level: 'BLOCK', code: 'source_not_bound', message: '复刻要绑原片（原片切段，换人也一样）；原片确实过不了审核，先 film source-rejected --segment <段> --note "<LibTV 原始报错>" 记下来' }];
+  if (storyboards) return [{ level: 'WARN', code: 'storyboard_route', message: '走分镜法，没绑任何参考视频：动作全靠图和文字；交包时写明为什么不用糊脸原片或深度视频' }];
+  return [{ level: 'BLOCK', code: 'source_not_bound', message: '没绑原片、深度视频，也没有对应原片秒数的分镜图：默认绑糊脸原片；人或房间照抄原片、或过不了审核，换深度视频 + 分镜图' }];
+}
+
+export const MAX_SHOTS_PER_SEGMENT = 3;
+/**
+ * 绑原片时一段只放 1–3 个镜头（用户 2026-12-24 点头；2026-12-17～24 实测：短段一次通过 83%，长段 68%）。
+ * 不到 0.6 秒的闪切不算；拆开后任何一半不到 4 秒的不拦。
+ */
+export function shotCountFindings({ sourceBound, shots, window }) {
+  if (!sourceBound) return [];
+  const inside = shots.map(s => ({ start: Math.max(s.start, window.start), end: Math.min(s.end, window.end) })).filter(s => s.end - s.start >= FLASH);
+  if (inside.length <= MAX_SHOTS_PER_SEGMENT || !inside.slice(1).some(s => s.start - window.start >= 4 && window.end - s.start >= 4)) return [];
+  return [{ level: 'BLOCK', code: 'segment_too_many_shots', message: `这一段有 ${inside.length} 个镜头，绑原片时一段只放 1–${MAX_SHOTS_PER_SEGMENT} 个：在原片硬切处拆成几段，每段不短于 4 秒；同一衣服状态的短镜头并在一起，不要垫时长` }];
 }
 
 /**
