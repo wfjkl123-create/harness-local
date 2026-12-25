@@ -1,3 +1,4 @@
+import '../helpers/clean-temp.js';
 import { runPrepareNaturalKocMechanicalPackage } from '../../src/commands/prepare-natural-koc-mechanical-package.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';

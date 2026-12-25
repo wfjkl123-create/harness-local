@@ -1,3 +1,4 @@
+import '../helpers/clean-temp.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { access, mkdir, mkdtemp, writeFile } from 'node:fs/promises';

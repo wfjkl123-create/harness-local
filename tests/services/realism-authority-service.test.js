@@ -1,3 +1,4 @@
+import '../helpers/clean-temp.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, rm, access } from 'node:fs/promises';
