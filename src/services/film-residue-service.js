@@ -1,16 +1,17 @@
 import { existsSync } from 'node:fs';
-import { mkdir, rm } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { mkdir, readFile, rm } from 'node:fs/promises';
+import { basename, extname, join, resolve } from 'node:path';
 import * as ffmpegMedia from '../adapters/ffmpeg-media.js';
 import { withProjectLock } from '../storage/project-lock.js';
 import { DEPTH_MAX_COLOR, meanColor } from '../domain/film-bind-gate.js';
 import { assertSegmentKey, nodePackage } from '../domain/film-ledger.js';
-import { alteredShare, MAX_ALTERED, parseResidueAnswer, RESIDUE_ITEMS, residueProblems } from '../domain/replication-residue.js';
+import { windowFacts } from '../domain/film-shots.js';
+import { alteredShare, answerFlags, MAX_ALTERED, missingAnswers, parseResidueAnswer, RESIDUE_ITEMS, residueProblems, shotAnswerProblems } from '../domain/replication-residue.js';
 import { sha256File } from './video-source-diff-service.js';
 import { filesMediaKey, loadPitfalls, packageMediaKey } from './replication-pitfall-service.js';
 import { libtvCli, loadAssets, loadLedger, log, save, shotGateOn } from './film-service.js';
 
-// film residue：提交前查残留。第一次跑列出要看的图、五个问题和坑表；看完带结论再跑一次。
+// film residue：提交前查残留。第一次跑列出要看的图、这一段的镜头、八个问题和坑表；看完带结论再跑一次，可以只补缺的几项。
 // 结论绑定在这次的素材上，素材一换就作废。不提交、不花积分。
 
 const FRAME = { width: 36, height: 64, pixelFormat: 'rgb24', fps: 4 };
@@ -37,12 +38,13 @@ export async function filmResidue(root, { segment, node, images = [], videos = [
   if (!shotGateOn(ledger)) throw new Error('film residue 只用于 A 类复刻');
   const window = ledger.shotMap?.windows?.[key];
   if (!window) throw new Error(`镜头地图里没有 ${key} 对应原片哪几秒：先 film shots，--segments 里加上 ${key}:<起>-<止>`);
+  const { shots } = windowFacts(JSON.parse(await readFile(join(root, ledger.shotMap.file), 'utf8')), window);
   const manifest = await loadAssets(root);
-  let mediaKey; let clips; let imageCount;
+  let mediaKey; let clips; let boundImages;
   const nodeId = node ?? (videos.length || images.length || audios.length ? undefined : ledger.segments[key]?.node);
   if (nodeId) {
     const pkg = nodePackage(await (libtv ?? libtvCli({ cwd: process.cwd() })).readNode(nodeId, ledger.libtvProject));
-    mediaKey = packageMediaKey(pkg); imageCount = pkg.images.length;
+    mediaKey = packageMediaKey(pkg); boundImages = pkg.images.map(i => [i.label, i.nodeId].filter(Boolean));
     clips = pkg.videos.map(v => ({ label: `${v.nodeId ?? '?'} ${v.label ?? ''}`.trim(), path: v.url, own: Boolean(manifest.ownClips?.[v.nodeId]) }));
   } else {
     const abs = list => list.map(f => resolve(root, f));
@@ -51,7 +53,7 @@ export async function filmResidue(root, { segment, node, images = [], videos = [
     if (!all.length) throw new Error('写明这一段绑了什么：--node <LibTV 视频节点>，或 --videos/--images/--audios <文件…>');
     for (const f of all) if (!existsSync(f)) throw new Error(`file not found: ${f}`);
     const own = new Set(Object.values(manifest.ownClips ?? {}).map(c => c.sha256));
-    mediaKey = await filesMediaKey(files); imageCount = files.images.length;
+    mediaKey = await filesMediaKey(files); boundImages = files.images.map(f => [basename(f), basename(f, extname(f))]);
     clips = await Promise.all(files.videos.map(async (path, i) => ({ label: videos[i], path, own: own.has(await sha256File(path)) })));
   }
   const table = pits ?? await loadPitfalls();
@@ -64,7 +66,7 @@ export async function filmResidue(root, { segment, node, images = [], videos = [
     await mkdir(dir, { recursive: true });
     const seen = [];
     for (const [i, v] of clips.entries()) seen.push(await lookAtVideo(v, { source: ledger.shotMap.source, window, media, sheet: join(dir, `${key}-视频${i + 1}.png`) }));
-    look = { images: imageCount, videos: seen };
+    look = { images: boundImages.length, videos: seen };
   }
   const cut = look.videos.filter(v => v.altered !== null && v.altered > MAX_ALTERED);
   const altered = alteredOk?.trim() || (same ? prior.alteredOk : undefined);
@@ -73,24 +75,26 @@ export async function filmResidue(root, { segment, node, images = [], videos = [
   }
   let parsed = same ? prior.answers : undefined;
   if (answers) {
-    parsed = Object.fromEntries(Object.keys(RESIDUE_ITEMS).map(item => [item, parseResidueAnswer(item, answers[item])]));
-    const problems = residueProblems(parsed, look, { swapPerson: ledger.swapPerson });
-    if (problems.length) throw new Error(`残留没处理完：${problems.join('；')}`);
+    parsed = Object.fromEntries(Object.keys(RESIDUE_ITEMS).map(item => [item, answers[item] === undefined && prior.answers?.[item] ? prior.answers[item] : parseResidueAnswer(item, answers[item])]));
+    const problems = [...residueProblems(parsed, look, { swapPerson: ledger.swapPerson }), ...shotAnswerProblems(parsed, { shots, window, images: boundImages, videos: look.videos })];
+    if (problems.length) throw new Error(`提交前检查没过：${problems.join('；')}`);
   }
   const entry = { mediaKey, look, pits: table.map(p => p.id), ...(altered ? { alteredOk: altered } : {}), ...(parsed ? { answers: parsed } : {}), at: new Date().toISOString() };
+  const missing = missingAnswers(parsed);
   await withProjectLock(root, async () => {
     const fresh = await loadLedger(root);
     fresh.residue = { ...(fresh.residue ?? {}), [key]: entry };
     await save(root, fresh);
-    await log(root, { event: 'residue', segment: key, answered: Boolean(parsed), pits: entry.pits.length, altered: look.videos.map(v => v.altered) });
+    await log(root, { event: 'residue', segment: key, answered: !missing.length, pits: entry.pits.length, altered: look.videos.map(v => v.altered) });
   });
   return {
-    kind: 'film_residue', segment: key, pass: Boolean(parsed), videos: look.videos,
+    kind: 'film_residue', segment: key, pass: !missing.length, videos: look.videos,
     sheets: look.videos.map((_, i) => `film/residue/${key}-视频${i + 1}.png`),
-    ...(parsed ? { answers: parsed, next: '残留已查，可以继续提交检查' } : {
-      ask: Object.fromEntries(Object.entries(RESIDUE_ITEMS).map(([item, x]) => [item, `${x.label}：${x.ask}`])),
+    ...(!missing.length ? { answers: parsed, next: '残留已查，可以继续提交检查' } : {
+      shots: shots.map(s => `镜头${s.index} 原片 ${s.start}–${s.end} 秒`), images: boundImages.map(n => n[0]),
+      ask: Object.fromEntries(missing.map(item => [item, `${RESIDUE_ITEMS[item].label}：${RESIDUE_ITEMS[item].ask}`])),
       pitfalls: table.map(p => `${p.id} ${p.when} → ${p.wrong} → ${p.act}`),
-      next: `打开拼图逐格看，对照坑表，再跑：film residue --segment ${key} <同样的素材> --face "…" --hair "…" --room "…" --pattern "…" --voice "…"，每项写“没有：”“处理了：”或“保留：”加说明`
+      next: `打开拼图逐格看，对照坑表，再跑：film residue --segment ${key} <同样的素材> ${answerFlags(missing)}，每项写“没有：”“处理了：”或“保留：”加说明`
     })
   };
 }

@@ -1,3 +1,4 @@
+import '../helpers/clean-temp.js';
 import { compileSeedancePackage } from '../../src/services/seedance-package-service.js';
 import { applyAssetResponsibilityBindings } from '../../src/services/asset-responsibility-binding-service.js';
 import { materializeApprovedAssetManifest } from '../../src/services/asset-manifest-materialization-service.js';

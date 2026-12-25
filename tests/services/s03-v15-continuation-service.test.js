@@ -1,3 +1,4 @@
+import '../helpers/clean-temp.js';
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs/promises';import os from 'node:os';import {join,relative} from 'node:path';
 import {S03_V15_BASE,S03_V15_FP,S03_V15_QUOTE,recordS03V15Continuation,claimS03V15Once} from '../../src/services/s03-v15-continuation-service.js';
 import {assertGenerationFailureGate} from '../../src/services/generation-failure-service.js';

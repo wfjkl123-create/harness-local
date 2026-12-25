@@ -13,7 +13,7 @@ export const FILM_USAGE = `剧情/复刻片的主路径（每一步都自动记�
   film extra-submit --project <目录> --segments S1,S2 --statement "<用户原话>"   额度用完后用户点名追加，每段 1 次（小云雀）
   film depth-route --project <目录> --segment <段> --statement "<用户原话>"   用户点名走深度路线时引用原话留底（深度 + 分镜本来就放行，不用先登记）
   film source-rejected --project <目录> --segment <段> --note "<LibTV 原始报错>"   这段原片过不了审核，记下原始报错；不绑原片的段每个镜头要配图
-  film residue   --project <目录> --segment <段> [--node <v-…>] [--videos <文件…> --images <图…> --audios <声音…>]   提交前查残留：先不带结论跑一次，出拼图、五个问题和共用坑表；看完带 --face --hair --room --pattern --voice "没有：…|处理了：…|保留：…" 再跑一次。没查、没写全、素材换了、坑表有新条目，film show / submit / bindcheck 都会拦；抠图换背景的视频会被认出来
+  film residue   --project <目录> --segment <段> [--node <v-…>] [--videos <文件…> --images <图…> --audios <声音…>]   提交前查残留：先不带结论跑一次，出拼图、这一段的镜头、八个问题和共用坑表；看完带 --face --hair --room --pattern --voice --outfit --angle --back "没有：…|处理了：…|保留：…" 再跑一次（素材没换可以只补缺的几项）。--outfit 写“起–止 原片哪件 → 我们哪款”盖满每个镜头，--angle 逐个镜头写和房间图对不对得上，--back 写露后背、翻里面的镜头绑哪张产品图。没查、没写全、素材换了、坑表有新条目，film show / submit / bindcheck 都会拦；抠图换背景的视频会被认出来
   film pits                                                              看共用坑表
   film pit-add   --when "<什么情况>" --wrong "<会出什么错>" --do "<提交前怎么做>" --from "<哪条片、多少积分>"   踩了新坑当场记，其他复刻对话下次提交前会被要求先看
   film shot-skip --project <目录> --shot <镜头号> --note "<为什么不需要图>"   某一镜确实不需要画面图
