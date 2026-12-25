@@ -1,3 +1,4 @@
+import '../helpers/clean-temp.js';
 import { autopilotProblem } from '../../src/domain/film-ledger.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,6 +9,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { ffmpegAvailable } from '../../src/adapters/ffmpeg-media.js';
 import { filmExternalSubmit, filmExternalVoid, filmDepthRoute, filmExtraSubmit, filmSwap, filmSourceRejected, filmShotSkip, filmOwnClip, filmBindCheck, filmStart, filmShow, filmAdopt, filmReview, filmBudget, filmAutopilot, filmApprove, filmSubmit, filmReconcile, filmFetch, filmSplice, filmCheck, filmCard, filmClip, filmListen, filmWords, filmShots, parseManualCuts, dropFalseCuts, mergeCuts, filmVerdict, filmStatus, filmStats, filmAsset, filmBgUserPass, keyframeGateFinding, libtvCli } from '../../src/services/film-service.js';
+import { RESIDUE_ITEMS } from '../../src/domain/replication-residue.js';
 import { shotCountFindings } from '../../src/domain/film-bind-gate.js';
 import { nodePackage } from '../../src/domain/film-ledger.js';
 import { filesMediaKey, loadPitfalls, packageMediaKey } from '../../src/services/replication-pitfall-service.js';
@@ -1048,7 +1050,7 @@ test('a close-up whose room cannot be measured passes only on the user\'s own wo
 /** Residue answers for exactly the media bound now, every shared pitfall seen. */
 async function residueDone(root, key, mediaKey) {
   const file = join(root, 'film', 'ledger.json'); const l = JSON.parse(await readFile(file, 'utf8'));
-  l.residue = { ...l.residue, [key]: { mediaKey, look: { images: 1, videos: [] }, pits: (await loadPitfalls()).map(p => p.id), answers: {} } };
+  l.residue = { ...l.residue, [key]: { mediaKey, look: { images: 1, videos: [] }, pits: (await loadPitfalls()).map(p => p.id), answers: Object.fromEntries(Object.keys(RESIDUE_ITEMS).map(item => [item, { status: 'none', note: '看过，没有' }])) } };
   await writeFile(file, JSON.stringify(l));
 }
 
